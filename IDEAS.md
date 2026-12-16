@@ -25,7 +25,7 @@ should look different and why.
 - [ ] **A second design, "v2", next to the current one.** The current drawings stay available as "v1". v2 follows
   the style of the animals redrawn for 0.6.0, is chosen per moodmate (in apps and in the demo) and is drawn
   category by category, starting with the pets. The animals redrawn for 0.6.0 need no second version.
-  Done: the version switch (`design` prop), the pets, Africa, Asia and South America. Next: Antarctica (penguin, seal).
+  Done: the version switch (`design` prop), the pets, Africa, Asia, South America and Antarctica. Next: nature (frog, turtle, owl, fox).
 
 ### Package and project
 
