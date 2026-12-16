@@ -51,6 +51,9 @@ import { Turtle } from './animals/Turtle';
 import { CatV2 } from './animals/v2/Cat';
 import { DogV2 } from './animals/v2/Dog';
 import { HamsterV2 } from './animals/v2/Hamster';
+import { HippoV2 } from './animals/v2/Hippo';
+import { LionV2 } from './animals/v2/Lion';
+import { MeerkatV2 } from './animals/v2/Meerkat';
 import { RabbitV2 } from './animals/v2/Rabbit';
 import type { PETS_WITH_V2 } from './designs';
 
@@ -108,4 +111,7 @@ export const PET_COMPONENTS_V2: Record<(typeof PETS_WITH_V2)[number], ComponentT
   dog: DogV2,
   rabbit: RabbitV2,
   hamster: HamsterV2,
+  lion: LionV2,
+  hippo: HippoV2,
+  meerkat: MeerkatV2,
 };
