@@ -49,6 +49,10 @@ import { Tiger } from './animals/Tiger';
 import { Triceratops } from './animals/Triceratops';
 import { Turtle } from './animals/Turtle';
 import { CatV2 } from './animals/v2/Cat';
+import { DragonV2 } from './animals/v2/Dragon';
+import { PandaV2 } from './animals/v2/Panda';
+import { RedPandaV2 } from './animals/v2/RedPanda';
+import { TigerV2 } from './animals/v2/Tiger';
 import { DogV2 } from './animals/v2/Dog';
 import { HamsterV2 } from './animals/v2/Hamster';
 import { HippoV2 } from './animals/v2/Hippo';
@@ -114,4 +118,8 @@ export const PET_COMPONENTS_V2: Record<(typeof PETS_WITH_V2)[number], ComponentT
   lion: LionV2,
   hippo: HippoV2,
   meerkat: MeerkatV2,
+  panda: PandaV2,
+  dragon: DragonV2,
+  tiger: TigerV2,
+  'red-panda': RedPandaV2,
 };
