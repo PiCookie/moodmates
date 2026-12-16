@@ -58,7 +58,9 @@ import { HamsterV2 } from './animals/v2/Hamster';
 import { HippoV2 } from './animals/v2/Hippo';
 import { LionV2 } from './animals/v2/Lion';
 import { LlamaV2 } from './animals/v2/Llama';
+import { PenguinV2 } from './animals/v2/Penguin';
 import { PiranhaV2 } from './animals/v2/Piranha';
+import { SealV2 } from './animals/v2/Seal';
 import { SlothV2 } from './animals/v2/Sloth';
 import { MeerkatV2 } from './animals/v2/Meerkat';
 import { RabbitV2 } from './animals/v2/Rabbit';
@@ -128,4 +130,6 @@ export const PET_COMPONENTS_V2: Record<(typeof PETS_WITH_V2)[number], ComponentT
   llama: LlamaV2,
   sloth: SlothV2,
   piranha: PiranhaV2,
+  penguin: PenguinV2,
+  seal: SealV2,
 };
