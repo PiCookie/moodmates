@@ -1,15 +1,17 @@
 /**
  * Pteranodon im Retro-Stil
  *
- * Erkennungsmerkmale: Große Lederflügel beiderseits, langer Schnabel,
- * spitzer Kopfkamm, kleiner Körper in der Mitte, kurze Füße.
- * Look-Details: Flügel leuchten (warm), Flügel hängen schlaff (frozen).
+ * Erkennungsmerkmale: ausgebreitete Flughäute, langer Kamm am Hinterkopf, spitzer
+ * Schnabel.
+ *
+ * Schichten (hinten → vorne):
+ *   Flügel → Kamm → Körper → Füße → Kopf → Schnabel → Gesicht → Schal
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Wangenrouge + Sonne + leuchtende Flügelränder
- *   neutral  8–22 °C  Flügel offen, runde Augen, Lächeln
- *   cold     0–8 °C  Flügel enger, Schal, Schneeflocken, Zittern
- *   frozen    < 0 °C  X-Augen, Eiszapfen, Flügel hängen, starkes Zittern
+ *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   neutral  8–22 °C  runde Augen
+ *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
+ *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
 import type { Look, AnimalProps } from '../shared';
@@ -20,129 +22,103 @@ import {
   PetSunglasses, PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
-const PTERO_BODY: Record<Look, string> = {
+const PTERANODON_FUR: Record<Look, string> = {
   frozen:  '#bfdbfe',
-  cold:    '#e0f2fe',
-  neutral: '#7dd3fc',
-  warm:    '#fbbf24',
+  cold:    '#c3d0da',
+  neutral: '#f0a35e',
+  warm:    '#f59a45',
 };
 
-const PTERO_WING: Record<Look, string> = {
-  frozen:  '#93c5fd',
-  cold:    '#bae6fd',
-  neutral: '#38bdf8',
-  warm:    '#f97316',
+const PTERANODON_LIGHT: Record<Look, string> = {
+  frozen:  '#dbeafe',
+  cold:    '#e3ebf1',
+  neutral: '#fbd9a8',
+  warm:    '#ffd79a',
+};
+
+const PTERANODON_ACCENT: Record<Look, string> = {
+  frozen:  '#7c9fe8',
+  cold:    '#8199ad',
+  neutral: '#d9543f',
+  warm:    '#dc4a34',
 };
 
 export function Pteranodon({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const body  = PTERO_BODY[mood];
-  const wing  = PTERO_WING[mood];
-
-  // Flügelform hängt von Stimmung ab
-  const wingOpenLeft  = mood === 'warm' || mood === 'neutral';
-  const wingOpenRight = mood === 'warm' || mood === 'neutral';
+  const fur    = PTERANODON_FUR[mood];
+  const light  = PTERANODON_LIGHT[mood];
+  const accent = PTERANODON_ACCENT[mood];
+  const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
   return (
     <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={80} leftX={24} rightX={36} />
+      <PetIcicles mood={mood} y={75} />
 
-      {/* ── Linker Flügel ── */}
-      {wingOpenLeft ? (
-        <polygon points="33,50 3,26 8,58" fill={wing} stroke={OUTLINE} strokeWidth="1.2" opacity="0.9" />
-      ) : (
-        <polygon points="33,50 10,40 14,62" fill={wing} stroke={OUTLINE} strokeWidth="1.2" opacity="0.9" />
-      )}
+      {/* ── Flügel ── */}
+      <path d="M25,46 C16,41 8,37 2,35 C4,45 4,54 2,63 C7,58 11,59 13,64 C16,59 20,60 23,65 L27,58 Z" fill={light} {...line} />
+      <path d="M41,46 C50,41 58,37 64,35 C62,45 62,54 64,63 C59,58 55,59 53,64 C50,59 46,60 43,65 L39,58 Z" fill={light} {...line} />
+      <path d="M25,46 C16,41 8,37 2,35 M41,46 C50,41 58,37 64,35" {...line} strokeWidth="3" />
 
-      {/* ── Rechter Flügel ── */}
-      {wingOpenRight ? (
-        <polygon points="33,50 63,26 58,58" fill={wing} stroke={OUTLINE} strokeWidth="1.2" opacity="0.9" />
-      ) : (
-        <polygon points="33,50 56,40 52,62" fill={wing} stroke={OUTLINE} strokeWidth="1.2" opacity="0.9" />
-      )}
+      {/* ── Kamm ── */}
+      <path d="M34,19 C43,12 52,9 63,10 C55,16 52,23 45,31 Z" fill={accent} {...line} />
 
-      {/* Warm: leuchtender Flügelrand */}
-      {mood === 'warm' && (
-        <>
-          <line x1="3"  y1="26" x2="8"  y2="58" stroke="#fef08a" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
-          <line x1="63" y1="26" x2="58" y2="58" stroke="#fef08a" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
-        </>
-      )}
+      {/* ── Körper mit hellem Bauch ── */}
+      <path d="M24,45 C19,54 20,69 27,73 L39,73 C46,69 47,54 42,45 Z" fill={fur} {...line} />
+      <ellipse cx="33" cy="63" rx="7" ry="8" fill={light} />
 
-      {/* ── Körper ── */}
-      <ellipse cx="33" cy="57" rx="10" ry="8" fill={body} stroke={OUTLINE} strokeWidth="1.5" />
-
-      {/* ── Kleine Füße ── */}
-      <line x1="28" y1="65" x2="26" y2="72" stroke={OUTLINE} strokeWidth="2" strokeLinecap="round" />
-      <line x1="38" y1="65" x2="40" y2="72" stroke={OUTLINE} strokeWidth="2" strokeLinecap="round" />
-      <line x1="26" y1="72" x2="23" y2="75" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" />
-      <line x1="26" y1="72" x2="26" y2="76" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" />
-      <line x1="40" y1="72" x2="43" y2="75" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" />
-      <line x1="40" y1="72" x2="40" y2="76" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" />
+      {/* ── Füße ── */}
+      <ellipse cx="26.5" cy="74" rx="5.5" ry="3" fill={accent} {...line} />
+      <ellipse cx="39.5" cy="74" rx="5.5" ry="3" fill={accent} {...line} />
 
       {/* ── Kopf ── */}
-      <circle cx="33" cy="42" r="10" fill={body} stroke={OUTLINE} strokeWidth="1.5" />
+      <circle cx="33" cy="32" r="16" fill={fur} {...line} />
 
-      {/* ── Kopfkamm (spitz nach hinten-oben) ── */}
-      <polygon points="24,38 34,34 26,26" fill={body} stroke={OUTLINE} strokeWidth="1" />
+      <PetSnowflakes mood={mood} left={{ x: 5, y: 18 }} right={{ x: 60, y: 26 }} />
+      <PetSun mood={mood} cx={9} cy={12} />
+      <PetSweat isHot={isHot} x={57} y={28} />
 
-      {/* ── Langer Schnabel (nach rechts) ── */}
-      <polygon points="33,40 33,46 52,43" fill={body} stroke={OUTLINE} strokeWidth="1" />
-      {/* Schnabel-Nasenöffnung */}
-      <circle cx="46" cy="43" r="1" fill={OUTLINE} opacity="0.4" />
+      {/* ── Schnabel ── */}
+      <path d="M25,37 C27,33.5 39,33.5 41,37 C39,44 36,49 33,53 C30,49 27,44 25,37 Z" fill={accent} {...line} />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 16 }} right={{ x: 56, y: 16 }} />
-      <PetSun mood={mood} cx={56} cy={10} />
-      <PetSweat isHot={isHot} x={4} y={12} />
-
-      {/* ── Auge (nur links sichtbar — Seitenansicht) ── */}
-      {mood === 'neutral' && (blinking ? (
-        <line x1="26" y1="40" x2="31" y2="40" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
-      ) : (
+      {/* ── Augen ── */}
+      {mood === 'neutral' && blinking && (
         <>
-          <circle cx="28" cy="40" r="3.5" fill={OUTLINE} />
-          <circle cx="26.5" cy="38.5" r="1" fill="white" opacity="0.7" />
+          <line x1="22.5" y1="29" x2="27.5" y2="29" {...line} />
+          <line x1="38.5" y1="29" x2="43.5" y2="29" {...line} />
         </>
-      ))}
+      )}
+      {((mood === 'neutral' && !blinking) || mood === 'cold') && (
+        <>
+          <ellipse cx="25" cy="29" rx="2.3" ry="2.9" fill={OUTLINE} />
+          <ellipse cx="41" cy="29" rx="2.3" ry="2.9" fill={OUTLINE} />
+          <circle cx="25.6" cy="27.9" r="0.9" fill="white" />
+          <circle cx="41.6" cy="27.9" r="0.9" fill="white" />
+        </>
+      )}
 
       <PetSunglasses
         mood={mood}
-        frame={{ y: 34, w: 10, h: 9, rx: 3 }}
-        leftX={22} rightX={34}
-        leftTemple={[22, 39, 14, 42]}
-        rightTemple={[44, 39, 52, 42]}
-        stegY={38}
+        frame={{ y: 24, w: 12, h: 10, rx: 4 }}
+        leftX={19} rightX={35}
+        leftTemple={[19, 29, 17.5, 27.5]}
+        rightTemple={[47, 29, 48.5, 27.5]}
       />
 
       <PetWorriedBrows
         mood={mood}
-        leftBrow={{ x1: 22, y1: 33, x2: 32, y2: 36 }}
-        rightBrow={{ x1: 34, y1: 36, x2: 42, y2: 33 }}
+        leftBrow={{ x1: 21.5, y1: 22.5, x2: 27.5, y2: 24.5 }}
+        rightBrow={{ x1: 38.5, y1: 24.5, x2: 44.5, y2: 22.5 }}
       />
-      {mood === 'cold' && (
-        <>
-          <circle cx="28" cy="41" r="3.5" fill={OUTLINE} />
-          <circle cx="26.5" cy="39.5" r="1" fill="white" opacity="0.65" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}
-        leftBox={{ l: 22, t: 34, r: 34, b: 46 }}
-        rightBox={{ l: 34, t: 34, r: 46, b: 46 }}
+        leftBox={{ l: 22, t: 26, r: 28, b: 32 }}
+        rightBox={{ l: 38, t: 26, r: 44, b: 32 }}
       />
 
-      <PetBlush mood={mood} leftCx={20} rightCx={42} cy={46} rx={4} ry={2.5} />
+      <PetBlush mood={mood} leftCx={21} rightCx={45} cy={36} rx={3.5} ry={2.5} />
 
-      {/* ── Mund (am Schnabelansatz) ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
-        <path d="M28,47 Q33,50 38,47" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
-      {(mood === 'cold' || mood === 'frozen') && (
-        <path d="M28,47 Q33,44 38,47" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
-
-      <PetScarf mood={mood} x={20} y={51} width={24} knotCx={42} knotCy={56} small />
+      <PetScarf mood={mood} x={18} y={50} width={30} knotCx={44} knotCy={57} />
     </PetSvg>
   );
 }

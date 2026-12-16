@@ -21,10 +21,6 @@ should look different and why.
   scale, with their own faces. Note: adding values to `Mood` is a type-level change for code that builds a
   `Record<Mood, ...>` (for example a custom `PetMessages`). It will be announced in the release notes and
   released as a minor version while the package is 0.x.
-- [ ] **Finish the seven "coming soon" species:** the dinosaurs (`trex`, `triceratops`, `stegosaurus`,
-  `brachiosaurus`, `pteranodon`, `ankylosaurus`, `ankylosaurus-2`).
-  They are drawn, but not finished, so they are marked "coming soon". When one is done,
-  remove it from `COMING_SOON_PET_TYPES` in `src/pets.ts` and run `pnpm build && pnpm gen:overview`.
 
 ### Package and project
 
@@ -54,12 +50,12 @@ Ideas for new animals and for how existing ones could look or change.
   - **Grandparent:** grandfather and grandmother.
 - [ ] **Accessories.** A moodmate can wear things, for example glasses, a hat or something else. Open question:
   how an app chooses them (probably an `accessory` prop) and how they fit the very different bodies of the
-  46 species, and how they combine with the mood icons (the scarf when cold, the sunglasses when warm).
+  45 species, and how they combine with the mood icons (the scarf when cold, the sunglasses when warm).
   First candidate: **round glasses** with a dark frame, tried on the new hedgehog and then taken off.
 
 ### Package and project
 
-- [ ] Per-animal imports so apps that use one species do not ship all 46 (about 180 kB minified, 34 kB gzip
+- [ ] Per-animal imports so apps that use one species do not ship all 45 (about 180 kB minified, 34 kB gzip
   today).
 - [ ] More theming than the two CSS variables.
 - [ ] Checking the screen reader output with real assistive technology (every animal is a `role="img"`
@@ -80,7 +76,7 @@ Ideas for new animals and for how existing ones could look or change.
 
 ## Done
 
-History from the weather station app, where the package grew before it got its own repo. The package has 46
+History from the weather station app, where the package grew before it got its own repo. The package has 45
 species today.
 
 ### Moodmates
@@ -98,8 +94,8 @@ species today.
   - Nature: hedgehog (spines with a gradient), owl (huge round eyes) and fox (white-tipped tail).
   - Sea: shark, whale (water spout when warm), seahorse (upright pose), dolphin (always smiling),
     pufferfish and jellyfish. The package later added more whales, fish and the octopus.
-  - Dinosaurs: T-Rex, triceratops, stegosaurus, brachiosaurus, pteranodon and ankylosaurus are drawn, but
-    not finished (see "Planned").
+  - Dinosaurs: T-Rex, triceratops, stegosaurus, brachiosaurus, pteranodon and ankylosaurus were drawn, but
+    not finished at first.
 - [x] **Feet for all animals.** Cat, dog and frog got flat foot ovals at the bottom like the penguin.
 - [x] **Species categories** for pickers and overviews: pets, Africa, Asia, South America, Antarctica,
   nature & worldwide, sea and dinosaurs. Every species is in exactly one (`PET_CATEGORIES`, `petCategoryOf()`,
@@ -108,8 +104,7 @@ species today.
   sea), the polar bear in Antarctica as in the weather station app, narwhal and beluga in the sea.
 - [x] Unfinished species are marked "coming soon" instead of being removed (`COMING_SOON_PET_TYPES`): the six
   dinosaurs in 0.1.3, elephant, capybara, polar bear, bear and hedgehog in 0.3.0.
-- [x] **Ankylosaurus 2 and a new hedgehog.** The old hedgehog drawing looked like a dinosaur; it is kept as
-  `ankylosaurus-2` ("coming soon"). The hedgehog was redrawn: round spines and paw soles. It is no longer
+- [x] **New hedgehog.** The old drawing looked like a dinosaur. The hedgehog was redrawn: round spines and paw soles. It is no longer
   "coming soon". Not released yet.
 - [x] **New capybara.** Redrawn sitting and facing front, with a large dark muzzle. It is no longer
   "coming soon". Not released yet.
@@ -117,6 +112,18 @@ species today.
   no longer "coming soon". Not released yet.
 - [x] **New bear and polar bear.** Redrawn with two different shapes instead of one shape in two colors.
   Neither is "coming soon" any more. Not released yet.
+- [x] **New T-Rex.** Redrawn with a large round head, tiny arms and small teeth. No fire or ice breath any more.
+  It is no longer "coming soon". Not released yet.
+- [x] **New triceratops.** Redrawn with a round frill, three horns and visible hind legs. It is no longer
+  "coming soon". Not released yet.
+- [x] **New stegosaurus.** Redrawn from the side, with plates along the back and two tail spikes. It is wider
+  than most animals and no longer "coming soon". Not released yet.
+- [x] **New brachiosaurus.** Redrawn with head, neck and body in a flowing shape and visible hind legs. It is no
+  longer "coming soon". Not released yet.
+- [x] **New pteranodon.** Redrawn with spread wings, a long crest and a beak without a separate mouth. It is no
+  longer "coming soon". Not released yet.
+- [x] **New ankylosaurus.** Redrawn with a round shell, small mirrored spikes and a tail club. With it, no
+  species is "coming soon" any more. Not released yet.
 - [x] **Display name "T-Rex".** `petNames.trex` is "T-Rex" instead of "T. rex" (English and German). The internal
   type stays `trex`, so the API does not change. Not released yet.
 
@@ -169,13 +176,13 @@ language is still a `PetMessages` object passed as `messages`, and the app owns 
 personality. The order is: your own
 `messages`, then the chosen language, then English. A language the package does not know falls back to English.
 
-**The 46 animals are internal.**
+**The 45 animals are internal.**
 They are chosen with the required `type` prop. Every public animal would be a compatibility promise, so
 animals can be added, renamed or redrawn without breaking anyone. `MoodmateSprite` is the static picture
 (no timers, no bubble, no name) for lists, avatars and pickers.
 
 **Unfinished animals stay usable and are marked "coming soon".**
-Species that are not finished yet (the seven dinosaurs today)
+Species that are not finished yet (none today)
 stay in `ALL_PET_TYPES` and keep working, so nobody who already uses them breaks. They are listed in `COMING_SOON_PET_TYPES`, shown blurred with a note
 in the demo and the README picture, and left out of `randomPetType()`. Removing them would have been an API
 break, and a separate long-lived branch would drift away from the rest of the code.

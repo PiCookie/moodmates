@@ -1,6 +1,6 @@
 // Erzeugt das Übersichtsbild aller Tierarten (docs/moodmates.svg) aus dem gebauten Paket.
 // Voraussetzung: `pnpm build`. Alles wird in EINEM Renderdurchgang erzeugt, damit die per useId
-// vergebenen SVG-IDs (Frosch, Seepferdchen, Ankylosaurus 2) im Bild eindeutig bleiben.
+// vergebenen SVG-IDs (Frosch, Seepferdchen) im Bild eindeutig bleiben.
 import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import {
