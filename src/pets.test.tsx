@@ -4,8 +4,8 @@ import { ALL_PET_TYPES, COMING_SOON_PET_TYPES, randomPetType } from './pets';
 import { Moodmate } from './Moodmate';
 
 describe('ALL_PET_TYPES', () => {
-  it('lists 46 distinct pets', () => {
-    expect(ALL_PET_TYPES).toHaveLength(46);
+  it('lists 45 distinct pets', () => {
+    expect(ALL_PET_TYPES).toHaveLength(45);
     expect(new Set(ALL_PET_TYPES).size).toBe(ALL_PET_TYPES.length);
   });
 
@@ -39,18 +39,7 @@ describe('COMING_SOON_PET_TYPES', () => {
     expect(new Set(COMING_SOON_PET_TYPES).size).toBe(COMING_SOON_PET_TYPES.length);
   });
 
-  it('enthält genau die sieben Dinosaurier', () => {
-    expect([...COMING_SOON_PET_TYPES].sort()).toEqual([
-      'ankylosaurus', 'ankylosaurus-2', 'brachiosaurus',
-      'pteranodon', 'stegosaurus', 'trex', 'triceratops',
-    ]);
-  });
-
-  it('randomPetType wählt keine Art, die noch nicht fertig ist', () => {
-    for (let i = 0; i <= 200; i++) {
-      vi.spyOn(Math, 'random').mockReturnValue(i / 200 === 1 ? 0.999999 : i / 200);
-      expect(COMING_SOON_PET_TYPES as readonly string[]).not.toContain(randomPetType());
-    }
-    vi.restoreAllMocks();
+  it('ist leer, seit alle Arten fertig gezeichnet sind', () => {
+    expect(COMING_SOON_PET_TYPES).toEqual([]);
   });
 });

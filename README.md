@@ -1,11 +1,11 @@
 # moodmates
 
-Small animated SVG animals that show a mood. 46 species, speech bubbles, a mood history bar.
+Small animated SVG animals that show a mood. 45 species, speech bubbles, a mood history bar.
 For React 19, no runtime dependencies, no Tailwind needed.
 
-**[Live demo](https://picookie.github.io/moodmates/demo/)**: all 46 species by category, every mood, search, speech bubbles.
+**[Live demo](https://picookie.github.io/moodmates/demo/)**: all 45 species by category, every mood, search, speech bubbles.
 
-![All 46 species and one animal in five moods](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
+![All 45 species and one animal in five moods](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
 
 **Honest scope:** the moods are a five-step cold-to-hot scale (`frozen`, `cold`, `neutral`, `warm`, `hot`),
 and the drawings (icicles, scarf, sunglasses, sweat drops) and default phrases are built around it. It fits
@@ -56,7 +56,7 @@ Blinks, hops, shivers, talks from time to time and reacts to a tap.
 
 | Prop | Type | Default | |
 |---|---|---|---|
-| `type` | `PetType` | required | One of 46 species, see `ALL_PET_TYPES` (seven are still [coming soon](#coming-soon)); each belongs to one [category](#categories) |
+| `type` | `PetType` | required | One of 45 species, see `ALL_PET_TYPES`; each belongs to one [category](#categories) |
 | `mood` | `Mood` | required | Look, phrases and hopping follow it |
 | `size` | `number` | `80` | Pixels |
 | `name` | `string` | none | Name tag below the animal |
@@ -151,10 +151,9 @@ The demo and the picture above group the species this way.
 
 ## Coming soon
 
-Seven species are usable but not finished yet: all of them dinosaurs (`trex`, `triceratops`, `stegosaurus`,
-`brachiosaurus`, `pteranodon`, `ankylosaurus`, `ankylosaurus-2`). The drawings may still change. The demo and the picture above show them blurred.
-`COMING_SOON_PET_TYPES` lists them, and `randomPetType()` does not pick them. Once a species is done it
-leaves that list.
+All species are finished, so `COMING_SOON_PET_TYPES` is currently empty. A future species that is usable but not
+finished yet would be listed there: the demo and the picture above show it blurred, and `randomPetType()` does not
+pick it.
 
 ## Limitations (0.x)
 
@@ -162,7 +161,7 @@ leaves that list.
   `heat-record`, `back-online`). The speech phrases are about comfort, not about the weather, but the phrases of
   the first three events still are; pass your own via `messages`.
 - `Moodmate` blinks and hops on a fixed schedule. The speech can be switched off with `talk={false}`. Use `MoodmateSprite` for a silent picture.
-- All 46 species are in one bundle (about 180 kB minified, 34 kB gzip, with both languages).
+- All 45 species are in one bundle (about 180 kB minified, 34 kB gzip, with both languages).
 - The API may still change before 1.0.
 
 ## Accessibility

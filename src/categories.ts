@@ -23,7 +23,6 @@ const CATEGORY_OF: Record<PetType, PetCategory> = {
   'jellyfish': 'sea', 'seahorse': 'sea', 'starfish': 'sea', 'octopus': 'sea',
   'trex': 'dinosaurs', 'triceratops': 'dinosaurs', 'stegosaurus': 'dinosaurs',
   'brachiosaurus': 'dinosaurs', 'pteranodon': 'dinosaurs', 'ankylosaurus': 'dinosaurs',
-  'ankylosaurus-2': 'dinosaurs',
 };
 
 /** Kategorie einer Tierart. */
