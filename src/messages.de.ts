@@ -130,6 +130,7 @@ export const MESSAGES_DE: PetMessages = {
     'brachiosaurus': 'Brachiosaurus',
     'pteranodon': 'Pteranodon',
     'ankylosaurus': 'Ankylosaurus',
+    'ankylosaurus-2': 'Ankylosaurus 2',
     'shark': 'Hai',
     'piranha': 'Piranha',
     'blue-whale': 'Blauwal',
