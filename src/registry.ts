@@ -48,6 +48,11 @@ import { Trex } from './animals/Trex';
 import { Tiger } from './animals/Tiger';
 import { Triceratops } from './animals/Triceratops';
 import { Turtle } from './animals/Turtle';
+import { CatV2 } from './animals/v2/Cat';
+import { DogV2 } from './animals/v2/Dog';
+import { HamsterV2 } from './animals/v2/Hamster';
+import { RabbitV2 } from './animals/v2/Rabbit';
+import type { PETS_WITH_V2 } from './designs';
 
 export const PET_COMPONENTS: Record<PetType, ComponentType<AnimalProps>> = {
   cat: Cat,
@@ -95,4 +100,12 @@ export const PET_COMPONENTS: Record<PetType, ComponentType<AnimalProps>> = {
   seahorse: Seahorse,
   starfish: Starfish,
   octopus: Octopus,
+};
+
+// Zweite Zeichnung; der Typ erzwingt, dass PETS_WITH_V2 und diese Zuordnung zusammenpassen.
+export const PET_COMPONENTS_V2: Record<(typeof PETS_WITH_V2)[number], ComponentType<AnimalProps>> = {
+  cat: CatV2,
+  dog: DogV2,
+  rabbit: RabbitV2,
+  hamster: HamsterV2,
 };

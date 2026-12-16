@@ -5,6 +5,9 @@ import * as api from '../src/index';
 const CORE_EXPORTS = [
   'ALL_PET_TYPES',
   'COMING_SOON_PET_TYPES',
+  'DESIGNS',
+  'PETS_WITH_V2',
+  'designsOf',
   'LANGUAGES',
   'MESSAGES_DE',
   'MESSAGES_EN',

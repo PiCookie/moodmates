@@ -14,3 +14,5 @@ export { MESSAGES_EN } from './messages.en';
 export { MESSAGES_DE } from './messages.de';
 export { LANGUAGES } from './languages';
 export type { Language } from './languages';
+export { DESIGNS, PETS_WITH_V2, designsOf } from './designs';
+export type { Design } from './designs';

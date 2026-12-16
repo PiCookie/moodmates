@@ -108,6 +108,9 @@
   const { Moodmate, MoodmateSprite, MoodHistoryBar, ALL_PET_TYPES, MESSAGES_EN } = lib;
   // Ältere Versionen (z. B. das npm-Paket als Rückfall oder ein altes dist im Cache) kennen die Liste noch nicht.
   const COMING_SOON_PET_TYPES = lib.COMING_SOON_PET_TYPES ?? [];
+  // Zeichnungsversionen: ältere Versionen kennen nur eine, dann erscheint keine Auswahl.
+  const DESIGNS = lib.DESIGNS ?? null;
+  const designsOf = lib.designsOf ?? (() => ['v1']);
   // Ebenso die Kategorien: ohne sie bleibt es bei einer Liste.
   const PET_CATEGORIES = lib.PET_CATEGORIES ?? null;
   // Und die Sprachen: ohne MESSAGES_DE gibt es keine Auswahl.
@@ -118,7 +121,17 @@
   const h = React.createElement;
 
   // Ein <dialog> bringt Escape, Fokusfang und den abgedunkelten Hintergrund selbst mit.
-  function Zoom({ type, mood, setMood, language, M, onClose }) {
+  function Versions({ versions, design, setDesign }) {
+    return h('div', { className: 'moods', role: 'group', 'aria-label': 'Design version' },
+      versions.map((d) => h('button', { key: d, className: 'mood', 'aria-pressed': d === design,
+        onClick: () => setDesign(d) }, d)));
+  }
+
+  function Zoom({ type, mood, setMood, language, M, startDesign, onClose }) {
+    // Die Version lässt sich pro Tier durchschauen, ohne die Übersicht umzustellen.
+    const [design, setDesign] = useState(startDesign);
+    const versions = designsOf(type);
+    const shown = versions.includes(design) ? design : 'v1';
     const ref = useRef(null);
     useEffect(() => { ref.current.showModal(); }, []);
     const close = () => ref.current.close();
@@ -132,7 +145,8 @@
         h('div', { className: 'zoom-head' },
           h('h2', null, name),
           h('button', { className: 'mood', 'aria-label': 'Close', onClick: close }, '✕')),
-        h('div', { className: 'zoom-pet' }, h(Moodmate, { type, mood, language, size })),
+        h('div', { className: 'zoom-pet' }, h(Moodmate, { type, design: shown, mood, language, size })),
+        versions.length > 1 && h(Versions, { versions, design: shown, setDesign }),
         h('div', { className: 'moods', role: 'group', 'aria-label': 'Mood' },
           MOODS.map((m) => h('button', { key: m, className: 'mood', 'aria-pressed': m === mood,
             onClick: () => setMood(m) }, M.moodLabels[m] ?? m)))));
@@ -146,6 +160,7 @@
     // Jedes Anklicken legt ein neues Objekt an, so erscheint die Blase auch bei gleichem Text erneut.
     const [say, setSay] = useState(null);
     const [zoomed, setZoomed] = useState(null);
+    const [design, setDesign] = useState('v1');
     const M = language === 'de' && MESSAGES_DE ? MESSAGES_DE : MESSAGES_EN;
     const q = query.trim().toLowerCase();
     const types = ALL_PET_TYPES.filter((t) =>
@@ -161,6 +176,7 @@
         h('div', { className: 'moods', role: 'group', 'aria-label': 'Mood' },
           MOODS.map((m) => h('button', { key: m, className: 'mood', 'aria-pressed': m === mood,
             onClick: () => setMood(m) }, M.moodLabels[m] ?? m))),
+        DESIGNS && h(Versions, { versions: DESIGNS, design, setDesign }),
         MESSAGES_DE && h('select', { 'aria-label': 'Language', value: language, onChange: (e) => setLanguage(e.target.value) },
           h('option', { value: 'en' }, 'English'),
           h('option', { value: 'de' }, 'Deutsch')),
@@ -174,9 +190,10 @@
             const soon = COMING_SOON_PET_TYPES.includes(t);
             return h('div', { key: t, className: soon ? 'card soon' : 'card' },
               h('div', { className: 'pet' }, soon
-                ? h(MoodmateSprite, { type: t, mood, language, size: 84 })
-                : h(Moodmate, { type: t, mood, language, size: 84, onTap: () => setZoomed(t) })),
+                ? h(MoodmateSprite, { type: t, design, mood, language, size: 84 })
+                : h(Moodmate, { type: t, design, mood, language, size: 84, onTap: () => setZoomed(t) })),
               h('code', null, t),
+              design !== 'v1' && designsOf(t).includes(design) && h('span', { className: 'badge' }, design),
               soon && h('span', { className: 'badge' }, 'coming soon'));
           })))),
       h('h2', null, 'History bar'),
@@ -188,8 +205,8 @@
         h('input', { type: 'text', 'aria-label': 'Sentence', value: sentence, onChange: (e) => setSentence(e.target.value) }),
         h('button', { className: 'mood', onClick: () => setSay({ text: sentence }) }, 'Say it')),
       h('div', { className: 'live-area' },
-        MOODS.map((m) => h(Moodmate, { key: m, type: 'cat', mood: m, language, say, name: M.moodLabels[m] ?? m, size: 96 }))),
-      zoomed && h(Zoom, { type: zoomed, mood, setMood, language, M, onClose: () => setZoomed(null) }));
+        MOODS.map((m) => h(Moodmate, { key: m, type: 'cat', design, mood: m, language, say, name: M.moodLabels[m] ?? m, size: 96 }))),
+      zoomed && h(Zoom, { type: zoomed, mood, setMood, language, M, startDesign: design, onClose: () => setZoomed(null) }));
   }
 
   createRoot(document.getElementById('root')).render(h(App));
