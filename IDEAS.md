@@ -21,8 +21,8 @@ should look different and why.
   scale, with their own faces. Note: adding values to `Mood` is a type-level change for code that builds a
   `Record<Mood, ...>` (for example a custom `PetMessages`). It will be announced in the release notes and
   released as a minor version while the package is 0.x.
-- [ ] **Finish the eleven "coming soon" species:** the seven dinosaurs (`trex`, `triceratops`, `stegosaurus`,
-  `brachiosaurus`, `pteranodon`, `ankylosaurus`, `ankylosaurus-2`) and, added later, `elephant`, `capybara`, `polar-bear` and `bear`.
+- [ ] **Finish the ten "coming soon" species:** the seven dinosaurs (`trex`, `triceratops`, `stegosaurus`,
+  `brachiosaurus`, `pteranodon`, `ankylosaurus`, `ankylosaurus-2`) and, added later, `elephant`, `polar-bear` and `bear`.
   They are drawn, but not finished, so they are marked "coming soon". When one is done,
   remove it from `COMING_SOON_PET_TYPES` in `src/pets.ts` and run `pnpm build && pnpm gen:overview`.
 
@@ -111,6 +111,8 @@ species today.
 - [x] **Ankylosaurus 2 and a new hedgehog.** The old hedgehog drawing looked like a dinosaur; it is kept as
   `ankylosaurus-2` ("coming soon"). The hedgehog was redrawn: round spines and paw soles. It is no longer
   "coming soon". Not released yet.
+- [x] **New capybara.** Redrawn sitting and facing front, with a large dark muzzle. It is no longer
+  "coming soon". Not released yet.
 - [x] **Display name "T-Rex".** `petNames.trex` is "T-Rex" instead of "T. rex" (English and German). The internal
   type stays `trex`, so the API does not change. Not released yet.
 
@@ -169,7 +171,7 @@ animals can be added, renamed or redrawn without breaking anyone. `MoodmateSprit
 (no timers, no bubble, no name) for lists, avatars and pickers.
 
 **Unfinished animals stay usable and are marked "coming soon".**
-Species that are not finished yet (the seven dinosaurs, elephant, capybara, polar bear and bear today)
+Species that are not finished yet (the seven dinosaurs, elephant, polar bear and bear today)
 stay in `ALL_PET_TYPES` and keep working, so nobody who already uses them breaks. They are listed in `COMING_SOON_PET_TYPES`, shown blurred with a note
 in the demo and the README picture, and left out of `randomPetType()`. Removing them would have been an API
 break, and a separate long-lived branch would drift away from the rest of the code.
