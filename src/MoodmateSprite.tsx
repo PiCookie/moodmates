@@ -4,10 +4,13 @@ import { lookOf } from './shared';
 import { resolveMessages } from './messages';
 import type { PetMessages } from './messages';
 import type { Language } from './languages';
-import { PET_COMPONENTS } from './registry';
+import { PET_COMPONENTS, PET_COMPONENTS_V2 } from './registry';
+import type { Design } from './designs';
 
 export interface MoodmateSpriteProps extends PetProps {
   type: PetType;
+  /** Zeichnungsversion; Standard `'v1'`. Arten ohne zweite Version zeigen immer v1. */
+  design?: Design;
   /** Sprache der Texte (`'en'` oder `'de'`); Standard Englisch. Hier nur für die Beschriftung für Screenreader. */
   language?: Language;
   /** Eigene Texte (Teil-Objekt); fehlende Felder fallen auf die Sprache zurück */
@@ -18,10 +21,11 @@ export interface MoodmateSpriteProps extends PetProps {
  * Das Tier als reines Bild in einer Stimmung: keine Timer, keine Sprechblase, kein Name.
  * Gedacht für Listen, Avatare und Auswahlen, in denen viele Tiere nebeneinander stehen.
  */
-export function MoodmateSprite({ type, messages, language, ...petProps }: MoodmateSpriteProps) {
+export function MoodmateSprite({ type, design = 'v1', messages, language, ...petProps }: MoodmateSpriteProps) {
   // Einstellungen können Arten aus älteren Versionen enthalten; dann lieber die Katze als ein Absturz
   const known: PetType = type in PET_COMPONENTS ? type : 'cat';
-  const Pet = PET_COMPONENTS[known];
+  const v2 = design === 'v2' ? PET_COMPONENTS_V2[known as keyof typeof PET_COMPONENTS_V2] : undefined;
+  const Pet = v2 ?? PET_COMPONENTS[known];
   const text = resolveMessages(messages, language);
   // Teil-Objekte ersetzen petNames als Ganzes; ein fehlender Name darf nicht als "undefined" erscheinen
   const ariaLabel = text.spriteLabel(text.petNames[known] ?? known, text.moodLabels[petProps.mood]);

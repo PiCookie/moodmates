@@ -25,6 +25,7 @@ should look different and why.
 - [ ] **A second design, "v2", next to the current one.** The current drawings stay available as "v1". v2 follows
   the style of the animals redrawn for 0.6.0, is chosen per moodmate (in apps and in the demo) and is drawn
   category by category, starting with the pets. The animals redrawn for 0.6.0 need no second version.
+  Done: the version switch (`design` prop) and the four pets. Next: Africa (lion, hippo, meerkat).
 
 ### Package and project
 

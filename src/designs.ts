@@ -1,0 +1,14 @@
+// Zeichnungsversionen. "v1" gibt es für jede Art und ist der Standard; "v2" wird Kategorie für Kategorie
+// ergänzt. Arten ohne v2 zeigen auch bei design="v2" die v1-Zeichnung.
+import type { PetType } from './pets';
+
+export type Design = 'v1' | 'v2';
+
+export const DESIGNS = ['v1', 'v2'] as const satisfies readonly Design[];
+
+export const PETS_WITH_V2 = ['cat', 'dog', 'rabbit', 'hamster'] as const satisfies readonly PetType[];
+
+/** Die Versionen, in denen eine Art gezeichnet ist. */
+export function designsOf(type: PetType): Design[] {
+  return (PETS_WITH_V2 as readonly PetType[]).includes(type) ? ['v1', 'v2'] : ['v1'];
+}
