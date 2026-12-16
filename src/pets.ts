@@ -5,7 +5,7 @@ export const ALL_PET_TYPES = [
   'turtle', 'lion', 'capybara', 'panda', 'dragon', 'elephant',
   'hippo', 'meerkat', 'bear', 'tiger', 'red-panda', 'polar-bear',
   'seal', 'llama', 'sloth', 'hedgehog', 'owl', 'fox',
-  'trex', 'triceratops', 'stegosaurus', 'brachiosaurus', 'pteranodon', 'ankylosaurus',
+  'trex', 'triceratops', 'stegosaurus', 'brachiosaurus', 'pteranodon', 'ankylosaurus', 'ankylosaurus-2',
   'shark', 'piranha', 'blue-whale', 'sperm-whale', 'killer-whale', 'beluga',
   'narwhal', 'dolphin', 'clownfish', 'blue-tang', 'pufferfish', 'jellyfish',
   'seahorse', 'starfish', 'octopus',
@@ -17,8 +17,8 @@ export type PetType = (typeof ALL_PET_TYPES)[number];
 // schon benutzt, bekommt keinen Bruch), werden aber in Demo und Übersichtsbild als "Coming soon" gezeigt
 // und von randomPetType() nicht gewählt. Ist eine Art fertig, wird sie hier gestrichen.
 export const COMING_SOON_PET_TYPES = [
-  'trex', 'triceratops', 'stegosaurus', 'brachiosaurus', 'pteranodon', 'ankylosaurus',
-  'elephant', 'capybara', 'polar-bear', 'bear', 'hedgehog',
+  'trex', 'triceratops', 'stegosaurus', 'brachiosaurus', 'pteranodon', 'ankylosaurus', 'ankylosaurus-2',
+  'elephant', 'capybara', 'polar-bear', 'bear',
 ] as const satisfies readonly PetType[];
 
 const RANDOM_POOL: readonly PetType[] = ALL_PET_TYPES.filter(

@@ -4,6 +4,7 @@ import type { ComponentType } from 'react';
 import type { PetType } from './pets';
 import type { AnimalProps } from './shared';
 import { Ankylosaurus } from './animals/Ankylosaurus';
+import { Ankylosaurus2 } from './animals/Ankylosaurus2';
 import { Bear } from './animals/Bear';
 import { Beluga } from './animals/Beluga';
 import { BlueWhale } from './animals/BlueWhale';
@@ -80,6 +81,7 @@ export const PET_COMPONENTS: Record<PetType, ComponentType<AnimalProps>> = {
   brachiosaurus: Brachiosaurus,
   pteranodon: Pteranodon,
   ankylosaurus: Ankylosaurus,
+  'ankylosaurus-2': Ankylosaurus2,
   shark: Shark,
   piranha: Piranha,
   'blue-whale': BlueWhale,

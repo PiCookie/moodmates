@@ -31,9 +31,10 @@ describe('Kategorien', () => {
     ]);
   });
 
-  it('hat alle sechs Dinosaurier in der Kategorie dinosaurs', () => {
+  it('hat alle sieben Dinosaurier in der Kategorie dinosaurs', () => {
     expect(petTypesIn('dinosaurs')).toEqual([
       'trex', 'triceratops', 'stegosaurus', 'brachiosaurus', 'pteranodon', 'ankylosaurus',
+      'ankylosaurus-2',
     ]);
   });
 });

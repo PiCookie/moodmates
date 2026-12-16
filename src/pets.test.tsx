@@ -4,8 +4,8 @@ import { ALL_PET_TYPES, COMING_SOON_PET_TYPES, randomPetType } from './pets';
 import { Moodmate } from './Moodmate';
 
 describe('ALL_PET_TYPES', () => {
-  it('lists 45 distinct pets', () => {
-    expect(ALL_PET_TYPES).toHaveLength(45);
+  it('lists 46 distinct pets', () => {
+    expect(ALL_PET_TYPES).toHaveLength(46);
     expect(new Set(ALL_PET_TYPES).size).toBe(ALL_PET_TYPES.length);
   });
 
@@ -39,9 +39,9 @@ describe('COMING_SOON_PET_TYPES', () => {
     expect(new Set(COMING_SOON_PET_TYPES).size).toBe(COMING_SOON_PET_TYPES.length);
   });
 
-  it('enthält die sechs Dinosaurier und fünf weitere Arten', () => {
+  it('enthält die sieben Dinosaurier und vier weitere Arten', () => {
     expect([...COMING_SOON_PET_TYPES].sort()).toEqual([
-      'ankylosaurus', 'bear', 'brachiosaurus', 'capybara', 'elephant', 'hedgehog',
+      'ankylosaurus', 'ankylosaurus-2', 'bear', 'brachiosaurus', 'capybara', 'elephant',
       'polar-bear', 'pteranodon', 'stegosaurus', 'trex', 'triceratops',
     ]);
   });
