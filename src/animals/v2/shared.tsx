@@ -15,19 +15,21 @@ interface FaceProps {
   eyeDx: number;
   /** Höhe der Mundwinkel. */
   mouthY: number;
+  /** `false`, wenn die Zeichnung ihr Maul selbst mitbringt. */
+  mouth?: boolean;
 }
 
-export function Face({ mood, blinking, eyeY, eyeDx, mouthY }: FaceProps) {
+export function Face({ mood, blinking, eyeY, eyeDx, mouthY, mouth = true }: FaceProps) {
   const left = 33 - eyeDx;
   const right = 33 + eyeDx;
   return (
     <>
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mouth && (mood === 'neutral' || mood === 'warm') && (
         <path d={`M28,${mouthY} Q30.5,${mouthY + 3} 33,${mouthY + 0.5} Q35.5,${mouthY + 3} 38,${mouthY}`} {...line} strokeWidth="1.3" />
       )}
-      {mood === 'cold' && <path d={`M29,${mouthY + 3} Q33,${mouthY - 1} 37,${mouthY + 3}`} {...line} strokeWidth="1.3" />}
-      {mood === 'frozen' && (
+      {mouth && mood === 'cold' && <path d={`M29,${mouthY + 3} Q33,${mouthY - 1} 37,${mouthY + 3}`} {...line} strokeWidth="1.3" />}
+      {mouth && mood === 'frozen' && (
         <path
           d={`M27,${mouthY + 1.5} Q28.5,${mouthY - 0.5} 30,${mouthY + 1.5} Q31.5,${mouthY + 3.5} 33,${mouthY + 1.5} Q34.5,${mouthY - 0.5} 36,${mouthY + 1.5} Q37.5,${mouthY + 3.5} 39,${mouthY + 1.5}`}
           {...line}
