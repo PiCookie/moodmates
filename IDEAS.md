@@ -22,6 +22,10 @@ should look different and why.
   `Record<Mood, ...>` (for example a custom `PetMessages`). It will be announced in the release notes and
   released as a minor version while the package is 0.x.
 
+- [ ] **A second design, "v2", next to the current one.** The current drawings stay available as "v1". v2 follows
+  the style of the animals redrawn for 0.6.0, is chosen per moodmate (in apps and in the demo) and is drawn
+  category by category, starting with the pets. The animals redrawn for 0.6.0 need no second version.
+
 ### Package and project
 
 - [ ] **More events such as level up.** `EventKind` is a fixed list today (`first-frost`, `first-summer`,
@@ -105,30 +109,34 @@ species today.
 - [x] Unfinished species are marked "coming soon" instead of being removed (`COMING_SOON_PET_TYPES`): the six
   dinosaurs in 0.1.3, elephant, capybara, polar bear, bear and hedgehog in 0.3.0.
 - [x] **New hedgehog.** The old drawing looked like a dinosaur. The hedgehog was redrawn: round spines and paw soles. It is no longer
-  "coming soon". Not released yet.
+  "coming soon" (0.6.0).
 - [x] **New capybara.** Redrawn sitting and facing front, with a large dark muzzle. It is no longer
-  "coming soon". Not released yet.
+  "coming soon" (0.6.0).
 - [x] **New elephant.** Redrawn sitting, with the trunk in the middle, visible hind legs and no tusks. It is
-  no longer "coming soon". Not released yet.
+  no longer "coming soon" (0.6.0).
 - [x] **New bear and polar bear.** Redrawn with two different shapes instead of one shape in two colors.
-  Neither is "coming soon" any more. Not released yet.
+  Neither is "coming soon" any more (0.6.0).
 - [x] **New T-Rex.** Redrawn with a large round head, tiny arms and small teeth. No fire or ice breath any more.
-  It is no longer "coming soon". Not released yet.
+  It is no longer "coming soon" (0.6.0).
 - [x] **New triceratops.** Redrawn with a round frill, three horns and visible hind legs. It is no longer
-  "coming soon". Not released yet.
+  "coming soon" (0.6.0).
 - [x] **New stegosaurus.** Redrawn from the side, with plates along the back and two tail spikes. It is wider
-  than most animals and no longer "coming soon". Not released yet.
+  than most animals and no longer "coming soon" (0.6.0).
 - [x] **New brachiosaurus.** Redrawn with head, neck and body in a flowing shape and visible hind legs. It is no
-  longer "coming soon". Not released yet.
+  longer "coming soon" (0.6.0).
 - [x] **New pteranodon.** Redrawn with spread wings, a long crest and a beak without a separate mouth. It is no
-  longer "coming soon". Not released yet.
+  longer "coming soon" (0.6.0).
 - [x] **New ankylosaurus.** Redrawn with a round shell, small mirrored spikes and a tail club. With it, no
-  species is "coming soon" any more. Not released yet.
+  species is "coming soon" any more (0.6.0).
 - [x] **Display name "T-Rex".** `petNames.trex` is "T-Rex" instead of "T. rex" (English and German). The internal
-  type stays `trex`, so the API does not change. Not released yet.
+  type stays `trex`, so the API does not change (0.6.0).
 
 ### Package and project
 
+- [x] **The demo shows an animal enlarged** when it is tapped, with its own mood buttons (0.6.0).
+- [x] **Animals start moving and talking sooner,** and the speech bubble has a border and a visible tail. Ears,
+  snouts and fins are no longer cut off at the edge of the drawing, and whales and the shark show their icicles
+  (0.6.0).
 - [x] **The animal talks when tapped.** A tap shows a bubble with a phrase for the current mood and makes
   the animal hop. A running clear timer is reset, so the bubble always stays 4.5 s. (`Moodmate`)
 - [x] **Mood history.** A small bar under the animal shows how long it was in which mood today.
