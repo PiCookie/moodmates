@@ -78,7 +78,7 @@ describe('Moodmate: automatische Sprüche', () => {
     const german = { speech: { ...CUSTOM.speech!, neutral: ['Schöner Tag.'] } };
 
     rerender(<Moodmate type="cat" mood="neutral" messages={german} />);
-    act(() => { vi.advanceTimersByTime(10_001); });
+    act(() => { vi.advanceTimersByTime(1_001); });
 
     expect(screen.getByText('Schöner Tag.')).toBeInTheDocument();
   });

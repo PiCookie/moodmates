@@ -101,9 +101,9 @@
 .mm-bubble__tail {
   display: block;
   position: absolute;
-  left: 6px;
-  bottom: -14px;
-  z-index: 0;
+  left: 4px;
+  z-index: 11; /* über der Blase, damit ihr Rand am Ansatz der Spitze verschwindet */
+  overflow: visible;
 }
 
 .mm-bubble__text {
@@ -113,6 +113,7 @@
   width: 175px;
   padding: 0.5rem 0.75rem;
   border-radius: 0.75rem;
+  border: 1px solid #c9c2bc;
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   font-size: 11px;
   font-weight: 500;

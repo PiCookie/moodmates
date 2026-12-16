@@ -67,7 +67,7 @@ export function KillerWhale({
         >
             <PetShadow cx={33} />
             <g transform="scale(1.40) translate(-2, -1)">
-                <PetIcicles mood={mood} y={72} />
+                <PetIcicles mood={mood} y={52} />
 
                 {/* ── Schwanzstiel + Schwanzflosse — hinter Körper ── */}
                 <path

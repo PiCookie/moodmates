@@ -71,7 +71,7 @@ export function Narwhal({
             <PetShadow cx={58} />
             {/* translate(18, -1): Körper nach rechts verschoben, links Platz für langen Stoßzahn */}
             <g transform="scale(1.40) translate(18, -1)">
-                <PetIcicles mood={mood} y={72} />
+                <PetIcicles mood={mood} y={52} />
 
                 {/* ── Schwanzstiel + Schwanzflosse — hinter Körper ── */}
                 <path

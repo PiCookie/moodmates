@@ -99,8 +99,20 @@ describe('Moodmate: talk und onTap', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0);
     render(<Moodmate type="cat" mood="neutral" messages={{ speech: SPEECH }} />);
 
-    act(() => { vi.advanceTimersByTime(10_001); });
+    act(() => { vi.advanceTimersByTime(1_001); });
 
+    expect(screen.getByText('Lovely day.')).toBeInTheDocument();
+  });
+
+  it('überschreibt mit dem ersten Spruch keine Blase, die noch steht', () => {
+    vi.useFakeTimers();
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    render(<Moodmate type="cat" mood="neutral" messages={{ speech: SPEECH }} say={{ text: 'Hallo', duration: 3000 }} />);
+
+    act(() => { vi.advanceTimersByTime(2_000); });
+    expect(screen.getByText('Hallo')).toBeInTheDocument();
+
+    act(() => { vi.advanceTimersByTime(3_600); });
     expect(screen.getByText('Lovely day.')).toBeInTheDocument();
   });
 
