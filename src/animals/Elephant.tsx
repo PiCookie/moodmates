@@ -1,12 +1,15 @@
 /**
  * Elefant im Retro-Stil
  *
- * Erkennungsmerkmale: Langer Rüssel (Hauptmerkmal), große Fächerohren,
- * Stoßzähne (neutral/warm), mood-tinted Grautöne.
+ * Erkennungsmerkmale: große Fächerohren, Rüssel mittig mit eingerollter Spitze
+ * (Hauptmerkmal), sitzt aufrecht, Zehennägel.
+ *
+ * Schichten (hinten → vorne):
+ *   Schwanz → Ohren → Körper → Hinterbeine → Vorderbeine → Kopf → Gesicht → Schal → Rüssel
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge + Stoßzähne
- *   neutral  8–22 °C  runde Augen, Stoßzähne, entspanntes Lächeln
+ *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   neutral  8–22 °C  runde Augen
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
@@ -22,120 +25,114 @@ import {
 const ELEFANT_FUR: Record<Look, string> = {
   frozen:  '#bfdbfe',
   cold:    '#cbd5e1',
-  neutral: '#94a3b8',
-  warm:    '#a8a29e',
+  neutral: '#9fb0c6',
+  warm:    '#b3a9a3',
 };
 
 const ELEFANT_EAR_INNER: Record<Look, string> = {
   frozen:  '#dbeafe',
   cold:    '#e2e8f0',
-  neutral: '#b4bec8',
-  warm:    '#c4b5a5',
+  neutral: '#e6b8c0',
+  warm:    '#eeb4a4',
 };
 
+const IVORY = '#f8f1de';
+
 export function Elephant({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur   = ELEFANT_FUR[mood];
+  const fur      = ELEFANT_FUR[mood];
   const earInner = ELEFANT_EAR_INNER[mood];
+  const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
   return (
     <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
-      <PetShadow cx={32} />
-      <PetIcicles mood={mood} y={74} />
+      <PetShadow cx={33} />
+      <PetIcicles mood={mood} y={75} />
 
       {/* ── Schwanz ── */}
-      <path d="M44,62 Q53,56 51,48" stroke={OUTLINE} strokeWidth="5" strokeLinecap="round" fill="none" />
-      <path d="M44,62 Q53,56 51,48" stroke={fur}     strokeWidth="3" strokeLinecap="round" fill="none" />
+      <path d="M55,68 C61,68 64,64 62,59" {...line} />
+      <ellipse cx="62" cy="58.5" rx="1.6" ry="2.6" fill={OUTLINE} />
 
-      {/* ── Körper — cy=61 damit Oberkante (y=48) 2px in Kopf hineinragt ── */}
-      <ellipse cx="32" cy="61" rx="14" ry="13" fill={fur} stroke={OUTLINE} strokeWidth="1.5" />
+      {/* ── Ohren (hinter dem Kopf) ── */}
+      <path d="M23,26 C13,17 2,22 2,35 C2,47 11,54 23,48 Z" fill={fur} {...line} />
+      <path d="M43,26 C53,17 64,22 64,35 C64,47 55,54 43,48 Z" fill={fur} {...line} />
+      <path d="M18,29 C11,24 6,28 6,36 C6,43 11,48 18,45 Z" fill={earInner} />
+      <path d="M48,29 C55,24 60,28 60,36 C60,43 55,48 48,45 Z" fill={earInner} />
 
-      {/* ── Arme/Beine (vor Körper) ── */}
-      <ellipse cx="14" cy="63" rx="5" ry="7" fill={fur} stroke={OUTLINE} strokeWidth="1.5" transform="rotate(-8 14 63)" />
-      <ellipse cx="50" cy="63" rx="5" ry="7" fill={fur} stroke={OUTLINE} strokeWidth="1.5" transform="rotate(8 50 63)" />
+      {/* ── Körper ── */}
+      <path d="M21,49 C16,55 13,65 14,71 C15,75 18,75 22,75 L44,75 C48,75 51,75 52,71 C53,65 50,55 45,49 Z" fill={fur} {...line} />
 
-      {/* ── Füße ── */}
-      <ellipse cx="22" cy="75" rx="9"  ry="3.5" fill={fur} stroke={OUTLINE} strokeWidth="1" />
-      <ellipse cx="42" cy="75" rx="9"  ry="3.5" fill={fur} stroke={OUTLINE} strokeWidth="1" />
+      {/* ── Hinterbeine: seitlich nach vorn gestreckt, Sohlen mit Zehennägeln ── */}
+      {[13.5, 52.5].map((cx) => (
+        <g key={cx}>
+          <ellipse cx={cx} cy="70" rx="8.5" ry="7" fill={fur} {...line} />
+          <ellipse cx={cx} cy="71.5" rx="5" ry="3.8" fill={earInner} />
+          {[-3.5, 0, 3.5].map((dx) => (
+            <ellipse key={dx} cx={cx + dx} cy={dx === 0 ? 65.3 : 66.2} rx="1.2" ry="1.4" fill={IVORY} />
+          ))}
+        </g>
+      ))}
 
-      {/* ── Ohren (hinter Kopf, großes Fächer) ── */}
-      <ellipse cx="12" cy="34" rx="11" ry="14" fill={fur}      stroke={OUTLINE} strokeWidth="1.5" />
-      <ellipse cx="54" cy="34" rx="11" ry="14" fill={fur}      stroke={OUTLINE} strokeWidth="1.5" />
-      <ellipse cx="12" cy="34" rx="7"  ry="9"  fill={earInner} />
-      <ellipse cx="54" cy="34" rx="7"  ry="9"  fill={earInner} />
+      {/* ── Vorderbeine mit Zehennägeln ── */}
+      {[20, 36].map((x) => (
+        <g key={x}>
+          <path d={`M${x},60 L${x},72 C${x},78 ${x + 10},78 ${x + 10},72 L${x + 10},60`} fill={fur} {...line} />
+          {[2.5, 5, 7.5].map((dx) => (
+            <ellipse key={dx} cx={x + dx} cy="74.2" rx="1.1" ry="1.4" fill={IVORY} />
+          ))}
+        </g>
+      ))}
 
-      {/* ── Kopf (überdeckt Ohransatz) ── */}
-      <circle cx="32" cy="35" r="15" fill={fur} stroke={OUTLINE} strokeWidth="1.5" />
+      {/* ── Kopf mit Haarbüschel ── */}
+      <path d="M33,18.5 Q31,15 31.5,12.5 M33,18.5 Q34.5,15 37,14" {...line} />
+      <circle cx="33" cy="36" r="17.5" fill={fur} {...line} />
 
-      {/* ── Schal ── */}
-      <PetScarf mood={mood} x={11} y={50} width={42} knotCx={52} knotCy={55} />
+      <PetSnowflakes mood={mood} left={{ x: 6, y: 13 }} right={{ x: 60, y: 16 }} />
+      <PetSun mood={mood} />
+      <PetSweat isHot={isHot} y={18} />
 
-      {/* ── Stoßzähne (neutral + warm) — vor dem Rüssel, damit Rüssel sie überdeckt ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {/* ── Augen ── */}
+      {mood === 'neutral' && blinking && (
         <>
-          {/* Kubische Bézierkurve: Bogen nach außen, Spitze dreht nach innen */}
-          <path d="M29,45 C19,51 17,58 25,62" stroke="#f5efe0" strokeWidth="3.5" strokeLinecap="round" fill="none" />
-          <path d="M35,45 C45,51 47,58 39,62" stroke="#f5efe0" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+          <line x1="21" y1="34" x2="26" y2="34" {...line} />
+          <line x1="40" y1="34" x2="45" y2="34" {...line} />
+        </>
+      )}
+      {((mood === 'neutral' && !blinking) || mood === 'cold') && (
+        <>
+          <ellipse cx="23.5" cy="34" rx="2.3" ry="2.9" fill={OUTLINE} />
+          <ellipse cx="42.5" cy="34" rx="2.3" ry="2.9" fill={OUTLINE} />
+          <circle cx="24.1" cy="32.8" r="0.9" fill="white" />
+          <circle cx="43.1" cy="32.8" r="0.9" fill="white" />
         </>
       )}
 
-      {/* ── Rüssel (Hauptmerkmal) — Outline zuerst (breit), dann Füllfarbe drüber (schmal) ── */}
-      <path d="M32,40 Q18,54 20,68" stroke={OUTLINE} strokeWidth="12" strokeLinecap="round" fill="none" />
-      <path d="M32,40 Q18,54 20,68" stroke={fur}     strokeWidth="9"  strokeLinecap="round" fill="none" />
-      {/* Nur den allerobersten Ansatz abdecken (r=9 ≈ 60 % des Kopfradius),
-          damit die Kontur ab ca. y=44 sichtbar wird */}
-      <circle cx="32" cy="35" r="9" fill={fur} />
-      {/* Nüstern am Rüsselende — zwei kleine Ellipsen kurz vor der Spitze */}
-      <ellipse cx="18.5" cy="67" rx="1.5" ry="1" fill={OUTLINE} opacity="0.5" />
-      <ellipse cx="21.5" cy="67" rx="1.5" ry="1" fill={OUTLINE} opacity="0.5" />
-
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} right={{ x: 61, y: 18 }} />
-      <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={13} />
-
-      {/* ── Augen ── */}
-      {mood === 'neutral' && (blinking ? (
-        <>
-          <line x1="23" y1="30" x2="30" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
-          <line x1="34" y1="30" x2="41" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
-        </>
-      ) : (
-        <>
-          <circle cx="26.5" cy="30" r="3.5" fill={OUTLINE} />
-          <circle cx="37.5" cy="30" r="3.5" fill={OUTLINE} />
-          <circle cx="25.3" cy="28.8" r="1.2" fill="white" opacity="0.65" />
-          <circle cx="36.3" cy="28.8" r="1.2" fill="white" opacity="0.65" />
-        </>
-      ))}
-
       <PetSunglasses
         mood={mood}
-        frame={{ y: 24, w: 13, h: 12, rx: 4 }}
-        leftX={18} rightX={33}
-        leftTemple={[18, 30, 10, 33]}
-        rightTemple={[46, 30, 55, 33]}
+        frame={{ y: 29, w: 12, h: 10, rx: 4 }}
+        leftX={17.5} rightX={36.5}
+        leftTemple={[17.5, 34, 16, 32.5]}
+        rightTemple={[48.5, 34, 50, 32.5]}
       />
 
       <PetWorriedBrows
         mood={mood}
-        leftBrow={{ x1: 20, y1: 23, x2: 31, y2: 26 }}
-        rightBrow={{ x1: 33, y1: 26, x2: 44, y2: 23 }}
+        leftBrow={{ x1: 20, y1: 27.5, x2: 26, y2: 29.5 }}
+        rightBrow={{ x1: 40, y1: 29.5, x2: 46, y2: 27.5 }}
       />
-      {mood === 'cold' && (
-        <>
-          <circle cx="26.5" cy="31" r="3.5" fill={OUTLINE} />
-          <circle cx="37.5" cy="31" r="3.5" fill={OUTLINE} />
-          <circle cx="25.3" cy="29.8" r="1.2" fill="white" opacity="0.65" />
-          <circle cx="36.3" cy="29.8" r="1.2" fill="white" opacity="0.65" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}
-        leftBox={{ l: 22, t: 25, r: 31, b: 35 }}
-        rightBox={{ l: 33, t: 25, r: 42, b: 35 }}
+        leftBox={{ l: 20.5, t: 31, r: 26.5, b: 37 }}
+        rightBox={{ l: 39.5, t: 31, r: 45.5, b: 37 }}
       />
 
-      <PetBlush mood={mood} leftCx={18} rightCx={46} cy={42} rx={5} ry={3} />
+      <PetBlush mood={mood} leftCx={22} rightCx={44} cy={42} rx={3.5} ry={2.5} />
+
+      <PetScarf mood={mood} x={17} y={50} width={32} knotCx={46} knotCy={57} />
+
+      {/* ── Rüssel: oben offen, damit er nahtlos aus dem Gesicht wächst ── */}
+      <path d="M28,37 C28,50 26.5,58 30,63 C34,68 43,66 43.5,59 C43.5,56 39.5,56 39,58.5 C38.5,62 35,61.5 35,58 C35,52 38,48 38,37" fill={fur} {...line} />
+      <path d="M30.5,49 Q33,50 35.5,49 M30.3,53.5 Q32.5,54.5 34.8,53.5" {...line} strokeWidth="1" opacity="0.6" />
     </PetSvg>
   );
 }
