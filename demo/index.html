@@ -57,6 +57,16 @@
     .wide-bar .mm-mood-bar { max-width: 520px; }
     .wide-bar .mm-mood-bar__bar { height: 0.75rem; }
     .wide-bar .mm-mood-bar__legend-item { font-size: 13px; }
+    /* Vergrößerte Ansicht. Das Padding sitzt innen, damit nur ein Klick auf den Hintergrund das Dialogfeld selbst trifft. */
+    dialog.zoom { padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+                  color: var(--fg); width: min(440px, calc(100vw - 32px));
+                  overflow: visible; /* die Sprechblase darf über den Rand ragen, statt abgeschnitten zu werden */ }
+    dialog.zoom::backdrop { background: rgb(0 0 0 / .55); }
+    .zoom-body { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 16px 20px; }
+    .zoom-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; align-self: stretch; }
+    .zoom-head h2 { margin: 0; }
+    .zoom-pet { display: flex; justify-content: center; padding-top: 40px; }
+    .zoom-body .moods { justify-content: center; }
     #status { padding: 24px 0; opacity: .7; }
     footer { margin-top: 40px; font-size: .85rem; opacity: .65; }
     a { color: var(--accent); }
@@ -65,7 +75,7 @@
 <body>
 <main>
   <h1>moodmates</h1>
-  <p class="lead">All species on one page. Pick a mood, search by name, tap an animal. They blink, hop and talk on their own.</p>
+  <p class="lead">All species on one page. Pick a mood, search by name, tap an animal to see it enlarged. They blink, hop and talk on their own.</p>
   <div id="root"><p id="status">Loading…</p></div>
   <footer>
     Loads <code>../dist</code> when it exists (after <code>pnpm build</code>), otherwise the
@@ -99,10 +109,30 @@
   const PET_CATEGORIES = lib.PET_CATEGORIES ?? null;
   // Und die Sprachen: ohne MESSAGES_DE gibt es keine Auswahl.
   const MESSAGES_DE = lib.MESSAGES_DE ?? null;
-  const { useState } = React;
+  const { useState, useEffect, useRef } = React;
 
   const MOODS = ['frozen', 'cold', 'neutral', 'warm', 'hot'];
   const h = React.createElement;
+
+  // Ein <dialog> bringt Escape, Fokusfang und den abgedunkelten Hintergrund selbst mit.
+  function Zoom({ type, mood, setMood, language, M, onClose }) {
+    const ref = useRef(null);
+    useEffect(() => { ref.current.showModal(); }, []);
+    const close = () => ref.current.close();
+    const name = M.petNames[type] ?? type;
+    // Passt auch auf kleine Bildschirme: die Figur ist 4/3-mal so hoch wie breit.
+    const size = Math.max(120, Math.min(280, window.innerWidth - 96, (window.innerHeight - 280) * 0.75));
+    return h('dialog', { ref, className: 'zoom', 'aria-label': name, onClose,
+        onClick: (e) => { if (e.target === ref.current) close(); } },
+      h('div', { className: 'zoom-body' },
+        h('div', { className: 'zoom-head' },
+          h('h2', null, name),
+          h('button', { className: 'mood', 'aria-label': 'Close', onClick: close }, '✕')),
+        h('div', { className: 'zoom-pet' }, h(Moodmate, { type, mood, language, size })),
+        h('div', { className: 'moods', role: 'group', 'aria-label': 'Mood' },
+          MOODS.map((m) => h('button', { key: m, className: 'mood', 'aria-pressed': m === mood,
+            onClick: () => setMood(m) }, M.moodLabels[m] ?? m)))));
+  }
 
   function App() {
     const [mood, setMood] = useState('neutral');
@@ -111,6 +141,7 @@
     const [sentence, setSentence] = useState('Hello from the demo! 👋');
     // Jedes Anklicken legt ein neues Objekt an, so erscheint die Blase auch bei gleichem Text erneut.
     const [say, setSay] = useState(null);
+    const [zoomed, setZoomed] = useState(null);
     const M = language === 'de' && MESSAGES_DE ? MESSAGES_DE : MESSAGES_EN;
     const q = query.trim().toLowerCase();
     const types = ALL_PET_TYPES.filter((t) =>
@@ -140,7 +171,7 @@
             return h('div', { key: t, className: soon ? 'card soon' : 'card' },
               h('div', { className: 'pet' }, soon
                 ? h(MoodmateSprite, { type: t, mood, language, size: 84 })
-                : h(Moodmate, { type: t, mood, language, size: 84 })),
+                : h(Moodmate, { type: t, mood, language, size: 84, onTap: () => setZoomed(t) })),
               h('code', null, t),
               soon && h('span', { className: 'badge' }, 'coming soon'));
           })))),
@@ -153,7 +184,8 @@
         h('input', { type: 'text', 'aria-label': 'Sentence', value: sentence, onChange: (e) => setSentence(e.target.value) }),
         h('button', { className: 'mood', onClick: () => setSay({ text: sentence }) }, 'Say it')),
       h('div', { className: 'live-area' },
-        MOODS.map((m) => h(Moodmate, { key: m, type: 'cat', mood: m, language, say, name: M.moodLabels[m] ?? m, size: 96 }))));
+        MOODS.map((m) => h(Moodmate, { key: m, type: 'cat', mood: m, language, say, name: M.moodLabels[m] ?? m, size: 96 }))),
+      zoomed && h(Zoom, { type: zoomed, mood, setMood, language, M, onClose: () => setZoomed(null) }));
   }
 
   createRoot(document.getElementById('root')).render(h(App));
