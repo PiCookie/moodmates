@@ -6,7 +6,7 @@ export type Design = 'v1' | 'v2';
 
 export const DESIGNS = ['v1', 'v2'] as const satisfies readonly Design[];
 
-export const PETS_WITH_V2 = ['cat', 'dog', 'rabbit', 'hamster', 'lion', 'hippo', 'meerkat', 'panda', 'dragon', 'tiger', 'red-panda'] as const satisfies readonly PetType[];
+export const PETS_WITH_V2 = ['cat', 'dog', 'rabbit', 'hamster', 'lion', 'hippo', 'meerkat', 'panda', 'dragon', 'tiger', 'red-panda', 'llama', 'sloth', 'piranha'] as const satisfies readonly PetType[];
 
 /** Die Versionen, in denen eine Art gezeichnet ist. */
 export function designsOf(type: PetType): Design[] {
