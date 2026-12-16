@@ -60,7 +60,7 @@ export function SpermWhale({
             <PetShadow cx={33} />
             {/* Alles außer Schatten um 5% skaliert, leicht nach links/oben verschoben */}
             <g transform="scale(1.40) translate(-2, -1)">
-                <PetIcicles mood={mood} y={72} />
+                <PetIcicles mood={mood} y={52} />
 
                 {/* ── Schwanzstiel + Schwanzflosse — hinter Körper ── */}
                 {/* Fläche ohne Stroke */}

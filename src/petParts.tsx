@@ -28,6 +28,9 @@ export function PetSvg({ size, shivering, ariaLabel, children, viewBoxWidth = 66
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={shivering ? 'mm-shiver' : undefined}
+      // Ohren, Schnauzen und Flossen ragen bei manchen Tieren knapp über die viewBox hinaus; sie dürfen nicht
+      // abgeschnitten werden. Größe und Abstände bleiben dadurch unverändert.
+      style={{ overflow: 'visible' }}
       role="img"
       aria-label={ariaLabel}
     >

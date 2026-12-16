@@ -60,7 +60,7 @@ export function Shark({
         >
             <PetShadow cx={33} />
             <g transform="scale(1.55, 1.40) translate(-3, -1)">
-                <PetIcicles mood={mood} y={68} />
+                <PetIcicles mood={mood} y={52} />
 
                 {/* ── Schwanzflosse (heterozerk: oberer Lappen größer) ── */}
                 <path
