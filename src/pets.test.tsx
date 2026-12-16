@@ -39,10 +39,10 @@ describe('COMING_SOON_PET_TYPES', () => {
     expect(new Set(COMING_SOON_PET_TYPES).size).toBe(COMING_SOON_PET_TYPES.length);
   });
 
-  it('enthält die sieben Dinosaurier und zwei weitere Arten', () => {
+  it('enthält genau die sieben Dinosaurier', () => {
     expect([...COMING_SOON_PET_TYPES].sort()).toEqual([
-      'ankylosaurus', 'ankylosaurus-2', 'bear', 'brachiosaurus',
-      'polar-bear', 'pteranodon', 'stegosaurus', 'trex', 'triceratops',
+      'ankylosaurus', 'ankylosaurus-2', 'brachiosaurus',
+      'pteranodon', 'stegosaurus', 'trex', 'triceratops',
     ]);
   });
 
