@@ -22,11 +22,6 @@ should look different and why.
   `Record<Mood, ...>` (for example a custom `PetMessages`). It will be announced in the release notes and
   released as a minor version while the package is 0.x.
 
-- [ ] **A second design, "v2", next to the current one.** The current drawings stay available as "v1". v2 follows
-  the style of the animals redrawn for 0.6.0, is chosen per moodmate (in apps and in the demo) and is drawn
-  category by category, starting with the pets. The animals redrawn for 0.6.0 need no second version.
-  Done: the version switch (`design` prop), the pets, Africa, Asia, South America, Antarctica, nature and the sea animals. Every species that needed a second version now has one.
-
 ### Package and project
 
 - [ ] **More events such as level up.** `EventKind` is a fixed list today (`first-frost`, `first-summer`,
@@ -131,6 +126,10 @@ species today.
   species is "coming soon" any more (0.6.0).
 - [x] **Display name "T-Rex".** `petNames.trex` is "T-Rex" instead of "T. rex" (English and German). The internal
   type stays `trex`, so the API does not change (0.6.0).
+- [x] **A second design, "v2", next to the current one (0.7.0).** The current drawings stay available as "v1". v2
+  follows the style of the animals redrawn for 0.6.0 and is chosen with the `design` prop (`Moodmate`,
+  `MoodmateSprite`) and in the demo. Every species has a v2, except those redrawn for 0.6.0 (hedgehog, capybara,
+  elephant, bear, polar bear and the six dinosaurs). `designsOf(type)` lists the versions of a species.
 
 ### Package and project
 
