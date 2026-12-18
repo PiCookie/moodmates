@@ -136,7 +136,7 @@ species today.
 
 ### Package and project
 
-- [x] **The demo shows an animal enlarged** when it is tapped, with its own mood buttons (0.6.0).
+- [x] **The demo shows an animal enlarged** when it is tapped, with its own mood buttons (0.6.0). The arrow keys (and two buttons) page through the animals in the order of the overview.
 - [x] **Animals start moving and talking sooner,** and the speech bubble has a border and a visible tail. Ears,
   snouts and fins are no longer cut off at the edge of the drawing, and whales and the shark show their icicles
   (0.6.0).

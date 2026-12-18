@@ -68,6 +68,7 @@
     .zoom-body { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 16px 20px; }
     .zoom-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; align-self: stretch; }
     .zoom-head h2 { margin: 0; }
+    .zoom-nav { display: flex; gap: 8px; }
     .zoom-pet { display: flex; justify-content: center; padding-top: 40px; }
     .zoom-body .moods { justify-content: center; }
     #status { padding: 24px 0; opacity: .7; }
@@ -127,7 +128,7 @@
         onClick: () => setDesign(d) }, d)));
   }
 
-  function Zoom({ type, mood, setMood, language, M, startDesign, onClose }) {
+  function Zoom({ type, mood, setMood, language, M, startDesign, onNavigate, onClose }) {
     // Die Version lässt sich pro Tier durchschauen, ohne die Übersicht umzustellen.
     const [design, setDesign] = useState(startDesign);
     const versions = designsOf(type);
@@ -139,13 +140,22 @@
     // Für alle Tiere gleich groß und so bemessen, dass auch das breiteste (Narwal, doppelt so breit) hineinpasst.
     // Die Figur ist 4/3-mal so hoch wie breit.
     const size = Math.max(80, Math.min(280, (window.innerWidth - 80) / 2, (window.innerHeight - 280) * 0.75));
-    return h('dialog', { ref, className: 'zoom', 'aria-label': name, onClose,
+    // Pfeil links/rechts blättert durch die Tiere in der Reihenfolge der Übersicht (am Ende geht es von vorn los).
+    const onKeyDown = (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); onNavigate(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); onNavigate(1); }
+    };
+    return h('dialog', { ref, className: 'zoom', 'aria-label': name, onClose, onKeyDown,
         onClick: (e) => { if (e.target === ref.current) close(); } },
       h('div', { className: 'zoom-body' },
         h('div', { className: 'zoom-head' },
           h('h2', null, name),
-          h('button', { className: 'mood', 'aria-label': 'Close', onClick: close }, '✕')),
-        h('div', { className: 'zoom-pet' }, h(Moodmate, { type, design: shown, mood, language, size })),
+          h('div', { className: 'zoom-nav' },
+            h('button', { className: 'mood', 'aria-label': 'Previous animal', title: 'Previous (←)', onClick: () => onNavigate(-1) }, '‹'),
+            h('button', { className: 'mood', 'aria-label': 'Next animal', title: 'Next (→)', onClick: () => onNavigate(1) }, '›'),
+            h('button', { className: 'mood', 'aria-label': 'Close', onClick: close }, '✕'))),
+        h('div', { className: 'zoom-pet' }, h(Moodmate, { key: type, type, design: shown, mood, language, size })),
         versions.length > 1 && h(Versions, { versions, design: shown, setDesign }),
         h('div', { className: 'moods', role: 'group', 'aria-label': 'Mood' },
           MOODS.map((m) => h('button', { key: m, className: 'mood', 'aria-pressed': m === mood,
@@ -170,6 +180,13 @@
           .map((c) => ({ key: c, title: M.categoryNames?.[c] ?? c, types: lib.petTypesIn(c).filter((t) => types.includes(t)) }))
           .filter((g) => g.types.length > 0)
       : [{ key: 'all', title: null, types }];
+
+    // Zum Blättern in der vergrößerten Ansicht: die antippbaren Tiere in der Reihenfolge der Übersicht.
+    const navTypes = groups.flatMap((g) => g.types).filter((t) => !COMING_SOON_PET_TYPES.includes(t));
+    const navigate = (step) => setZoomed((current) => {
+      const i = navTypes.indexOf(current);
+      return i < 0 ? current : navTypes[(i + step + navTypes.length) % navTypes.length];
+    });
 
     return h(React.Fragment, null,
       h('div', { className: 'controls' },
@@ -206,7 +223,8 @@
         h('button', { className: 'mood', onClick: () => setSay({ text: sentence }) }, 'Say it')),
       h('div', { className: 'live-area' },
         MOODS.map((m) => h(Moodmate, { key: m, type: 'cat', design, mood: m, language, say, name: M.moodLabels[m] ?? m, size: 96 }))),
-      zoomed && h(Zoom, { type: zoomed, mood, setMood, language, M, startDesign: design, onClose: () => setZoomed(null) }));
+      zoomed && h(Zoom, { type: zoomed, mood, setMood, language, M, startDesign: design, onNavigate: navigate,
+        onClose: () => setZoomed(null) }));
   }
 
   createRoot(document.getElementById('root')).render(h(App));
