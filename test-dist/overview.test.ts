@@ -2,14 +2,15 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { OVERVIEW_FILES, renderOverview } from '../scripts/overview.mjs';
-import { DESIGNS } from '../dist/index.js';
 
 const root = resolve(__dirname, '..');
 
-// Je Zeichnungsversion in DESIGNS gibt es ein Übersichtsbild in docs/ (v1: moodmates.svg, sonst
+// Je Zeichnungsversion in DESIGNS (daraus wird OVERVIEW_FILES abgeleitet) gibt es ein Übersichtsbild in docs/ (v1: moodmates.svg, sonst
 // moodmates-<version>.svg). Es muss zum gebauten Paket passen und in der README eingebunden sein.
 // Kommt eine Tierart oder Version dazu oder ändert sich eine Zeichnung: `pnpm build && pnpm gen:overview`.
-describe.each(DESIGNS.map((design) => [design, OVERVIEW_FILES[design]]))('Übersichtsbild %s', (design, file) => {
+const designs = Object.entries(OVERVIEW_FILES) as [string, string][];
+
+describe.each(designs)('Übersichtsbild %s', (design, file) => {
   it(`hat einen Dateinamen (${file})`, () => {
     expect(file, `Keine Datei für ${design} in OVERVIEW_FILES`).toBeTruthy();
   });
