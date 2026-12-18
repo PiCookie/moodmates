@@ -60,6 +60,20 @@ import { FrogV2 } from './animals/v2/Frog';
 import { OwlV2 } from './animals/v2/Owl';
 import { TurtleV2 } from './animals/v2/Turtle';
 import { HippoV2 } from './animals/v2/Hippo';
+import { BlueTangV2 } from './animals/v2/BlueTang';
+import { ClownfishV2 } from './animals/v2/Clownfish';
+import { JellyfishV2 } from './animals/v2/Jellyfish';
+import { OctopusV2 } from './animals/v2/Octopus';
+import { PufferfishV2 } from './animals/v2/Pufferfish';
+import { SeahorseV2 } from './animals/v2/Seahorse';
+import { StarfishV2 } from './animals/v2/Starfish';
+import { BelugaV2 } from './animals/v2/Beluga';
+import { BlueWhaleV2 } from './animals/v2/BlueWhale';
+import { DolphinV2 } from './animals/v2/Dolphin';
+import { KillerWhaleV2 } from './animals/v2/KillerWhale';
+import { NarwhalV2 } from './animals/v2/Narwhal';
+import { SharkV2 } from './animals/v2/Shark';
+import { SpermWhaleV2 } from './animals/v2/SpermWhale';
 import { LionV2 } from './animals/v2/Lion';
 import { LlamaV2 } from './animals/v2/Llama';
 import { PenguinV2 } from './animals/v2/Penguin';
@@ -140,4 +154,18 @@ export const PET_COMPONENTS_V2: Record<(typeof PETS_WITH_V2)[number], ComponentT
   turtle: TurtleV2,
   owl: OwlV2,
   fox: FoxV2,
+  clownfish: ClownfishV2,
+  'blue-tang': BlueTangV2,
+  pufferfish: PufferfishV2,
+  seahorse: SeahorseV2,
+  jellyfish: JellyfishV2,
+  starfish: StarfishV2,
+  octopus: OctopusV2,
+  dolphin: DolphinV2,
+  shark: SharkV2,
+  'blue-whale': BlueWhaleV2,
+  'killer-whale': KillerWhaleV2,
+  'sperm-whale': SpermWhaleV2,
+  beluga: BelugaV2,
+  narwhal: NarwhalV2,
 };
