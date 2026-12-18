@@ -62,7 +62,7 @@ Blinks, hops, shivers, talks from time to time and reacts to a tap.
 
 | Prop | Type | Default | |
 |---|---|---|---|
-| `design` | `'v1' \| 'v2'` | `'v1'` | Drawing version, also on `MoodmateSprite`. Every species has a `v2` except the ones redrawn for 0.6.0 (hedgehog, capybara, elephant, bear, polar bear and the six dinosaurs), which only show `v1` (see `designsOf(type)`) |
+| `design` | `'v1' \| 'v2'` | `'v1'` | Drawing version, also on `MoodmateSprite`. Every species has both versions (see `designsOf(type)`). For hedgehog, capybara, elephant, bear, polar bear and the six dinosaurs, `v1` is the drawing from before 0.6.0 and `v2` the one redrawn for 0.6.0 |
 | `type` | `PetType` | required | One of 45 species, see `ALL_PET_TYPES`; each belongs to one [category](#categories) |
 | `mood` | `Mood` | required | Look, phrases and hopping follow it |
 | `size` | `number` | `80` | Pixels |

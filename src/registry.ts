@@ -82,6 +82,17 @@ import { SealV2 } from './animals/v2/Seal';
 import { SlothV2 } from './animals/v2/Sloth';
 import { MeerkatV2 } from './animals/v2/Meerkat';
 import { RabbitV2 } from './animals/v2/Rabbit';
+import { ElephantV2 } from './animals/v2/Elephant';
+import { CapybaraV2 } from './animals/v2/Capybara';
+import { BearV2 } from './animals/v2/Bear';
+import { PolarBearV2 } from './animals/v2/PolarBear';
+import { HedgehogV2 } from './animals/v2/Hedgehog';
+import { TrexV2 } from './animals/v2/Trex';
+import { TriceratopsV2 } from './animals/v2/Triceratops';
+import { StegosaurusV2 } from './animals/v2/Stegosaurus';
+import { BrachiosaurusV2 } from './animals/v2/Brachiosaurus';
+import { PteranodonV2 } from './animals/v2/Pteranodon';
+import { AnkylosaurusV2 } from './animals/v2/Ankylosaurus';
 import type { PETS_WITH_V2 } from './designs';
 
 export const PET_COMPONENTS: Record<PetType, ComponentType<AnimalProps>> = {
@@ -168,4 +179,15 @@ export const PET_COMPONENTS_V2: Record<(typeof PETS_WITH_V2)[number], ComponentT
   'sperm-whale': SpermWhaleV2,
   beluga: BelugaV2,
   narwhal: NarwhalV2,
+  elephant: ElephantV2,
+  capybara: CapybaraV2,
+  bear: BearV2,
+  'polar-bear': PolarBearV2,
+  hedgehog: HedgehogV2,
+  trex: TrexV2,
+  triceratops: TriceratopsV2,
+  stegosaurus: StegosaurusV2,
+  brachiosaurus: BrachiosaurusV2,
+  pteranodon: PteranodonV2,
+  ankylosaurus: AnkylosaurusV2,
 };

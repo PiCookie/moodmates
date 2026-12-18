@@ -128,8 +128,11 @@ species today.
   type stays `trex`, so the API does not change (0.6.0).
 - [x] **A second design, "v2", next to the current one (0.7.0).** The current drawings stay available as "v1". v2
   follows the style of the animals redrawn for 0.6.0 and is chosen with the `design` prop (`Moodmate`,
-  `MoodmateSprite`) and in the demo. Every species has a v2, except those redrawn for 0.6.0 (hedgehog, capybara,
-  elephant, bear, polar bear and the six dinosaurs). `designsOf(type)` lists the versions of a species.
+  `MoodmateSprite`) and in the demo. `designsOf(type)` lists the versions of a species.
+- [x] **The drawings from before 0.6.0 are back as "v1".** Hedgehog, capybara, elephant, bear, polar bear and the six
+  dinosaurs were overwritten when they were redrawn for 0.6.0. The old drawings come back as `v1` (the default), the
+  redrawn ones are their `v2`. Now every species has both versions. Note that `design="v1"` shows the old drawings
+  of these eleven species again, unlike 0.6.0 and 0.7.0.
 
 ### Package and project
 
