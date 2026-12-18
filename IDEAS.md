@@ -55,7 +55,7 @@ Ideas for new animals and for how existing ones could look or change.
 
 ### Package and project
 
-- [ ] Per-animal imports so apps that use one species do not ship all 45 (about 180 kB minified, 34 kB gzip
+- [ ] Per-animal imports so apps that use one species do not ship all 45 (about 240 kB minified, 53 kB gzip
   today).
 - [ ] More theming than the two CSS variables.
 - [ ] Checking the screen reader output with real assistive technology (every animal is a `role="img"`
