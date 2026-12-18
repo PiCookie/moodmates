@@ -32,13 +32,14 @@ describe('Zeichnungsversionen', () => {
   });
 
   it('zeigt bei einer Art ohne v2 die v1-Zeichnung', () => {
-    // Zurzeit hat jede Art eine v2; die Schleife prüft den Rückfall, sobald wieder eine Art keine hat.
     for (const type of ALL_PET_TYPES.filter((t) => !(PETS_WITH_V2 as readonly PetType[]).includes(t))) {
       expect(markup(type, 'v2')).toBe(markup(type, 'v1'));
     }
   });
 
-  it('hat für jede Art eine v2', () => {
-    expect(PETS_WITH_V2).toHaveLength(ALL_PET_TYPES.length);
+  it('hat bei den australischen Arten nur eine Zeichnung (im neueren Stil)', () => {
+    for (const type of ['kangaroo', 'koala', 'platypus', 'wombat'] as const) {
+      expect(designsOf(type)).toEqual(['v1']);
+    }
   });
 });
