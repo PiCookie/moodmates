@@ -8,7 +8,8 @@ export const ALL_PET_TYPES = [
   'trex', 'triceratops', 'stegosaurus', 'brachiosaurus', 'pteranodon', 'ankylosaurus',
   'shark', 'piranha', 'blue-whale', 'sperm-whale', 'killer-whale', 'beluga',
   'narwhal', 'dolphin', 'clownfish', 'blue-tang', 'pufferfish', 'jellyfish',
-  'seahorse', 'starfish', 'octopus',
+  'seahorse', 'starfish', 'octopus', 'kangaroo', 'koala', 'platypus',
+  'wombat',
 ] as const;
 
 export type PetType = (typeof ALL_PET_TYPES)[number];

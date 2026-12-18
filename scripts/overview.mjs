@@ -67,7 +67,7 @@ function footnoteLines(design) {
   }
   const lines = [];
   for (const [fallback, types] of byFallback) {
-    let line = `Not redrawn yet, shown as ${fallback}: `;
+    let line = `No separate ${design} drawing, shown as ${fallback}: `;
     types.forEach((type, i) => {
       const part = i < types.length - 1 ? `${type}, ` : type;
       if (line.length + part.length > FOOTNOTE_CHARS) { lines.push(line.trimEnd()); line = '  '; }

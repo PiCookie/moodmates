@@ -27,8 +27,12 @@ describe('Kategorien', () => {
 
   it('kennt genau die vorgesehenen Kategorien in dieser Anzeigereihenfolge', () => {
     expect(PET_CATEGORIES).toEqual([
-      'pets', 'africa', 'asia', 'south-america', 'antarctica', 'nature', 'sea', 'dinosaurs',
+      'pets', 'africa', 'asia', 'australia', 'south-america', 'antarctica', 'nature', 'sea', 'dinosaurs',
     ]);
+  });
+
+  it('hat Känguru, Koala, Schnabeltier und Wombat in der Kategorie australia', () => {
+    expect(petTypesIn('australia')).toEqual(['kangaroo', 'koala', 'platypus', 'wombat']);
   });
 
   it('hat alle sechs Dinosaurier in der Kategorie dinosaurs', () => {
