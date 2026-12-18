@@ -5,7 +5,13 @@ For React 19, no runtime dependencies, no Tailwind needed.
 
 **[Live demo](https://picookie.github.io/moodmates/demo/)**: all 45 species by category, every mood, search, speech bubbles, a switch between the `v1` and `v2` drawings and an enlarged view on tap.
 
-![All 45 species and one animal in five moods](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
+**`v1`** (default):
+
+![All 45 species and one animal in five moods, v1 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
+
+**`v2`** (`design="v2"`):
+
+![All 45 species and one animal in five moods, v2 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates-v2.svg)
 
 **Honest scope:** the moods are a five-step cold-to-hot scale (`frozen`, `cold`, `neutral`, `warm`, `hot`),
 and the drawings (icicles, scarf, sunglasses, sweat drops) and default phrases are built around it. It fits
@@ -178,7 +184,7 @@ pnpm install
 pnpm test          # unit tests
 pnpm lint && pnpm typecheck
 pnpm build && pnpm test:dist   # build and smoke-test the built package
-pnpm build && pnpm gen:overview   # regenerate docs/moodmates.svg (the picture at the top; test:dist fails if it is stale)
+pnpm build && pnpm gen:overview   # regenerate docs/moodmates.svg (v1) and docs/moodmates-v2.svg (the pictures at the top; test:dist fails if one is stale)
 ```
 
 ### Releasing

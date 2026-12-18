@@ -1,10 +1,13 @@
-// Schreibt docs/moodmates.svg. Aufruf: pnpm build && pnpm gen:overview
+// Schreibt die Übersichtsbilder in docs/ (eins je Zeichnungsversion). Aufruf: pnpm build && pnpm gen:overview
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderOverview } from './overview.mjs';
+import { OVERVIEW_FILES, renderOverview } from './overview.mjs';
 
-const out = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'moodmates.svg');
-mkdirSync(dirname(out), { recursive: true });
-writeFileSync(out, renderOverview());
-console.log(`geschrieben: ${out}`);
+const docs = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
+mkdirSync(docs, { recursive: true });
+for (const [design, file] of Object.entries(OVERVIEW_FILES)) {
+  const out = resolve(docs, file);
+  writeFileSync(out, renderOverview(design));
+  console.log(`geschrieben: ${out}`);
+}
