@@ -1,5 +1,5 @@
-// Zeichnungsversionen. "v1" gibt es für jede Art und ist der Standard; "v2" wird Kategorie für Kategorie
-// ergänzt. Arten ohne v2 zeigen auch bei design="v2" die v1-Zeichnung.
+// Zeichnungsversionen. "v1" gibt es für jede Art und ist der Standard; "v2" gibt es für alle Arten außer den
+// in 0.6.0 neu gezeichneten (Igel, Capybara, Elefant, Bär, Eisbär, Dinosaurier). Arten ohne v2 zeigen auch bei design="v2" die v1-Zeichnung.
 import type { PetType } from './pets';
 
 export type Design = 'v1' | 'v2';
