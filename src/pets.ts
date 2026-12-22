@@ -9,7 +9,7 @@ export const ALL_PET_TYPES = [
   'shark', 'piranha', 'blue-whale', 'sperm-whale', 'killer-whale', 'beluga',
   'narwhal', 'dolphin', 'clownfish', 'blue-tang', 'pufferfish', 'jellyfish',
   'seahorse', 'starfish', 'octopus', 'kangaroo', 'koala', 'platypus',
-  'wombat',
+  'wombat', 'pig', 'cow', 'chicken', 'sheep',
 ] as const;
 
 export type PetType = (typeof ALL_PET_TYPES)[number];

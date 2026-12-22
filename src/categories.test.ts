@@ -27,8 +27,12 @@ describe('Kategorien', () => {
 
   it('kennt genau die vorgesehenen Kategorien in dieser Anzeigereihenfolge', () => {
     expect(PET_CATEGORIES).toEqual([
-      'pets', 'africa', 'asia', 'australia', 'south-america', 'antarctica', 'nature', 'sea', 'dinosaurs',
+      'pets', 'farm', 'africa', 'asia', 'australia', 'south-america', 'antarctica', 'nature', 'sea', 'dinosaurs',
     ]);
+  });
+
+  it('hat Schwein, Kuh, Huhn und Schaf in der Kategorie farm', () => {
+    expect(petTypesIn('farm')).toEqual(['pig', 'cow', 'chicken', 'sheep']);
   });
 
   it('hat Känguru, Koala, Schnabeltier und Wombat in der Kategorie australia', () => {
