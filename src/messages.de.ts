@@ -91,6 +91,7 @@ export const MESSAGES_DE: PetMessages = {
   },
   categoryNames: {
     'pets': 'Haustiere',
+    'farm': 'Bauernhof',
     'africa': 'Afrika',
     'asia': 'Asien',
     'australia': 'Australien',
@@ -150,6 +151,10 @@ export const MESSAGES_DE: PetMessages = {
     'koala': 'Koala',
     'platypus': 'Schnabeltier',
     'wombat': 'Wombat',
+    'pig': 'Schwein',
+    'cow': 'Kuh',
+    'chicken': 'Huhn',
+    'sheep': 'Schaf',
   },
   spriteLabel: (petName, moodLabel) => `${petName}: ${moodLabel}`,
   tapPet: 'Tier antippen',

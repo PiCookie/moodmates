@@ -37,8 +37,8 @@ describe('Zeichnungsversionen', () => {
     }
   });
 
-  it('hat bei den australischen Arten nur eine Zeichnung (im neueren Stil)', () => {
-    for (const type of ['kangaroo', 'koala', 'platypus', 'wombat'] as const) {
+  it('hat bei den australischen und den Bauernhof-Arten nur eine Zeichnung (im neueren Stil)', () => {
+    for (const type of ['kangaroo', 'koala', 'platypus', 'wombat', 'pig', 'cow', 'chicken', 'sheep'] as const) {
       expect(designsOf(type)).toEqual(['v1']);
     }
   });

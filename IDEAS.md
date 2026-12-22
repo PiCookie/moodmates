@@ -55,7 +55,7 @@ Ideas for new animals and for how existing ones could look or change.
 
 ### Package and project
 
-- [ ] Per-animal imports so apps that use one species do not ship all 49 (about 240 kB minified, 53 kB gzip
+- [ ] Per-animal imports so apps that use one species do not ship all 53 (about 240 kB minified, 53 kB gzip
   today).
 - [ ] More theming than the two CSS variables.
 - [ ] Checking the screen reader output with real assistive technology (every animal is a `role="img"`
@@ -76,7 +76,7 @@ Ideas for new animals and for how existing ones could look or change.
 
 ## Done
 
-History from the weather station app, where the package grew before it got its own repo. The package has 49
+History from the weather station app, where the package grew before it got its own repo. The package has 53
 species today.
 
 ### Moodmates
@@ -93,6 +93,8 @@ species today.
   - Antarctica: seal and polar bear.
   - Australia: kangaroo (pouch with a joey), koala (big fluffy ears and nose), platypus (duck bill) and wombat
     (flat head, big nose). They are drawn once, in the newer style, and have no separate v2.
+  - Farm: pig (snout, curly tail), cow (patches, horns), chicken (comb, beak, wings) and sheep (wool cloud). Also
+    drawn once, without a separate v2.
   - Nature: hedgehog (spines with a gradient), owl (huge round eyes) and fox (white-tipped tail).
   - Sea: shark, whale (water spout when warm), seahorse (upright pose), dolphin (always smiling),
     pufferfish and jellyfish. The package later added more whales, fish and the octopus.
@@ -189,7 +191,7 @@ language is still a `PetMessages` object passed as `messages`, and the app owns 
 personality. The order is: your own
 `messages`, then the chosen language, then English. A language the package does not know falls back to English.
 
-**The 49 animals are internal.**
+**The 53 animals are internal.**
 They are chosen with the required `type` prop. Every public animal would be a compatibility promise, so
 animals can be added, renamed or redrawn without breaking anyone. `MoodmateSprite` is the static picture
 (no timers, no bubble, no name) for lists, avatars and pickers.
