@@ -37,8 +37,8 @@ describe('Zeichnungsversionen', () => {
     }
   });
 
-  it('hat bei den australischen und den Bauernhof-Arten und neuen Fabelwesen den Menschen und weiteren afrikanischen Arten den Krabbeltieren und weiteren Hoftieren nur eine Zeichnung (im neueren Stil)', () => {
-    for (const type of ['kangaroo', 'koala', 'platypus', 'wombat', 'pig', 'cow', 'chicken', 'sheep', 'unicorn', 'phoenix', 'mermaid', 'boy', 'girl', 'man', 'woman', 'grandfather', 'grandmother', 'giraffe', 'zebra', 'monkey', 'bee', 'ladybug', 'butterfly', 'snail', 'horse', 'goat', 'duck', 'donkey'] as const) {
+  it('hat bei den australischen und den Bauernhof-Arten und neuen Fabelwesen den Menschen und weiteren afrikanischen Arten den Krabbeltieren weiteren Hof- und Waldtieren nur eine Zeichnung (im neueren Stil)', () => {
+    for (const type of ['kangaroo', 'koala', 'platypus', 'wombat', 'pig', 'cow', 'chicken', 'sheep', 'unicorn', 'phoenix', 'mermaid', 'boy', 'girl', 'man', 'woman', 'grandfather', 'grandmother', 'giraffe', 'zebra', 'monkey', 'bee', 'ladybug', 'butterfly', 'snail', 'horse', 'goat', 'duck', 'donkey', 'squirrel', 'deer', 'raccoon', 'wolf', 'bat'] as const) {
       expect(designsOf(type)).toEqual(['v1']);
     }
   });
