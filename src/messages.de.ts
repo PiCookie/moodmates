@@ -100,6 +100,7 @@ export const MESSAGES_DE: PetMessages = {
     'nature': 'Natur & weltweit',
     'sea': 'Meereswelt',
     'dinosaurs': 'Dinosaurier',
+    'mythical': 'Fabelwesen',
   },
   petNames: {
     'cat': 'Katze',
@@ -155,6 +156,9 @@ export const MESSAGES_DE: PetMessages = {
     'cow': 'Kuh',
     'chicken': 'Huhn',
     'sheep': 'Schaf',
+    'unicorn': 'Einhorn',
+    'phoenix': 'Phönix',
+    'mermaid': 'Meerjungfrau',
   },
   spriteLabel: (petName, moodLabel) => `${petName}: ${moodLabel}`,
   tapPet: 'Tier antippen',

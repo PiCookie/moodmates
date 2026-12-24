@@ -37,12 +37,6 @@ Ideas for new animals and for how existing ones could look or change.
   per stage. Idea from the weather station app, where the stage was kept in `localStorage`. In the package
   this would be a `stage` prop; keeping the stage over time stays the job of the app (the package knows
   moods, not data).
-- [ ] **Fabled creatures** as a new group. Each follows the five moods like the other animals:
-  - **Unicorn:** white horse body, spiral horn on the forehead, rainbow mane and tail (tinted per mood: ice
-    blue = frozen, pastel pink = cold, white = neutral, golden yellow = warm).
-  - **Phoenix:** bird-like body, flaming feathers (blue = frozen, orange-red = warm), spread wings as its
-    trademark.
-  - **Mermaid:** human upper body, fish tail with scale pattern, long hair.
 - [ ] **Humans** as a new group (a new category next to pets, Africa and so on). Each follows the five moods like
   the other animals. Six figures:
   - **Child:** boy and girl.
@@ -50,12 +44,12 @@ Ideas for new animals and for how existing ones could look or change.
   - **Grandparent:** grandfather and grandmother.
 - [ ] **Accessories.** A moodmate can wear things, for example glasses, a hat or something else. Open question:
   how an app chooses them (probably an `accessory` prop) and how they fit the very different bodies of the
-  45 species, and how they combine with the mood icons (the scarf when cold, the sunglasses when warm).
+  56 species, and how they combine with the mood icons (the scarf when cold, the sunglasses when warm).
   First candidate: **round glasses** with a dark frame, tried on the new hedgehog and then taken off.
 
 ### Package and project
 
-- [ ] Per-animal imports so apps that use one species do not ship all 53 (about 240 kB minified, 53 kB gzip
+- [ ] Per-animal imports so apps that use one species do not ship all 56 (about 240 kB minified, 53 kB gzip
   today).
 - [ ] More theming than the two CSS variables.
 - [ ] Checking the screen reader output with real assistive technology (every animal is a `role="img"`
@@ -76,7 +70,7 @@ Ideas for new animals and for how existing ones could look or change.
 
 ## Done
 
-History from the weather station app, where the package grew before it got its own repo. The package has 53
+History from the weather station app, where the package grew before it got its own repo. The package has 56
 species today.
 
 ### Moodmates
@@ -95,6 +89,8 @@ species today.
     (flat head, big nose). They are drawn once, in the newer style, and have no separate v2.
   - Farm: pig (snout, curly tail), cow (patches, horns), chicken (comb, beak, wings) and sheep (wool cloud). Also
     drawn once, without a separate v2.
+  - Mythical creatures: unicorn (spiral horn, rainbow mane tinted by mood), phoenix (flame feathers, spread wings)
+    and mermaid (long hair, scaled tail), drawn once. The dragon moved there from Asia.
   - Nature: hedgehog (spines with a gradient), owl (huge round eyes) and fox (white-tipped tail).
   - Sea: shark, whale (water spout when warm), seahorse (upright pose), dolphin (always smiling),
     pufferfish and jellyfish. The package later added more whales, fish and the octopus.
@@ -104,8 +100,9 @@ species today.
 - [x] **Species categories** for pickers and overviews: pets, Africa, Asia, South America, Antarctica,
   nature & worldwide, sea and dinosaurs. Every species is in exactly one (`PET_CATEGORIES`, `petCategoryOf()`,
   `petTypesIn()`, `categoryNames` in `PetMessages`). The demo and the README picture show them grouped (0.3.0).
-  Judgement calls: the dragon is in Asia, the piranha in South America (it lives in rivers there, not in the
-  sea), the polar bear in Antarctica as in the weather station app, narwhal and beluga in the sea.
+  Judgement calls: the dragon was in Asia until the mythical creatures got their own group, the piranha is in
+  South America (it lives in rivers there, not in the sea), the polar bear in Antarctica as in the weather station
+  app, narwhal and beluga in the sea.
 - [x] Unfinished species are marked "coming soon" instead of being removed (`COMING_SOON_PET_TYPES`): the six
   dinosaurs in 0.1.3, elephant, capybara, polar bear, bear and hedgehog in 0.3.0.
 - [x] **New hedgehog.** The old drawing looked like a dinosaur. The hedgehog was redrawn: round spines and paw soles. It is no longer
@@ -191,7 +188,7 @@ language is still a `PetMessages` object passed as `messages`, and the app owns 
 personality. The order is: your own
 `messages`, then the chosen language, then English. A language the package does not know falls back to English.
 
-**The 53 animals are internal.**
+**The 56 animals are internal.**
 They are chosen with the required `type` prop. Every public animal would be a compatibility promise, so
 animals can be added, renamed or redrawn without breaking anyone. `MoodmateSprite` is the static picture
 (no timers, no bubble, no name) for lists, avatars and pickers.
