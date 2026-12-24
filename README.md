@@ -7,11 +7,11 @@ For React 19, no runtime dependencies, no Tailwind needed.
 
 **`v1`** (default):
 
-![All 45 species and one animal in five moods, v1 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
+![All 45 species, one animal in five moods and in every piece of clothing, v1 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
 
 **`v2`** (`design="v2"`):
 
-![All 92 species and one animal in five moods, v2 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates-v2.svg)
+![All 92 species, one animal in five moods and in every piece of clothing, v2 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates-v2.svg)
 
 **Honest scope:** the moods are a five-step cold-to-hot scale (`frozen`, `cold`, `neutral`, `warm`, `hot`),
 and the drawings (icicles, snowflakes, sun, sweat drops) and default phrases are built around it. It fits
