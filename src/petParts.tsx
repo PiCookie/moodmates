@@ -5,9 +5,12 @@
  * callers just drop them in without wrapping conditionals.
  */
 
+import { useContext } from 'react';
 import type { ReactNode } from 'react';
 import type { Look } from './shared';
 import { OUTLINE } from './shared';
+import { WearContext } from './wear';
+import { OutfitLayer } from './outfitParts';
 
 // ─── SVG Wrapper ─────────────────────────────────────────────────────────────
 
@@ -20,6 +23,7 @@ interface SvgProps {
 }
 
 export function PetSvg({ size, shivering, ariaLabel, children, viewBoxWidth = 66 }: SvgProps) {
+  const { outfit, anchor } = useContext(WearContext);
   return (
     <svg
       width={Math.round(size * (viewBoxWidth / 66))}
@@ -35,6 +39,7 @@ export function PetSvg({ size, shivering, ariaLabel, children, viewBoxWidth = 66
       aria-label={ariaLabel}
     >
       {children}
+      <OutfitLayer outfit={outfit} anchor={anchor} />
     </svg>
   );
 }
@@ -56,7 +61,8 @@ interface IciclesProps {
 }
 
 export function PetIcicles({ mood, y = 73, leftX = 19, rightX = 41 }: IciclesProps) {
-  if (mood !== 'frozen') return null;
+  const on = useContext(WearContext).effects?.includes('icicles');
+  if (mood !== 'frozen' && !on) return null;
   const b  = y + 10;  // short icicle bottom
   const bl = y + 12;  // center icicle bottom (taller)
   const lm = leftX  + 3;
@@ -75,7 +81,8 @@ export function PetIcicles({ mood, y = 73, leftX = 19, rightX = 41 }: IciclesPro
 // Pass cx/cy to reposition — e.g. Lion uses cx=8, cy=10 (left corner, mane blocks right).
 
 export function PetSun({ mood, cx = 58, cy = 12 }: { mood: Look; cx?: number; cy?: number }) {
-  if (mood !== 'warm') return null;
+  const on = useContext(WearContext).effects?.includes('sun');
+  if (mood !== 'warm' && !on) return null;
   return (
     <g opacity="0.9">
       <circle cx={cx}   cy={cy}   r="5"  fill="#fbbf24" />
@@ -92,7 +99,8 @@ export function PetSun({ mood, cx = 58, cy = 12 }: { mood: Look; cx?: number; cy
 // Shape: teardrop pointing up — x/y = left anchor point
 
 export function PetSweat({ isHot, x = 6, y }: { isHot: boolean; x?: number; y: number }) {
-  if (!isHot) return null;
+  const on = useContext(WearContext).effects?.includes('sweat');
+  if (!isHot && !on) return null;
   return (
     <path
       d={`M${x},${y} Q${x+2},${y-6} ${x+4},${y} A3.5 3.5 0 0 1 ${x} ${y}`}
@@ -129,7 +137,8 @@ interface SnowflakesProps {
 }
 
 export function PetSnowflakes({ mood, left, right }: SnowflakesProps) {
-  if (mood !== 'cold' && mood !== 'frozen') return null;
+  const on = useContext(WearContext).effects?.includes('snow');
+  if (mood !== 'cold' && mood !== 'frozen' && !on) return null;
   return (
     <>
       <Snowflake cx={left.x} cy={left.y} r={4} diag={2.6} strokeWidth={1.2} opacity={0.75} color="#93c5fd" />
@@ -154,7 +163,8 @@ interface ScarfProps {
 }
 
 export function PetScarf({ mood, x, y, width, knotCx, knotCy, small = false }: ScarfProps) {
-  if (mood !== 'cold' && mood !== 'frozen') return null;
+  const on = useContext(WearContext).outfit?.neck === 'scarf';
+  if (mood !== 'cold' && mood !== 'frozen' && !on) return null;
   const h     = small ? 9   : 10;
   const rx    = small ? 4.5 : 5;
   const knotR = small ? 5   : 6;

@@ -1,0 +1,11 @@
+// Kleidung und Extras eines Moodmates. Ohne React, damit auch `moodmates/core` die Typen kennt.
+
+/** Was der Moodmate trägt: höchstens ein Teil je Platz. */
+export interface Outfit {
+  head?: 'beanie' | 'hat' | 'crown' | 'bow';
+  eyes?: 'sunglasses' | 'round-glasses';
+  neck?: 'scarf';
+}
+
+/** Zuschaltbare Extras rund um den Moodmate. */
+export type Effect = 'snow' | 'icicles' | 'sun' | 'sweat';

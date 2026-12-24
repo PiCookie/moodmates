@@ -17,10 +17,14 @@ icon). **Package and project** is everything else: API, tooling, demo, docs and 
 New animals, faces and design changes that are decided. For a design change, write down the species, what
 should look different and why.
 
-- [ ] **More moods such as sad, angry and happy.** They come as an additional set next to the cold-to-hot
-  scale, with their own faces. Note: adding values to `Mood` is a type-level change for code that builds a
-  `Record<Mood, ...>` (for example a custom `PetMessages`). It will be announced in the release notes and
-  released as a minor version while the package is 0.x.
+- [ ] **Outfits and feelings instead of weather moods.** Replaces the cold-to-hot scale; a breaking change.
+  - `mood` only chooses a feeling: neutral, happy, sad, angry, each with its own face.
+  - Clothing is chosen separately, one item per place: head (beanie or hat, crown, bow), eyes (sunglasses, round
+    glasses), neck (scarf).
+  - Snowflakes, icicles, sun and sweat drops become extras that can be switched on. The bluish tint of freezing
+    animals goes away.
+  - Both designs, `v1` (45 species) and `v2` (all 92).
+  - Order: first outfits and extras, then feelings; released together.
 
 ### Package and project
 
@@ -37,10 +41,6 @@ Ideas for new animals and for how existing ones could look or change.
   per stage. Idea from the weather station app, where the stage was kept in `localStorage`. In the package
   this would be a `stage` prop; keeping the stage over time stays the job of the app (the package knows
   moods, not data).
-- [ ] **Accessories.** A moodmate can wear things, for example glasses, a hat or something else. Open question:
-  how an app chooses them (probably an `accessory` prop) and how they fit the very different bodies of the
-  92 species, and how they combine with the mood icons (the scarf when cold, the sunglasses when warm).
-  First candidate: **round glasses** with a dark frame, tried on the new hedgehog and then taken off.
 
 ### Package and project
 
