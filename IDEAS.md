@@ -39,18 +39,17 @@ Ideas for new animals and for how existing ones could look or change.
   moods, not data).
 - [ ] **More species** for the existing categories:
   - Pets: mouse, guinea pig, budgie.
-  - Farm: horse, goat, duck, donkey.
   - Africa: crocodile, flamingo.
   - Nature: squirrel, deer, raccoon, wolf, bat.
   - Mythical creatures: yeti, griffin, fairy.
 - [ ] **Accessories.** A moodmate can wear things, for example glasses, a hat or something else. Open question:
   how an app chooses them (probably an `accessory` prop) and how they fit the very different bodies of the
-  69 species, and how they combine with the mood icons (the scarf when cold, the sunglasses when warm).
+  73 species, and how they combine with the mood icons (the scarf when cold, the sunglasses when warm).
   First candidate: **round glasses** with a dark frame, tried on the new hedgehog and then taken off.
 
 ### Package and project
 
-- [ ] Per-animal imports so apps that use one species do not ship all 69 (about 240 kB minified, 53 kB gzip
+- [ ] Per-animal imports so apps that use one species do not ship all 73 (about 240 kB minified, 53 kB gzip
   today).
 - [ ] More theming than the two CSS variables.
 - [ ] Checking the screen reader output with real assistive technology (every animal is a `role="img"`
@@ -71,7 +70,7 @@ Ideas for new animals and for how existing ones could look or change.
 
 ## Done
 
-History from the weather station app, where the package grew before it got its own repo. The package has 69
+History from the weather station app, where the package grew before it got its own repo. The package has 73
 species today.
 
 ### Moodmates
@@ -98,6 +97,8 @@ species today.
     drawn once.
   - Creepy crawlies: bee (stripes, sting), ladybug (spotted shell), butterfly (patterned wings) and snail
     (spiral shell), drawn once.
+  - More for the farm: horse (mane, blaze), goat (curved horns, beard), duck (flat bill, webbed feet) and donkey
+    (long ears), drawn once.
   - Nature: hedgehog (spines with a gradient), owl (huge round eyes) and fox (white-tipped tail).
   - Sea: shark, whale (water spout when warm), seahorse (upright pose), dolphin (always smiling),
     pufferfish and jellyfish. The package later added more whales, fish and the octopus.
@@ -195,7 +196,7 @@ language is still a `PetMessages` object passed as `messages`, and the app owns 
 personality. The order is: your own
 `messages`, then the chosen language, then English. A language the package does not know falls back to English.
 
-**The 69 animals are internal.**
+**The 73 animals are internal.**
 They are chosen with the required `type` prop. Every public animal would be a compatibility promise, so
 animals can be added, renamed or redrawn without breaking anyone. `MoodmateSprite` is the static picture
 (no timers, no bubble, no name) for lists, avatars and pickers.

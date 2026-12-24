@@ -13,7 +13,7 @@ export type PetCategory = (typeof PET_CATEGORIES)[number];
 // ohne Kategorie nicht kompiliert; ein Test prüft, dass keine Kategorie leer bleibt.
 const CATEGORY_OF: Record<PetType, PetCategory> = {
   'cat': 'pets', 'dog': 'pets', 'rabbit': 'pets', 'hamster': 'pets',
-  'pig': 'farm', 'cow': 'farm', 'chicken': 'farm', 'sheep': 'farm',
+  'pig': 'farm', 'cow': 'farm', 'chicken': 'farm', 'sheep': 'farm', 'horse': 'farm', 'goat': 'farm', 'duck': 'farm', 'donkey': 'farm',
   'lion': 'africa', 'elephant': 'africa', 'hippo': 'africa', 'meerkat': 'africa', 'giraffe': 'africa', 'zebra': 'africa', 'monkey': 'africa',
   'panda': 'asia', 'tiger': 'asia', 'red-panda': 'asia',
   'kangaroo': 'australia', 'koala': 'australia', 'platypus': 'australia', 'wombat': 'australia',
