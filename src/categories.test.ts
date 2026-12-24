@@ -27,7 +27,7 @@ describe('Kategorien', () => {
 
   it('kennt genau die vorgesehenen Kategorien in dieser Anzeigereihenfolge', () => {
     expect(PET_CATEGORIES).toEqual([
-      'pets', 'farm', 'africa', 'asia', 'australia', 'south-america', 'antarctica', 'nature', 'sea', 'dinosaurs', 'mythical', 'crawlies', 'humans',
+      'pets', 'farm', 'africa', 'asia', 'australia', 'south-america', 'polar', 'nature', 'sea', 'dinosaurs', 'mythical', 'crawlies', 'humans',
     ]);
   });
 
@@ -49,6 +49,10 @@ describe('Kategorien', () => {
 
   it('hat auch die fünf neuen Waldtiere in der Kategorie nature', () => {
     expect(petTypesIn('nature')).toEqual(expect.arrayContaining(['squirrel', 'deer', 'raccoon', 'wolf', 'bat']));
+  });
+
+  it('hat die sechs Polartiere in der Kategorie polar', () => {
+    expect(petTypesIn('polar')).toEqual(['penguin', 'polar-bear', 'seal', 'walrus', 'reindeer', 'arctic-fox']);
   });
 
   it('hat die acht Hoftiere in der Kategorie farm', () => {

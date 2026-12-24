@@ -6,7 +6,7 @@
  * charakteristische schwarze Nase.
  *
  * Basis: Bear — identische Struktur, andere Farben.
- * Kategorie: 🐧 Antarktis
+ * Kategorie: 🐧 Polargebiete
  *
  * Look (the ranges below are only an example, the app decides):
  *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
