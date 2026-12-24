@@ -37,8 +37,8 @@ describe('Zeichnungsversionen', () => {
     }
   });
 
-  it('hat bei den australischen und den Bauernhof-Arten und neuen Fabelwesen und den Menschen nur eine Zeichnung (im neueren Stil)', () => {
-    for (const type of ['kangaroo', 'koala', 'platypus', 'wombat', 'pig', 'cow', 'chicken', 'sheep', 'unicorn', 'phoenix', 'mermaid', 'boy', 'girl', 'man', 'woman', 'grandfather', 'grandmother'] as const) {
+  it('hat bei den australischen und den Bauernhof-Arten und neuen Fabelwesen den Menschen und weiteren afrikanischen Arten nur eine Zeichnung (im neueren Stil)', () => {
+    for (const type of ['kangaroo', 'koala', 'platypus', 'wombat', 'pig', 'cow', 'chicken', 'sheep', 'unicorn', 'phoenix', 'mermaid', 'boy', 'girl', 'man', 'woman', 'grandfather', 'grandmother', 'giraffe', 'zebra', 'monkey'] as const) {
       expect(designsOf(type)).toEqual(['v1']);
     }
   });

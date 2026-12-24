@@ -60,6 +60,9 @@ import { Unicorn } from './animals/Unicorn';
 import { Phoenix } from './animals/Phoenix';
 import { Mermaid } from './animals/Mermaid';
 import { Boy, Girl, Man, Woman, Grandfather, Grandmother } from './animals/Humans';
+import { Giraffe } from './animals/Giraffe';
+import { Zebra } from './animals/Zebra';
+import { Monkey } from './animals/Monkey';
 import { CatV2 } from './animals/v2/Cat';
 import { DragonV2 } from './animals/v2/Dragon';
 import { PandaV2 } from './animals/v2/Panda';
@@ -170,6 +173,9 @@ export const PET_COMPONENTS: Record<PetType, ComponentType<AnimalProps>> = {
   woman: Woman,
   grandfather: Grandfather,
   grandmother: Grandmother,
+  giraffe: Giraffe,
+  zebra: Zebra,
+  monkey: Monkey,
 };
 
 // Zweite Zeichnung; der Typ erzwingt, dass PETS_WITH_V2 und diese Zuordnung zusammenpassen.

@@ -14,7 +14,7 @@ export type PetCategory = (typeof PET_CATEGORIES)[number];
 const CATEGORY_OF: Record<PetType, PetCategory> = {
   'cat': 'pets', 'dog': 'pets', 'rabbit': 'pets', 'hamster': 'pets',
   'pig': 'farm', 'cow': 'farm', 'chicken': 'farm', 'sheep': 'farm',
-  'lion': 'africa', 'elephant': 'africa', 'hippo': 'africa', 'meerkat': 'africa',
+  'lion': 'africa', 'elephant': 'africa', 'hippo': 'africa', 'meerkat': 'africa', 'giraffe': 'africa', 'zebra': 'africa', 'monkey': 'africa',
   'panda': 'asia', 'tiger': 'asia', 'red-panda': 'asia',
   'kangaroo': 'australia', 'koala': 'australia', 'platypus': 'australia', 'wombat': 'australia',
   'capybara': 'south-america', 'llama': 'south-america', 'sloth': 'south-america', 'piranha': 'south-america',
