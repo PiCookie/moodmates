@@ -55,6 +55,10 @@ describe('Kategorien', () => {
     expect(petTypesIn('polar')).toEqual(['penguin', 'polar-bear', 'seal', 'walrus', 'reindeer', 'arctic-fox']);
   });
 
+  it('hat die sechs Asiaten in der Kategorie asia', () => {
+    expect(petTypesIn('asia')).toEqual(['panda', 'tiger', 'red-panda', 'orangutan', 'peacock', 'snow-leopard']);
+  });
+
   it('hat die acht Hoftiere in der Kategorie farm', () => {
     expect(petTypesIn('farm')).toEqual(['pig', 'cow', 'chicken', 'sheep', 'horse', 'goat', 'duck', 'donkey']);
   });
