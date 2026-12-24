@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
@@ -46,7 +46,7 @@ const HEAD: Record<Look, string> = {
   warm:    '#fbd0a8',
 };
 
-export function Butterfly({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Butterfly({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   return (
     <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
@@ -76,7 +76,6 @@ export function Butterfly({ mood, isHot, size = 80, blinking = false, ariaLabel 
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={7} y={18} />
 
       <Face mood={mood} blinking={blinking} eyeY={30.5} eyeDx={6.4} mouthY={37.5} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={36} rx={2.8} ry={2.1} />

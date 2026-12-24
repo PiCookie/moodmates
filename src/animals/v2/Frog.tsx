@@ -8,7 +8,7 @@ import type { Look, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
@@ -33,7 +33,7 @@ const DARK: Record<Look, string> = {
   warm:    '#7fb53c',
 };
 
-export function FrogV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function FrogV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
   const dark = DARK[mood];
@@ -69,9 +69,8 @@ export function FrogV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 44 }} right={{ x: 61, y: 46 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={16} />
       {/* ── Große Augäpfel; Pupillen, Brauen und Brille kommen aus Face ── */}
-      {mood !== 'warm' && !(mood === 'neutral' && blinking) && [22, 44].map((cx) => (
+      {!((mood === 'neutral' || mood === 'warm') && blinking) && [22, 44].map((cx) => (
         <ellipse key={cx} cx={cx} cy="29" rx="6" ry="6.5" fill="white" {...line} />
       ))}
 

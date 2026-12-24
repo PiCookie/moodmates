@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, IVORY, line } from './v2/shared';
@@ -26,7 +26,7 @@ const PAD: Record<Look, string> = {
   warm:    '#f0c4a0',
 };
 
-export function Walrus({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Walrus({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const skin = SKIN[mood];
 
   return (
@@ -57,7 +57,6 @@ export function Walrus({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 14 }} right={{ x: 62, y: 16 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={4} y={34} />
 
       <Face mood={mood} blinking={blinking} eyeY={23.5} eyeDx={8} mouthY={38} mouth={false} />
       <PetBlush mood={mood} leftCx={20.5} rightCx={45.5} cy={29.5} rx={2.8} ry={2.1} />

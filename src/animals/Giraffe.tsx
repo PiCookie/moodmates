@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
@@ -33,7 +33,7 @@ const MUZZLE: Record<Look, string> = {
   warm:    '#ffe4a6',
 };
 
-export function Giraffe({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Giraffe({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const spot = SPOT[mood];
 
@@ -95,7 +95,6 @@ export function Giraffe({ mood, isHot, size = 80, blinking = false, ariaLabel }:
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 6 }} right={{ x: 62, y: 8 }} />
       <PetSun mood={mood} cy={5} />
-      <PetSweat isHot={isHot} x={8} y={36} />
     </PetSvg>
   );
 }

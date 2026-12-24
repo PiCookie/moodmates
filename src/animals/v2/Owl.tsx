@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
@@ -34,7 +34,7 @@ const WING: Record<Look, string> = {
   warm:    '#935e2a',
 };
 
-export function OwlV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function OwlV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
   const wing = WING[mood];
@@ -62,9 +62,8 @@ export function OwlV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 30 }} right={{ x: 61, y: 32 }} />
       <PetSun mood={mood} cx={63} cy={12} />
-      <PetSweat isHot={isHot} x={3} y={20} />
       {/* ── Große Augäpfel; Pupillen, Brauen und Brille kommen aus Face ── */}
-      {mood !== 'warm' && !(mood === 'neutral' && blinking) && [24.5, 41.5].map((cx) => (
+      {!((mood === 'neutral' || mood === 'warm') && blinking) && [24.5, 41.5].map((cx) => (
         <ellipse key={cx} cx={cx} cy="36" rx="6.8" ry="7" fill="white" {...line} />
       ))}
 

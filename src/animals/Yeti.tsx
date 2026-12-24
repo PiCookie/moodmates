@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
@@ -40,7 +40,7 @@ const BODY = 'M33,10 C45,10 52,19 52,30 L55,34 L51,35 C52,39 51,42 49,45 C53,50 
 // Offener Umriss des linken Arms, von der Schulter zur Achsel.
 const ARM = 'M18,44 C9,48 3,58 3,69 L6,68 L7,73 L10,69 L13,73 C13,65 15,58 20,52';
 
-export function Yeti({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Yeti({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const skin = SKIN[mood];
 
@@ -78,7 +78,6 @@ export function Yeti({ mood, isHot, size = 80, blinking = false, ariaLabel }: An
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 22 }} right={{ x: 62, y: 22 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={40} />
 
       <Face mood={mood} blinking={blinking} eyeY={28.5} eyeDx={7} mouthY={38.5} />
       <PetBlush mood={mood} leftCx={22.5} rightCx={43.5} cy={36} rx={2.8} ry={2.1} />

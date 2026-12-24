@@ -8,7 +8,7 @@
  *   Schwanz → Füße → Körper → Körperstreifen → Arme → Ohren → Kopf → Gesicht
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,8 +18,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const TIGER_FUR: Record<Look, string> = {
@@ -45,7 +45,7 @@ const TIGER_STRIPE: Record<Look, string> = {
 
 const TIGER_EAR_INNER = '#fff1f2';
 
-export function Tiger({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Tiger({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur    = TIGER_FUR[mood];
   const dark   = TIGER_DARK[mood];
   const stripe = TIGER_STRIPE[mood];
@@ -94,7 +94,6 @@ export function Tiger({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 22 }} right={{ x: 60, y: 22 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={14} />
 
       {/* ── Kopfstreifen (Stirn) ── */}
       <line x1="27" y1="20" x2="29" y2="27" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
@@ -108,7 +107,7 @@ export function Tiger({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
       <line x1="37" y1="39" x2="45" y2="39" stroke={stripe} strokeWidth="1.3" strokeLinecap="round" opacity="0.5" />
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="22" y1="31" x2="29" y2="31" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="35" y1="31" x2="42" y2="31" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -121,14 +120,6 @@ export function Tiger({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
           <circle cx="37.3" cy="29.8" r="1.2" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 25, w: 14, h: 11, rx: 4 }}
-        leftX={15} rightX={37}
-        leftTemple={[15, 31, 7, 34]}
-        rightTemple={[51, 31, 59, 34]}
-      />
 
       <PetWorriedBrows
         mood={mood}

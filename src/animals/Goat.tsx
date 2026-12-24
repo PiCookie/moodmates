@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
@@ -33,7 +33,7 @@ const HORN: Record<Look, string> = {
   warm:    '#ae8a5c',
 };
 
-export function Goat({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Goat({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const patch = PATCH[mood];
   const horn = HORN[mood];
@@ -87,7 +87,6 @@ export function Goat({ mood, isHot, size = 80, blinking = false, ariaLabel }: An
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 18 }} right={{ x: 62, y: 20 }} />
       <PetSun mood={mood} cx={59} cy={47} />
-      <PetSweat isHot={isHot} x={4} y={48} />
 
       <Face mood={mood} blinking={blinking} eyeY={30} eyeDx={7} mouthY={41} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={37} rx={2.6} ry={2} />

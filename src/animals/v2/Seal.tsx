@@ -8,7 +8,7 @@ import type { Look, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
@@ -33,7 +33,7 @@ const SPOT: Record<Look, string> = {
   warm:    '#93857a',
 };
 
-export function SealV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function SealV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
   const spot = SPOT[mood];
@@ -71,7 +71,6 @@ export function SealV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} right={{ x: 61, y: 20 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={16} />
 
       <Face mood={mood} blinking={blinking} eyeY={31} eyeDx={9} mouthY={44.5} />
       <PetBlush mood={mood} leftCx={19} rightCx={47} cy={39} rx={3.2} ry={2.3} />

@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { OUTLINE } from '../../shared';
 import { Face, FrontLegs, line } from './shared';
@@ -33,7 +33,7 @@ const EARS: Record<Look, string> = {
   warm:    '#b06a30',
 };
 
-export function DogV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function DogV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
   const ears = EARS[mood];
@@ -73,7 +73,6 @@ export function DogV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 14 }} right={{ x: 61, y: 16 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={14} />
 
       <Face mood={mood} blinking={blinking} eyeY={32} eyeDx={8.5} mouthY={45} />
       <PetBlush mood={mood} leftCx={21} rightCx={45} cy={40} rx={3.5} ry={2.5} />

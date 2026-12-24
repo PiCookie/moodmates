@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, IVORY, line } from './shared';
 
@@ -32,7 +32,7 @@ const FIN: Record<Look, string> = {
   warm:    '#52677f',
 };
 
-export function PiranhaV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function PiranhaV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const belly = BELLY[mood];
   const fin = FIN[mood];
@@ -68,10 +68,9 @@ export function PiranhaV2({ mood, isHot, size = 80, blinking = false, ariaLabel 
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} right={{ x: 61, y: 20 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={16} />
 
       {/* ── Große Augäpfel; Pupillen, Brauen und Brille kommen aus Face ── */}
-      {mood !== 'warm' && !(mood === 'neutral' && blinking) && [23, 43].map((cx) => (
+      {!((mood === 'neutral' || mood === 'warm') && blinking) && [23, 43].map((cx) => (
         <ellipse key={cx} cx={cx} cy="34" rx="5.8" ry="6.2" fill="white" {...line} />
       ))}
 

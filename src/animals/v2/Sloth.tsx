@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { OUTLINE } from '../../shared';
 import { Face, IVORY, line } from './shared';
@@ -33,7 +33,7 @@ const MASK: Record<Look, string> = {
   warm:    '#6e462a',
 };
 
-export function SlothV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function SlothV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
   const mask = MASK[mood];
@@ -76,14 +76,13 @@ export function SlothV2({ mood, isHot, size = 80, blinking = false, ariaLabel }:
       <path d="M33,23 C44,23 51,30 51,40 C51,50 43,56 33,56 C23,56 15,50 15,40 C15,30 22,23 33,23 Z" fill={fur} {...line} />
       <path d="M33,28 C37,25 47,30 47,40 C47,49 41,53 33,53 C25,53 19,49 19,40 C19,30 29,25 33,28 Z" fill={light} />
       <path d="M28,34 C22,34 17,40 17,46 C22,48 29,44 31,39 C32,36 31,34 28,34 Z M38,34 C44,34 49,40 49,46 C44,48 37,44 35,39 C34,36 35,34 38,34 Z" fill={mask} />
-      {!(mood === 'neutral' && blinking) && [25.5, 40.5].map((cx) => (
+      {!((mood === 'neutral' || mood === 'warm') && blinking) && [25.5, 40.5].map((cx) => (
         <ellipse key={cx} cx={cx} cy="39.5" rx="3.6" ry="4" fill="white" />
       ))}
       <ellipse cx="33" cy="44.5" rx="3.2" ry="2.2" fill={OUTLINE} />
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 26 }} right={{ x: 61, y: 28 }} />
       <PetSun mood={mood} cx={63} cy={25} />
-      <PetSweat isHot={isHot} x={3} y={20} />
 
       <Face mood={mood} blinking={blinking} eyeY={39.5} eyeDx={7.5} mouthY={48.5} />
       <PetBlush mood={mood} leftCx={21} rightCx={45} cy={49} rx={3.2} ry={2.2} />

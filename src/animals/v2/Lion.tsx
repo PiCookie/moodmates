@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { PINK } from '../../shared';
 import { Face, FrontLegs, line } from './shared';
@@ -33,7 +33,7 @@ const MANE: Record<Look, string> = {
   warm:    '#e4661a',
 };
 
-export function LionV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function LionV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
   const mane = MANE[mood];
@@ -78,7 +78,6 @@ export function LionV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 12 }} right={{ x: 62, y: 14 }} />
       <PetSun mood={mood} cx={8} cy={10} />
-      <PetSweat isHot={isHot} x={60} y={14} />
 
       <Face mood={mood} blinking={blinking} eyeY={33} eyeDx={8} mouthY={45.5} />
       <PetBlush mood={mood} leftCx={21.5} rightCx={44.5} cy={40} rx={3.2} ry={2.4} />

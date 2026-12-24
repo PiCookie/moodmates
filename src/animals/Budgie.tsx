@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
@@ -39,7 +39,7 @@ const BEAK: Record<Look, string> = {
   warm:    '#f7a82c',
 };
 
-export function Budgie({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Budgie({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const body = BODY[mood];
   const face = FACE[mood];
   const beak = BEAK[mood];
@@ -84,7 +84,6 @@ export function Budgie({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={4} y={32} />
 
       <Face mood={mood} blinking={blinking} eyeY={28} eyeDx={8} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={19.5} rightCx={46.5} cy={34} rx={2.6} ry={2} />

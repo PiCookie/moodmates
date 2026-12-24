@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
@@ -33,7 +33,7 @@ const ANTLER: Record<Look, string> = {
   warm:    '#945d2f',
 };
 
-export function Deer({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Deer({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
   const antler = ANTLER[mood];
@@ -87,7 +87,6 @@ export function Deer({ mood, isHot, size = 80, blinking = false, ariaLabel }: An
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 40 }} right={{ x: 62, y: 42 }} />
       <PetSun mood={mood} cx={59} cy={43} />
-      <PetSweat isHot={isHot} x={5} y={44} />
 
       <Face mood={mood} blinking={blinking} eyeY={28.5} eyeDx={8} mouthY={40} />
       <PetBlush mood={mood} leftCx={21.5} rightCx={44.5} cy={36} rx={2.8} ry={2.1} />

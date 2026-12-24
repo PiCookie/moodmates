@@ -8,7 +8,7 @@
  *   Heckflossen → Körper → Bauch → Vorderflossen → Kopf → Gesicht
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,8 +18,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const ROBBE_FUR: Record<Look, string> = {
@@ -36,7 +36,7 @@ const ROBBE_BELLY: Record<Look, string> = {
   warm:    '#d6d3d1',
 };
 
-export function Seal({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Seal({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur   = ROBBE_FUR[mood];
   const belly = ROBBE_BELLY[mood];
 
@@ -67,10 +67,9 @@ export function Seal({ mood, isHot, size = 80, blinking = false, ariaLabel }: An
 
       <PetSnowflakes mood={mood} left={{ x: 5, y: 22 }} right={{ x: 59, y: 22 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={14} />
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="22" y1="30" x2="29" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="35" y1="30" x2="42" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -83,14 +82,6 @@ export function Seal({ mood, isHot, size = 80, blinking = false, ariaLabel }: An
           <circle cx="37"   cy="28.5" r="1.4" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 24, w: 14, h: 12, rx: 4 }}
-        leftX={15} rightX={35}
-        leftTemple={[15, 30, 7, 33]}
-        rightTemple={[49, 30, 57, 33]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -127,7 +118,7 @@ export function Seal({ mood, isHot, size = 80, blinking = false, ariaLabel }: An
       <PetBlush mood={mood} leftCx={15} rightCx={49} cy={45} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M29,43 Q32,47 35,43" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

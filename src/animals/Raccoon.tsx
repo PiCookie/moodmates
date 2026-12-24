@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
@@ -34,7 +34,7 @@ const LIGHT: Record<Look, string> = {
   warm:    '#fcf0e0',
 };
 
-export function Raccoon({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Raccoon({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const dark = DARK[mood];
   const light = LIGHT[mood];
@@ -80,7 +80,6 @@ export function Raccoon({ mood, isHot, size = 80, blinking = false, ariaLabel }:
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 18 }} right={{ x: 62, y: 20 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={50} />
 
       <Face mood={mood} blinking={blinking} eyeY={29.5} eyeDx={8.5} mouthY={40.5} />
       <PetBlush mood={mood} leftCx={19.5} rightCx={46.5} cy={39} rx={2.6} ry={2} />

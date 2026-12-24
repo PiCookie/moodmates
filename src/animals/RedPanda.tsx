@@ -8,7 +8,7 @@
  *   Schwanz → Füße → Körper → Arme → Ohren → Kopf → Muster → Gesicht
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,8 +18,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetWorriedBrows,
 } from '../petParts';
 
 const ROTER_PANDA_FUR: Record<Look, string> = {
@@ -50,7 +50,7 @@ const MUZZLE   = '#fef9f0';
 /** Weiße Ohreninnenseite */
 const EAR_INNER = '#fef2f2';
 
-export function RedPanda({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function RedPanda({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur    = ROTER_PANDA_FUR[mood];
   const dark   = ROTER_PANDA_DARK[mood];
   const stripe = ROTER_PANDA_STRIPE[mood];
@@ -95,7 +95,6 @@ export function RedPanda({ mood, isHot, size = 80, blinking = false, ariaLabel }
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 20 }} right={{ x: 60, y: 20 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={14} />
 
       {/* ── Stirnstreifen (charakteristisches Muster) ── */}
       <line x1="28" y1="20" x2="30" y2="26" stroke={stripe} strokeWidth="1.4" strokeLinecap="round" opacity="0.5" />
@@ -103,7 +102,7 @@ export function RedPanda({ mood, isHot, size = 80, blinking = false, ariaLabel }
       <line x1="36" y1="20" x2="34" y2="26" stroke={stripe} strokeWidth="1.4" strokeLinecap="round" opacity="0.5" />
 
       {/* ── Augen (weiß auf dunklen Ringen) ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="20" y1="31" x2="28" y2="31" stroke="white" strokeWidth="2" strokeLinecap="round" />
           <line x1="36" y1="31" x2="44" y2="31" stroke="white" strokeWidth="2" strokeLinecap="round" />
@@ -118,14 +117,6 @@ export function RedPanda({ mood, isHot, size = 80, blinking = false, ariaLabel }
           <circle cx="39" cy="30" r="0.7" fill="white"   opacity="0.7" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 25, w: 13, h: 11, rx: 4 }}
-        leftX={16} rightX={37}
-        leftTemple={[16, 31, 8, 34]}
-        rightTemple={[50, 31, 58, 34]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -158,7 +149,7 @@ export function RedPanda({ mood, isHot, size = 80, blinking = false, ariaLabel }
       <PetBlush mood={mood} leftCx={15} rightCx={49} cy={43} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M29,43 Q32,47 35,43" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

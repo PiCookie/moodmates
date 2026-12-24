@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { OUTLINE, PINK } from '../../shared';
 import { Face, FrontLegs, IVORY, line } from './shared';
@@ -33,7 +33,7 @@ const MUZZLE: Record<Look, string> = {
   warm:    '#d7bdcd',
 };
 
-export function HippoV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function HippoV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
   const muzzle = MUZZLE[mood];
@@ -82,7 +82,6 @@ export function HippoV2({ mood, isHot, size = 80, blinking = false, ariaLabel }:
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 16 }} right={{ x: 61, y: 18 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={22} />
 
       <Face mood={mood} blinking={blinking} eyeY={29} eyeDx={8} mouthY={48.5} />
       <PetBlush mood={mood} leftCx={16} rightCx={50} cy={47} rx={3.5} ry={2.5} />

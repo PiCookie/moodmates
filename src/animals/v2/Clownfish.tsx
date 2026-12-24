@@ -6,7 +6,7 @@
 
 import type { Look, AnimalProps } from '../../shared';
 import {
-  PetSvg, PetShadow, PetIcicles, PetSun, PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
@@ -24,7 +24,7 @@ const LIGHT: Record<Look, string> = {
   warm:    '#fff6e4',
 };
 
-export function ClownfishV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function ClownfishV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
 
@@ -46,8 +46,7 @@ export function ClownfishV2({ mood, isHot, size = 80, blinking = false, ariaLabe
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 16 }} right={{ x: 61, y: 18 }} />
       <PetSun mood={mood} cx={63} cy={12} />
-      <PetSweat isHot={isHot} x={3} y={16} />
-      {mood !== 'warm' && !(mood === 'neutral' && blinking) && [15.5, 30.5].map((cx) => (
+      {!((mood === 'neutral' || mood === 'warm') && blinking) && [15.5, 30.5].map((cx) => (
         <ellipse key={cx} cx={cx} cy="40" rx="5.2" ry="5.6" fill="white" {...line} />
       ))}
       <g transform="translate(-10 0)">

@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
@@ -33,7 +33,7 @@ const BROWN: Record<Look, string> = {
   warm:    '#7a4a2e',
 };
 
-export function GuineaPig({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function GuineaPig({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const white = WHITE[mood];
   const orange = ORANGE[mood];
   const brown = BROWN[mood];
@@ -75,7 +75,6 @@ export function GuineaPig({ mood, isHot, size = 80, blinking = false, ariaLabel 
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 13 }} right={{ x: 62, y: 15 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={40} />
 
       <Face mood={mood} blinking={blinking} eyeY={29.5} eyeDx={8.5} mouthY={40.5} />
       <PetBlush mood={mood} leftCx={21} rightCx={45} cy={37.5} rx={2.8} ry={2.1} />

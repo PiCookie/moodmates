@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
@@ -32,7 +32,7 @@ const SWIRL: Record<Look, string> = {
   warm:    '#ffc97a',
 };
 
-export function Snail({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Snail({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const skin = SKIN[mood];
 
   return (
@@ -61,7 +61,6 @@ export function Snail({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
 
       <PetSnowflakes mood={mood} left={{ x: -1, y: 22 }} right={{ x: 55, y: 14 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={-2} y={42} />
 
       {/* Das Gesicht sitzt links, also um 12 nach links verschoben */}
       <g transform="translate(-12 0)">

@@ -8,7 +8,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
@@ -41,7 +41,7 @@ const WEB: Record<Look, string> = {
   warm:    '#dc9a47',
 };
 
-export function Platypus({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Platypus({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
   const bill = BILL[mood];
@@ -89,7 +89,6 @@ export function Platypus({ mood, isHot, size = 80, blinking = false, ariaLabel }
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 12 }} right={{ x: 61, y: 14 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={4} y={24} />
 
       <Face mood={mood} blinking={blinking} eyeY={24.5} eyeDx={8} mouthY={41.5} />
       <PetBlush mood={mood} leftCx={17.5} rightCx={48.5} cy={34} rx={3} ry={2.2} />

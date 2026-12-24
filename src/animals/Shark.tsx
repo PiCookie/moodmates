@@ -6,7 +6,7 @@
  * heller Bauch.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  Auge + leicht geöffnetes Maul
  *   cold     0–8 °C  besorgte Braue, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Auge, Eiszapfen, Schal, starkes Zittern
@@ -19,7 +19,7 @@ import {
     PetShadow,
     PetIcicles,
     PetSun,
-    PetSweat,
+    
     PetSnowflakes,
     PetScarf,
 } from "../petParts";
@@ -39,7 +39,6 @@ const HAI_BELLY: Record<Look, string> = {
 };
 
 export function Shark({
-    isHot,
     size = 80,
     blinking = false,
     mood,
@@ -201,7 +200,6 @@ export function Shark({
                     right={{ x: 52, y: 20 }}
                 />
                 <PetSun mood={mood} />
-                <PetSweat isHot={isHot} y={16} />
 
                 {/* ── Maul mit Zähnen (alle Moods) ── */}
                 <path
@@ -237,53 +235,6 @@ export function Shark({
                         </>
                     ))}
 
-                {/* ── Sonnenbrille (warm) ── */}
-                {isWarm && (
-                    <>
-                        <line
-                            x1="6"
-                            y1="42"
-                            x2="14"
-                            y2="42"
-                            stroke={OUTLINE}
-                            strokeWidth="1.2"
-                            strokeLinecap="round"
-                        />
-                        <rect
-                            x="14"
-                            y="38"
-                            width="12"
-                            height="9"
-                            rx="2.5"
-                            fill={OUTLINE}
-                            opacity="0.9"
-                        />
-                        <rect
-                            x="15"
-                            y="39"
-                            width="10"
-                            height="7"
-                            rx="2"
-                            fill="#1e3a5f"
-                        />
-                        <circle
-                            cx="20"
-                            cy="42"
-                            r="2"
-                            fill="white"
-                            opacity="0.15"
-                        />
-                        <line
-                            x1="26"
-                            y1="42"
-                            x2="30"
-                            y2="41"
-                            stroke={OUTLINE}
-                            strokeWidth="1.2"
-                            strokeLinecap="round"
-                        />
-                    </>
-                )}
                 {isWarm && (
                     <ellipse
                         cx="22"

@@ -5,7 +5,7 @@
  * Erkennungsmerkmale: reinweiß, ausgeprägte runde Stirn ("Melon"), kein Streifenbauch.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge + Wasserfontäne
+ *   warm    ≥ 22 °C  Wangenrouge + Wasserfontäne
  *   neutral  8–22 °C  Lächeln + Wasserfontäne
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,7 +18,7 @@ import {
     PetShadow,
     PetIcicles,
     PetSun,
-    PetSweat,
+    
     PetSnowflakes,
     PetScarf,
 } from "../petParts";
@@ -38,7 +38,6 @@ const BELUGA_WATER: Record<Look, string> = {
 };
 
 export function Beluga({
-    isHot,
     size = 80,
     blinking = false,
     mood,
@@ -137,7 +136,6 @@ export function Beluga({
                     right={{ x: 52, y: 26 }}
                 />
                 <PetSun mood={mood} />
-                <PetSweat isHot={isHot} y={22} />
 
                 {/* ── Auge (neutral + warm) ── */}
                 {(mood === "neutral" || isWarm) &&
@@ -163,45 +161,6 @@ export function Beluga({
                             />
                         </>
                     ))}
-
-                {/* ── Sonnenbrille (warm) ── */}
-                {isWarm && (
-                    <>
-                        <rect
-                            x="13"
-                            y="33"
-                            width="16"
-                            height="11"
-                            rx="3"
-                            fill={OUTLINE}
-                            opacity="0.9"
-                        />
-                        <rect
-                            x="14"
-                            y="34"
-                            width="14"
-                            height="9"
-                            rx="2"
-                            fill="#1e3a5f"
-                        />
-                        <line
-                            x1="13"
-                            y1="38"
-                            x2="4"
-                            y2="38"
-                            stroke={OUTLINE}
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                        />
-                        <circle
-                            cx="21"
-                            cy="38"
-                            r="2"
-                            fill="white"
-                            opacity="0.15"
-                        />
-                    </>
-                )}
 
                 {/* ── Auge + Braue (cold) ── */}
                 {isCold && (

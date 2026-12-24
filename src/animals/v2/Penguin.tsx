@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
@@ -21,7 +21,7 @@ const FUR: Record<Look, string> = {
   warm:    '#3d4a68',
 };
 
-export function PenguinV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function PenguinV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
 
   return (
@@ -53,7 +53,6 @@ export function PenguinV2({ mood, isHot, size = 80, blinking = false, ariaLabel 
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} right={{ x: 61, y: 20 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={16} />
 
       <Face mood={mood} blinking={blinking} eyeY={31} eyeDx={8} mouthY={42} mouth={false} />
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={39} rx={3.2} ry={2.3} />

@@ -6,7 +6,7 @@
 
 import type { Look, AnimalProps } from '../../shared';
 import {
-  PetSvg, PetShadow, PetIcicles, PetSun, PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
@@ -24,7 +24,7 @@ const LIGHT: Record<Look, string> = {
   warm:    '#ffc795',
 };
 
-export function StarfishV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function StarfishV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
 
@@ -50,7 +50,6 @@ export function StarfishV2({ mood, isHot, size = 80, blinking = false, ariaLabel
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 16 }} right={{ x: 61, y: 18 }} />
       <PetSun mood={mood} cx={63} cy={12} />
-      <PetSweat isHot={isHot} x={3} y={16} />
 
       <Face mood={mood} blinking={blinking} eyeY={44} eyeDx={7.5} mouthY={52} />
       <PetBlush mood={mood} leftCx={21} rightCx={45} cy={50} rx={3.2} ry={2.3} />

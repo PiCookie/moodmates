@@ -2,7 +2,7 @@
  * Cat im Retro-Stil
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Katzenlächeln
+ *   warm    ≥ 22 °C  Katzenlächeln
  *   neutral  8–22 °C  Strich-Augen (-.-), Katzenlächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -12,11 +12,11 @@ import type { AnimalProps } from '../shared';
 import { BODY_FILL, OUTLINE, PINK } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
-export function Cat({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Cat({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const body = BODY_FILL[mood];
 
   return (
@@ -53,10 +53,9 @@ export function Cat({ mood, isHot, size = 80, blinking = false, ariaLabel }: Ani
 
       <PetSnowflakes mood={mood} left={{ x: 5, y: 24 }} right={{ x: 60, y: 17 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={14} />
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <rect x="19" y="33" width="9" height="1" rx="0.5" fill={OUTLINE} />
           <rect x="38" y="33" width="9" height="1" rx="0.5" fill={OUTLINE} />
@@ -67,14 +66,6 @@ export function Cat({ mood, isHot, size = 80, blinking = false, ariaLabel }: Ani
           <rect x="38" y="32" width="9" height="3" rx="1.5" fill={OUTLINE} />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 27, w: 14, h: 12, rx: 4 }}
-        leftX={14} rightX={38}
-        leftTemple={[14, 33, 8, 36]}
-        rightTemple={[52, 33, 58, 36]}
-      />
 
       <PetWorriedBrows
         mood={mood}

@@ -10,6 +10,7 @@ import type { ReactNode } from 'react';
 import type { Look } from './shared';
 import { OUTLINE } from './shared';
 import { WearContext } from './wear';
+import type { Anchor } from './anchors';
 import { OutfitLayer } from './outfitParts';
 
 // ─── SVG Wrapper ─────────────────────────────────────────────────────────────
@@ -23,7 +24,7 @@ interface SvgProps {
 }
 
 export function PetSvg({ size, shivering, ariaLabel, children, viewBoxWidth = 66 }: SvgProps) {
-  const { outfit, anchor } = useContext(WearContext);
+  const { outfit, anchor, sweating } = useContext(WearContext);
   return (
     <svg
       width={Math.round(size * (viewBoxWidth / 66))}
@@ -40,6 +41,7 @@ export function PetSvg({ size, shivering, ariaLabel, children, viewBoxWidth = 66
     >
       {children}
       <OutfitLayer outfit={outfit} anchor={anchor} />
+      {sweating && <PetSweat anchor={anchor} />}
     </svg>
   );
 }
@@ -95,17 +97,23 @@ export function PetSun({ mood, cx = 58, cy = 12 }: { mood: Look; cx?: number; cy
   );
 }
 
-// ─── Sweat drop (very hot ≥ 28 °C) ───────────────────────────────────────────
-// Shape: teardrop pointing up — x/y = left anchor point
+// ─── Schweißtropfen ──────────────────────────────────────────────────────────
+// Sitzt an der Schläfe, ausgerichtet an den Augen der jeweiligen Zeichnung. Liegt über der ganzen Figur,
+// deshalb zeichnet ihn PetSvg und nicht die einzelne Zeichnung.
 
-export function PetSweat({ isHot, x = 6, y }: { isHot: boolean; x?: number; y: number }) {
-  const on = useContext(WearContext).effects?.includes('sweat');
-  if (!isHot && !on) return null;
+function PetSweat({ anchor }: { anchor?: Anchor }) {
+  if (!anchor) return null;
+  const [[ex, ey]] = anchor.eyes;
+  // Auf der Stirn, über dem linken Auge. Wo dort keine Stirn ist, legt der Anker die Stelle selbst fest.
+  const [x, y] = anchor.sweat ?? [ex - 1.5, ey - anchor.lens - 5];
   return (
     <path
-      d={`M${x},${y} Q${x+2},${y-6} ${x+4},${y} A3.5 3.5 0 0 1 ${x} ${y}`}
-      fill="#93c5fd"
-      opacity="0.85"
+      className="mm-sweat"
+      d={`M${x},${y - 5} C${x + 1.5},${y - 2} ${x + 3},${y - 0.5} ${x + 3},${y + 1.5} A3 3 0 1 1 ${x - 3},${y + 1.5} C${x - 3},${y - 0.5} ${x - 1.5},${y - 2} ${x},${y - 5} Z`}
+      fill="#7cc4fa"
+      stroke={OUTLINE}
+      strokeWidth="1"
+      strokeLinejoin="round"
     />
   );
 }
@@ -149,11 +157,11 @@ export function PetSnowflakes({ mood, left, right }: SnowflakesProps) {
   );
 }
 
-// ─── Scarf (cold + frozen) ───────────────────────────────────────────────────
+// ─── Scarf ───────────────────────────────────────────────────
 // small=true: thinner scarf (height=9, rx=4.5, knotR=5) for turtle/capybara.
 
 interface ScarfProps {
-  mood: Look;
+  mood?: Look;
   x: number;
   y: number;
   width: number;
@@ -162,9 +170,10 @@ interface ScarfProps {
   small?: boolean;
 }
 
-export function PetScarf({ mood, x, y, width, knotCx, knotCy, small = false }: ScarfProps) {
+export function PetScarf({ x, y, width, knotCx, knotCy, small = false }: ScarfProps) {
+  // Den Schal trägt ein Tier nur, wenn man ihn ihm anzieht; keine Stimmung tut das von sich aus.
   const on = useContext(WearContext).outfit?.neck === 'scarf';
-  if (mood !== 'cold' && mood !== 'frozen' && !on) return null;
+  if (!on) return null;
   const h     = small ? 9   : 10;
   const rx    = small ? 4.5 : 5;
   const knotR = small ? 5   : 6;
@@ -197,49 +206,6 @@ export function PetBlush({ mood, leftCx, rightCx, cy, rx = 7, ry = 4 }: BlushPro
     <>
       <ellipse cx={leftCx}  cy={cy} rx={rx} ry={ry} fill={fill} opacity={opacity} />
       <ellipse cx={rightCx} cy={cy} rx={rx} ry={ry} fill={fill} opacity={opacity} />
-    </>
-  );
-}
-
-// ─── Sunglasses (warm) ───────────────────────────────────────────────────────
-// All animals share the same structural pattern; only positions/sizes differ.
-// leftTemple/rightTemple: [x1,y1,x2,y2] — the temple arms connecting frame to side.
-// stegY: y of the nose bridge; defaults to leftTemple[1] - 1.
-
-interface SunglassesProps {
-  mood: Look;
-  frame: { y: number; w: number; h: number; rx: number };
-  leftX: number;
-  rightX: number;
-  leftTemple: [number, number, number, number];
-  rightTemple: [number, number, number, number];
-  stegY?: number;
-}
-
-export function PetSunglasses({
-  mood, frame, leftX, rightX, leftTemple, rightTemple, stegY,
-}: SunglassesProps) {
-  if (mood !== 'warm') return null;
-  const fy     = frame.y;
-  const fw     = frame.w;
-  const fh     = frame.h;
-  const frx    = frame.rx;
-  const steg   = stegY ?? leftTemple[1] - 1;
-  const stegX1 = leftX + fw;
-  const stegX2 = rightX;
-  return (
-    <>
-      {/* Temple arms */}
-      <line x1={leftTemple[0]}  y1={leftTemple[1]}  x2={leftTemple[2]}  y2={leftTemple[3]}  stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" />
-      <line x1={rightTemple[0]} y1={rightTemple[1]} x2={rightTemple[2]} y2={rightTemple[3]} stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" />
-      {/* Lenses */}
-      <rect x={leftX}  y={fy} width={fw} height={fh} rx={frx} fill={OUTLINE} />
-      <rect x={rightX} y={fy} width={fw} height={fh} rx={frx} fill={OUTLINE} />
-      {/* Nose bridge */}
-      <line x1={stegX1} y1={steg} x2={stegX2} y2={steg} stroke={OUTLINE} strokeWidth="2" strokeLinecap="round" />
-      {/* Lens shine */}
-      <rect x={leftX  + 2} y={fy + 2} width="4" height="3" rx="1" fill="white" opacity="0.22" />
-      <rect x={rightX + 2} y={fy + 2} width="4" height="3" rx="1" fill="white" opacity="0.22" />
     </>
   );
 }

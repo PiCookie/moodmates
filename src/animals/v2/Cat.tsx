@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { PINK } from '../../shared';
 import { Face, FrontLegs, line } from './shared';
@@ -33,7 +33,7 @@ const ACCENT: Record<Look, string> = {
   warm:    '#e08a3c',
 };
 
-export function CatV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function CatV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
   const accent = ACCENT[mood];
@@ -74,7 +74,6 @@ export function CatV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 20 }} right={{ x: 61, y: 22 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={30} />
 
       <Face mood={mood} blinking={blinking} eyeY={33.5} eyeDx={9} mouthY={44.5} />
       <PetBlush mood={mood} leftCx={19} rightCx={47} cy={40} rx={3.5} ry={2.5} />

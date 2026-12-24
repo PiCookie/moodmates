@@ -8,7 +8,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
@@ -50,7 +50,7 @@ const HEAD_WOOL = [
   { cx: 26.5, cy: 17.5, r: 4.8 }, { cx: 33, cy: 15, r: 5.4 }, { cx: 39.5, cy: 17.5, r: 4.8 },
 ];
 
-export function Sheep({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Sheep({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const wool = WOOL[mood];
   const face = FACE[mood];
   const ear = EAR[mood];
@@ -99,7 +99,6 @@ export function Sheep({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={2} y={30} />
 
       <Face mood={mood} blinking={blinking} eyeY={28} eyeDx={6.6} mouthY={39.6} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={34} rx={2.8} ry={2.1} />

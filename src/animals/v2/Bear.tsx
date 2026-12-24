@@ -8,7 +8,7 @@
  *   Ohren → Körper → Hinterbeine → Arme → Kopf → Gesicht → Schal
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,8 +18,8 @@ import type { Look, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../../petParts';
 
 const BAER_FUR: Record<Look, string> = {
@@ -37,7 +37,7 @@ const BAER_LIGHT: Record<Look, string> = {
   warm:    '#e8bb80',
 };
 
-export function BearV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function BearV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur   = BAER_FUR[mood];
   const light = BAER_LIGHT[mood];
   const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
@@ -79,7 +79,6 @@ export function BearV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
 
       <PetSnowflakes mood={mood} left={{ x: 5, y: 14 }} right={{ x: 61, y: 17 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={18} />
 
       {/* ── Schnauze und Nase ── */}
       <ellipse cx="33" cy="43.5" rx="10" ry="7.5" fill={light} />
@@ -96,13 +95,13 @@ export function BearV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
       )}
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && blinking && (
+      {(mood === 'neutral' || mood === 'warm') && blinking && (
         <>
           <line x1="21.0" y1="34" x2="26.0" y2="34" {...line} />
           <line x1="40.0" y1="34" x2="45.0" y2="34" {...line} />
         </>
       )}
-      {((mood === 'neutral' && !blinking) || mood === 'cold') && (
+      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
         <>
           <ellipse cx="23.5" cy="34" rx="2.3" ry="2.9" fill={OUTLINE} />
           <ellipse cx="42.5" cy="34" rx="2.3" ry="2.9" fill={OUTLINE} />
@@ -110,14 +109,6 @@ export function BearV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
           <circle cx="43.1" cy="32.9" r="0.9" fill="white" />
         </>
       )}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 29, w: 12, h: 10, rx: 4 }}
-        leftX={17.5} rightX={36.5}
-        leftTemple={[17.5, 34, 16.0, 32.5]}
-        rightTemple={[48.5, 34, 50.0, 32.5]}
-      />
 
       <PetWorriedBrows
         mood={mood}

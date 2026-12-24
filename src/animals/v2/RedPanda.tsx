@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { OUTLINE } from '../../shared';
 import { Face, FrontLegs, line } from './shared';
@@ -33,7 +33,7 @@ const DARK: Record<Look, string> = {
   warm:    '#642a12',
 };
 
-export function RedPandaV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function RedPandaV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
   const dark = DARK[mood];
@@ -76,13 +76,12 @@ export function RedPandaV2({ mood, isHot, size = 80, blinking = false, ariaLabel
       <path d="M24,37 C25,41 27,44 29,46 M42,37 C41,41 39,44 37,46" stroke={dark} strokeWidth="2.6" strokeLinecap="round" />
       <ellipse cx="33" cy="44" rx="7.5" ry="5.8" fill={light} />
       <ellipse cx="33" cy="41.3" rx="2.8" ry="2" fill={OUTLINE} />
-      {!(mood === 'neutral' && blinking) && [24, 42].map((cx) => (
+      {!((mood === 'neutral' || mood === 'warm') && blinking) && [24, 42].map((cx) => (
         <ellipse key={cx} cx={cx} cy="34" rx="3.3" ry="3.8" fill="white" />
       ))}
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 10 }} right={{ x: 61, y: 12 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={30} />
 
       <Face mood={mood} blinking={blinking} eyeY={34} eyeDx={9} mouthY={45} />
       <PetBlush mood={mood} leftCx={18} rightCx={48} cy={42} rx={3.2} ry={2.4} />

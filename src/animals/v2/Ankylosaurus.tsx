@@ -8,7 +8,7 @@
  *   Schwanzkeule → Stacheln → Panzer → Beine → Kopf → Gesicht → Schal
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,8 +18,8 @@ import type { Look, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../../petParts';
 
 const ANKYLOSAURUS_FUR: Record<Look, string> = {
@@ -45,7 +45,7 @@ const ANKYLOSAURUS_ACCENT: Record<Look, string> = {
 
 const IVORY = '#f8f1de';
 
-export function AnkylosaurusV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function AnkylosaurusV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur    = ANKYLOSAURUS_FUR[mood];
   const light  = ANKYLOSAURUS_LIGHT[mood];
   const accent = ANKYLOSAURUS_ACCENT[mood];
@@ -87,7 +87,6 @@ export function AnkylosaurusV2({ mood, isHot, size = 80, blinking = false, ariaL
 
       <PetSnowflakes mood={mood} left={{ x: 5, y: 16 }} right={{ x: 60, y: 20 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={4} y={28} />
 
       <circle cx="29.5" cy="55" r="1" fill={OUTLINE} />
       <circle cx="36.5" cy="55" r="1" fill={OUTLINE} />
@@ -100,13 +99,13 @@ export function AnkylosaurusV2({ mood, isHot, size = 80, blinking = false, ariaL
       )}
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && blinking && (
+      {(mood === 'neutral' || mood === 'warm') && blinking && (
         <>
           <line x1="22" y1="49" x2="27" y2="49" {...line} />
           <line x1="39" y1="49" x2="44" y2="49" {...line} />
         </>
       )}
-      {((mood === 'neutral' && !blinking) || mood === 'cold') && (
+      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
         <>
           <ellipse cx="24.5" cy="49" rx="2.3" ry="2.9" fill={OUTLINE} />
           <ellipse cx="41.5" cy="49" rx="2.3" ry="2.9" fill={OUTLINE} />
@@ -114,14 +113,6 @@ export function AnkylosaurusV2({ mood, isHot, size = 80, blinking = false, ariaL
           <circle cx="42.1" cy="47.9" r="0.9" fill="white" />
         </>
       )}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 44, w: 12, h: 10, rx: 4 }}
-        leftX={18.5} rightX={35.5}
-        leftTemple={[18.5, 49, 17, 47.5]}
-        rightTemple={[47.5, 49, 49, 47.5]}
-      />
 
       <PetWorriedBrows
         mood={mood}

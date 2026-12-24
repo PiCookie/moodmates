@@ -5,7 +5,7 @@
  * (typisch für den Roten Piranha), riesiges Maul mit Zähnen.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge + breites Grinsen
+ *   warm    ≥ 22 °C  Wangenrouge + breites Grinsen
  *   neutral  8–22 °C  runde Augen, offenes Maul mit Zähnen + Zunge
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,12 +18,11 @@ import {
     PetShadow,
     PetIcicles,
     PetSun,
-    PetSweat,
+    
     PetSnowflakes,
     PetScarf,
     PetBlush,
-    PetSunglasses,
-    PetFrozenEyes,
+        PetFrozenEyes,
     PetWorriedBrows,
 } from "../petParts";
 
@@ -42,7 +41,6 @@ const PIRANHA_BELLY: Record<Look, string> = {
 };
 
 export function Piranha({
-    isHot,
     size = 80,
     blinking = false,
     mood,
@@ -123,10 +121,9 @@ export function Piranha({
                 right={{ x: 54, y: 24 }}
             />
             <PetSun mood={mood} />
-            <PetSweat isHot={isHot} y={12} />
 
             {/* ── Augen ── */}
-            {mood === "neutral" &&
+            {(mood === "neutral" || mood === "warm") &&
                 (blinking ? (
                     <>
                         <line
@@ -168,15 +165,6 @@ export function Piranha({
                         />
                     </>
                 ))}
-
-            <PetSunglasses
-                mood={mood}
-                frame={{ y: 26, w: 14, h: 14, rx: 4 }}
-                leftX={13}
-                rightX={35}
-                leftTemple={[13, 34, 4, 37]}
-                rightTemple={[49, 34, 58, 37]}
-            />
 
             <PetWorriedBrows
                 mood={mood}

@@ -8,7 +8,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
@@ -38,7 +38,7 @@ const BEAK: Record<Look, string> = {
 const NECK = 'M28,59 C23,50 41,48 41,40 C41,33 31,33 31,26';
 const BODY = 'M22,59 C22,51 34,49 47,53 C53,55 59,55 63,52 C60,58 61,60 64,62 C57,62 54,68 45,69 C32,71 22,68 22,59 Z';
 
-export function Flamingo({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Flamingo({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const pink = PINK[mood];
   const wing = WING[mood];
 
@@ -73,7 +73,6 @@ export function Flamingo({ mood, isHot, size = 80, blinking = false, ariaLabel }
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 36 }} right={{ x: 60, y: 14 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={6} y={24} />
 
       {/* Das Gesicht sitzt über dem Schnabel, also um 3 nach links */}
       <g transform="translate(-3 0)">

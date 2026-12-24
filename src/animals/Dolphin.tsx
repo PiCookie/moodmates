@@ -10,7 +10,7 @@
  *   → Bauch → Rostrum → Gesicht
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge + Zunge
+ *   warm    ≥ 22 °C  Wangenrouge + Zunge
  *   neutral  8–22 °C  runde Augen, entspannter Ausdruck
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -20,8 +20,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const DELFIN_FUR: Record<Look, string> = {
@@ -38,7 +38,7 @@ const DELFIN_BELLY: Record<Look, string> = {
   warm:    '#cbd5e1',
 };
 
-export function Dolphin({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Dolphin({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur   = DELFIN_FUR[mood];
   const belly = DELFIN_BELLY[mood];
 
@@ -73,10 +73,9 @@ export function Dolphin({ mood, isHot, size = 80, blinking = false, ariaLabel }:
 
       <PetSnowflakes mood={mood} left={{ x: 2, y: 14 }} right={{ x: 52, y: 14 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={6} />
 
       {/* ── Augen (seitlich im Kopfbereich) ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="19" y1="25" x2="28" y2="25" stroke={OUTLINE} strokeWidth="2.2" strokeLinecap="round" />
           <line x1="36" y1="25" x2="45" y2="25" stroke={OUTLINE} strokeWidth="2.2" strokeLinecap="round" />
@@ -89,14 +88,6 @@ export function Dolphin({ mood, isHot, size = 80, blinking = false, ariaLabel }:
           <circle cx="39.5" cy="23.5" r="1.4" fill="white" opacity="0.7" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 18, w: 12, h: 12, rx: 4 }}
-        leftX={17} rightX={34}
-        leftTemple={[17, 25, 9, 28]}
-        rightTemple={[46, 25, 54, 28]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -121,7 +112,7 @@ export function Dolphin({ mood, isHot, size = 80, blinking = false, ariaLabel }:
       <PetBlush mood={mood} leftCx={17} rightCx={47} cy={33} rx={4} ry={3} />
 
       {/* ── Delfin-Lächeln auf dem Rostrum ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M26,36 Q32,42 38,36" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

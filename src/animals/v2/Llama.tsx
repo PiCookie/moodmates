@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { PINK } from '../../shared';
 import { Face, line } from './shared';
@@ -33,7 +33,7 @@ const HOOF: Record<Look, string> = {
   warm:    '#8c6540',
 };
 
-export function LlamaV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function LlamaV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
   const hoof = HOOF[mood];
@@ -76,7 +76,6 @@ export function LlamaV2({ mood, isHot, size = 80, blinking = false, ariaLabel }:
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 24 }} right={{ x: 61, y: 26 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={16} />
 
       <Face mood={mood} blinking={blinking} eyeY={24} eyeDx={8} mouthY={33} />
       <PetBlush mood={mood} leftCx={22.5} rightCx={43.5} cy={31} rx={3} ry={2.2} />

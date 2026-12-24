@@ -5,7 +5,7 @@
  * Tentakel, große sanfte Augen, transluzente Farbtöne.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspannter Ausdruck
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -15,8 +15,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const QUALLE_BELL: Record<Look, string> = {
@@ -40,7 +40,7 @@ const QUALLE_TENTACLE: Record<Look, string> = {
   warm:    '#c026d3',
 };
 
-export function Jellyfish({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Jellyfish({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const bell     = QUALLE_BELL[mood];
   const inner    = QUALLE_INNER[mood];
   const tentacle = QUALLE_TENTACLE[mood];
@@ -66,10 +66,9 @@ export function Jellyfish({ mood, isHot, size = 80, blinking = false, ariaLabel 
 
       <PetSnowflakes mood={mood} left={{ x: 2, y: 20 }} right={{ x: 56, y: 20 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={10} />
 
       {/* ── Augen (groß, sanft, zentriert im Schirm) ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="21" y1="36" x2="29" y2="36" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="35" y1="36" x2="43" y2="36" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -84,14 +83,6 @@ export function Jellyfish({ mood, isHot, size = 80, blinking = false, ariaLabel 
           <circle cx="37.5" cy="34.5" r="1.2" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 29, w: 14, h: 14, rx: 5 }}
-        leftX={14} rightX={33}
-        leftTemple={[14, 36, 6, 39]}
-        rightTemple={[47, 36, 55, 39]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -118,7 +109,7 @@ export function Jellyfish({ mood, isHot, size = 80, blinking = false, ariaLabel 
       <PetBlush mood={mood} leftCx={14} rightCx={50} cy={44} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M28,44 Q32,47 36,44" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

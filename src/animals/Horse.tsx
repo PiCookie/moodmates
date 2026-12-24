@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
@@ -40,7 +40,7 @@ const BLAZE: Record<Look, string> = {
   warm:    '#fff0d8',
 };
 
-export function Horse({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Horse({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const mane = MANE[mood];
 
@@ -91,7 +91,6 @@ export function Horse({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 12 }} right={{ x: 61, y: 14 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={4} y={28} />
 
       <Face mood={mood} blinking={blinking} eyeY={31} eyeDx={8} mouthY={47.5} />
       <PetBlush mood={mood} leftCx={21.5} rightCx={44.5} cy={38} rx={2.8} ry={2.1} />

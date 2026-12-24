@@ -8,7 +8,7 @@
  *   Schwanz → Ohren → Körper → Hinterbeine → Vorderbeine → Kopf → Gesicht → Schal → Rüssel
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,8 +18,8 @@ import type { Look, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../../petParts';
 
 const ELEFANT_FUR: Record<Look, string> = {
@@ -38,7 +38,7 @@ const ELEFANT_EAR_INNER: Record<Look, string> = {
 
 const IVORY = '#f8f1de';
 
-export function ElephantV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function ElephantV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur      = ELEFANT_FUR[mood];
   const earInner = ELEFANT_EAR_INNER[mood];
   const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
@@ -88,16 +88,15 @@ export function ElephantV2({ mood, isHot, size = 80, blinking = false, ariaLabel
 
       <PetSnowflakes mood={mood} left={{ x: 6, y: 13 }} right={{ x: 60, y: 16 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={18} />
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && blinking && (
+      {(mood === 'neutral' || mood === 'warm') && blinking && (
         <>
           <line x1="21" y1="34" x2="26" y2="34" {...line} />
           <line x1="40" y1="34" x2="45" y2="34" {...line} />
         </>
       )}
-      {((mood === 'neutral' && !blinking) || mood === 'cold') && (
+      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
         <>
           <ellipse cx="23.5" cy="34" rx="2.3" ry="2.9" fill={OUTLINE} />
           <ellipse cx="42.5" cy="34" rx="2.3" ry="2.9" fill={OUTLINE} />
@@ -105,14 +104,6 @@ export function ElephantV2({ mood, isHot, size = 80, blinking = false, ariaLabel
           <circle cx="43.1" cy="32.8" r="0.9" fill="white" />
         </>
       )}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 29, w: 12, h: 10, rx: 4 }}
-        leftX={17.5} rightX={36.5}
-        leftTemple={[17.5, 34, 16, 32.5]}
-        rightTemple={[48.5, 34, 50, 32.5]}
-      />
 
       <PetWorriedBrows
         mood={mood}

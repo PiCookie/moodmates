@@ -9,22 +9,27 @@ function Head({ item, head }: { item: NonNullable<Outfit['head']>; head: Anchor[
   const { x, y, w } = head;
   const r = w / 2;
   if (item === 'beanie') {
-    const b = (head.capY ?? y) + 7;
+    // Wo viel Haar zu verdecken ist, bekommt die Mütze eigene Maße
+    const fit = head.beanie ?? { y: head.capY ?? y, w, height: 17 };
+    const b = fit.y + 7;
+    const half = fit.w / 2;
     return (
       <>
-        <path d={`M${x - r + 1},${b} C${x - r + 1},${b - 17} ${x + r - 1},${b - 17} ${x + r - 1},${b} Z`} fill="#3b82f6" {...line} />
-        <rect x={x - r - 1} y={b - 3} width={w + 2} height="6" rx="3" fill="#2563eb" {...line} />
-        <circle cx={x} cy={b - 14} r="3.6" fill="#f5f5f4" {...line} />
+        <path d={`M${x - half + 1},${b} C${x - half + 1},${b - fit.height} ${x + half - 1},${b - fit.height} ${x + half - 1},${b} Z`} fill="#3b82f6" {...line} />
+        <rect x={x - half - 1} y={b - 3} width={fit.w + 2} height="6" rx="3" fill="#2563eb" {...line} />
+        <circle cx={x} cy={b - fit.height + 3} r="3.6" fill="#f5f5f4" {...line} />
       </>
     );
   }
   if (item === 'hat') {
-    const b = (head.capY ?? y) + 5;
+    const fit = head.hat ?? { y: head.capY ?? y, w, height: 14 };
+    const b = fit.y + 5;
+    const half = fit.w / 2;
     return (
       <>
-        <ellipse cx={x} cy={b} rx={r + 6} ry="3.6" fill="#e9c46a" {...line} />
-        <path d={`M${x - r + 3},${b} C${x - r + 3},${b - 14} ${x + r - 3},${b - 14} ${x + r - 3},${b} Q${x},${b + 3} ${x - r + 3},${b} Z`} fill="#f2d488" {...line} />
-        <path d={`M${x - r + 3.6},${b - 3} Q${x},${b} ${x + r - 3.6},${b - 3}`} stroke="#c2561f" strokeWidth="2.6" fill="none" />
+        <ellipse cx={x} cy={b} rx={half + 6} ry="3.6" fill="#e9c46a" {...line} />
+        <path d={`M${x - half + 3},${b} C${x - half + 3},${b - fit.height} ${x + half - 3},${b - fit.height} ${x + half - 3},${b} Q${x},${b + 3} ${x - half + 3},${b} Z`} fill="#f2d488" {...line} />
+        <path d={`M${x - half + 3.6},${b - 3} Q${x},${b} ${x + half - 3.6},${b - 3}`} stroke="#c2561f" strokeWidth="2.6" fill="none" />
       </>
     );
   }

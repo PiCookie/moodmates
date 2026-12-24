@@ -8,7 +8,7 @@
  *   Ast → Arme → Körper → Kopf → Gesicht
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  Schlafaugen, breites Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,8 +18,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetWorriedBrows,
 } from '../petParts';
 
 const FAULTIER_FUR: Record<Look, string> = {
@@ -39,7 +39,7 @@ const FAULTIER_BELLY: Record<Look, string> = {
 const BRANCH   = '#8b5e3c';
 const EYE_MASK = '#1a1208'; // dunkle Augenmasken — Faultier-Hauptmerkmal
 
-export function Sloth({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Sloth({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur   = FAULTIER_FUR[mood];
   const belly = FAULTIER_BELLY[mood];
 
@@ -87,10 +87,9 @@ export function Sloth({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 28 }} right={{ x: 60, y: 28 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={16} />
 
       {/* ── Augen (weiß auf dunklen Masken, mit schläfrigem Augenlid) ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="22" y1="39" x2="29" y2="39" stroke="white" strokeWidth="2" strokeLinecap="round" />
           <line x1="35" y1="39" x2="42" y2="39" stroke="white" strokeWidth="2" strokeLinecap="round" />
@@ -108,14 +107,6 @@ export function Sloth({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
           <path d="M35.5,39 Q38.5,35.5 41.5,39" fill={fur} />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 33, w: 14, h: 11, rx: 4 }}
-        leftX={15} rightX={37}
-        leftTemple={[15, 39, 7, 42]}
-        rightTemple={[51, 39, 59, 42]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -150,7 +141,7 @@ export function Sloth({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
       <PetBlush mood={mood} leftCx={17} rightCx={47} cy={49} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M25,49 Q32,54 39,49" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

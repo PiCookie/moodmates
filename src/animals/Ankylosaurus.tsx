@@ -7,7 +7,7 @@
  * Look-Details: Panzerplatten leuchten (warm), vereist (frozen).
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge + Panzer-Glanz
+ *   warm    ≥ 22 °C  Wangenrouge + Panzer-Glanz
  *   neutral  8–22 °C  Standardpanzer, runde Augen, Lächeln
  *   cold     0–8 °C  besorgte Brauen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, gefrorener Panzer, starkes Zittern
@@ -17,8 +17,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const ANKY_BODY: Record<Look, string> = {
@@ -35,7 +35,7 @@ const ANKY_ARMOR: Record<Look, string> = {
   warm:    '#d97706',
 };
 
-export function Ankylosaurus({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Ankylosaurus({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const body  = ANKY_BODY[mood];
   const armor = ANKY_ARMOR[mood];
 
@@ -91,10 +91,9 @@ export function Ankylosaurus({ mood, isHot, size = 80, blinking = false, ariaLab
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 22 }} right={{ x: 52, y: 22 }} />
       <PetSun mood={mood} cx={56} cy={12} />
-      <PetSweat isHot={isHot} x={3} y={14} />
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="5"  y1="54" x2="10" y2="54" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="13" y1="54" x2="18" y2="54" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -107,14 +106,6 @@ export function Ankylosaurus({ mood, isHot, size = 80, blinking = false, ariaLab
           <circle cx="14.5" cy="52.5" r="1" fill="white" opacity="0.7" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 48, w: 11, h: 10, rx: 3 }}
-        leftX={2} rightX={15}
-        leftTemple={[2, 53, -4, 56]}
-        rightTemple={[26, 53, 32, 56]}
-      />
 
       <PetWorriedBrows
         mood={mood}

@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
@@ -33,7 +33,7 @@ const WING: Record<Look, string> = {
   warm:    '#e6f6f8',
 };
 
-export function Bee({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Bee({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const yellow = YELLOW[mood];
   const stripe = STRIPE[mood];
 
@@ -79,7 +79,6 @@ export function Bee({ mood, isHot, size = 80, blinking = false, ariaLabel }: Ani
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 16 }} right={{ x: 62, y: 18 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={5} y={28} />
 
       <Face mood={mood} blinking={blinking} eyeY={30} eyeDx={7.5} mouthY={38} />
       <PetBlush mood={mood} leftCx={21.5} rightCx={44.5} cy={37} rx={3} ry={2.2} />

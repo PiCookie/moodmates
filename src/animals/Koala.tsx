@@ -8,7 +8,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
@@ -27,7 +27,7 @@ const LIGHT: Record<Look, string> = {
   warm:    '#efe6d6',
 };
 
-export function Koala({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Koala({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
 
@@ -72,7 +72,6 @@ export function Koala({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={2} y={30} />
 
       <Face mood={mood} blinking={blinking} eyeY={25} eyeDx={10.5} mouthY={41.2} />
       <PetBlush mood={mood} leftCx={17.5} rightCx={48.5} cy={37} rx={3.5} ry={2.5} />

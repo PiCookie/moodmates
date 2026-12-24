@@ -16,8 +16,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const PTERO_BODY: Record<Look, string> = {
@@ -34,7 +34,7 @@ const PTERO_WING: Record<Look, string> = {
   warm:    '#f97316',
 };
 
-export function Pteranodon({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Pteranodon({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const body  = PTERO_BODY[mood];
   const wing  = PTERO_WING[mood];
 
@@ -93,10 +93,9 @@ export function Pteranodon({ mood, isHot, size = 80, blinking = false, ariaLabel
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 16 }} right={{ x: 56, y: 16 }} />
       <PetSun mood={mood} cx={56} cy={10} />
-      <PetSweat isHot={isHot} x={4} y={12} />
 
       {/* ── Auge (nur links sichtbar — Seitenansicht) ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <line x1="26" y1="40" x2="31" y2="40" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
       ) : (
         <>
@@ -104,15 +103,6 @@ export function Pteranodon({ mood, isHot, size = 80, blinking = false, ariaLabel
           <circle cx="26.5" cy="38.5" r="1" fill="white" opacity="0.7" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 34, w: 10, h: 9, rx: 3 }}
-        leftX={22} rightX={34}
-        leftTemple={[22, 39, 14, 42]}
-        rightTemple={[44, 39, 52, 42]}
-        stegY={38}
-      />
 
       <PetWorriedBrows
         mood={mood}

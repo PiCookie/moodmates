@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
@@ -27,7 +27,7 @@ const LIGHT: Record<Look, string> = {
 
 const PINK = '#eeaa9c';
 
-export function HamsterV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function HamsterV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
 
@@ -67,7 +67,6 @@ export function HamsterV2({ mood, isHot, size = 80, blinking = false, ariaLabel 
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} right={{ x: 61, y: 20 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={20} />
 
       <Face mood={mood} blinking={blinking} eyeY={33} eyeDx={9} mouthY={43.5} />
       <PetBlush mood={mood} leftCx={17} rightCx={49} cy={41} rx={4} ry={2.8} />

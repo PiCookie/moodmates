@@ -5,7 +5,7 @@
  * Farbe: schwarz (Körper) + weiß (Bauch) + weißer Augenfleck — typische Orca-Färbung.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge + Wasserfontäne
+ *   warm    ≥ 22 °C  Wangenrouge + Wasserfontäne
  *   neutral  8–22 °C  Lächeln + Wasserfontäne
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,7 +18,7 @@ import {
     PetShadow,
     PetIcicles,
     PetSun,
-    PetSweat,
+    
     PetSnowflakes,
     PetScarf,
 } from "../petParts";
@@ -45,7 +45,6 @@ const KILLERWAL_WATER: Record<Look, string> = {
 };
 
 export function KillerWhale({
-    isHot,
     size = 80,
     blinking = false,
     mood,
@@ -177,7 +176,6 @@ export function KillerWhale({
                     right={{ x: 52, y: 26 }}
                 />
                 <PetSun mood={mood} />
-                <PetSweat isHot={isHot} y={22} />
 
                 {/* ── Weißer Augenfleck (charakteristisches Orca-Merkmal) ── */}
                 <ellipse cx="20" cy="38" rx="7" ry="4.5" fill={belly} />
@@ -206,45 +204,6 @@ export function KillerWhale({
                             />
                         </>
                     ))}
-
-                {/* ── Sonnenbrille (warm) ── */}
-                {isWarm && (
-                    <>
-                        <rect
-                            x="10"
-                            y="35"
-                            width="16"
-                            height="10"
-                            rx="3"
-                            fill={OUTLINE}
-                            opacity="0.9"
-                        />
-                        <rect
-                            x="11"
-                            y="36"
-                            width="14"
-                            height="8"
-                            rx="2"
-                            fill="#1a3a2a"
-                        />
-                        <line
-                            x1="10"
-                            y1="39"
-                            x2="5"
-                            y2="38"
-                            stroke={OUTLINE}
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                        />
-                        <circle
-                            cx="18"
-                            cy="40"
-                            r="2"
-                            fill="white"
-                            opacity="0.15"
-                        />
-                    </>
-                )}
 
                 {/* ── Auge + Braue (cold) ── */}
                 {isCold && (

@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
@@ -33,7 +33,7 @@ const LIGHT: Record<Look, string> = {
   warm:    '#faeddc',
 };
 
-export function Donkey({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Donkey({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const dark = DARK[mood];
   const light = LIGHT[mood];
@@ -87,7 +87,6 @@ export function Donkey({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 30 }} right={{ x: 62, y: 32 }} />
       <PetSun mood={mood} cy={32} />
-      <PetSweat isHot={isHot} x={5} y={42} />
 
       <Face mood={mood} blinking={blinking} eyeY={31} eyeDx={8} mouthY={45} />
       <PetBlush mood={mood} leftCx={20.5} rightCx={45.5} cy={37.5} rx={2.6} ry={2} />

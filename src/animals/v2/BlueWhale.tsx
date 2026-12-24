@@ -6,7 +6,7 @@
 
 import type { Look, AnimalProps } from '../../shared';
 import {
-  PetSvg, PetShadow, PetIcicles, PetSun, PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
@@ -24,7 +24,7 @@ const LIGHT: Record<Look, string> = {
   warm:    '#d8ecf7',
 };
 
-export function BlueWhaleV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function BlueWhaleV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
 
@@ -51,7 +51,6 @@ export function BlueWhaleV2({ mood, isHot, size = 80, blinking = false, ariaLabe
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} right={{ x: 59, y: 9 }} />
       <PetSun mood={mood} cx={62} cy={9} />
-      <PetSweat isHot={isHot} x={1} y={30} />
       <g transform="translate(-10 0)">
         <Face mood={mood} blinking={blinking} eyeY={40} eyeDx={7.5} mouthY={50} />
       </g>

@@ -8,7 +8,7 @@
  *   Stacheln → Körper → Ohren → Gesicht → Pfoten
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,8 +18,8 @@ import type { Look, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../../petParts';
 
 const SPINES: Record<Look, string> = {
@@ -51,7 +51,7 @@ const SPINE_PETALS = Array.from({ length: 21 }, (_, i) => {
   return { angle, x: 32 + 22 * Math.cos(rad), y: 50 + 23 * Math.sin(rad) };
 });
 
-export function HedgehogV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function HedgehogV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const spines = SPINES[mood];
   const cream  = CREAM[mood];
   const tan    = TAN[mood];
@@ -83,7 +83,6 @@ export function HedgehogV2({ mood, isHot, size = 80, blinking = false, ariaLabel
 
       <PetSnowflakes mood={mood} left={{ x: 6, y: 13 }} right={{ x: 58, y: 16 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={18} />
 
       {/* ── Schnauze ── */}
       <ellipse cx="32" cy="52.5" rx="7" ry="6.5" fill={tan} />
@@ -96,13 +95,13 @@ export function HedgehogV2({ mood, isHot, size = 80, blinking = false, ariaLabel
       )}
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && blinking && (
+      {(mood === 'neutral' || mood === 'warm') && blinking && (
         <>
           <line x1="21.5" y1="46" x2="26.5" y2="46" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" />
           <line x1="37.5" y1="46" x2="42.5" y2="46" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" />
         </>
       )}
-      {((mood === 'neutral' && !blinking) || mood === 'cold') && (
+      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
         <>
           <ellipse cx="24" cy="46" rx="2.4" ry="3" fill={OUTLINE} />
           <ellipse cx="40" cy="46" rx="2.4" ry="3" fill={OUTLINE} />
@@ -110,15 +109,6 @@ export function HedgehogV2({ mood, isHot, size = 80, blinking = false, ariaLabel
           <circle cx="39.2" cy="44.8" r="0.9" fill="white" />
         </>
       )}
-
-      {/* ── Sonnenbrille (warm) ── */}
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 40, w: 13, h: 12, rx: 6 }}
-        leftX={17.5} rightX={33.5}
-        leftTemple={[17.5, 45, 15, 43.5]}
-        rightTemple={[46.5, 45, 49, 43.5]}
-      />
 
       <PetWorriedBrows
         mood={mood}

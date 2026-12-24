@@ -6,7 +6,7 @@
  * (3 links, 3 rechts), zwei große runde Augen.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  Lächeln
  *   cold     0–8 °C  besorgte Brauen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -19,7 +19,7 @@ import {
     PetShadow,
     PetIcicles,
     PetSun,
-    PetSweat,
+    
     PetSnowflakes,
     PetScarf,
 } from "../petParts";
@@ -41,7 +41,6 @@ const KRAKEN_SPOT: Record<Look, string> = {
 const HEAD = "M9,47 Q8,26 32,24 Q56,26 55,47 Q56,72 32,74 Q8,72 9,47 Z";
 
 export function Octopus({
-    isHot,
     size = 80,
     blinking = false,
     mood,
@@ -145,7 +144,6 @@ export function Octopus({
                 right={{ x: 56, y: 16 }}
             />
             <PetSun mood={mood} />
-            <PetSweat isHot={isHot} y={6} />
 
             {/* ── Augen (neutral + warm) ── */}
             {(mood === "neutral" || isWarm) &&
@@ -191,67 +189,6 @@ export function Octopus({
                     </>
                 ))}
 
-            {/* ── Sonnenbrille (warm) ── */}
-            {isWarm && (
-                <>
-                    <rect
-                        x="16"
-                        y="46"
-                        width="15"
-                        height="11"
-                        rx="3"
-                        fill={OUTLINE}
-                        opacity="0.9"
-                    />
-                    <rect
-                        x="17"
-                        y="47"
-                        width="13"
-                        height="9"
-                        rx="2.5"
-                        fill="#1e3a5f"
-                    />
-                    <circle
-                        cx="24"
-                        cy="51"
-                        r="2.5"
-                        fill="white"
-                        opacity="0.15"
-                    />
-                    <line
-                        x1="31"
-                        y1="51"
-                        x2="33"
-                        y2="51"
-                        stroke={OUTLINE}
-                        strokeWidth="1.2"
-                    />
-                    <rect
-                        x="33"
-                        y="46"
-                        width="15"
-                        height="11"
-                        rx="3"
-                        fill={OUTLINE}
-                        opacity="0.9"
-                    />
-                    <rect
-                        x="34"
-                        y="47"
-                        width="13"
-                        height="9"
-                        rx="2.5"
-                        fill="#1e3a5f"
-                    />
-                    <circle
-                        cx="40"
-                        cy="51"
-                        r="2.5"
-                        fill="white"
-                        opacity="0.15"
-                    />
-                </>
-            )}
             {isWarm && (
                 <ellipse
                     cx="32"
