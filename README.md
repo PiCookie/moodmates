@@ -1,17 +1,17 @@
 # moodmates
 
-Small animated SVG animals that show a mood. 56 species, speech bubbles, a mood history bar.
+Small animated SVG animals and people that show a mood. 62 species, speech bubbles, a mood history bar.
 For React 19, no runtime dependencies, no Tailwind needed.
 
-**[Live demo](https://picookie.github.io/moodmates/demo/)**: all 56 species by category, every mood, search, speech bubbles, a switch between the `v1` and `v2` drawings and an enlarged view on tap that you can page through with the left and right arrow keys.
+**[Live demo](https://picookie.github.io/moodmates/demo/)**: all 62 species by category, every mood, search, speech bubbles, a switch between the `v1` and `v2` drawings and an enlarged view on tap that you can page through with the left and right arrow keys.
 
 **`v1`** (default):
 
-![All 56 species and one animal in five moods, v1 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
+![All 62 species and one animal in five moods, v1 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
 
 **`v2`** (`design="v2"`):
 
-![All 56 species and one animal in five moods, v2 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates-v2.svg)
+![All 62 species and one animal in five moods, v2 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates-v2.svg)
 
 **Honest scope:** the moods are a five-step cold-to-hot scale (`frozen`, `cold`, `neutral`, `warm`, `hot`),
 and the drawings (icicles, scarf, sunglasses, sweat drops) and default phrases are built around it. It fits
@@ -62,8 +62,8 @@ Blinks, hops, shivers, talks from time to time and reacts to a tap.
 
 | Prop | Type | Default | |
 |---|---|---|---|
-| `design` | `'v1' \| 'v2'` | `'v1'` | Drawing version, also on `MoodmateSprite`. Every species has a `v1`, and all but the Australian ones, the farm ones, the unicorn, phoenix and mermaid also a `v2` (see `designsOf(type)`; a species without `v2` shows its `v1` drawing). For hedgehog, capybara, elephant, bear, polar bear and the six dinosaurs, `v1` is the drawing from before 0.6.0 and `v2` the one redrawn for 0.6.0 |
-| `type` | `PetType` | required | One of 56 species, see `ALL_PET_TYPES`; each belongs to one [category](#categories) |
+| `design` | `'v1' \| 'v2'` | `'v1'` | Drawing version, also on `MoodmateSprite`. Every species has a `v1`, and all but the Australian ones, the farm ones, the unicorn, phoenix, mermaid and the humans also a `v2` (see `designsOf(type)`; a species without `v2` shows its `v1` drawing). For hedgehog, capybara, elephant, bear, polar bear and the six dinosaurs, `v1` is the drawing from before 0.6.0 and `v2` the one redrawn for 0.6.0 |
+| `type` | `PetType` | required | One of 62 species, see `ALL_PET_TYPES`; each belongs to one [category](#categories) |
 | `mood` | `Mood` | required | Look, phrases and hopping follow it |
 | `size` | `number` | `80` | Pixels |
 | `name` | `string` | none | Name tag below the animal |
@@ -137,7 +137,7 @@ Two CSS variables: `--mm-name-color` (name tag, by default the text color of the
 ## Categories
 
 Every species belongs to exactly one category, for pickers and overviews: `pets`, `farm`, `africa`, `asia`,
-`australia`, `south-america`, `antarctica`, `nature`, `sea`, `dinosaurs` and `mythical` (in this order, listed in `PET_CATEGORIES`).
+`australia`, `south-america`, `antarctica`, `nature`, `sea`, `dinosaurs`, `mythical` and `humans` (in this order, listed in `PET_CATEGORIES`).
 
 ```ts
 import { PET_CATEGORIES, petCategoryOf, petTypesIn, MESSAGES_EN } from 'moodmates/core';
@@ -168,7 +168,7 @@ pick it.
   `heat-record`, `back-online`). The speech phrases are about comfort, not about the weather, but the phrases of
   the first three events still are; pass your own via `messages`.
 - `Moodmate` blinks and hops on a fixed schedule. The speech can be switched off with `talk={false}`. Use `MoodmateSprite` for a silent picture.
-- All 56 species are in one bundle (about 240 kB minified, 53 kB gzip, with both languages).
+- All 62 species are in one bundle (about 240 kB minified, 53 kB gzip, with both languages).
 - The API may still change before 1.0.
 
 ## Accessibility

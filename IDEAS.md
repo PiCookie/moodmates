@@ -37,19 +37,21 @@ Ideas for new animals and for how existing ones could look or change.
   per stage. Idea from the weather station app, where the stage was kept in `localStorage`. In the package
   this would be a `stage` prop; keeping the stage over time stays the job of the app (the package knows
   moods, not data).
-- [ ] **Humans** as a new group (a new category next to pets, Africa and so on). Each follows the five moods like
-  the other animals. Six figures:
-  - **Child:** boy and girl.
-  - **Adult:** man and woman.
-  - **Grandparent:** grandfather and grandmother.
+- [ ] **More species** for the existing categories:
+  - Pets: mouse, guinea pig, budgie.
+  - Farm: horse, goat, duck, donkey.
+  - Africa: giraffe, zebra, monkey, crocodile, flamingo.
+  - Nature: squirrel, deer, raccoon, wolf, bat.
+  - Mythical creatures: yeti, griffin, fairy.
+- [ ] **Creepy crawlies** as a new group: bee, ladybug, butterfly, snail.
 - [ ] **Accessories.** A moodmate can wear things, for example glasses, a hat or something else. Open question:
   how an app chooses them (probably an `accessory` prop) and how they fit the very different bodies of the
-  56 species, and how they combine with the mood icons (the scarf when cold, the sunglasses when warm).
+  62 species, and how they combine with the mood icons (the scarf when cold, the sunglasses when warm).
   First candidate: **round glasses** with a dark frame, tried on the new hedgehog and then taken off.
 
 ### Package and project
 
-- [ ] Per-animal imports so apps that use one species do not ship all 56 (about 240 kB minified, 53 kB gzip
+- [ ] Per-animal imports so apps that use one species do not ship all 62 (about 240 kB minified, 53 kB gzip
   today).
 - [ ] More theming than the two CSS variables.
 - [ ] Checking the screen reader output with real assistive technology (every animal is a `role="img"`
@@ -70,7 +72,7 @@ Ideas for new animals and for how existing ones could look or change.
 
 ## Done
 
-History from the weather station app, where the package grew before it got its own repo. The package has 56
+History from the weather station app, where the package grew before it got its own repo. The package has 62
 species today.
 
 ### Moodmates
@@ -91,6 +93,8 @@ species today.
     drawn once, without a separate v2.
   - Mythical creatures: unicorn (spiral horn, rainbow mane tinted by mood), phoenix (flame feathers, spread wings)
     and mermaid (long hair, scaled tail), drawn once. The dragon moved there from Asia.
+  - Humans: boy, girl, man, woman, grandfather and grandmother, drawn once. The children are a bit smaller,
+    the grandparents wear round glasses.
   - Nature: hedgehog (spines with a gradient), owl (huge round eyes) and fox (white-tipped tail).
   - Sea: shark, whale (water spout when warm), seahorse (upright pose), dolphin (always smiling),
     pufferfish and jellyfish. The package later added more whales, fish and the octopus.
@@ -188,7 +192,7 @@ language is still a `PetMessages` object passed as `messages`, and the app owns 
 personality. The order is: your own
 `messages`, then the chosen language, then English. A language the package does not know falls back to English.
 
-**The 56 animals are internal.**
+**The 62 animals are internal.**
 They are chosen with the required `type` prop. Every public animal would be a compatibility promise, so
 animals can be added, renamed or redrawn without breaking anyone. `MoodmateSprite` is the static picture
 (no timers, no bubble, no name) for lists, avatars and pickers.

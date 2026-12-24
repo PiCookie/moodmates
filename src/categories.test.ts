@@ -27,12 +27,16 @@ describe('Kategorien', () => {
 
   it('kennt genau die vorgesehenen Kategorien in dieser Anzeigereihenfolge', () => {
     expect(PET_CATEGORIES).toEqual([
-      'pets', 'farm', 'africa', 'asia', 'australia', 'south-america', 'antarctica', 'nature', 'sea', 'dinosaurs', 'mythical',
+      'pets', 'farm', 'africa', 'asia', 'australia', 'south-america', 'antarctica', 'nature', 'sea', 'dinosaurs', 'mythical', 'humans',
     ]);
   });
 
   it('hat Drache, Einhorn, Phönix und Meerjungfrau in der Kategorie mythical', () => {
     expect(petTypesIn('mythical')).toEqual(['dragon', 'unicorn', 'phoenix', 'mermaid']);
+  });
+
+  it('hat die sechs Menschen in der Kategorie humans', () => {
+    expect(petTypesIn('humans')).toEqual(['boy', 'girl', 'man', 'woman', 'grandfather', 'grandmother']);
   });
 
   it('hat Schwein, Kuh, Huhn und Schaf in der Kategorie farm', () => {

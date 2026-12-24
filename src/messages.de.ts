@@ -5,7 +5,7 @@ import type { PetMessages } from './messages';
 export const MESSAGES_DE: PetMessages = {
   speech: {
     frozen: [
-      'Brrrr… meine Pfoten frieren! 🥶',
+      'Brrrr… meine Zehen frieren! 🥶',
       'K-k-kannst du e-eine Decke bringen?',
       'Ich fühle mich wie ein Eiswürfel!',
       'Mein Atem gefriert mitten in der Luft!',
@@ -100,6 +100,7 @@ export const MESSAGES_DE: PetMessages = {
     'nature': 'Natur & weltweit',
     'sea': 'Meereswelt',
     'dinosaurs': 'Dinosaurier',
+    'humans': 'Menschen',
     'mythical': 'Fabelwesen',
   },
   petNames: {
@@ -159,6 +160,12 @@ export const MESSAGES_DE: PetMessages = {
     'unicorn': 'Einhorn',
     'phoenix': 'Phönix',
     'mermaid': 'Meerjungfrau',
+    'boy': 'Junge',
+    'girl': 'Mädchen',
+    'man': 'Mann',
+    'woman': 'Frau',
+    'grandfather': 'Opa',
+    'grandmother': 'Oma',
   },
   spriteLabel: (petName, moodLabel) => `${petName}: ${moodLabel}`,
   tapPet: 'Tier antippen',
