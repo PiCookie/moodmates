@@ -67,6 +67,10 @@ import { Bee } from './animals/Bee';
 import { Ladybug } from './animals/Ladybug';
 import { Butterfly } from './animals/Butterfly';
 import { Snail } from './animals/Snail';
+import { Horse } from './animals/Horse';
+import { Goat } from './animals/Goat';
+import { Duck } from './animals/Duck';
+import { Donkey } from './animals/Donkey';
 import { CatV2 } from './animals/v2/Cat';
 import { DragonV2 } from './animals/v2/Dragon';
 import { PandaV2 } from './animals/v2/Panda';
@@ -184,6 +188,10 @@ export const PET_COMPONENTS: Record<PetType, ComponentType<AnimalProps>> = {
   ladybug: Ladybug,
   butterfly: Butterfly,
   snail: Snail,
+  horse: Horse,
+  goat: Goat,
+  duck: Duck,
+  donkey: Donkey,
 };
 
 // Zweite Zeichnung; der Typ erzwingt, dass PETS_WITH_V2 und diese Zuordnung zusammenpassen.

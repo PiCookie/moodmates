@@ -1,17 +1,17 @@
 # moodmates
 
-Small animated SVG animals and people that show a mood. 69 species, speech bubbles, a mood history bar.
+Small animated SVG animals and people that show a mood. 73 species, speech bubbles, a mood history bar.
 For React 19, no runtime dependencies, no Tailwind needed.
 
-**[Live demo](https://picookie.github.io/moodmates/demo/)**: all 69 species by category, every mood, search, speech bubbles, a switch between the `v1` and `v2` drawings and an enlarged view on tap that you can page through with the left and right arrow keys.
+**[Live demo](https://picookie.github.io/moodmates/demo/)**: all 73 species by category, every mood, search, speech bubbles, a switch between the `v1` and `v2` drawings and an enlarged view on tap that you can page through with the left and right arrow keys.
 
 **`v1`** (default):
 
-![All 69 species and one animal in five moods, v1 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
+![All 73 species and one animal in five moods, v1 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
 
 **`v2`** (`design="v2"`):
 
-![All 69 species and one animal in five moods, v2 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates-v2.svg)
+![All 73 species and one animal in five moods, v2 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates-v2.svg)
 
 **Honest scope:** the moods are a five-step cold-to-hot scale (`frozen`, `cold`, `neutral`, `warm`, `hot`),
 and the drawings (icicles, scarf, sunglasses, sweat drops) and default phrases are built around it. It fits
@@ -62,8 +62,8 @@ Blinks, hops, shivers, talks from time to time and reacts to a tap.
 
 | Prop | Type | Default | |
 |---|---|---|---|
-| `design` | `'v1' \| 'v2'` | `'v1'` | Drawing version, also on `MoodmateSprite`. Every species has a `v1`, and all but the Australian ones, the farm ones, the unicorn, phoenix, mermaid, the humans, giraffe, zebra, monkey and the creepy crawlies also a `v2` (see `designsOf(type)`; a species without `v2` shows its `v1` drawing). For hedgehog, capybara, elephant, bear, polar bear and the six dinosaurs, `v1` is the drawing from before 0.6.0 and `v2` the one redrawn for 0.6.0 |
-| `type` | `PetType` | required | One of 69 species, see `ALL_PET_TYPES`; each belongs to one [category](#categories) |
+| `design` | `'v1' \| 'v2'` | `'v1'` | Drawing version, also on `MoodmateSprite`. Every species has a `v1`, and all but the Australian ones, the farm ones, the unicorn, phoenix, mermaid, the humans, giraffe, zebra, monkey, the creepy crawlies, horse, goat, duck and donkey also a `v2` (see `designsOf(type)`; a species without `v2` shows its `v1` drawing). For hedgehog, capybara, elephant, bear, polar bear and the six dinosaurs, `v1` is the drawing from before 0.6.0 and `v2` the one redrawn for 0.6.0 |
+| `type` | `PetType` | required | One of 73 species, see `ALL_PET_TYPES`; each belongs to one [category](#categories) |
 | `mood` | `Mood` | required | Look, phrases and hopping follow it |
 | `size` | `number` | `80` | Pixels |
 | `name` | `string` | none | Name tag below the animal |
@@ -168,7 +168,7 @@ pick it.
   `heat-record`, `back-online`). The speech phrases are about comfort, not about the weather, but the phrases of
   the first three events still are; pass your own via `messages`.
 - `Moodmate` blinks and hops on a fixed schedule. The speech can be switched off with `talk={false}`. Use `MoodmateSprite` for a silent picture.
-- All 69 species are in one bundle (about 240 kB minified, 53 kB gzip, with both languages).
+- All 73 species are in one bundle (about 240 kB minified, 53 kB gzip, with both languages).
 - The API may still change before 1.0.
 
 ## Accessibility
