@@ -85,6 +85,8 @@ import { SnowLeopard } from './animals/SnowLeopard';
 import { Mouse } from './animals/Mouse';
 import { GuineaPig } from './animals/GuineaPig';
 import { Budgie } from './animals/Budgie';
+import { Crocodile } from './animals/Crocodile';
+import { Flamingo } from './animals/Flamingo';
 import { CatV2 } from './animals/v2/Cat';
 import { DragonV2 } from './animals/v2/Dragon';
 import { PandaV2 } from './animals/v2/Panda';
@@ -220,6 +222,8 @@ export const PET_COMPONENTS: Record<PetType, ComponentType<AnimalProps>> = {
   mouse: Mouse,
   'guinea-pig': GuineaPig,
   budgie: Budgie,
+  crocodile: Crocodile,
+  flamingo: Flamingo,
 };
 
 // Zweite Zeichnung; der Typ erzwingt, dass PETS_WITH_V2 und diese Zuordnung zusammenpassen.
