@@ -4,7 +4,7 @@ import type { PetType } from './pets';
 // Die Gruppen, in denen Tierarten für Auswahllisten und Übersichten angezeigt werden. Die Reihenfolge hier
 // ist die Reihenfolge der Anzeige. Die Anzeigenamen stehen in `categoryNames` (messages.en.ts).
 export const PET_CATEGORIES = [
-  'humans', 'pets', 'farm', 'africa', 'asia', 'australia', 'south-america', 'polar', 'nature', 'sea', 'dinosaurs', 'mythical', 'crawlies',
+  'humans', 'pets', 'farm', 'crawlies', 'nature', 'africa', 'asia', 'australia', 'south-america', 'polar', 'sea', 'dinosaurs', 'mythical',
 ] as const;
 
 export type PetCategory = (typeof PET_CATEGORIES)[number];

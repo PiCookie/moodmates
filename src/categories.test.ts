@@ -27,7 +27,7 @@ describe('Kategorien', () => {
 
   it('kennt genau die vorgesehenen Kategorien in dieser Anzeigereihenfolge', () => {
     expect(PET_CATEGORIES).toEqual([
-      'humans', 'pets', 'farm', 'africa', 'asia', 'australia', 'south-america', 'polar', 'nature', 'sea', 'dinosaurs', 'mythical', 'crawlies',
+      'humans', 'pets', 'farm', 'crawlies', 'nature', 'africa', 'asia', 'australia', 'south-america', 'polar', 'sea', 'dinosaurs', 'mythical',
     ]);
   });
 

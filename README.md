@@ -138,8 +138,8 @@ Two CSS variables: `--mm-name-color` (name tag, by default the text color of the
 
 ## Categories
 
-Every species belongs to exactly one category, for pickers and overviews: `humans`, `pets`, `farm`, `africa`, `asia`,
-`australia`, `south-america`, `polar`, `nature`, `sea`, `dinosaurs`, `mythical` and `crawlies` (in this order, listed in `PET_CATEGORIES`).
+Every species belongs to exactly one category, for pickers and overviews: `humans`, `pets`, `farm`, `crawlies`, `nature`, `africa`, `asia`,
+`australia`, `south-america`, `polar`, `sea`, `dinosaurs` and `mythical` (in this order, listed in `PET_CATEGORIES`).
 
 ```ts
 import { PET_CATEGORIES, petCategoryOf, petTypesIn, MESSAGES_EN } from 'moodmates/core';
