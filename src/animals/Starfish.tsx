@@ -15,6 +15,7 @@ import type { Look, AnimalProps } from "../shared";
 import { OUTLINE } from "../shared";
 import {
     PetSvg,
+    PetIcicles,
     PetShadow,
     PetSun,
     PetSweat,
@@ -48,6 +49,7 @@ export function Starfish({
             ariaLabel={ariaLabel}
         >
             <PetShadow cx={33} />
+            <PetIcicles mood={mood} y={65} />
 
             {/* ── Stern-Körper: dicke, organisch gerundete Arme ── */}
             {/* Außenpunkte r≈24, Innenpunkte r≈14, alle Übergänge als Q-Bezier */}

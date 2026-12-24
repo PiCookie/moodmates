@@ -10,6 +10,7 @@ import type { PetType }      from './pets';
 import { bubbleLeftPx }      from './bubble';
 import { MoodmateSprite }  from './MoodmateSprite';
 import type { Design } from './designs';
+import type { Effect, Outfit } from './outfit';
 
 type SpeechVariant = 'frost' | 'summer' | 'heat' | 'online';
 
@@ -55,6 +56,10 @@ export interface MoodmateProps {
   type: PetType;
   /** Zeichnungsversion; Standard `'v1'`. Arten ohne zweite Version zeigen immer v1. */
   design?: Design;
+  /** Kleidung; Kopfbedeckung und Brille gibt es noch nicht für jede Art */
+  outfit?: Outfit;
+  /** Extras wie Schneeflocken oder Sonne, unabhängig von der Stimmung */
+  effects?: readonly Effect[];
   name?: string;
   event?: DetectedEvent | null;
   /** Sprache der Texte (`'en'` oder `'de'`); Standard Englisch. Eigene Texte in `messages` gelten vor der Sprache. */
@@ -117,7 +122,7 @@ function SpeechBubble({ text, variant, leftPx, size }: SpeechBubbleProps) {
   );
 }
 
-export function Moodmate({ mood, type, design, size = 80, name, event, messages, language, say, talk = true, onTap }: MoodmateProps) {
+export function Moodmate({ mood, type, design, outfit, effects, size = 80, name, event, messages, language, say, talk = true, onTap }: MoodmateProps) {
   const text = resolveMessages(messages, language);
   const [blinking,       setBlinking]       = useState(false);
   const [hopping,        setHopping]        = useState(false);
@@ -258,7 +263,7 @@ export function Moodmate({ mood, type, design, size = 80, name, event, messages,
     return () => timers.forEach(clearTimeout);
   }, [talk]);
 
-  const spriteProps = { mood, design, size, blinking };
+  const spriteProps = { mood, design, outfit, effects, size, blinking };
 
   return (
     <div className="mm-pet">

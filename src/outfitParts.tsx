@@ -1,0 +1,84 @@
+// Kopfbedeckungen und Brillen. Sie liegen über der fertigen Zeichnung.
+import type { Anchor } from './anchors';
+import type { Outfit } from './outfit';
+import { OUTLINE } from './shared';
+
+const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinejoin: 'round', strokeLinecap: 'round' } as const;
+
+function Head({ item, head }: { item: NonNullable<Outfit['head']>; head: Anchor['head'] }) {
+  const { x, y, w } = head;
+  const r = w / 2;
+  if (item === 'beanie') {
+    const b = (head.capY ?? y) + 7;
+    return (
+      <>
+        <path d={`M${x - r + 1},${b} C${x - r + 1},${b - 17} ${x + r - 1},${b - 17} ${x + r - 1},${b} Z`} fill="#3b82f6" {...line} />
+        <rect x={x - r - 1} y={b - 3} width={w + 2} height="6" rx="3" fill="#2563eb" {...line} />
+        <circle cx={x} cy={b - 14} r="3.6" fill="#f5f5f4" {...line} />
+      </>
+    );
+  }
+  if (item === 'hat') {
+    const b = (head.capY ?? y) + 5;
+    return (
+      <>
+        <ellipse cx={x} cy={b} rx={r + 6} ry="3.6" fill="#e9c46a" {...line} />
+        <path d={`M${x - r + 3},${b} C${x - r + 3},${b - 14} ${x + r - 3},${b - 14} ${x + r - 3},${b} Q${x},${b + 3} ${x - r + 3},${b} Z`} fill="#f2d488" {...line} />
+        <path d={`M${x - r + 3.6},${b - 3} Q${x},${b} ${x + r - 3.6},${b - 3}`} stroke="#c2561f" strokeWidth="2.6" fill="none" />
+      </>
+    );
+  }
+  if (item === 'crown') {
+    const b = y + 3;
+    return (
+      <>
+        <path d={`M${x - 10},${b} L${x - 12},${b - 12} L${x - 5},${b - 6} L${x},${b - 14} L${x + 5},${b - 6} L${x + 12},${b - 12} L${x + 10},${b} Z`} fill="#fbbf24" {...line} />
+        <circle cx={x} cy={b - 3.5} r="1.8" fill="#ef4444" />
+      </>
+    );
+  }
+  // Die Schleife sitzt sonst seitlich am Kopf
+  const [bx, by] = head.bow ?? [x + r - 2, y + 5];
+  return (
+    <>
+      <path d={`M${bx},${by} L${bx - 9},${by - 6} Q${bx - 11},${by} ${bx - 9},${by + 6} Z M${bx},${by} L${bx + 9},${by - 6} Q${bx + 11},${by} ${bx + 9},${by + 6} Z`} fill="#ec4899" {...line} />
+      <circle cx={bx} cy={by} r="2.8" fill="#db2777" {...line} />
+    </>
+  );
+}
+
+function Eyes({ item, eyes, lens }: { item: NonNullable<Outfit['eyes']>; eyes: Anchor['eyes']; lens: number }) {
+  const dark = item === 'sunglasses';
+  const [first] = eyes;
+  const last = eyes[eyes.length - 1];
+  return (
+    <>
+      {/* Bügel und Steg */}
+      <path d={`M${first[0] - lens},${first[1]} l-4,-1`} {...line} fill="none" />
+      {eyes.length > 1 && (
+        <path
+          d={`M${last[0] + lens},${last[1]} l4,-1 M${first[0] + lens},${first[1] - 0.5} Q${(first[0] + last[0]) / 2},${first[1] - 3} ${last[0] - lens},${last[1] - 0.5}`}
+          {...line} fill="none"
+        />
+      )}
+      {eyes.map(([x, y]) => (dark ? (
+        <g key={x}>
+          <rect x={x - lens} y={y - lens * 0.85} width={lens * 2} height={lens * 1.7} rx={lens * 0.7} fill={OUTLINE} {...line} />
+          <rect x={x - lens + 2} y={y - lens * 0.85 + 2} width="4" height="3" rx="1" fill="white" opacity="0.22" />
+        </g>
+      ) : (
+        <circle key={x} cx={x} cy={y} r={lens} fill="#cfe8ff" fillOpacity="0.25" {...line} strokeWidth="1.7" />
+      )))}
+    </>
+  );
+}
+
+export function OutfitLayer({ outfit, anchor }: { outfit?: Outfit; anchor?: Anchor }) {
+  if (!outfit || !anchor) return null;
+  return (
+    <>
+      {outfit.eyes && <Eyes item={outfit.eyes} eyes={anchor.eyes} lens={anchor.lens} />}
+      {outfit.head && <Head item={outfit.head} head={anchor.head} />}
+    </>
+  );
+}

@@ -6,6 +6,7 @@ export type { PetType } from './pets';
 export { PET_CATEGORIES, petCategoryOf, petTypesIn } from './categories';
 export type { PetCategory } from './categories';
 export type { Mood } from './shared';
+export type { Outfit, Effect } from './outfit';
 export { pickEventMessage } from './events';
 export type { EventKind, DetectedEvent } from './events';
 export { pickMessage, resolveMessages } from './messages';

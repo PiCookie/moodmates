@@ -63,6 +63,8 @@ Blinks, hops, shivers, talks from time to time and reacts to a tap.
 | Prop | Type | Default | |
 |---|---|---|---|
 | `design` | `'v1' \| 'v2'` | `'v1'` | Drawing version, also on `MoodmateSprite`. The first 45 species exist in `v1` and `v2`, the ones added later from `v2` on (see `designsOf(type)`). A species with only one drawing shows it whatever `design` says. For hedgehog, capybara, elephant, bear, polar bear and the six dinosaurs, `v1` is the drawing from before 0.6.0 and `v2` the one redrawn for 0.6.0 |
+| `outfit` | `{ head?, eyes?, neck? }` | none | Clothing, also on `MoodmateSprite`, one item per place: `head` `'beanie'`, `'hat'`, `'crown'` or `'bow'`; `eyes` `'sunglasses'` or `'round-glasses'`; `neck` `'scarf'` |
+| `effects` | `('snow' \| 'icicles' \| 'sun' \| 'sweat')[]` | none | Extras around the moodmate, independent of the mood; also on `MoodmateSprite` |
 | `type` | `PetType` | required | One of 92 species, see `ALL_PET_TYPES`; each belongs to one [category](#categories) |
 | `mood` | `Mood` | required | Look, phrases and hopping follow it |
 | `size` | `number` | `80` | Pixels |
