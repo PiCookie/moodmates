@@ -32,7 +32,7 @@ describe('Kategorien', () => {
   });
 
   it('hat Drache, Einhorn, Phönix und Meerjungfrau in der Kategorie mythical', () => {
-    expect(petTypesIn('mythical')).toEqual(['dragon', 'unicorn', 'phoenix', 'mermaid']);
+    expect(petTypesIn('mythical')).toEqual(['dragon', 'unicorn', 'phoenix', 'mermaid', 'yeti', 'griffin', 'fairy']);
   });
 
   it('hat die sechs Menschen in der Kategorie humans', () => {
