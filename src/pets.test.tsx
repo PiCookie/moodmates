@@ -4,8 +4,8 @@ import { ALL_PET_TYPES, COMING_SOON_PET_TYPES, randomPetType } from './pets';
 import { Moodmate } from './Moodmate';
 
 describe('ALL_PET_TYPES', () => {
-  it('lists 65 distinct pets', () => {
-    expect(ALL_PET_TYPES).toHaveLength(65);
+  it('lists 69 distinct pets', () => {
+    expect(ALL_PET_TYPES).toHaveLength(69);
     expect(new Set(ALL_PET_TYPES).size).toBe(ALL_PET_TYPES.length);
   });
 
