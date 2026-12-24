@@ -27,7 +27,7 @@ describe('Kategorien', () => {
 
   it('kennt genau die vorgesehenen Kategorien in dieser Anzeigereihenfolge', () => {
     expect(PET_CATEGORIES).toEqual([
-      'pets', 'farm', 'africa', 'asia', 'australia', 'south-america', 'antarctica', 'nature', 'sea', 'dinosaurs', 'mythical', 'humans',
+      'pets', 'farm', 'africa', 'asia', 'australia', 'south-america', 'antarctica', 'nature', 'sea', 'dinosaurs', 'mythical', 'crawlies', 'humans',
     ]);
   });
 
@@ -41,6 +41,10 @@ describe('Kategorien', () => {
 
   it('hat auch Giraffe, Zebra und Affe in der Kategorie africa', () => {
     expect(petTypesIn('africa')).toEqual(['lion', 'elephant', 'hippo', 'meerkat', 'giraffe', 'zebra', 'monkey']);
+  });
+
+  it('hat Biene, Marienkäfer, Schmetterling und Schnecke in der Kategorie crawlies', () => {
+    expect(petTypesIn('crawlies')).toEqual(['bee', 'ladybug', 'butterfly', 'snail']);
   });
 
   it('hat Schwein, Kuh, Huhn und Schaf in der Kategorie farm', () => {

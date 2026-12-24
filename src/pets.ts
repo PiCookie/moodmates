@@ -13,6 +13,7 @@ export const ALL_PET_TYPES = [
   'unicorn', 'phoenix', 'mermaid',
   'boy', 'girl', 'man', 'woman', 'grandfather', 'grandmother',
   'giraffe', 'zebra', 'monkey',
+  'bee', 'ladybug', 'butterfly', 'snail',
 ] as const;
 
 export type PetType = (typeof ALL_PET_TYPES)[number];
