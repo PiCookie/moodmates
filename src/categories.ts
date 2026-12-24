@@ -19,7 +19,7 @@ const CATEGORY_OF: Record<PetType, PetCategory> = {
   'kangaroo': 'australia', 'koala': 'australia', 'platypus': 'australia', 'wombat': 'australia',
   'capybara': 'south-america', 'llama': 'south-america', 'sloth': 'south-america', 'piranha': 'south-america',
   'penguin': 'antarctica', 'seal': 'antarctica', 'polar-bear': 'antarctica',
-  'frog': 'nature', 'turtle': 'nature', 'bear': 'nature', 'hedgehog': 'nature', 'owl': 'nature', 'fox': 'nature',
+  'frog': 'nature', 'turtle': 'nature', 'bear': 'nature', 'hedgehog': 'nature', 'owl': 'nature', 'fox': 'nature', 'squirrel': 'nature', 'deer': 'nature', 'raccoon': 'nature', 'wolf': 'nature', 'bat': 'nature',
   'shark': 'sea', 'blue-whale': 'sea', 'sperm-whale': 'sea', 'killer-whale': 'sea', 'beluga': 'sea',
   'narwhal': 'sea', 'dolphin': 'sea', 'clownfish': 'sea', 'blue-tang': 'sea', 'pufferfish': 'sea',
   'jellyfish': 'sea', 'seahorse': 'sea', 'starfish': 'sea', 'octopus': 'sea',

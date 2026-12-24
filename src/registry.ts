@@ -71,6 +71,11 @@ import { Horse } from './animals/Horse';
 import { Goat } from './animals/Goat';
 import { Duck } from './animals/Duck';
 import { Donkey } from './animals/Donkey';
+import { Squirrel } from './animals/Squirrel';
+import { Deer } from './animals/Deer';
+import { Raccoon } from './animals/Raccoon';
+import { Wolf } from './animals/Wolf';
+import { Bat } from './animals/Bat';
 import { CatV2 } from './animals/v2/Cat';
 import { DragonV2 } from './animals/v2/Dragon';
 import { PandaV2 } from './animals/v2/Panda';
@@ -192,6 +197,11 @@ export const PET_COMPONENTS: Record<PetType, ComponentType<AnimalProps>> = {
   goat: Goat,
   duck: Duck,
   donkey: Donkey,
+  squirrel: Squirrel,
+  deer: Deer,
+  raccoon: Raccoon,
+  wolf: Wolf,
+  bat: Bat,
 };
 
 // Zweite Zeichnung; der Typ erzwingt, dass PETS_WITH_V2 und diese Zuordnung zusammenpassen.

@@ -47,6 +47,10 @@ describe('Kategorien', () => {
     expect(petTypesIn('crawlies')).toEqual(['bee', 'ladybug', 'butterfly', 'snail']);
   });
 
+  it('hat auch die fünf neuen Waldtiere in der Kategorie nature', () => {
+    expect(petTypesIn('nature')).toEqual(expect.arrayContaining(['squirrel', 'deer', 'raccoon', 'wolf', 'bat']));
+  });
+
   it('hat die acht Hoftiere in der Kategorie farm', () => {
     expect(petTypesIn('farm')).toEqual(['pig', 'cow', 'chicken', 'sheep', 'horse', 'goat', 'duck', 'donkey']);
   });
