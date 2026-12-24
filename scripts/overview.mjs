@@ -19,6 +19,17 @@ const SECTION_GAP = 28;
 const CATEGORY_H = 34;
 const MOODS = ['frozen', 'cold', 'neutral', 'warm', 'hot'];
 
+// Jedes Kleidungsstück einmal, damit das Bild zeigt, was man anziehen kann.
+const OUTFITS = [
+  ['beanie', { head: 'beanie' }],
+  ['sun hat', { head: 'hat' }],
+  ['crown', { head: 'crown' }],
+  ['bow', { head: 'bow' }],
+  ['sunglasses', { eyes: 'sunglasses' }],
+  ['round glasses', { eyes: 'round-glasses' }],
+  ['scarf', { neck: 'scarf' }],
+];
+
 const INK = '#3d2b1f';
 const MUTED = '#7a6a5e';
 const ACCENT = '#c2561f';
@@ -35,14 +46,14 @@ function spriteBox(type, design) {
 // Noch nicht fertige Arten: verschwommen, mit Hinweis darunter (siehe COMING_SOON_PET_TYPES in src/pets.ts).
 const BLUR_ID = 'mm-overview-blur';
 
-function cell(x, y, type, mood, label, design) {
+function cell(x, y, type, mood, label, design, outfit) {
   const box = spriteBox(type, design);
   const comingSoon = COMING_SOON_PET_TYPES.includes(type);
-  return h('g', { key: `${type}-${mood}` },
+  return h('g', { key: `${type}-${label}` },
     h('g', {
       transform: `translate(${x + (CELL_W - box.w) / 2} ${y})`,
       ...(comingSoon ? { filter: `url(#${BLUR_ID})`, opacity: 0.55 } : {}),
-    }, h(MoodmateSprite, { type, mood, size: SIZE, design })),
+    }, h(MoodmateSprite, { type, mood, size: SIZE, design, outfit })),
     h('text', {
       x: x + CELL_W / 2, y: y + box.h + 18, textAnchor: 'middle',
       fontFamily: FONT, fontSize: 13, fill: MUTED,
@@ -104,11 +115,16 @@ export function renderOverview(design = 'v1') {
   });
 
   const moodTop = y + SECTION_GAP;
-  const height = moodTop + 40 + CELL_H + PAD + (footnote.length ? 12 + footnote.length * 16 : 0);
+  const outfitTop = moodTop + 40 + CELL_H + SECTION_GAP;
+  const height = outfitTop + 40 + CELL_H + PAD + (footnote.length ? 12 + footnote.length * 16 : 0);
 
   const moodX = (width - MOODS.length * CELL_W) / 2;
   const moods = MOODS.map((mood, i) =>
     cell(moodX + i * CELL_W, moodTop + 40, 'cat', mood, MESSAGES_EN.moodLabels[mood], design));
+
+  const outfitX = (width - OUTFITS.length * CELL_W) / 2;
+  const outfits = OUTFITS.map(([label, outfit], i) =>
+    cell(outfitX + i * CELL_W, outfitTop + 40, 'cat', 'neutral', label, design, outfit));
 
   const svg = h('svg', {
     xmlns: 'http://www.w3.org/2000/svg', width, height, viewBox: `0 0 ${width} ${height}`,
@@ -123,6 +139,9 @@ export function renderOverview(design = 'v1') {
     h('text', { x: width / 2, y: moodTop + 14, textAnchor: 'middle', fontFamily: FONT, fontSize: 16, fontWeight: 600, fill: INK },
       'One animal, five moods'),
     ...moods,
+    h('text', { x: width / 2, y: outfitTop + 14, textAnchor: 'middle', fontFamily: FONT, fontSize: 16, fontWeight: 600, fill: INK },
+      'Dress them up'),
+    ...outfits,
     ...footnote.map((line, i) => h('text', {
       key: `footnote-${i}`, x: PAD, y: height - PAD - (footnote.length - 1 - i) * 16 + 4,
       fontFamily: FONT, fontSize: 12, fontStyle: 'italic', fill: MUTED, xmlSpace: 'preserve',
