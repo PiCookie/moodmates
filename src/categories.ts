@@ -4,7 +4,7 @@ import type { PetType } from './pets';
 // Die Gruppen, in denen Tierarten für Auswahllisten und Übersichten angezeigt werden. Die Reihenfolge hier
 // ist die Reihenfolge der Anzeige. Die Anzeigenamen stehen in `categoryNames` (messages.en.ts).
 export const PET_CATEGORIES = [
-  'pets', 'farm', 'africa', 'asia', 'australia', 'south-america', 'polar', 'nature', 'sea', 'dinosaurs', 'mythical', 'crawlies', 'humans',
+  'humans', 'pets', 'farm', 'africa', 'asia', 'australia', 'south-america', 'polar', 'nature', 'sea', 'dinosaurs', 'mythical', 'crawlies',
 ] as const;
 
 export type PetCategory = (typeof PET_CATEGORIES)[number];
@@ -12,7 +12,7 @@ export type PetCategory = (typeof PET_CATEGORIES)[number];
 // Jede Art gehört genau zu einer Kategorie. Der Typ Record<PetType, …> sorgt dafür, dass eine neue Art
 // ohne Kategorie nicht kompiliert; ein Test prüft, dass keine Kategorie leer bleibt.
 const CATEGORY_OF: Record<PetType, PetCategory> = {
-  'cat': 'pets', 'dog': 'pets', 'rabbit': 'pets', 'hamster': 'pets',
+  'cat': 'pets', 'dog': 'pets', 'rabbit': 'pets', 'hamster': 'pets', 'mouse': 'pets', 'guinea-pig': 'pets', 'budgie': 'pets',
   'pig': 'farm', 'cow': 'farm', 'chicken': 'farm', 'sheep': 'farm', 'horse': 'farm', 'goat': 'farm', 'duck': 'farm', 'donkey': 'farm',
   'lion': 'africa', 'elephant': 'africa', 'hippo': 'africa', 'meerkat': 'africa', 'giraffe': 'africa', 'zebra': 'africa', 'monkey': 'africa',
   'panda': 'asia', 'tiger': 'asia', 'red-panda': 'asia', 'orangutan': 'asia', 'peacock': 'asia', 'snow-leopard': 'asia',
