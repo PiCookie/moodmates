@@ -14,38 +14,36 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../../shared';
-import { OUTLINE } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
+import { OUTLINE, eyesOpen } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../../petParts';
 
-const CAPY_BODY: Record<Look, string> = {
-  frozen:  '#ccd8e8',
-  cold:    '#b8c4cc',
-  neutral: '#d39257',
-  warm:    '#e0a04e',
+const CAPY_BODY: Record<Shade, string> = {
+  blue:   '#ccd8e8',
+  own:    '#d39257',
+  yellow: '#e0a04e',
 };
 
 // Schnauzenpartie und Pfoten
-const CAPY_DARK: Record<Look, string> = {
-  frozen:  '#8a9ac0',
-  cold:    '#7d8b99',
-  neutral: '#8b5533',
-  warm:    '#955629',
+const CAPY_DARK: Record<Shade, string> = {
+  blue:   '#8a9ac0',
+  own:    '#8b5533',
+  yellow: '#955629',
 };
 
-export function CapybaraV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const body = CAPY_BODY[mood];
-  const dark = CAPY_DARK[mood];
+export function CapybaraV2({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const body = CAPY_BODY[tint];
+  const dark = CAPY_DARK[tint];
   const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Ohren (hinter dem Kopf) ── */}
       <ellipse cx="20" cy="25" rx="4.5" ry="5.5" fill={body} {...line} transform="rotate(-30 20 25)" />
@@ -60,8 +58,8 @@ export function CapybaraV2({ mood, size = 80, blinking = false, ariaLabel }: Ani
         {...line}
       />
 
-      <PetSnowflakes mood={mood} left={{ x: 5, y: 20 }} right={{ x: 61, y: 24 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 5, y: 20 }} right={{ x: 61, y: 24 }} />
+      <PetSun />
 
       {/* ── Schnauzenpartie ── */}
       <path d="M33,32 C40,32 42,36 43,43 C44,49 40,51.5 33,51.5 C26,51.5 22,49 23,43 C24,36 26,32 33,32 Z" fill={dark} />
@@ -70,23 +68,22 @@ export function CapybaraV2({ mood, size = 80, blinking = false, ariaLabel }: Ani
 
       {/* ── Mund ── */}
       <line x1="33" y1="41" x2="33" y2="45" {...line} strokeWidth="1.3" />
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M27.5,44.5 Q30,47.5 33,45 Q36,47.5 38.5,44.5" {...line} strokeWidth="1.3" />
       )}
-      {mood === 'warm' && <ellipse cx="33" cy="48" rx="2.5" ry="1.8" fill="#f87171" />}
-      {mood === 'cold' && <path d="M28,48 Q33,43 38,48" {...line} strokeWidth="1.3" />}
+      {mood === 'neutral' && warm && <ellipse cx="33" cy="48" rx="2.5" ry="1.8" fill="#f87171" />}
       {mood === 'frozen' && (
         <path d="M27,46.5 Q28.5,44.5 30,46.5 Q31.5,48.5 33,46.5 Q34.5,44.5 36,46.5 Q37.5,48.5 39,46.5" {...line} strokeWidth="1.3" />
       )}
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && blinking && (
+      {eyesOpen(mood) && blinking && (
         <>
           <line x1="18.5" y1="35" x2="23.5" y2="35" {...line} />
           <line x1="42.5" y1="35" x2="47.5" y2="35" {...line} />
         </>
       )}
-      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
+      {((eyesOpen(mood) && !blinking)) && (
         <>
           <ellipse cx="21" cy="35" rx="2.3" ry="2.9" fill={OUTLINE} />
           <ellipse cx="45" cy="35" rx="2.3" ry="2.9" fill={OUTLINE} />
@@ -94,12 +91,6 @@ export function CapybaraV2({ mood, size = 80, blinking = false, ariaLabel }: Ani
           <circle cx="45.6" cy="33.8" r="0.9" fill="white" />
         </>
       )}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 17.5, y1: 28.5, x2: 24.5, y2: 30.5 }}
-        rightBrow={{ x1: 41.5, y1: 30.5, x2: 48.5, y2: 28.5 }}
-      />
 
       <PetFrozenEyes
         mood={mood}
@@ -123,7 +114,7 @@ export function CapybaraV2({ mood, size = 80, blinking = false, ariaLabel }: Ani
       ))}
 
       {/* Schal zuletzt, damit die Beinlinien nicht darüber laufen */}
-      <PetScarf mood={mood} x={15} y={51} width={36} knotCx={47} knotCy={58} small />
+      <PetScarf x={15} y={51} width={36} knotCx={47} knotCy={58} small />
     </PetSvg>
   );
 }

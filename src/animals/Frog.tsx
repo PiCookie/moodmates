@@ -11,40 +11,38 @@
  */
 
 import { useId } from 'react';
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const FROG_BODY: Record<Look, string> = {
-  frozen:  '#c7d2fe',
-  cold:    '#a5f3fc',
-  neutral: '#86efac',
-  warm:    '#d9f99d',
+const FROG_BODY: Record<Shade, string> = {
+  blue:   '#c7d2fe',
+  own:    '#86efac',
+  yellow: '#d9f99d',
 };
 
-const FROG_DARK: Record<Look, string> = {
-  frozen:  '#6366f1',
-  cold:    '#0891b2',
-  neutral: '#16a34a',
-  warm:    '#65a30d',
+const FROG_DARK: Record<Shade, string> = {
+  blue:   '#6366f1',
+  own:    '#16a34a',
+  yellow: '#65a30d',
 };
 
-export function Frog({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const body   = FROG_BODY[mood];
-  const dark   = FROG_DARK[mood];
+export function Frog({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const body   = FROG_BODY[tint];
+  const dark   = FROG_DARK[tint];
   // Eindeutige Mask-ID, da mehrere SVG-Instanzen gleichzeitig im DOM sein können. useId statt
   // Math.random: gleiche ID auf Server und Client (keine Hydration-Warnung), rein beim Rendern.
   // Sonderzeichen der useId-Ausgabe entfernen, damit url(#…) sicher bleibt.
   const maskId = `fm-${useId().replace(/[^A-Za-z0-9_-]/g, '')}`;
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={32} />
-      <PetIcicles mood={mood} y={74} />
+      <PetIcicles y={74} />
 
       {/* ── Körper ── */}
       <ellipse cx="32" cy="65" rx="15" ry="10" fill={body} stroke={dark} strokeWidth="1.5" />
@@ -72,11 +70,11 @@ export function Frog({ mood, size = 80, blinking = false, ariaLabel }: AnimalPro
       <circle cx="20" cy="28" r="9" fill="none" stroke={dark} strokeWidth="1.5" mask={`url(#${maskId})`} />
       <circle cx="44" cy="28" r="9" fill="none" stroke={dark} strokeWidth="1.5" mask={`url(#${maskId})`} />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 52 }} right={{ x: 60, y: 51 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 52 }} right={{ x: 60, y: 51 }} />
+      <PetSun />
 
       {/* ── Augen-Pupillen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <ellipse cx="20" cy="29" rx="6" ry="2.5" fill={OUTLINE} />
           <ellipse cx="44" cy="29" rx="6" ry="2.5" fill={OUTLINE} />
@@ -92,20 +90,6 @@ export function Frog({ mood, size = 80, blinking = false, ariaLabel }: AnimalPro
 
       {/* Frog sunglasses are larger (20×16 frames) to cover the bug-eyes */}
 
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 12, y1: 21, x2: 22, y2: 24 }}
-        rightBrow={{ x1: 42, y1: 24, x2: 52, y2: 21 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="20" cy="30" r="6" fill={OUTLINE} />
-          <circle cx="44" cy="30" r="6" fill={OUTLINE} />
-          <circle cx="17.5" cy="27.5" r="2" fill="white" opacity="0.7" />
-          <circle cx="41.5" cy="27.5" r="2" fill="white" opacity="0.7" />
-        </>
-      )}
-
       <PetFrozenEyes
         mood={mood}
         leftBox={{ l: 13, t: 21, r: 27, b: 35 }}
@@ -119,10 +103,10 @@ export function Frog({ mood, size = 80, blinking = false, ariaLabel }: AnimalPro
       <PetBlush mood={mood} leftCx={13} rightCx={51} cy={50} rx={6} ry={3.5} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M16,51 Q32,62 48,51" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {mood === 'warm' && (
+      {mood === 'neutral' && warm && (
         <>
           <path d="M16,51 Q32,63 48,51" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
           <ellipse cx="32" cy="58" rx="8" ry="5" fill="#f9a8d4" />
@@ -130,14 +114,11 @@ export function Frog({ mood, size = 80, blinking = false, ariaLabel }: AnimalPro
           <line x1="32" y1="51" x2="32" y2="58" stroke={OUTLINE} strokeWidth="1" strokeLinecap="round" />
         </>
       )}
-      {mood === 'cold' && (
-        <path d="M18,55 Q32,47 46,55" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
       {mood === 'frozen' && (
         <path d="M16,52 Q21,48 26,52 Q31,56 36,52 Q41,48 46,52" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={10} y={58} width={44} knotCx={53} knotCy={63} />
+      <PetScarf x={10} y={58} width={44} knotCx={53} knotCy={63} />
     </PetSvg>
   );
 }

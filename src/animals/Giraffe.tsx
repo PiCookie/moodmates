@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: langer Hals, braune Flecken, zwei Hörnchen mit Knubbeln, breite helle Schnauze.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -12,35 +12,32 @@ import {
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#dbe8fb',
-  cold:    '#ead9a8',
-  neutral: '#fbd15c',
-  warm:    '#fcc53f',
+const FUR: Record<Shade, string> = {
+  blue:   '#dbe8fb',
+  own:    '#fbd15c',
+  yellow: '#fcc53f',
 };
 
-const SPOT: Record<Look, string> = {
-  frozen:  '#8fabdd',
-  cold:    '#a98662',
-  neutral: '#b9702f',
-  warm:    '#b7621f',
+const SPOT: Record<Shade, string> = {
+  blue:   '#8fabdd',
+  own:    '#b9702f',
+  yellow: '#b7621f',
 };
 
-const MUZZLE: Record<Look, string> = {
-  frozen:  '#eef4ff',
-  cold:    '#f4ead2',
-  neutral: '#ffeab8',
-  warm:    '#ffe4a6',
+const MUZZLE: Record<Shade, string> = {
+  blue:   '#eef4ff',
+  own:    '#ffeab8',
+  yellow: '#ffe4a6',
 };
 
-export function Giraffe({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const spot = SPOT[mood];
+export function Giraffe({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const spot = SPOT[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Schwanz mit Quaste ── */}
       <path d="M45,62 C54,56 60,56 60,61" {...line} />
@@ -82,7 +79,7 @@ export function Giraffe({ mood, size = 80, blinking = false, ariaLabel }: Animal
 
       {/* ── Kopf mit breiter Schnauze ── */}
       <path d="M33,11 C42,11 47,18 47,27 C47,32 46,34 46,37 C46,44 40,47 33,47 C26,47 20,44 20,37 C20,34 19,32 19,27 C19,18 24,11 33,11 Z" fill={fur} {...line} />
-      <ellipse cx="33" cy="39" rx="11.5" ry="7" fill={MUZZLE[mood]} />
+      <ellipse cx="33" cy="39" rx="11.5" ry="7" fill={MUZZLE[tint]} />
       {[29, 37].map((cx) => (
         <ellipse key={cx} cx={cx} cy="36.5" rx="1.1" ry="1.4" fill={OUTLINE} opacity="0.8" />
       ))}
@@ -91,10 +88,10 @@ export function Giraffe({ mood, size = 80, blinking = false, ariaLabel }: Animal
       <Face mood={mood} blinking={blinking} eyeY={24.5} eyeDx={7.5} mouthY={40.5} />
       <PetBlush mood={mood} leftCx={23} rightCx={43} cy={32} rx={2.8} ry={2.1} />
       </g>
-      <PetScarf mood={mood} x={23} y={44} width={20} knotCx={40} knotCy={50} small />
+      <PetScarf x={23} y={44} width={20} knotCx={40} knotCy={50} small />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 6 }} right={{ x: 62, y: 8 }} />
-      <PetSun mood={mood} cy={5} />
+      <PetSnowflakes left={{ x: 3, y: 6 }} right={{ x: 62, y: 8 }} />
+      <PetSun cy={5} />
     </PetSvg>
   );
 }

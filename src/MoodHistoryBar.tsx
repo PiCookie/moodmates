@@ -1,21 +1,27 @@
-import type { Mood } from './shared';
+import type { Mood, Weather } from './shared';
+
+/** Der Balken zeigt wahlweise Stimmungen oder Wetter. */
+type State = Mood | Weather;
 import { resolveMessages } from './messages';
 import type { PetMessages } from './messages';
 import type { Language } from './languages';
 
-const MOOD_COLORS: Record<Mood, string> = {
+const MOOD_COLORS: Record<State, string> = {
   frozen:  '#818cf8',  // Indigo
   cold:    '#7dd3fc',  // Sky-Blau
   neutral: '#6ee7b7',  // Smaragdgrün
   warm:    '#fbbf24',  // Amber
   hot:     '#f87171',  // Rot
+  happy:   '#f9a8d4',  // Rosa
+  sad:     '#60a5fa',  // Blau
+  angry:   '#dc2626',  // Dunkelrot
 };
 
-const MOOD_ORDER: Mood[] = ['frozen', 'cold', 'neutral', 'warm', 'hot'];
+const MOOD_ORDER: State[] = ['happy', 'sad', 'angry', 'frozen', 'cold', 'neutral', 'warm', 'hot'];
 
 interface Props {
-  /** Stimmung je Stunde; die Anwendung bestimmt sie (das Paket kennt keine Temperaturen) */
-  moods: Mood[];
+  /** Stimmung oder Wetter je Stunde; die Anwendung bestimmt sie (das Paket kennt keine Temperaturen) */
+  moods: State[];
   /** Sprache der Texte (`'en'` oder `'de'`); Standard Englisch */
   language?: Language;
   /** Eigene Texte (Teil-Objekt); fehlende Felder fallen auf die Sprache zurück */
@@ -27,9 +33,9 @@ export function MoodHistoryBar({ moods, messages, language }: Props) {
 
   const text = resolveMessages(messages, language);
 
-  const counts = moods.reduce<Record<Mood, number>>(
+  const counts = moods.reduce<Record<State, number>>(
     (acc, m) => { acc[m]++; return acc; },
-    { frozen: 0, cold: 0, neutral: 0, warm: 0, hot: 0 },
+    { happy: 0, sad: 0, angry: 0, frozen: 0, cold: 0, neutral: 0, warm: 0, hot: 0 },
   );
 
   const total = moods.length;

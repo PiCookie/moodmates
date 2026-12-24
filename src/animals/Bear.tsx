@@ -11,38 +11,36 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const BAER_FUR: Record<Look, string> = {
-  frozen:  '#c8d8e8',
-  cold:    '#c8b090',
-  neutral: '#a07248',
-  warm:    '#8b5e30',
+const BAER_FUR: Record<Shade, string> = {
+  blue:   '#c8d8e8',
+  own:    '#a07248',
+  yellow: '#8b5e30',
 };
 
-const BAER_BELLY: Record<Look, string> = {
-  frozen:  '#e4eef8',
-  cold:    '#e0d0b0',
-  neutral: '#c89860',
-  warm:    '#b48040',
+const BAER_BELLY: Record<Shade, string> = {
+  blue:   '#e4eef8',
+  own:    '#c89860',
+  yellow: '#b48040',
 };
 
 const BAER_EAR_INNER = '#e8a090';
 
-export function Bear({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur   = BAER_FUR[mood];
-  const belly = BAER_BELLY[mood];
+export function Bear({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur   = BAER_FUR[tint];
+  const belly = BAER_BELLY[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={72} />
+      <PetIcicles y={72} />
 
       {/* ── Körper ── */}
       <ellipse cx="32" cy="64" rx="14" ry="12" fill={fur} stroke={OUTLINE} strokeWidth="1.5" />
@@ -67,11 +65,11 @@ export function Bear({ mood, size = 80, blinking = false, ariaLabel }: AnimalPro
       {/* ── Heller Bauch/Gesichtsmitte ── */}
       <ellipse cx="32" cy="40" rx="13" ry="13" fill={belly} />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 22 }} right={{ x: 60, y: 22 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 22 }} right={{ x: 60, y: 22 }} />
+      <PetSun />
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="23" y1="31" x2="30" y2="31" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="34" y1="31" x2="41" y2="31" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -84,20 +82,6 @@ export function Bear({ mood, size = 80, blinking = false, ariaLabel }: AnimalPro
           <circle cx="36.3" cy="29.8" r="1.2" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 19, y1: 23, x2: 30, y2: 26 }}
-        rightBrow={{ x1: 34, y1: 26, x2: 45, y2: 23 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="26.5" cy="32" r="3.5" fill={OUTLINE} />
-          <circle cx="37.5" cy="32" r="3.5" fill={OUTLINE} />
-          <circle cx="25.3" cy="30.8" r="1.2" fill="white" opacity="0.65" />
-          <circle cx="36.3" cy="30.8" r="1.2" fill="white" opacity="0.65" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}
@@ -112,20 +96,17 @@ export function Bear({ mood, size = 80, blinking = false, ariaLabel }: AnimalPro
       <PetBlush mood={mood} leftCx={15} rightCx={49} cy={45} rx={6} ry={3.5} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M29,43 Q32,47 35,43" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {mood === 'warm' && (
+      {mood === 'neutral' && warm && (
         <path d="M28,43 Q32,48 36,43" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
-      {mood === 'cold' && (
-        <path d="M29,45 Q32,41 35,45" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'frozen' && (
         <path d="M27,44 Q30,40 32,44 Q34,40 37,44" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={9} y={51} width={46} knotCx={54} knotCy={56} />
+      <PetScarf x={9} y={51} width={46} knotCx={54} knotCy={56} />
     </PetSvg>
   );
 }

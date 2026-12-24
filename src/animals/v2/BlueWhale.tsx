@@ -4,37 +4,35 @@
  * Erkennungsmerkmale: mächtiger Körper, Kehlfurchen am Bauch, Wasserfontäne.
  */
 
-import type { Look, AnimalProps } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#8aa3c4',
-  neutral: '#4f86c6',
-  warm:    '#477cbd',
+const FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#4f86c6',
+  yellow: '#477cbd',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#eff6ff',
-  cold:    '#dbe4ef',
-  neutral: '#cfe6f6',
-  warm:    '#d8ecf7',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#eff6ff',
+  own:    '#cfe6f6',
+  yellow: '#d8ecf7',
 };
 
-export function BlueWhaleV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const light = LIGHT[mood];
+export function BlueWhaleV2({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const light = LIGHT[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={66} />
+      <PetIcicles y={66} />
 
       {/* ── Wasserfontäne ── */}
-      {mood === 'warm' && (
+      {warm && (
         <>
           <path d="M28,23 C27,17 23,14 19,17 M28,23 L28,10 M28,23 C29,17 33,14 37,17" {...line} strokeWidth="4.6" />
           <path d="M28,23 C27,17 23,14 19,17 M28,23 L28,10 M28,23 C29,17 33,14 37,17" stroke="#8fd3f4" strokeWidth="2.4" strokeLinecap="round" />
@@ -49,14 +47,14 @@ export function BlueWhaleV2({ mood, size = 80, blinking = false, ariaLabel }: An
       {/* ── Brustflosse ── */}
       <path d="M33,57 C34,65 40,71 48,71 C46,66 44,61 43,56" fill={fur} {...line} />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} right={{ x: 59, y: 9 }} />
-      <PetSun mood={mood} cx={62} cy={9} />
+      <PetSnowflakes left={{ x: 4, y: 18 }} right={{ x: 59, y: 9 }} />
+      <PetSun cx={62} cy={9} />
       <g transform="translate(-10 0)">
         <Face mood={mood} blinking={blinking} eyeY={40} eyeDx={7.5} mouthY={50} />
       </g>
       <PetBlush mood={mood} leftCx={11.5} rightCx={34.5} cy={48} rx={3} ry={2.2} />
       <g transform="rotate(105 44 48)">
-        <PetScarf mood={mood} x={29} y={43} width={35} knotCx={52} knotCy={43} />
+        <PetScarf x={29} y={43} width={35} knotCx={52} knotCy={43} />
       </g>
     </PetSvg>
   );

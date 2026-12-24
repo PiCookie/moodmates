@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: runder Körper ohne Schwanz, hängende Ohren, dreifarbiges Fell, Wirbel auf dem Kopf.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -12,36 +12,33 @@ import {
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
 
-const WHITE: Record<Look, string> = {
-  frozen:  '#eef5ff',
-  cold:    '#f0ecea',
-  neutral: '#fdf8f0',
-  warm:    '#fff3e0',
+const WHITE: Record<Shade, string> = {
+  blue:   '#eef5ff',
+  own:    '#fdf8f0',
+  yellow: '#fff3e0',
 };
 
-const ORANGE: Record<Look, string> = {
-  frozen:  '#a3b6e0',
-  cold:    '#c39272',
-  neutral: '#d9883f',
-  warm:    '#e4853a',
+const ORANGE: Record<Shade, string> = {
+  blue:   '#a3b6e0',
+  own:    '#d9883f',
+  yellow: '#e4853a',
 };
 
-const BROWN: Record<Look, string> = {
-  frozen:  '#7388bb',
-  cold:    '#75605a',
-  neutral: '#6e4630',
-  warm:    '#7a4a2e',
+const BROWN: Record<Shade, string> = {
+  blue:   '#7388bb',
+  own:    '#6e4630',
+  yellow: '#7a4a2e',
 };
 
-export function GuineaPig({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const white = WHITE[mood];
-  const orange = ORANGE[mood];
-  const brown = BROWN[mood];
+export function GuineaPig({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const white = WHITE[tint];
+  const orange = ORANGE[tint];
+  const brown = BROWN[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Runder, breiter Körper ── */}
       <path d="M33,42 C50,42 57,54 56,64 C55,73 46,75 33,75 C20,75 11,73 10,64 C9,54 16,42 33,42 Z" fill={white} {...line} />
@@ -73,12 +70,12 @@ export function GuineaPig({ mood, size = 80, blinking = false, ariaLabel }: Anim
       {/* ── Nase ── */}
       <path d="M30,35.5 Q33,34.3 36,35.5 Q34.8,38 33,38 Q31.2,38 30,35.5 Z" fill="#e8908c" stroke={OUTLINE} strokeWidth="1.1" />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 13 }} right={{ x: 62, y: 15 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 13 }} right={{ x: 62, y: 15 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={29.5} eyeDx={8.5} mouthY={40.5} />
       <PetBlush mood={mood} leftCx={21} rightCx={45} cy={37.5} rx={2.8} ry={2.1} />
-      <PetScarf mood={mood} x={19} y={46} width={28} knotCx={44} knotCy={52} small />
+      <PetScarf x={19} y={46} width={28} knotCx={44} knotCy={52} small />
     </PetSvg>
   );
 }

@@ -12,8 +12,8 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from "../shared";
-import { OUTLINE } from "../shared";
+import type { Shade, AnimalProps } from "../shared";
+import { OUTLINE, eyesOpen } from "../shared";
 import {
     PetSvg,
     PetShadow,
@@ -24,18 +24,16 @@ import {
     PetScarf,
 } from "../petParts";
 
-const KRAKEN_FUR: Record<Look, string> = {
-    frozen: "#c4b5fd",
-    cold: "#a78bfa",
-    neutral: "#7c3aed",
-    warm: "#9333ea",
+const KRAKEN_FUR: Record<Shade, string> = {
+    blue:   "#c4b5fd",
+    own:    "#7c3aed",
+    yellow: "#9333ea",
 };
 
-const KRAKEN_SPOT: Record<Look, string> = {
-    frozen: "#ede9fe",
-    cold: "#c4b5fd",
-    neutral: "#8b5cf6",
-    warm: "#a855f7",
+const KRAKEN_SPOT: Record<Shade, string> = {
+    blue:   "#ede9fe",
+    own:    "#8b5cf6",
+    yellow: "#a855f7",
 };
 
 const HEAD = "M9,47 Q8,26 32,24 Q56,26 55,47 Q56,72 32,74 Q8,72 9,47 Z";
@@ -43,23 +41,21 @@ const HEAD = "M9,47 Q8,26 32,24 Q56,26 55,47 Q56,72 32,74 Q8,72 9,47 Z";
 export function Octopus({
     size = 80,
     blinking = false,
-    mood,
+    mood, tint, warm,
     ariaLabel,
 }: AnimalProps) {
-    const fur = KRAKEN_FUR[mood];
-    const spot = KRAKEN_SPOT[mood];
-    const isWarm = mood === "warm";
-    const isCold = mood === "cold";
+    const fur = KRAKEN_FUR[tint];
+    const spot = KRAKEN_SPOT[tint];
     const isFrozen = mood === "frozen";
 
     return (
         <PetSvg
             size={size}
-            shivering={isCold || isFrozen}
+
             ariaLabel={ariaLabel}
         >
             <PetShadow cx={32} />
-            <PetIcicles mood={mood} y={79} />
+            <PetIcicles y={79} />
 
             {/* ── Tentakel-Blobs (hinter Kopf) ── */}
             {/* Linker Tentakel */}
@@ -139,14 +135,13 @@ export function Octopus({
             />
 
             <PetSnowflakes
-                mood={mood}
                 left={{ x: 2, y: 22 }}
                 right={{ x: 56, y: 16 }}
             />
-            <PetSun mood={mood} />
+            <PetSun />
 
             {/* ── Augen (neutral + warm) ── */}
-            {(mood === "neutral" || isWarm) &&
+            {eyesOpen(mood) &&
                 (blinking ? (
                     <>
                         <line
@@ -189,7 +184,7 @@ export function Octopus({
                     </>
                 ))}
 
-            {isWarm && (
+            {warm && (
                 <ellipse
                     cx="32"
                     cy="63"
@@ -198,42 +193,6 @@ export function Octopus({
                     fill="#fca5a5"
                     opacity="0.5"
                 />
-            )}
-
-            {/* ── Besorgte Brauen + Augen (cold) ── */}
-            {isCold && (
-                <>
-                    <path
-                        d="M17,45 Q24,40 30,45"
-                        stroke={OUTLINE}
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        fill="none"
-                    />
-                    <path
-                        d="M34,45 Q40,40 47,45"
-                        stroke={OUTLINE}
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        fill="none"
-                    />
-                    <circle cx="24" cy="51" r="7" fill={OUTLINE} />
-                    <circle cx="40" cy="51" r="7" fill={OUTLINE} />
-                    <circle
-                        cx="21"
-                        cy="48"
-                        r="2.5"
-                        fill="white"
-                        opacity="0.65"
-                    />
-                    <circle
-                        cx="37"
-                        cy="48"
-                        r="2.5"
-                        fill="white"
-                        opacity="0.65"
-                    />
-                </>
             )}
 
             {/* ── X-Augen (frozen) ── */}
@@ -295,7 +254,7 @@ export function Octopus({
             {/* ── Mund ── */}
             <path
                 d={
-                    mood === "neutral" || isWarm
+                    mood === 'neutral'
                         ? "M27,62 Q32,66 37,62"
                         : "M27,63 Q32,59 37,63"
                 }
@@ -306,7 +265,6 @@ export function Octopus({
             />
 
             <PetScarf
-                mood={mood}
                 x={9}
                 y={64}
                 width={46}

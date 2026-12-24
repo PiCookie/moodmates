@@ -5,7 +5,7 @@
  * dunkle Beine mit Hufen.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -13,32 +13,28 @@ import {
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
 
-const WOOL: Record<Look, string> = {
-  frozen:  '#e4eefc',
-  cold:    '#f0efed',
-  neutral: '#fdfaf3',
-  warm:    '#fff6e0',
+const WOOL: Record<Shade, string> = {
+  blue:   '#e4eefc',
+  own:    '#fdfaf3',
+  yellow: '#fff6e0',
 };
 
-const FACE: Record<Look, string> = {
-  frozen:  '#cfe0f7',
-  cold:    '#d9cfca',
-  neutral: '#ecd7c1',
-  warm:    '#efd5b6',
+const FACE: Record<Shade, string> = {
+  blue:   '#cfe0f7',
+  own:    '#ecd7c1',
+  yellow: '#efd5b6',
 };
 
-const EAR: Record<Look, string> = {
-  frozen:  '#aac4ee',
-  cold:    '#b9aca5',
-  neutral: '#c9a98d',
-  warm:    '#cfa684',
+const EAR: Record<Shade, string> = {
+  blue:   '#aac4ee',
+  own:    '#c9a98d',
+  yellow: '#cfa684',
 };
 
-const LEG: Record<Look, string> = {
-  frozen:  '#8fa6cf',
-  cold:    '#76706d',
-  neutral: '#5d4c42',
-  warm:    '#684b3b',
+const LEG: Record<Shade, string> = {
+  blue:   '#8fa6cf',
+  own:    '#5d4c42',
+  yellow: '#684b3b',
 };
 
 const BODY_WOOL = [
@@ -50,16 +46,16 @@ const HEAD_WOOL = [
   { cx: 26.5, cy: 17.5, r: 4.8 }, { cx: 33, cy: 15, r: 5.4 }, { cx: 39.5, cy: 17.5, r: 4.8 },
 ];
 
-export function Sheep({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const wool = WOOL[mood];
-  const face = FACE[mood];
-  const ear = EAR[mood];
-  const leg = LEG[mood];
+export function Sheep({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const wool = WOOL[tint];
+  const face = FACE[tint];
+  const ear = EAR[tint];
+  const leg = LEG[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Ohren seitlich (hinter dem Kopf) ── */}
       <ellipse cx="17" cy="29" rx="6.5" ry="3.3" fill={ear} {...line} transform="rotate(22 17 29)" />
@@ -97,12 +93,12 @@ export function Sheep({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
       ))}
       <ellipse cx="33" cy="35" rx="2.7" ry="1.9" fill={OUTLINE} opacity="0.85" />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={28} eyeDx={6.6} mouthY={39.6} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={34} rx={2.8} ry={2.1} />
-      <PetScarf mood={mood} x={20} y={45.5} width={26} knotCx={43} knotCy={51.5} small />
+      <PetScarf x={20} y={45.5} width={26} knotCx={43} knotCy={51.5} small />
     </PetSvg>
   );
 }

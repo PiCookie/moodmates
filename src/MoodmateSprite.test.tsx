@@ -35,7 +35,7 @@ describe('MoodmateSprite', () => {
 
   it('nimmt die Stimmung aus mood, wenn sie gesetzt ist', () => {
     const cold = render(<MoodmateSprite type="cat" mood="frozen" />);
-    const warm = render(<MoodmateSprite type="cat" mood="warm" />);
+    const warm = render(<MoodmateSprite type="cat" mood="neutral" />);
 
     expect(cold.container.innerHTML).not.toBe(warm.container.innerHTML);
   });

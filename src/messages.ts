@@ -1,4 +1,4 @@
-import type { Mood } from './shared';
+import type { Mood, Weather } from './shared';
 import type { EventKind } from './events';
 import type { PetType } from './pets';
 import type { PetCategory } from './categories';
@@ -10,10 +10,10 @@ import type { Language } from './languages';
 // fehlende Felder fallen auf die englischen Standardtexte zurück (siehe resolveMessages).
 export interface PetMessages {
   /** Sprüche beim Antippen und zwischendurch je Stimmung */
-  speech: Record<Mood, readonly string[]>;
+  speech: Record<Mood | Weather, readonly string[]>;
   /** Sprechblasen bei Ereignissen (erster Frost, Rekord, …) */
   events: Record<EventKind, readonly string[]>;
-  moodLabels: Record<Mood, string>;
+  moodLabels: Record<Mood | Weather, string>;
   /** Anzeigename je Tierart, z. B. für die Beschriftung für Screenreader */
   petNames: Record<PetType, string>;
   /** Anzeigename je Kategorie, z. B. für Überschriften in einer Auswahlliste */
@@ -34,7 +34,7 @@ export function resolveMessages(overrides?: Partial<PetMessages>, language: Lang
   return { ...MESSAGES_EN, ...(MESSAGES_BY_LANGUAGE[language] ?? MESSAGES_EN), ...Object.fromEntries(given) };
 }
 
-export function pickMessage(mood: Mood, messages: PetMessages = MESSAGES_EN): string {
+export function pickMessage(mood: Mood | Weather, messages: PetMessages = MESSAGES_EN): string {
   const pool = messages.speech[mood];
   return pool[Math.floor(Math.random() * pool.length)];
 }

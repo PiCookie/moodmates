@@ -17,15 +17,14 @@ icon). **Package and project** is everything else: API, tooling, demo, docs and 
 New animals, faces and design changes that are decided. For a design change, write down the species, what
 should look different and why.
 
-- [ ] **Outfits and feelings instead of weather moods.** Replaces the cold-to-hot scale; a breaking change.
-  - `mood` only chooses a feeling: neutral, happy, sad, angry, each with its own face.
-  - Clothing is chosen separately, one item per place: head (beanie or hat, crown, bow), eyes (sunglasses, round
-    glasses), neck (scarf).
-  - Snowflakes, icicles, sun and sweat drops become extras that can be switched on. The bluish tint of freezing
-    animals goes away.
+- [ ] **Feelings, weather and tint as separate choices** (outfits are done, released in 0.10.0; the split into
+  `mood`, `weather` and `tint` and the faces happy, sad, angry and the new cold one are built). A breaking change.
+  - `mood` only chooses the face: neutral, happy, sad, angry, cold (chattering teeth), frozen (X eyes).
+  - `weather` (optional: frozen, cold, warm, hot) brings snowflakes, icicles, sun, sweat, shivering and the weather
+    phrases, but no face, clothing or colour. Events such as first frost stay.
+  - `tint` (optional: blue, yellow) colours the figure; without it the species keeps its own colours.
+  - The history bar shows either feelings or weather. `effects` stays for single effects.
   - Both designs, `v1` (45 species) and `v2` (all 92).
-  - Order: first outfits and extras, then feelings; released together. Scarf and sunglasses already no longer
-    follow from a mood.
 
 ### Package and project
 
@@ -194,10 +193,8 @@ which mood is decided by the app that uses the package. There is deliberately no
 (a test enforces that the word does not appear in the source). Reason: the thresholds are an opinion of the
 app, and the same animals should work for other data.
 
-**The mood scale is a five-step cold-to-hot scale.**
-`frozen`, `cold`, `neutral`, `warm`, `hot`. The drawings (icicles, snowflakes, sun, sweat
-drops) and the default phrases are built around it. `hot` looks like `warm` plus sweat drops and has its own
-phrases. This is a comfort scale, not a general emotion scale. Emotions are planned, see "Planned" above.
+**The weather is a four-step cold-to-hot scale, there are six faces.**
+`mood` chooses the face, `weather` what happens around the animal.
 
 **English is the default language, German is built in, other languages are passed in.**
 The package ships English (`MESSAGES_EN`, the default) and German (`MESSAGES_DE`), chosen with the `language`

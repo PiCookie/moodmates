@@ -12,33 +12,32 @@
  *   frozen    < 0 °C  X-Augen, Eisatem, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const DRAGON_BODY: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#bbf7d0',
-  neutral: '#4ade80',
-  warm:    '#fbbf24',
+const DRAGON_BODY: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#4ade80',
+  yellow: '#fbbf24',
 };
 
 const DRAGON_HORN  = '#16a34a';  // dunkelgrüne Hörner
 const DRAGON_SCALE = '#15803d';  // Schuppen-Akzente
 
-export function Dragon({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const body = DRAGON_BODY[mood];
+export function Dragon({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const body = DRAGON_BODY[tint];
   // Schuppen passen sich der Look-Farbe an
-  const scaleColor = mood === 'frozen' ? '#3b82f6' : mood === 'cold' ? '#059669' : mood === 'warm' ? '#d97706' : DRAGON_SCALE;
+  const scaleColor = tint === 'blue' ? '#3b82f6' : tint === 'yellow' ? '#d97706' : DRAGON_SCALE;
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={74} />
+      <PetIcicles y={74} />
 
       {/* ── Schwanz (hinter Körper) ── */}
       <path d="M45,66 C56,68 62,60 58,50" stroke={body} strokeWidth="5" strokeLinecap="round" fill="none" />
@@ -67,11 +66,11 @@ export function Dragon({ mood, size = 80, blinking = false, ariaLabel }: AnimalP
       <polygon points="20,15 24,15 22,5" fill={DRAGON_HORN} stroke={OUTLINE} strokeWidth="1" />
       <polygon points="40,15 44,15 42,5" fill={DRAGON_HORN} stroke={OUTLINE} strokeWidth="1" />
 
-      <PetSnowflakes mood={mood} left={{ x: 5, y: 22 }} right={{ x: 58, y: 22 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 5, y: 22 }} right={{ x: 58, y: 22 }} />
+      <PetSun />
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="21" y1="30" x2="29" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="35" y1="30" x2="43" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -88,20 +87,6 @@ export function Dragon({ mood, size = 80, blinking = false, ariaLabel }: AnimalP
         </>
       ))}
 
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 18, y1: 22, x2: 30, y2: 25 }}
-        rightBrow={{ x1: 34, y1: 25, x2: 46, y2: 22 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="25" cy="31" r="4" fill={OUTLINE} />
-          <circle cx="39" cy="31" r="4" fill={OUTLINE} />
-          <circle cx="23.5" cy="29.5" r="1.1" fill="white" opacity="0.65" />
-          <circle cx="37.5" cy="29.5" r="1.1" fill="white" opacity="0.65" />
-        </>
-      )}
-
       <PetFrozenEyes
         mood={mood}
         leftBox={{ l: 19, t: 24, r: 31, b: 36 }}
@@ -116,18 +101,15 @@ export function Dragon({ mood, size = 80, blinking = false, ariaLabel }: AnimalP
       <PetBlush mood={mood} leftCx={15} rightCx={49} cy={43} rx={5} ry={3} />
 
       {/* ── Mund + Atem-Effekte ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M27,46 Q32,50 37,46" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {mood === 'warm' && (
+      {mood === 'neutral' && warm && (
         <>
           <path d="M27,46 Q32,50 37,46" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
           {/* Feueratem */}
           <path d="M30,47 Q27,53 30,58 Q32,54 32,50 Q32,55 35,59 Q37,53 34,47" fill="#f97316" opacity="0.85" />
         </>
-      )}
-      {mood === 'cold' && (
-        <path d="M27,47 Q32,43 37,47" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'frozen' && (
         <>
@@ -139,7 +121,7 @@ export function Dragon({ mood, size = 80, blinking = false, ariaLabel }: AnimalP
         </>
       )}
 
-      <PetScarf mood={mood} x={10} y={50} width={40} knotCx={49} knotCy={55} />
+      <PetScarf x={10} y={50} width={40} knotCx={49} knotCy={55} />
     </PetSvg>
   );
 }

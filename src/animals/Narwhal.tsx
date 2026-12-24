@@ -11,8 +11,8 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from "../shared";
-import { OUTLINE } from "../shared";
+import type { Shade, AnimalProps } from "../shared";
+import { OUTLINE, eyesOpen } from "../shared";
 import {
     PetSvg,
     PetShadow,
@@ -23,25 +23,22 @@ import {
     PetScarf,
 } from "../petParts";
 
-const NARWAL_FUR: Record<Look, string> = {
-    frozen: "#cbd5e1",
-    cold: "#94a3b8",
-    neutral: "#64748b",
-    warm: "#475569",
+const NARWAL_FUR: Record<Shade, string> = {
+    blue:   "#cbd5e1",
+    own:    "#64748b",
+    yellow: "#475569",
 };
 
-const NARWAL_BELLY: Record<Look, string> = {
-    frozen: "#f1f5f9",
-    cold: "#e2e8f0",
-    neutral: "#cbd5e1",
-    warm: "#b0bec5",
+const NARWAL_BELLY: Record<Shade, string> = {
+    blue:   "#f1f5f9",
+    own:    "#cbd5e1",
+    yellow: "#b0bec5",
 };
 
-const NARWAL_WATER: Record<Look, string> = {
-    frozen: "#bae6fd",
-    cold: "#7dd3fc",
-    neutral: "#98c4e8",
-    warm: "#70b0e0",
+const NARWAL_WATER: Record<Shade, string> = {
+    blue:   "#bae6fd",
+    own:    "#98c4e8",
+    yellow: "#70b0e0",
 };
 
 const TUSK = "#f5f0d8";
@@ -50,27 +47,25 @@ const TUSK_SPIRAL = "#c8b890";
 export function Narwhal({
     size = 80,
     blinking = false,
-    mood,
+    mood, tint, warm,
     ariaLabel,
 }: AnimalProps) {
-    const fur = NARWAL_FUR[mood];
-    const belly = NARWAL_BELLY[mood];
-    const water = NARWAL_WATER[mood];
-    const isWarm = mood === "warm";
-    const isCold = mood === "cold";
+    const fur = NARWAL_FUR[tint];
+    const belly = NARWAL_BELLY[tint];
+    const water = NARWAL_WATER[tint];
     const isFrozen = mood === "frozen";
 
     return (
         <PetSvg
             size={size}
             viewBoxWidth={132}
-            shivering={isCold || isFrozen}
+
             ariaLabel={ariaLabel}
         >
             <PetShadow cx={58} />
             {/* translate(18, -1): Körper nach rechts verschoben, links Platz für langen Stoßzahn */}
             <g transform="scale(1.40) translate(18, -1)">
-                <PetIcicles mood={mood} y={52} />
+                <PetIcicles y={52} />
 
                 {/* ── Schwanzstiel + Schwanzflosse — hinter Körper ── */}
                 <path
@@ -188,7 +183,7 @@ export function Narwhal({
                 />
 
                 {/* ── Wasserfontäne (neutral + warm) ── */}
-                {(mood === "neutral" || isWarm) && (
+                {mood === 'neutral' && (
                     <>
                         <path
                             d="M22,30 Q14,12 10,10 Q16,7 22,10 Q28,7 34,10 Q30,12 22,30 Z"
@@ -230,14 +225,13 @@ export function Narwhal({
                 )}
 
                 <PetSnowflakes
-                    mood={mood}
                     left={{ x: 2, y: 32 }}
                     right={{ x: 52, y: 26 }}
                 />
-                <PetSun mood={mood} />
+                <PetSun />
 
                 {/* ── Auge (neutral + warm) ── */}
-                {(mood === "neutral" || isWarm) &&
+                {eyesOpen(mood) &&
                     (blinking ? (
                         <line
                             x1="17"
@@ -260,27 +254,6 @@ export function Narwhal({
                             />
                         </>
                     ))}
-
-                {/* ── Auge + Braue (cold) ── */}
-                {isCold && (
-                    <>
-                        <path
-                            d="M14,36 Q20,32 26,36"
-                            stroke={OUTLINE}
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            fill="none"
-                        />
-                        <circle cx="21" cy="41" r="4" fill={OUTLINE} />
-                        <circle
-                            cx="22"
-                            cy="40"
-                            r="1.5"
-                            fill="white"
-                            opacity="0.65"
-                        />
-                    </>
-                )}
 
                 {/* ── X-Auge + Braue (frozen) ── */}
                 {isFrozen && (
@@ -323,7 +296,7 @@ export function Narwhal({
                 />
 
                 {/* ── Wangenrouge (warm) ── */}
-                {isWarm && (
+                {warm && (
                     <ellipse
                         cx="18"
                         cy="46"
@@ -336,7 +309,6 @@ export function Narwhal({
 
                 <g transform="translate(13, -15) rotate(90, 18, 55)">
                     <PetScarf
-                        mood={mood}
                         x={4}
                         y={50}
                         width={28}

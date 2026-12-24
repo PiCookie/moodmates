@@ -15,69 +15,63 @@
  */
 
 import { useId } from 'react';
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const IGEL_FUR: Record<Look, string> = {
-  frozen:  '#d3dcfe',
-  cold:    '#c2ccd8',
-  neutral: '#c8996a',
-  warm:    '#d89c49',
+const IGEL_FUR: Record<Shade, string> = {
+  blue:   '#d3dcfe',
+  own:    '#c8996a',
+  yellow: '#d89c49',
 };
 
-const IGEL_BELLY: Record<Look, string> = {
-  frozen:  '#e0e7ff',
-  cold:    '#e2e8f0',
-  neutral: '#fef3c7',
-  warm:    '#fde68a',
+const IGEL_BELLY: Record<Shade, string> = {
+  blue:   '#e0e7ff',
+  own:    '#fef3c7',
+  yellow: '#fde68a',
 };
 
-const IGEL_HEAD: Record<Look, string> = {
-  frozen:  '#d3dcfe', // EULE_FUR #c7d2fe + EULE_BELLY #e0e7ff @ 50%
-  cold:    '#c2ccd8', // EULE_FUR #94a3b8 + EULE_BELLY #f1f5f9 @ 50%
-  neutral: '#c8996a', // EULE_FUR #92400e + EULE_BELLY #fef3c7 @ 50%
-  warm:    '#d89c49', // EULE_FUR #b45309 + EULE_BELLY #fde68a @ 50%
+const IGEL_HEAD: Record<Shade, string> = {
+  blue:   '#d3dcfe', // EULE_FUR #c7d2fe + EULE_BELLY #e0e7ff @ 50%
+  own:    '#c8996a', // EULE_FUR #92400e + EULE_BELLY #fef3c7 @ 50%
+  yellow: '#d89c49', // EULE_FUR #b45309 + EULE_BELLY #fde68a @ 50%
 };
 
-const IGEL_SNOUT: Record<Look, string> = {
-  frozen:  '#c7d2fe',
-  cold:    '#94a3b8',
-  neutral: '#a16207',
-  warm:    '#b45309',
+const IGEL_SNOUT: Record<Shade, string> = {
+  blue:   '#c7d2fe',
+  own:    '#a16207',
+  yellow: '#b45309',
 };
 
-const SPINE_BASE: Record<Look, string> = {
-  frozen:  '#4338ca',
-  cold:    '#334155',
-  neutral: '#1c1917',
-  warm:    '#0c0a09',
+const SPINE_BASE: Record<Shade, string> = {
+  blue:   '#4338ca',
+  own:    '#1c1917',
+  yellow: '#0c0a09',
 };
 
-const SPINE_TIP: Record<Look, string> = {
-  frozen:  '#a5b4fc',
-  cold:    '#94a3b8',
-  neutral: '#a16207',
-  warm:    '#92400e',
+const SPINE_TIP: Record<Shade, string> = {
+  blue:   '#a5b4fc',
+  own:    '#a16207',
+  yellow: '#92400e',
 };
 
-export function Hedgehog({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur    = IGEL_FUR[mood];
-  const belly  = IGEL_BELLY[mood];
-  const head   = IGEL_HEAD[mood];
-  const snout  = IGEL_SNOUT[mood];
-  const spineBase  = SPINE_BASE[mood];
-  const spineTip   = SPINE_TIP[mood];
+export function Hedgehog({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur    = IGEL_FUR[tint];
+  const belly  = IGEL_BELLY[tint];
+  const head   = IGEL_HEAD[tint];
+  const snout  = IGEL_SNOUT[tint];
+  const spineBase  = SPINE_BASE[tint];
+  const spineTip   = SPINE_TIP[tint];
   const clipId = useId();
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={32} />
-      <PetIcicles mood={mood} y={77} />
+      <PetIcicles y={77} />
 
       {/* ── Stacheln (hinter dem Körper) ── */}
       {/* Äußerer Stachel-Halbkreis als Basis */}
@@ -122,14 +116,14 @@ export function Hedgehog({ mood, size = 80, blinking = false, ariaLabel }: Anima
       {/* ── Kopf (oben schmal, Wangen breiter, Schnauze spitz) ── */}
       <path d="M24,38 Q32,32 40,38 Q44,48 38,57 Q32,63 26,57 Q20,48 24,38 Z" fill={head} stroke={OUTLINE} strokeWidth="1.5" strokeLinejoin="round" />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 30 }} right={{ x: 60, y: 30 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 30 }} right={{ x: 60, y: 30 }} />
+      <PetSun />
 
       {/* ── Schnauze (dunkel, untere Kopfhälfte) ── */}
       <path d="M26,52 Q24,59 32,63 Q40,59 38,52 Q32,50 26,52 Z" fill={snout} />
 
       {/* ── Augen (seitlich, auf Wangenhöhe) ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="21" y1="49" x2="30" y2="49" stroke={OUTLINE} strokeWidth="2" strokeLinecap="round" />
           <line x1="34" y1="49" x2="43" y2="49" stroke={OUTLINE} strokeWidth="2" strokeLinecap="round" />
@@ -144,22 +138,6 @@ export function Hedgehog({ mood, size = 80, blinking = false, ariaLabel }: Anima
           <circle cx="36.8" cy="47.8" r="1.2" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 19, y1: 43, x2: 29, y2: 46 }}
-        rightBrow={{ x1: 35, y1: 46, x2: 45, y2: 43 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="26" cy="50" r="5.5" fill={snout} clipPath={`url(#${clipId})`} />
-          <circle cx="38" cy="50" r="5.5" fill={snout} clipPath={`url(#${clipId})`} />
-          <circle cx="26" cy="50" r="3.5" fill={OUTLINE} />
-          <circle cx="38" cy="50" r="3.5" fill={OUTLINE} />
-          <circle cx="24.8" cy="48.8" r="1.2" fill="white" opacity="0.65" />
-          <circle cx="36.8" cy="48.8" r="1.2" fill="white" opacity="0.65" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}
@@ -181,7 +159,7 @@ export function Hedgehog({ mood, size = 80, blinking = false, ariaLabel }: Anima
       <line x1="38" y1="57" x2="52" y2="57" stroke={OUTLINE} strokeWidth="0.9" strokeLinecap="round" opacity="0.6" />
       <line x1="38" y1="59" x2="52" y2="62" stroke={OUTLINE} strokeWidth="0.9" strokeLinecap="round" opacity="0.6" />
 
-      <PetScarf mood={mood} x={12} y={63} width={40} knotCx={51} knotCy={68} />
+      <PetScarf x={12} y={63} width={40} knotCx={51} knotCy={68} />
     </PetSvg>
   );
 }

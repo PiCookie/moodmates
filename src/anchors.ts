@@ -6,6 +6,10 @@ import type { PetType } from './pets';
 interface HeadFit { y: number; w: number; height: number }
 
 export interface Anchor {
+  /** Mund als [Mitte x, Mitte y, halbe Breite]; fehlt bei Schnäbeln, Rüsseln und Walen */
+  mouth?: [number, number, number];
+  /** Augen auf dunklen Flecken brauchen helle Linien */
+  darkEyes?: boolean;
   /** Schweißtropfen, wo er über dem linken Auge nicht auf der Stirn läge */
   sweat?: [number, number];
   /** Scheitel: Mitte und Höhe, dazu die Breite, die eine Mütze überspannt */
@@ -17,324 +21,324 @@ export interface Anchor {
 
 export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   cat: {
-    v1: { head: { x: 32, y: 15, w: 30 }, eyes: [[23.5, 33.5], [42.5, 33.5]], lens: 6.5 },
-    v2: { head: { x: 33, y: 18, w: 26 }, eyes: [[24, 33.5], [42, 33.5]], lens: 5.6 },
+    v1: { mouth: [35, 47, 12], head: { x: 32, y: 15, w: 30 }, eyes: [[23.5, 33.5], [42.5, 33.5]], lens: 6.5 },
+    v2: { mouth: [33, 46, 6], head: { x: 33, y: 18, w: 26 }, eyes: [[24, 33.5], [42, 33.5]], lens: 5.6 },
   },
   dog: {
-    v1: { sweat: [22.5, 22.5], head: { x: 32, y: 15, w: 27.5 }, eyes: [[23, 32], [41, 32]], lens: 5.5 },
-    v2: { sweat: [25.5, 22.5], head: { x: 33, y: 16, w: 23.5 }, eyes: [[24.5, 32], [41.5, 32]], lens: 5.5 },
+    v1: { mouth: [35, 48, 12], sweat: [22.5, 22.5], head: { x: 32, y: 15, w: 27.5 }, eyes: [[23, 32], [41, 32]], lens: 5.5 },
+    v2: { mouth: [33, 46.5, 6], sweat: [25.5, 22.5], head: { x: 33, y: 16, w: 23.5 }, eyes: [[24.5, 32], [41.5, 32]], lens: 5.5 },
   },
   rabbit: {
-    v1: { head: { x: 32, y: 19, w: 23.5, capY: 18.5 }, eyes: [[26.5, 33], [37.5, 33]], lens: 4 },
-    v2: { head: { x: 33, y: 23.5, w: 22, capY: 22.5 }, eyes: [[25, 37], [41, 37]], lens: 5.5 },
+    v1: { mouth: [32, 46, 5], head: { x: 32, y: 19, w: 23.5, capY: 18.5 }, eyes: [[26.5, 33], [37.5, 33]], lens: 4 },
+    v2: { mouth: [33, 49, 6], head: { x: 33, y: 23.5, w: 22, capY: 22.5 }, eyes: [[25, 37], [41, 37]], lens: 5.5 },
   },
   hamster: {
-    v1: { sweat: [25.5, 20.5], head: { x: 33, y: 17, w: 28, capY: 14.5 }, eyes: [[28.5, 29], [37.5, 29]], lens: 3.5 },
-    v2: { sweat: [21, 23], head: { x: 33, y: 18, w: 26 }, eyes: [[24, 33], [42, 33]], lens: 5.5 },
+    v1: { mouth: [33, 45, 5], sweat: [25.5, 20.5], head: { x: 33, y: 17, w: 28, capY: 14.5 }, eyes: [[28.5, 29], [37.5, 29]], lens: 3.5 },
+    v2: { mouth: [33, 45, 6], sweat: [21, 23], head: { x: 33, y: 18, w: 26 }, eyes: [[24, 33], [42, 33]], lens: 5.5 },
   },
   penguin: {
-    v1: { head: { x: 32, y: 17, w: 16, capY: 15.5 }, eyes: [[26, 30], [38, 30]], lens: 4.5 },
+    v1: { mouth: [32, 42.5, 3], head: { x: 32, y: 17, w: 16, capY: 15.5 }, eyes: [[26, 30], [38, 30]], lens: 4.5 },
     v2: { head: { x: 33, y: 13, w: 25 }, eyes: [[25, 31], [41, 31]], lens: 5.5 },
   },
   frog: {
-    v1: { sweat: [28, 28.5], head: { x: 32, y: 15, w: 27.5, capY: 14.5 }, eyes: [[20, 29], [44, 29]], lens: 5.5 },
-    v2: { sweat: [30, 28], head: { x: 33, y: 15, w: 28, capY: 14.5 }, eyes: [[22, 29], [44, 29]], lens: 5.5 },
+    v1: { mouth: [31, 52, 15], sweat: [28, 28.5], head: { x: 32, y: 15, w: 27.5, capY: 14.5 }, eyes: [[20, 29], [44, 29]], lens: 5.5 },
+    v2: { mouth: [33, 48, 12], sweat: [30, 28], head: { x: 33, y: 15, w: 28, capY: 14.5 }, eyes: [[22, 29], [44, 29]], lens: 5.5 },
   },
   turtle: {
-    v1: { sweat: [32, 22.5], head: { x: 32, y: 17, w: 17, capY: 12.5 }, eyes: [[26, 27], [38, 27]], lens: 4.5 },
-    v2: { sweat: [26.5, 19], head: { x: 33, y: 13, w: 24.5 }, eyes: [[24, 28], [42, 28]], lens: 5.5 },
+    v1: { mouth: [33, 37, 9], sweat: [32, 22.5], head: { x: 32, y: 17, w: 17, capY: 12.5 }, eyes: [[26, 27], [38, 27]], lens: 4.5 },
+    v2: { mouth: [33, 39, 6], sweat: [26.5, 19], head: { x: 33, y: 13, w: 24.5 }, eyes: [[24, 28], [42, 28]], lens: 5.5 },
   },
   lion: {
-    v1: { sweat: [22, 23.5], head: { x: 32, y: 24, w: 21, capY: 19.5 }, eyes: [[24.5, 34], [39.5, 34]], lens: 5.5 },
-    v2: { head: { x: 33, y: 21, w: 21, capY: 18.5 }, eyes: [[25, 33], [41, 33]], lens: 5.5 },
+    v1: { mouth: [34, 51, 12], sweat: [22, 23.5], head: { x: 32, y: 24, w: 21, capY: 19.5 }, eyes: [[24.5, 34], [39.5, 34]], lens: 5.5 },
+    v2: { mouth: [33, 47, 6], head: { x: 33, y: 21, w: 21, capY: 18.5 }, eyes: [[25, 33], [41, 33]], lens: 5.5 },
   },
   capybara: {
-    v1: { sweat: [32, 25.5], head: { x: 33, y: 14, w: 22, capY: 12.5 }, eyes: [[24, 27], [42, 27]], lens: 5.5 },
-    v2: { sweat: [20.5, 25.5], head: { x: 33, y: 21, w: 26.5, capY: 20.5 }, eyes: [[21, 35], [45, 35]], lens: 5.5 },
+    v1: { mouth: [33, 42, 9], sweat: [32, 25.5], head: { x: 33, y: 14, w: 22, capY: 12.5 }, eyes: [[24, 27], [42, 27]], lens: 5.5 },
+    v2: { mouth: [33, 46.5, 6], sweat: [20.5, 25.5], head: { x: 33, y: 21, w: 26.5, capY: 20.5 }, eyes: [[21, 35], [45, 35]], lens: 5.5 },
   },
   panda: {
-    v1: { head: { x: 32, y: 15, w: 26 }, eyes: [[25, 31], [39, 31]], lens: 5.5 },
-    v2: { head: { x: 33, y: 18, w: 26 }, eyes: [[24, 34], [42, 34]], lens: 5.5 },
+    v1: { mouth: [32, 44, 6], darkEyes: true, head: { x: 32, y: 15, w: 26 }, eyes: [[25, 31], [39, 31]], lens: 5.5 },
+    v2: { mouth: [33, 47, 6], darkEyes: true, head: { x: 33, y: 18, w: 26 }, eyes: [[24, 34], [42, 34]], lens: 5.5 },
   },
   dragon: {
-    v1: { head: { x: 32, y: 13, w: 26 }, eyes: [[25, 30], [39, 30]], lens: 5.5 },
-    v2: { sweat: [22, 21], head: { x: 33, y: 17, w: 24.5 }, eyes: [[24, 31.5], [42, 31.5]], lens: 5.5 },
+    v1: { mouth: [32, 46, 5], head: { x: 32, y: 13, w: 26 }, eyes: [[25, 30], [39, 30]], lens: 5.5 },
+    v2: { mouth: [33, 46.5, 6], sweat: [22, 21], head: { x: 33, y: 17, w: 24.5 }, eyes: [[24, 31.5], [42, 31.5]], lens: 5.5 },
   },
   elephant: {
     v1: { sweat: [32, 25.5], head: { x: 32, y: 20, w: 19.5, capY: 15.5 }, eyes: [[26.5, 30], [37.5, 30]], lens: 4 },
     v2: { sweat: [26.5, 25], head: { x: 33, y: 18.5, w: 23 }, eyes: [[23.5, 34], [42.5, 34]], lens: 5.5 },
   },
   hippo: {
-    v1: { sweat: [28, 23], head: { x: 32, y: 16, w: 22, capY: 14.5 }, eyes: [[24, 29], [40, 29]], lens: 5.5 },
-    v2: { sweat: [29, 22], head: { x: 33, y: 17, w: 28, capY: 14.5 }, eyes: [[25, 29], [41, 29]], lens: 5.5 },
+    v1: { mouth: [33, 54, 9], sweat: [28, 23], head: { x: 32, y: 16, w: 22, capY: 14.5 }, eyes: [[24, 29], [40, 29]], lens: 5.5 },
+    v2: { mouth: [33, 50, 6], sweat: [29, 22], head: { x: 33, y: 17, w: 28, capY: 14.5 }, eyes: [[25, 29], [41, 29]], lens: 5.5 },
   },
   meerkat: {
-    v1: { head: { x: 32, y: 14, w: 17, capY: 11.5 }, eyes: [[25, 26], [39, 26]], lens: 5.5 },
-    v2: { sweat: [30, 18.5], head: { x: 33, y: 13, w: 19.5, capY: 12 }, eyes: [[25.5, 26.5], [40.5, 26.5]], lens: 5.5 },
+    v1: { mouth: [32, 36, 6], head: { x: 32, y: 14, w: 17, capY: 11.5 }, darkEyes: true, eyes: [[25, 26], [39, 26]], lens: 5.5 },
+    v2: { mouth: [33, 39.5, 6], sweat: [30, 18.5], head: { x: 33, y: 13, w: 19.5, capY: 12 }, eyes: [[25.5, 26.5], [40.5, 26.5]], lens: 5.5 },
   },
   bear: {
-    v1: { head: { x: 32, y: 17, w: 26, capY: 16.5 }, eyes: [[26.5, 31], [37.5, 31]], lens: 4 },
-    v2: { head: { x: 33, y: 19, w: 24.5 }, eyes: [[23.5, 34], [42.5, 34]], lens: 5.5 },
+    v1: { mouth: [32, 43, 5], head: { x: 32, y: 17, w: 26, capY: 16.5 }, eyes: [[26.5, 31], [37.5, 31]], lens: 4 },
+    v2: { mouth: [33, 46.5, 6], head: { x: 33, y: 19, w: 24.5 }, eyes: [[23.5, 34], [42.5, 34]], lens: 5.5 },
   },
   tiger: {
-    v1: { sweat: [23.5, 21], head: { x: 32, y: 18, w: 21, capY: 16.5 }, eyes: [[25.5, 31], [38.5, 31]], lens: 5 },
-    v2: { head: { x: 33, y: 18, w: 28 }, eyes: [[24.5, 33], [41.5, 33]], lens: 5.5 },
+    v1: { mouth: [32, 45, 5], sweat: [23.5, 21], head: { x: 32, y: 18, w: 21, capY: 16.5 }, eyes: [[25.5, 31], [38.5, 31]], lens: 5 },
+    v2: { mouth: [33, 46.5, 6], head: { x: 33, y: 18, w: 28 }, eyes: [[24.5, 33], [41.5, 33]], lens: 5.5 },
   },
   'red-panda': {
-    v1: { head: { x: 32, y: 18, w: 19.5, capY: 16.5 }, eyes: [[24, 31], [40, 31]], lens: 5.5 },
-    v2: { head: { x: 33, y: 19, w: 27.5 }, eyes: [[24, 34], [42, 34]], lens: 5.5 },
+    v1: { mouth: [32, 43, 5], head: { x: 32, y: 18, w: 19.5, capY: 16.5 }, darkEyes: true, eyes: [[24, 31], [40, 31]], lens: 5.5 },
+    v2: { mouth: [33, 46.5, 6], head: { x: 33, y: 19, w: 27.5 }, eyes: [[24, 34], [42, 34]], lens: 5.5 },
   },
   'polar-bear': {
-    v1: { head: { x: 32, y: 17, w: 26, capY: 16.5 }, eyes: [[26.5, 31], [37.5, 31]], lens: 4 },
-    v2: { sweat: [21.5, 22.5], head: { x: 33, y: 18, w: 23.5, capY: 17.5 }, eyes: [[23.5, 32], [42.5, 32]], lens: 5.5 },
+    v1: { mouth: [32, 43, 5], head: { x: 32, y: 17, w: 26, capY: 16.5 }, eyes: [[26.5, 31], [37.5, 31]], lens: 4 },
+    v2: { mouth: [33, 48, 6], sweat: [21.5, 22.5], head: { x: 33, y: 18, w: 23.5, capY: 17.5 }, eyes: [[23.5, 32], [42.5, 32]], lens: 5.5 },
   },
   seal: {
-    v1: { sweat: [29.5, 24], head: { x: 32, y: 20, w: 18, capY: 15.5 }, eyes: [[25.5, 30], [38.5, 30]], lens: 5 },
-    v2: { sweat: [25.5, 21.5], head: { x: 33, y: 15, w: 26 }, eyes: [[24, 31], [42, 31]], lens: 5.5 },
+    v1: { mouth: [32, 43, 5], sweat: [29.5, 24], head: { x: 32, y: 20, w: 18, capY: 15.5 }, eyes: [[25.5, 30], [38.5, 30]], lens: 5 },
+    v2: { mouth: [33, 46, 6], sweat: [25.5, 21.5], head: { x: 33, y: 15, w: 26 }, eyes: [[24, 31], [42, 31]], lens: 5.5 },
   },
   llama: {
-    v1: { head: { x: 32, y: 11, w: 16, capY: 9.5 }, eyes: [[25.5, 24], [38.5, 24]], lens: 5 },
-    v2: { head: { x: 33, y: 13, w: 18, capY: 9.5 }, eyes: [[25, 24], [41, 24]], lens: 5.5 },
+    v1: { mouth: [32, 40, 5], head: { x: 32, y: 11, w: 16, capY: 9.5 }, eyes: [[25.5, 24], [38.5, 24]], lens: 5 },
+    v2: { mouth: [33, 34.5, 6], head: { x: 33, y: 13, w: 18, capY: 9.5 }, eyes: [[25, 24], [41, 24]], lens: 5.5 },
   },
   sloth: {
-    v1: { sweat: [29.5, 33], head: { x: 32, y: 28, w: 18, capY: 24.5 }, eyes: [[25.5, 39], [38.5, 39]], lens: 5 },
-    v2: { sweat: [24, 30], head: { x: 33, y: 28, w: 18, capY: 25 }, eyes: [[25.5, 39.5], [40.5, 39.5]], lens: 5.5 },
+    v1: { mouth: [33, 51, 9], sweat: [29.5, 33], head: { x: 32, y: 28, w: 18, capY: 24.5 }, darkEyes: true, eyes: [[25.5, 39], [38.5, 39]], lens: 5 },
+    v2: { mouth: [33, 50, 6], sweat: [24, 30], head: { x: 33, y: 28, w: 18, capY: 25 }, eyes: [[25.5, 39.5], [40.5, 39.5]], lens: 5.5 },
   },
   hedgehog: {
     v1: { head: { x: 32, y: 40, w: 21, capY: 34.5 }, eyes: [[26, 49], [38, 49]], lens: 4.5 },
-    v2: { head: { x: 32, y: 31, w: 23.5 }, eyes: [[24, 46], [40, 46]], lens: 5.5 },
+    v2: { mouth: [32, 55.9, 2.5], head: { x: 32, y: 31, w: 23.5 }, eyes: [[24, 46], [40, 46]], lens: 5.5 },
   },
   owl: {
     v1: { sweat: [23, 29.5], head: { x: 32, y: 25, w: 24 }, eyes: [[24, 40], [40, 40]], lens: 5.5 },
     v2: { head: { x: 33, y: 21, w: 23.5 }, eyes: [[24.5, 36], [41.5, 36]], lens: 5.5 },
   },
   fox: {
-    v1: { sweat: [32, 34.5], head: { x: 32, y: 29, w: 20, capY: 24.5 }, eyes: [[26, 39], [38, 39]], lens: 4.5 },
-    v2: { head: { x: 33, y: 19, w: 28, capY: 18.5 }, eyes: [[24.5, 33], [41.5, 33]], lens: 5.5 },
+    v1: { mouth: [32, 56, 6], sweat: [32, 34.5], head: { x: 32, y: 29, w: 20, capY: 24.5 }, eyes: [[26, 39], [38, 39]], lens: 4.5 },
+    v2: { mouth: [33, 47, 6], head: { x: 33, y: 19, w: 28, capY: 18.5 }, eyes: [[24.5, 33], [41.5, 33]], lens: 5.5 },
   },
   trex: {
-    v1: { sweat: [19, 17.5], head: { x: 28, y: 14, w: 28, capY: 13.5 }, eyes: [[21, 28], [35, 28]], lens: 5.5 },
-    v2: { sweat: [24, 18.5], head: { x: 33, y: 15, w: 24.5, capY: 14.5 }, eyes: [[23.5, 29], [42.5, 29]], lens: 5.5 },
+    v1: { mouth: [28, 46, 7], sweat: [19, 17.5], head: { x: 28, y: 14, w: 28, capY: 13.5 }, eyes: [[21, 28], [35, 28]], lens: 5.5 },
+    v2: { mouth: [33, 45, 6], sweat: [24, 18.5], head: { x: 33, y: 15, w: 24.5, capY: 14.5 }, eyes: [[23.5, 29], [42.5, 29]], lens: 5.5 },
   },
   triceratops: {
-    v1: { head: { x: 30, y: 24, w: 21, capY: 21.5 }, eyes: [[23, 36], [37, 36]], lens: 5.5 },
-    v2: { head: { x: 33, y: 19, w: 21 }, eyes: [[24.5, 34], [41.5, 34]], lens: 5.5 },
+    v1: { mouth: [30, 51, 6], head: { x: 30, y: 24, w: 21, capY: 21.5 }, eyes: [[23, 36], [37, 36]], lens: 5.5 },
+    v2: { mouth: [33, 50.5, 6], head: { x: 33, y: 19, w: 21 }, eyes: [[24.5, 34], [41.5, 34]], lens: 5.5 },
   },
   stegosaurus: {
-    v1: { sweat: [17, 28.5], head: { x: 17, y: 23.5, w: 17, capY: 18.5 }, eyes: [[12, 33], [22, 33]], lens: 3.5 },
-    v2: { sweat: [18, 32], head: { x: 18, y: 32, w: 19.5, capY: 27.5 }, eyes: [[11.5, 42], [24.5, 42]], lens: 5 },
+    v1: { mouth: [16, 47, 5], sweat: [17, 28.5], head: { x: 17, y: 23.5, w: 17, capY: 18.5 }, eyes: [[12, 33], [22, 33]], lens: 3.5 },
+    v2: { mouth: [17, 54, 6], sweat: [18, 32], head: { x: 18, y: 32, w: 19.5, capY: 27.5 }, eyes: [[11.5, 42], [24.5, 42]], lens: 5 },
   },
   brachiosaurus: {
-    v1: { sweat: [14, 14.5], head: { x: 14, y: 0, w: 16, capY: -1.5 }, eyes: [[9, 13], [19, 13]], lens: 3.5 },
-    v2: { sweat: [30, 11], head: { x: 33, y: 8.5, w: 19.5, capY: 4.5 }, eyes: [[26.5, 19], [39.5, 19]], lens: 5 },
+    v1: { mouth: [14, 22.3, 4], sweat: [14, 14.5], head: { x: 14, y: 0, w: 16, capY: -1.5 }, eyes: [[9, 13], [19, 13]], lens: 3.5 },
+    v2: { mouth: [33, 29, 6], sweat: [30, 11], head: { x: 33, y: 8.5, w: 19.5, capY: 4.5 }, eyes: [[26.5, 19], [39.5, 19]], lens: 5 },
   },
   pteranodon: {
-    v1: { sweat: [30, 33], head: { x: 28, y: 28, w: 16, capY: 25.5 }, eyes: [[28, 40]], lens: 6.5 },
+    v1: { mouth: [33, 46.3, 5], sweat: [30, 33], head: { x: 28, y: 28, w: 16, capY: 25.5 }, eyes: [[28, 40]], lens: 6.5 },
     v2: { sweat: [30, 21.5], head: { x: 33, y: 16, w: 21, capY: 14.5 }, eyes: [[25, 29], [41, 29]], lens: 5.5 },
   },
   ankylosaurus: {
-    v1: { sweat: [11.5, 48.5], head: { x: 11.5, y: 45, w: 16, capY: 39.5 }, eyes: [[7, 54], [16, 54]], lens: 3.5 },
-    v2: { head: { x: 33, y: 37, w: 22, capY: 34.5 }, eyes: [[24.5, 49], [41.5, 49]], lens: 5.5 },
+    v1: { mouth: [11, 66.3, 5], sweat: [11.5, 48.5], head: { x: 11.5, y: 45, w: 16, capY: 39.5 }, eyes: [[7, 54], [16, 54]], lens: 3.5 },
+    v2: { mouth: [33, 60, 6], head: { x: 33, y: 37, w: 22, capY: 34.5 }, eyes: [[24.5, 49], [41.5, 49]], lens: 5.5 },
   },
   shark: {
     v1: { sweat: [39, 46], head: { x: 26.5, y: 47, w: 28, capY: 43 }, eyes: [[26.5, 57.5]], lens: 6.5 },
-    v2: { sweat: [27, 29], head: { x: 23, y: 28, w: 28, capY: 24.5 }, eyes: [[15.5, 39], [30.5, 39]], lens: 5.5 },
+    v2: { mouth: [23, 54.5, 6], sweat: [27, 29], head: { x: 23, y: 28, w: 28, capY: 24.5 }, eyes: [[15.5, 39], [30.5, 39]], lens: 5.5 },
   },
   piranha: {
-    v1: { sweat: [28.5, 22.5], head: { x: 32, y: 21, w: 27.5, capY: 18.5 }, eyes: [[22, 33], [42, 33]], lens: 5.5 },
-    v2: { sweat: [22, 24], head: { x: 33, y: 16, w: 28 }, eyes: [[23, 34], [43, 34]], lens: 5.5 },
+    v1: { mouth: [32, 55, 10], sweat: [28.5, 22.5], head: { x: 32, y: 21, w: 27.5, capY: 18.5 }, eyes: [[22, 33], [42, 33]], lens: 5.5 },
+    v2: { mouth: [33, 51.5, 6], sweat: [22, 24], head: { x: 33, y: 16, w: 28 }, eyes: [[23, 34], [43, 34]], lens: 5.5 },
   },
   'blue-whale': {
     v1: { head: { x: 15, y: 40, w: 20, bow: [15, 43], capY: 36 }, eyes: [[26.6, 56]], lens: 6.5 },
-    v2: { sweat: [17.5, 30.8], head: { x: 23, y: 24, w: 26 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.2 },
+    v2: { mouth: [23, 51.5, 6], sweat: [17.5, 30.8], head: { x: 23, y: 24, w: 26 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.2 },
   },
   'sperm-whale': {
     v1: { head: { x: 35, y: 40, w: 28 }, eyes: [[35, 59]], lens: 6.5 },
-    v2: { sweat: [17.5, 29], head: { x: 23, y: 24, w: 28, capY: 23.5 }, eyes: [[15.5, 38], [30.5, 38]], lens: 5.5 },
+    v2: { mouth: [23, 50.5, 6], sweat: [17.5, 29], head: { x: 23, y: 24, w: 28, capY: 23.5 }, eyes: [[15.5, 38], [30.5, 38]], lens: 5.5 },
   },
   'killer-whale': {
     v1: { head: { x: 25, y: 36, w: 28 }, eyes: [[25, 54.5]], lens: 6.5 },
-    v2: { sweat: [22, 31], head: { x: 23, y: 26, w: 28, capY: 23.5 }, eyes: [[15.5, 38], [30.5, 38]], lens: 5.5 },
+    v2: { mouth: [23, 51.5, 6], sweat: [22, 31], head: { x: 23, y: 26, w: 28, capY: 23.5 }, eyes: [[15.5, 38], [30.5, 38]], lens: 5.5 },
   },
   beluga: {
     v1: { head: { x: 26.5, y: 23.5, w: 28 }, eyes: [[26.5, 52]], lens: 6.5 },
-    v2: { sweat: [17, 29], head: { x: 23, y: 21.5, w: 28 }, eyes: [[15.5, 39], [30.5, 39]], lens: 5.5 },
+    v2: { mouth: [23, 51.5, 6], sweat: [17, 29], head: { x: 23, y: 21.5, w: 28 }, eyes: [[15.5, 39], [30.5, 39]], lens: 5.5 },
   },
   narwhal: {
     v1: { head: { x: 54.5, y: 39, w: 28 }, eyes: [[54.5, 56]], lens: 6.5 },
-    v2: { sweat: [20.5, 31.5], head: { x: 23, y: 26, w: 28, capY: 25.5 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
+    v2: { mouth: [23, 51.5, 6], sweat: [20.5, 31.5], head: { x: 23, y: 26, w: 28, capY: 25.5 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
   },
   dolphin: {
-    v1: { sweat: [28, 14.5], head: { x: 32, y: 15, w: 17, capY: 10.5 }, eyes: [[23, 25], [41, 25]], lens: 5.5 },
-    v2: { sweat: [22, 33], head: { x: 23, y: 27.5, w: 28, capY: 25.5 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
+    v1: { mouth: [32, 35, 7], sweat: [28, 14.5], head: { x: 32, y: 15, w: 17, capY: 10.5 }, eyes: [[23, 25], [41, 25]], lens: 5.5 },
+    v2: { mouth: [12.3, 53, 8.8], sweat: [22, 33], head: { x: 23, y: 27.5, w: 28, capY: 25.5 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
   },
   clownfish: {
-    v1: { sweat: [25.5, 30.5], head: { x: 19, y: 31, w: 23.5, capY: 25.5 }, eyes: [[19, 40]], lens: 6.5 },
-    v2: { sweat: [20.5, 29.5], head: { x: 23, y: 25, w: 28 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
+    v1: { mouth: [16, 46.3, 3], sweat: [25.5, 30.5], head: { x: 19, y: 31, w: 23.5, capY: 25.5 }, eyes: [[19, 40]], lens: 6.5 },
+    v2: { mouth: [23, 51.5, 6], sweat: [20.5, 29.5], head: { x: 23, y: 25, w: 28 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
   },
   'blue-tang': {
-    v1: { sweat: [22, 32], head: { x: 16, y: 27, w: 24.5, capY: 25.5 }, eyes: [[16, 40]], lens: 6.5 },
-    v2: { sweat: [19, 29.5], head: { x: 23, y: 25, w: 28 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
+    v1: { mouth: [14, 46.3, 3], sweat: [22, 32], head: { x: 16, y: 27, w: 24.5, capY: 25.5 }, eyes: [[16, 40]], lens: 6.5 },
+    v2: { mouth: [23, 51.5, 6], sweat: [19, 29.5], head: { x: 23, y: 25, w: 28 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
   },
   pufferfish: {
-    v1: { sweat: [31, 32.5], head: { x: 32, y: 31, w: 22, capY: 28.5 }, eyes: [[25, 43], [39, 43]], lens: 5.5 },
-    v2: { sweat: [31, 28.5], head: { x: 33, y: 25.5, w: 27.5, capY: 24.5 }, eyes: [[23.5, 39], [42.5, 39]], lens: 5.5 },
+    v1: { mouth: [32, 58, 5], sweat: [31, 32.5], head: { x: 32, y: 31, w: 22, capY: 28.5 }, eyes: [[25, 43], [39, 43]], lens: 5.5 },
+    v2: { mouth: [33, 53.5, 6], sweat: [31, 28.5], head: { x: 33, y: 25.5, w: 27.5, capY: 24.5 }, eyes: [[23.5, 39], [42.5, 39]], lens: 5.5 },
   },
   jellyfish: {
-    v1: { head: { x: 32, y: 18, w: 23.5 }, eyes: [[25, 36], [39, 36]], lens: 5.5 },
-    v2: { sweat: [22.5, 22.5], head: { x: 33, y: 15, w: 28 }, eyes: [[24, 32], [42, 32]], lens: 5.5 },
+    v1: { mouth: [32, 45, 6], head: { x: 32, y: 18, w: 23.5 }, eyes: [[25, 36], [39, 36]], lens: 5.5 },
+    v2: { mouth: [33, 40.5, 6], sweat: [22.5, 22.5], head: { x: 33, y: 15, w: 28 }, eyes: [[24, 32], [42, 32]], lens: 5.5 },
   },
   seahorse: {
     v1: { sweat: [39.5, 25.5], head: { x: 32, y: 12, w: 18, capY: 7.5 }, eyes: [[32, 22]], lens: 6.5 },
     v2: { sweat: [26, 13.5], head: { x: 33, y: 12, w: 23, capY: 9.5 }, eyes: [[25, 24], [41, 24]], lens: 5.5 },
   },
   starfish: {
-    v1: { head: { x: 33, y: 18, w: 18, capY: 18 }, eyes: [[29, 42], [37, 42]], lens: 3.5 },
-    v2: { sweat: [28, 33.5], head: { x: 33, y: 16, w: 28 }, eyes: [[25.5, 44], [40.5, 44]], lens: 5.5 },
+    v1: { mouth: [33, 46.3, 4], head: { x: 33, y: 18, w: 18, capY: 18 }, eyes: [[29, 42], [37, 42]], lens: 3.5 },
+    v2: { mouth: [33, 53.5, 6], sweat: [28, 33.5], head: { x: 33, y: 16, w: 28 }, eyes: [[25.5, 44], [40.5, 44]], lens: 5.5 },
   },
   octopus: {
-    v1: { head: { x: 33, y: 26, w: 26 }, eyes: [[24, 51], [40, 51]], lens: 6.5 },
-    v2: { head: { x: 33, y: 13.5, w: 28 }, eyes: [[23.5, 37], [42.5, 37]], lens: 5.5 },
+    v1: { mouth: [32, 62, 5], head: { x: 33, y: 26, w: 26 }, eyes: [[24, 51], [40, 51]], lens: 6.5 },
+    v2: { mouth: [33, 48.5, 6], head: { x: 33, y: 13.5, w: 28 }, eyes: [[23.5, 37], [42.5, 37]], lens: 5.5 },
   },
   kangaroo: {
-    v2: { sweat: [29.5, 19.5], head: { x: 33, y: 14, w: 18, capY: 11 }, eyes: [[25.5, 25.5], [40.5, 25.5]], lens: 5.5 },
+    v2: { mouth: [33, 41.5, 6], sweat: [29.5, 19.5], head: { x: 33, y: 14, w: 18, capY: 11 }, eyes: [[25.5, 25.5], [40.5, 25.5]], lens: 5.5 },
   },
   koala: {
-    v2: { sweat: [27.5, 18.5], head: { x: 33, y: 13.5, w: 23.5, capY: 10.5 }, eyes: [[22.5, 25], [43.5, 25]], lens: 5.5 },
+    v2: { mouth: [33, 42.7, 6], sweat: [27.5, 18.5], head: { x: 33, y: 13.5, w: 23.5, capY: 10.5 }, eyes: [[22.5, 25], [43.5, 25]], lens: 5.5 },
   },
   platypus: {
-    v2: { sweat: [32, 19.5], head: { x: 33, y: 14, w: 22, capY: 10 }, eyes: [[25, 24.5], [41, 24.5]], lens: 5.5 },
+    v2: { mouth: [33, 43, 6], sweat: [32, 19.5], head: { x: 33, y: 14, w: 22, capY: 10 }, eyes: [[25, 24.5], [41, 24.5]], lens: 5.5 },
   },
   wombat: {
-    v2: { sweat: [30, 25], head: { x: 33, y: 15, w: 27.5, capY: 12 }, eyes: [[22, 26.5], [44, 26.5]], lens: 5.5 },
+    v2: { mouth: [33, 44.1, 6], sweat: [30, 25], head: { x: 33, y: 15, w: 27.5, capY: 12 }, eyes: [[22, 26.5], [44, 26.5]], lens: 5.5 },
   },
   pig: {
-    v2: { sweat: [27.5, 18], head: { x: 33, y: 13, w: 22, capY: 9.5 }, eyes: [[22.5, 24], [43.5, 24]], lens: 5.5 },
+    v2: { mouth: [33, 41.3, 6], sweat: [27.5, 18], head: { x: 33, y: 13, w: 22, capY: 9.5 }, eyes: [[22.5, 24], [43.5, 24]], lens: 5.5 },
   },
   cow: {
-    v2: { sweat: [30, 19], head: { x: 33, y: 13.5, w: 21, capY: 10 }, eyes: [[22.5, 24.5], [43.5, 24.5]], lens: 5.5 },
+    v2: { mouth: [33, 41.1, 6], sweat: [30, 19], head: { x: 33, y: 13.5, w: 21, capY: 10 }, eyes: [[22.5, 24.5], [43.5, 24.5]], lens: 5.5 },
   },
   chicken: {
     v2: { sweat: [29, 16], head: { x: 33, y: 15.5, w: 19.5, capY: 12 }, eyes: [[24.5, 26.5], [41.5, 26.5]], lens: 5.5 },
   },
   sheep: {
-    v2: { sweat: [25.5, 18], head: { x: 33, y: 17, w: 17, capY: 13.5 }, eyes: [[26.5, 28], [39.5, 28]], lens: 5 },
+    v2: { mouth: [33, 41.1, 6], sweat: [25.5, 18], head: { x: 33, y: 17, w: 17, capY: 13.5 }, eyes: [[26.5, 28], [39.5, 28]], lens: 5 },
   },
   unicorn: {
-    v2: { head: { x: 33, y: 17, w: 21 }, eyes: [[25, 31.5], [41, 31.5]], lens: 5.5 },
+    v2: { mouth: [33, 49, 6], head: { x: 33, y: 17, w: 21 }, eyes: [[25, 31.5], [41, 31.5]], lens: 5.5 },
   },
   phoenix: {
     v2: { head: { x: 33, y: 16, w: 19.5, capY: 14.5 }, eyes: [[25.5, 29], [40.5, 29]], lens: 5.5 },
   },
   mermaid: {
-    v2: { head: { x: 33, y: 15, w: 19 }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
+    v2: { mouth: [33, 40, 6], head: { x: 33, y: 15, w: 19 }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
   },
   boy: {
-    v2: { head: { x: 33, y: 22, w: 17, beanie: { y: 23, w: 28, height: 22 }, hat: { y: 24.5, w: 32, height: 22 } }, eyes: [[27, 36.5], [39, 36.5]], lens: 4.5 },
+    v2: { mouth: [33, 44, 5.4], head: { x: 33, y: 22, w: 17, beanie: { y: 23, w: 28, height: 22 }, hat: { y: 24.5, w: 32, height: 22 } }, eyes: [[27, 36.5], [39, 36.5]], lens: 4.5 },
   },
   girl: {
-    v2: { sweat: [26.2, 26.4], head: { x: 33, y: 19.5, w: 26 }, eyes: [[27.2, 36.4], [38.8, 36.4]], lens: 5 },
+    v2: { mouth: [33, 44, 5.4], sweat: [26.2, 26.4], head: { x: 33, y: 19.5, w: 26 }, eyes: [[27.2, 36.4], [38.8, 36.4]], lens: 5 },
   },
   man: {
-    v2: { head: { x: 33, y: 15, w: 19 }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
+    v2: { mouth: [33, 40, 6], head: { x: 33, y: 15, w: 19 }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
   },
   woman: {
-    v2: { head: { x: 33, y: 15, w: 19 }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
+    v2: { mouth: [33, 40, 6], head: { x: 33, y: 15, w: 19 }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
   },
   grandfather: {
-    v2: { sweat: [26, 22], head: { x: 33, y: 15, w: 19 }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
+    v2: { mouth: [33, 42, 6], sweat: [26, 22], head: { x: 33, y: 15, w: 19 }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
   },
   grandmother: {
-    v2: { head: { x: 33, y: 15, w: 19 }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
+    v2: { mouth: [33, 40, 6], head: { x: 33, y: 15, w: 19 }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
   },
   giraffe: {
-    v2: { sweat: [29, 11], head: { x: 33, y: 9.5, w: 16, capY: 5.5 }, eyes: [[27, 20], [39, 20]], lens: 4.5 },
+    v2: { mouth: [33, 33.4, 4.7], sweat: [29, 11], head: { x: 33, y: 9.5, w: 16, capY: 5.5 }, eyes: [[27, 20], [39, 20]], lens: 4.5 },
   },
   zebra: {
-    v2: { head: { x: 33, y: 16, w: 21 }, eyes: [[25, 32], [41, 32]], lens: 5.5 },
+    v2: { mouth: [33, 49, 6], head: { x: 33, y: 16, w: 21 }, eyes: [[25, 32], [41, 32]], lens: 5.5 },
   },
   monkey: {
-    v2: { sweat: [26, 20], head: { x: 33, y: 17, w: 22, capY: 15 }, eyes: [[26, 29.5], [40, 29.5]], lens: 5.5 },
+    v2: { mouth: [33, 41.5, 6], sweat: [26, 20], head: { x: 33, y: 17, w: 22, capY: 15 }, eyes: [[26, 29.5], [40, 29.5]], lens: 5.5 },
   },
   bee: {
-    v2: { sweat: [25.5, 19.5], head: { x: 33, y: 15, w: 23 }, eyes: [[25.5, 30], [40.5, 30]], lens: 5.5 },
+    v2: { mouth: [33, 39.5, 6], sweat: [25.5, 19.5], head: { x: 33, y: 15, w: 23 }, eyes: [[25.5, 30], [40.5, 30]], lens: 5.5 },
   },
   ladybug: {
-    v2: { head: { x: 33, y: 18, w: 17, capY: 15 }, eyes: [[26.5, 29.5], [39.5, 29.5]], lens: 5 },
+    v2: { mouth: [33, 39.5, 6], head: { x: 33, y: 18, w: 17, capY: 15 }, eyes: [[26.5, 29.5], [39.5, 29.5]], lens: 5 },
   },
   butterfly: {
-    v2: { sweat: [26.5, 20.5], head: { x: 33, y: 15.5, w: 19 }, eyes: [[26.5, 30.5], [39.5, 30.5]], lens: 5 },
+    v2: { mouth: [33, 39, 6], sweat: [26.5, 20.5], head: { x: 33, y: 15.5, w: 19 }, eyes: [[26.5, 30.5], [39.5, 30.5]], lens: 5 },
   },
   snail: {
-    v2: { sweat: [13.5, 21], head: { x: 21, y: 18.5, w: 21, capY: 16.5 }, eyes: [[14.5, 31], [27.5, 31]], lens: 5 },
+    v2: { mouth: [21, 40.5, 6], sweat: [13.5, 21], head: { x: 21, y: 18.5, w: 21, capY: 16.5 }, eyes: [[14.5, 31], [27.5, 31]], lens: 5 },
   },
   horse: {
-    v2: { head: { x: 33, y: 15, w: 21 }, eyes: [[25, 31], [41, 31]], lens: 5.5 },
+    v2: { mouth: [33, 49, 6], head: { x: 33, y: 15, w: 21 }, eyes: [[25, 31], [41, 31]], lens: 5.5 },
   },
   goat: {
-    v2: { sweat: [24, 19.5], head: { x: 33, y: 17, w: 18.5, capY: 15.5 }, eyes: [[26, 30], [40, 30]], lens: 5.5 },
+    v2: { mouth: [33, 42.5, 6], sweat: [24, 19.5], head: { x: 33, y: 17, w: 18.5, capY: 15.5 }, eyes: [[26, 30], [40, 30]], lens: 5.5 },
   },
   duck: {
     v2: { sweat: [29, 16.5], head: { x: 33, y: 14, w: 21.5, capY: 12.5 }, eyes: [[25.5, 27], [40.5, 27]], lens: 5.5 },
   },
   donkey: {
-    v2: { head: { x: 33, y: 16, w: 21 }, eyes: [[25, 31], [41, 31]], lens: 5.5 },
+    v2: { mouth: [33, 46.5, 6], head: { x: 33, y: 16, w: 21 }, eyes: [[25, 31], [41, 31]], lens: 5.5 },
   },
   squirrel: {
-    v2: { head: { x: 33, y: 16, w: 22, capY: 14 }, eyes: [[25, 28.5], [41, 28.5]], lens: 5.5 },
+    v2: { mouth: [33, 40.5, 6], head: { x: 33, y: 16, w: 22, capY: 14 }, eyes: [[25, 28.5], [41, 28.5]], lens: 5.5 },
   },
   deer: {
-    v2: { sweat: [25.5, 17.9], head: { x: 33, y: 16, w: 22 }, eyes: [[25, 28.5], [41, 28.5]], lens: 5.6 },
+    v2: { mouth: [33, 41.5, 6], sweat: [25.5, 17.9], head: { x: 33, y: 16, w: 22 }, eyes: [[25, 28.5], [41, 28.5]], lens: 5.6 },
   },
   raccoon: {
-    v2: { head: { x: 33, y: 15, w: 22 }, eyes: [[24.5, 29.5], [41.5, 29.5]], lens: 5.5 },
+    v2: { mouth: [33, 42, 6], head: { x: 33, y: 15, w: 22 }, eyes: [[24.5, 29.5], [41.5, 29.5]], lens: 5.5 },
   },
   wolf: {
-    v2: { head: { x: 33, y: 16, w: 28, capY: 14 }, eyes: [[25, 28.5], [41, 28.5]], lens: 5.5 },
+    v2: { mouth: [33, 41.5, 6], head: { x: 33, y: 16, w: 28, capY: 14 }, eyes: [[25, 28.5], [41, 28.5]], lens: 5.5 },
   },
   bat: {
-    v2: { head: { x: 33, y: 18, w: 21, capY: 16 }, eyes: [[26, 30.5], [40, 30.5]], lens: 5.5 },
+    v2: { mouth: [33, 39.5, 6], head: { x: 33, y: 18, w: 21, capY: 16 }, eyes: [[26, 30.5], [40, 30.5]], lens: 5.5 },
   },
   walrus: {
     v2: { sweat: [32, 18.5], head: { x: 33, y: 13, w: 23, capY: 9 }, eyes: [[25, 23.5], [41, 23.5]], lens: 5.5 },
   },
   reindeer: {
-    v2: { sweat: [29, 22], head: { x: 33, y: 17, w: 19.5, capY: 14.5 }, eyes: [[25, 29], [41, 29]], lens: 5.5 },
+    v2: { mouth: [33, 43.5, 6], sweat: [29, 22], head: { x: 33, y: 17, w: 19.5, capY: 14.5 }, eyes: [[25, 29], [41, 29]], lens: 5.5 },
   },
   'arctic-fox': {
-    v2: { head: { x: 33, y: 17, w: 28, capY: 14.5 }, eyes: [[25, 29], [41, 29]], lens: 5.5 },
+    v2: { mouth: [33, 41, 6], head: { x: 33, y: 17, w: 28, capY: 14.5 }, eyes: [[25, 29], [41, 29]], lens: 5.5 },
   },
   orangutan: {
-    v2: { sweat: [24.5, 21], head: { x: 33, y: 16, w: 24 }, eyes: [[26, 31], [40, 31]], lens: 5.5 },
+    v2: { mouth: [33, 41.5, 6], sweat: [24.5, 21], head: { x: 33, y: 16, w: 24 }, eyes: [[26, 31], [40, 31]], lens: 5.5 },
   },
   peacock: {
     v2: { head: { x: 33, y: 18, w: 18, capY: 15.5 }, eyes: [[27, 30], [39, 30]], lens: 4.5 },
   },
   'snow-leopard': {
-    v2: { head: { x: 33, y: 15, w: 24.5, capY: 14 }, eyes: [[25, 28.5], [41, 28.5]], lens: 5.5 },
+    v2: { mouth: [33, 41.5, 6], head: { x: 33, y: 15, w: 24.5, capY: 14 }, eyes: [[25, 28.5], [41, 28.5]], lens: 5.5 },
   },
   mouse: {
-    v2: { head: { x: 33, y: 18, w: 21, capY: 15 }, eyes: [[25.5, 29.5], [40.5, 29.5]], lens: 5.5 },
+    v2: { mouth: [33, 41.5, 6], head: { x: 33, y: 18, w: 21, capY: 15 }, eyes: [[25.5, 29.5], [40.5, 29.5]], lens: 5.5 },
   },
   'guinea-pig': {
-    v2: { sweat: [31, 19], head: { x: 33, y: 17, w: 24.5, capY: 15 }, eyes: [[24.5, 29.5], [41.5, 29.5]], lens: 5.5 },
+    v2: { mouth: [33, 42, 6], sweat: [31, 19], head: { x: 33, y: 17, w: 24.5, capY: 15 }, eyes: [[24.5, 29.5], [41.5, 29.5]], lens: 5.5 },
   },
   budgie: {
     v2: { sweat: [27, 19], head: { x: 33, y: 12.5, w: 22 }, eyes: [[25, 28], [41, 28]], lens: 5.5 },
   },
   crocodile: {
-    v2: { sweat: [32, 22], head: { x: 33, y: 12, w: 27.5, capY: 8.5 }, eyes: [[24, 23], [42, 23]], lens: 5.5 },
+    v2: { mouth: [33, 42, 19], sweat: [32, 22], head: { x: 33, y: 12, w: 27.5, capY: 8.5 }, eyes: [[24, 23], [42, 23]], lens: 5.5 },
   },
   flamingo: {
     v2: { sweat: [29.5, 12], head: { x: 30, y: 6.5, w: 18, capY: 3.5 }, eyes: [[23.5, 18], [36.5, 18]], lens: 5 },
   },
   yeti: {
-    v2: { head: { x: 33, y: 13, w: 22 }, eyes: [[26, 28.5], [40, 28.5]], lens: 5.5 },
+    v2: { mouth: [33, 40, 6], head: { x: 33, y: 13, w: 22 }, eyes: [[26, 28.5], [40, 28.5]], lens: 5.5 },
   },
   griffin: {
     v2: { head: { x: 33, y: 14.5, w: 24 }, eyes: [[25, 27], [41, 27]], lens: 5.6 },
   },
   fairy: {
-    v2: { head: { x: 33, y: 15.5, w: 18 }, eyes: [[26.5, 31], [39.5, 31]], lens: 5 },
+    v2: { mouth: [33, 39, 6], head: { x: 33, y: 15.5, w: 18 }, eyes: [[26.5, 31], [39.5, 31]], lens: 5 },
   },
 };

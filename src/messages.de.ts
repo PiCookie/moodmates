@@ -4,6 +4,36 @@ import type { PetMessages } from './messages';
 // Ereignis-Sprüche handeln von Frost, Sommer und Rekorden, weil die Ereignisse selbst es tun.
 export const MESSAGES_DE: PetMessages = {
   speech: {
+    happy: [
+      'Was für ein toller Moment! 😊',
+      'Ich könnte gerade tanzen! 💃',
+      'Du bringst mich zum Lächeln!',
+      'Heute fühlt sich alles leicht an.',
+      'Juhu! 🎉',
+      'Ich habe richtig gute Laune!',
+      'Gib mir fünf! ✋',
+      'Das Leben ist schön! ✨',
+    ],
+    sad: [
+      'Ich bin ein bisschen traurig… 😢',
+      'Kann ich eine Umarmung haben?',
+      'Heute ist nicht mein Tag.',
+      'Schnief…',
+      'Du fehlst mir.',
+      'Alles fühlt sich so schwer an.',
+      'Vielleicht wird es morgen besser.',
+      'Bleibst du ein bisschen bei mir?',
+    ],
+    angry: [
+      'Grrr, ich bin sauer! 😠',
+      'Reiz mich heute besser nicht!',
+      'Das nervt wirklich!',
+      'Ich muss mich kurz beruhigen.',
+      'Wer war das?!',
+      'Nicht schon wieder!',
+      'Pah! 😤',
+      'Das finde ich gar nicht lustig.',
+    ],
     frozen: [
       'Brrrr… meine Zehen frieren! 🥶',
       'K-k-kannst du e-eine Decke bringen?',
@@ -83,6 +113,9 @@ export const MESSAGES_DE: PetMessages = {
     ],
   },
   moodLabels: {
+    happy: 'Fröhlich',
+    sad: 'Traurig',
+    angry: 'Wütend',
     frozen:  'Eiskalt',
     cold:    'Kalt',
     neutral: 'Normal',

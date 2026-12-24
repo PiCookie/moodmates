@@ -11,8 +11,8 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from "../shared";
-import { OUTLINE } from "../shared";
+import type { Shade, AnimalProps } from "../shared";
+import { OUTLINE, eyesOpen } from "../shared";
 import {
     PetSvg,
     PetShadow,
@@ -23,50 +23,45 @@ import {
     PetScarf,
 } from "../petParts";
 
-const KILLERWAL_FUR: Record<Look, string> = {
-    frozen: "#4a5568",
-    cold: "#2d3748",
-    neutral: "#1a202c",
-    warm: "#171923",
+const KILLERWAL_FUR: Record<Shade, string> = {
+    blue:   "#4a5568",
+    own:    "#1a202c",
+    yellow: "#171923",
 };
 
-const KILLERWAL_BELLY: Record<Look, string> = {
-    frozen: "#f7fafc",
-    cold: "#edf2f7",
-    neutral: "#e2e8f0",
-    warm: "#d8e0e8",
+const KILLERWAL_BELLY: Record<Shade, string> = {
+    blue:   "#f7fafc",
+    own:    "#e2e8f0",
+    yellow: "#d8e0e8",
 };
 
-const KILLERWAL_WATER: Record<Look, string> = {
-    frozen: "#bae6fd",
-    cold: "#7dd3fc",
-    neutral: "#98c4e8",
-    warm: "#70b0e0",
+const KILLERWAL_WATER: Record<Shade, string> = {
+    blue:   "#bae6fd",
+    own:    "#98c4e8",
+    yellow: "#70b0e0",
 };
 
 export function KillerWhale({
     size = 80,
     blinking = false,
-    mood,
+    mood, tint, warm,
     ariaLabel,
 }: AnimalProps) {
-    const fur = KILLERWAL_FUR[mood];
-    const belly = KILLERWAL_BELLY[mood];
-    const water = KILLERWAL_WATER[mood];
-    const isWarm = mood === "warm";
-    const isCold = mood === "cold";
+    const fur = KILLERWAL_FUR[tint];
+    const belly = KILLERWAL_BELLY[tint];
+    const water = KILLERWAL_WATER[tint];
     const isFrozen = mood === "frozen";
 
     return (
         <PetSvg
             size={size}
             viewBoxWidth={104}
-            shivering={isCold || isFrozen}
+
             ariaLabel={ariaLabel}
         >
             <PetShadow cx={33} />
             <g transform="scale(1.40) translate(-2, -1)">
-                <PetIcicles mood={mood} y={52} />
+                <PetIcicles y={52} />
 
                 {/* ── Schwanzstiel + Schwanzflosse — hinter Körper ── */}
                 <path
@@ -129,7 +124,7 @@ export function KillerWhale({
                 />
 
                 {/* ── Wasserfontäne (neutral + warm) ── */}
-                {(mood === "neutral" || isWarm) && (
+                {mood === 'neutral' && (
                     <>
                         <path
                             d="M22,28 Q14,10 10,8 Q16,5 22,8 Q28,5 34,8 Q30,10 22,28 Z"
@@ -171,17 +166,16 @@ export function KillerWhale({
                 )}
 
                 <PetSnowflakes
-                    mood={mood}
                     left={{ x: 2, y: 32 }}
                     right={{ x: 52, y: 26 }}
                 />
-                <PetSun mood={mood} />
+                <PetSun />
 
                 {/* ── Weißer Augenfleck (charakteristisches Orca-Merkmal) ── */}
                 <ellipse cx="20" cy="38" rx="7" ry="4.5" fill={belly} />
 
                 {/* ── Auge (neutral + warm) ── */}
-                {(mood === "neutral" || isWarm) &&
+                {eyesOpen(mood) &&
                     (blinking ? (
                         <line
                             x1="17"
@@ -204,27 +198,6 @@ export function KillerWhale({
                             />
                         </>
                     ))}
-
-                {/* ── Auge + Braue (cold) ── */}
-                {isCold && (
-                    <>
-                        <path
-                            d="M13,35 Q19,31 25,35"
-                            stroke={OUTLINE}
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            fill="none"
-                        />
-                        <circle cx="20" cy="40" r="3.5" fill={OUTLINE} />
-                        <circle
-                            cx="21"
-                            cy="39"
-                            r="1.3"
-                            fill="white"
-                            opacity="0.65"
-                        />
-                    </>
-                )}
 
                 {/* ── X-Auge + Braue (frozen) ── */}
                 {isFrozen && (
@@ -258,7 +231,7 @@ export function KillerWhale({
                 )}
 
                 {/* ── Wangenrouge (warm) ── */}
-                {isWarm && (
+                {warm && (
                     <ellipse
                         cx="14"
                         cy="46"
@@ -271,7 +244,6 @@ export function KillerWhale({
 
                 <g transform="translate(13, -15) rotate(90, 18, 57)">
                     <PetScarf
-                        mood={mood}
                         x={4}
                         y={52}
                         width={28}

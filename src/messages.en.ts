@@ -4,6 +4,36 @@ import type { PetMessages } from './messages';
 // (Typ PetMessages); sie gehören zur nutzenden Anwendung, nicht in das Paket.
 export const MESSAGES_EN: PetMessages = {
   speech: {
+    happy: [
+      'What a great moment! 😊',
+      'I could dance right now! 💃',
+      'You make me smile!',
+      'Everything feels light today.',
+      'Yay! 🎉',
+      'I am in such a good mood!',
+      'High five! ✋',
+      'Life is good! ✨',
+    ],
+    sad: [
+      'I feel a bit blue… 😢',
+      'Could I have a hug?',
+      'Today is not my day.',
+      'Sniff…',
+      'I miss you.',
+      'Everything feels heavy.',
+      'Maybe tomorrow will be better.',
+      'Stay with me for a while?',
+    ],
+    angry: [
+      'Grrr! 😠',
+      'Do not push me today!',
+      'That is really annoying!',
+      'I need a moment to calm down.',
+      'Who did that?!',
+      'Not again!',
+      'Hmpf! 😤',
+      'I am not amused.',
+    ],
     frozen: [
       'Brrrr… my toes are freezing! 🥶',
       'C-c-can you b-bring a blanket?',
@@ -83,6 +113,9 @@ export const MESSAGES_EN: PetMessages = {
     ],
   },
   moodLabels: {
+    happy: 'Happy',
+    sad: 'Sad',
+    angry: 'Angry',
     frozen:  'Frozen',
     cold:    'Cold',
     neutral: 'Normal',

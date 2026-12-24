@@ -15,8 +15,8 @@
  */
 
 import { useId } from "react";
-import type { Look, AnimalProps } from "../shared";
-import { OUTLINE } from "../shared";
+import type { Shade, AnimalProps } from "../shared";
+import { OUTLINE, eyesOpen } from "../shared";
 import {
     PetSvg,
     PetShadow,
@@ -27,25 +27,22 @@ import {
     PetScarf,
 } from "../petParts";
 
-const SEE_FUR: Record<Look, string> = {
-    frozen: "#bfdbfe",
-    cold: "#93c5fd",
-    neutral: "#f59e0b",
-    warm: "#d97706",
+const SEE_FUR: Record<Shade, string> = {
+    blue:   "#bfdbfe",
+    own:    "#f59e0b",
+    yellow: "#d97706",
 };
 
-const SEE_BELLY: Record<Look, string> = {
-    frozen: "#eff6ff",
-    cold: "#dbeafe",
-    neutral: "#fde68a",
-    warm: "#fcd34d",
+const SEE_BELLY: Record<Shade, string> = {
+    blue:   "#eff6ff",
+    own:    "#fde68a",
+    yellow: "#fcd34d",
 };
 
-const SEE_CROWN: Record<Look, string> = {
-    frozen: "#6366f1",
-    cold: "#2563eb",
-    neutral: "#92400e",
-    warm: "#78350f",
+const SEE_CROWN: Record<Shade, string> = {
+    blue:   "#6366f1",
+    own:    "#92400e",
+    yellow: "#78350f",
 };
 
 // Körperform: birnenförmig, Bauch links, Rücken rechts, beginnt bei y=33 (Kopf-Unterkante)
@@ -55,14 +52,12 @@ const BODY =
 export function Seahorse({
     size = 80,
     blinking = false,
-    mood,
+    mood, tint, warm,
     ariaLabel,
 }: AnimalProps) {
-    const fur = SEE_FUR[mood];
-    const belly = SEE_BELLY[mood];
-    const crown = SEE_CROWN[mood];
-    const isWarm = mood === "warm";
-    const isCold = mood === "cold";
+    const fur = SEE_FUR[tint];
+    const belly = SEE_BELLY[tint];
+    const crown = SEE_CROWN[tint];
     const isFrozen = mood === "frozen";
     const clipId = useId();
     const tailMaskId = useId();
@@ -70,7 +65,7 @@ export function Seahorse({
     return (
         <PetSvg
             size={size}
-            shivering={isCold || isFrozen}
+
             ariaLabel={ariaLabel}
         >
             <defs>
@@ -89,7 +84,7 @@ export function Seahorse({
             </defs>
 
             <PetShadow cx={32} />
-            <PetIcicles mood={mood} y={68} />
+            <PetIcicles y={68} />
 
             {/* ── Rückenflosse (Fächer, rechts, gespiegelt) ── */}
             <path
@@ -278,14 +273,13 @@ export function Seahorse({
             <circle cx="8" cy="22" r="3" fill={OUTLINE} opacity="0.45" />
 
             <PetSnowflakes
-                mood={mood}
                 left={{ x: 2, y: 20 }}
                 right={{ x: 54, y: 14 }}
             />
-            <PetSun mood={mood} />
+            <PetSun />
 
             {/* ── Einzelnes Auge (neutral + warm) ── */}
-            {(mood === "neutral" || isWarm) &&
+            {eyesOpen(mood) &&
                 (blinking ? (
                     <line
                         x1="36"
@@ -309,7 +303,7 @@ export function Seahorse({
                     </>
                 ))}
 
-            {isWarm && (
+            {warm && (
                 <ellipse
                     cx="28"
                     cy="26"
@@ -318,27 +312,6 @@ export function Seahorse({
                     fill="#fca5a5"
                     opacity="0.5"
                 />
-            )}
-
-            {/* ── Besorgte Braue + Auge (cold) ── */}
-            {isCold && (
-                <>
-                    <path
-                        d="M37,16 Q32,13 27,16"
-                        stroke={OUTLINE}
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        fill="none"
-                    />
-                    <circle cx="32" cy="22" r="5" fill={OUTLINE} />
-                    <circle
-                        cx="34"
-                        cy="20"
-                        r="1.8"
-                        fill="white"
-                        opacity="0.65"
-                    />
-                </>
             )}
 
             {/* ── X-Auge (frozen) ── */}
@@ -373,7 +346,6 @@ export function Seahorse({
             )}
 
             <PetScarf
-                mood={mood}
                 x={20}
                 y={33}
                 width={28}

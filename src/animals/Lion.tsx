@@ -11,31 +11,30 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun, 
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const LION_BODY: Record<Look, string> = {
-  frozen:  '#e2e8f0',
-  cold:    '#fef9c3',
-  neutral: '#fef08a',
-  warm:    '#fde047',
+const LION_BODY: Record<Shade, string> = {
+  blue:   '#e2e8f0',
+  own:    '#fef08a',
+  yellow: '#fde047',
 };
 
 const LION_MANE = '#f97316';
 const LION_NOSE = '#92400e';
 
-export function Lion({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const body = LION_BODY[mood];
+export function Lion({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const body = LION_BODY[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={32} />
-      <PetIcicles mood={mood} y={74} />
+      <PetIcicles y={74} />
 
       {/* ── Schwanz mit Quaste (Outline-Technik) ── */}
       <path d="M43,66 Q60,56 62,42 Q64,30 56,26" stroke={OUTLINE}   strokeWidth="5" strokeLinecap="round" fill="none" />
@@ -62,13 +61,13 @@ export function Lion({ mood, size = 80, blinking = false, ariaLabel }: AnimalPro
       <circle cx="32" cy="40" r="16" fill={body} stroke={OUTLINE} strokeWidth="1.5" />
 
       {/* Lion only has a single snowflake group (mane occupies right corner) */}
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} />
+      <PetSnowflakes left={{ x: 4, y: 18 }} />
 
       {/* Sonne links (cx=8) — Mähne belegt rechte Ecke */}
-      <PetSun mood={mood} cx={8} cy={10} />
+      <PetSun cx={8} cy={10} />
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="21" y1="34" x2="28" y2="34" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="36" y1="34" x2="43" y2="34" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -81,20 +80,6 @@ export function Lion({ mood, size = 80, blinking = false, ariaLabel }: AnimalPro
           <circle cx="38"   cy="32.5" r="1.4" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 18, y1: 27, x2: 29, y2: 30 }}
-        rightBrow={{ x1: 35, y1: 30, x2: 46, y2: 27 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="24.5" cy="35"   r="4"   fill={OUTLINE} />
-          <circle cx="39.5" cy="35"   r="4"   fill={OUTLINE} />
-          <circle cx="23"   cy="33.5" r="1.4" fill="white" opacity="0.65" />
-          <circle cx="38"   cy="33.5" r="1.4" fill="white" opacity="0.65" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}
@@ -115,24 +100,21 @@ export function Lion({ mood, size = 80, blinking = false, ariaLabel }: AnimalPro
       <PetBlush mood={mood} leftCx={14} rightCx={50} cy={47} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M25,51 Q32,57 39,51" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {mood === 'warm' && (
+      {mood === 'neutral' && warm && (
         <>
           <path d="M25,51 Q32,57 39,51" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
           <ellipse cx="32" cy="55" rx="5" ry="3.5" fill="#f9a8d4" />
           <line x1="32" y1="51" x2="32" y2="55" stroke={OUTLINE} strokeWidth="1" strokeLinecap="round" />
         </>
       )}
-      {mood === 'cold' && (
-        <path d="M25,53 Q32,48 39,53" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
       {mood === 'frozen' && (
         <path d="M22,51 Q26,47 30,51 Q34,55 38,51 Q42,47 46,51" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={12} y={55} width={42} knotCx={53} knotCy={60} />
+      <PetScarf x={12} y={55} width={42} knotCx={53} knotCy={60} />
     </PetSvg>
   );
 }

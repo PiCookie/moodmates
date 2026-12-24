@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: sehr breite Schnauze, winzige Ohren, zwei Zähnchen, sichtbare Sohlen.
  */
 
-import type { Look, AnimalProps } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -12,36 +12,33 @@ import {
 import { OUTLINE, PINK } from '../../shared';
 import { Face, FrontLegs, IVORY, line } from './shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#c3ccd8',
-  neutral: '#a9a3bd',
-  warm:    '#b09bb4',
+const FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#a9a3bd',
+  yellow: '#b09bb4',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#eff6ff',
-  cold:    '#e6eaf0',
-  neutral: '#ddd6e8',
-  warm:    '#ecd9e2',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#eff6ff',
+  own:    '#ddd6e8',
+  yellow: '#ecd9e2',
 };
 
-const MUZZLE: Record<Look, string> = {
-  frozen:  '#dbeafe',
-  cold:    '#dde3ea',
-  neutral: '#c6bdd4',
-  warm:    '#d7bdcd',
+const MUZZLE: Record<Shade, string> = {
+  blue:   '#dbeafe',
+  own:    '#c6bdd4',
+  yellow: '#d7bdcd',
 };
 
-export function HippoV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const light = LIGHT[mood];
-  const muzzle = MUZZLE[mood];
+export function HippoV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const light = LIGHT[tint];
+  const muzzle = MUZZLE[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Körper mit hellem Bauch ── */}
       <path d="M19,48 C12,56 12,69 19,75 L47,75 C54,69 54,56 47,48 Z" fill={fur} {...line} />
@@ -76,16 +73,16 @@ export function HippoV2({ mood, size = 80, blinking = false, ariaLabel }: Animal
       ))}
 
       {/* ── Zwei Zähnchen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M27.5,49.5 L27.5,53 Q29,54.5 30.5,53 L30.5,50.5 M35.5,50.5 L35.5,53 Q37,54.5 38.5,53 L38.5,49.5" fill="white" {...line} strokeWidth="1" />
       )}
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 16 }} right={{ x: 61, y: 18 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 16 }} right={{ x: 61, y: 18 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={29} eyeDx={8} mouthY={48.5} />
       <PetBlush mood={mood} leftCx={16} rightCx={50} cy={47} rx={3.5} ry={2.5} />
-      <PetScarf mood={mood} x={17} y={55} width={32} knotCx={46} knotCy={62} />
+      <PetScarf x={17} y={55} width={32} knotCx={46} knotCy={62} />
     </PetSvg>
   );
 }

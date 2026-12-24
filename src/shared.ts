@@ -1,37 +1,48 @@
 /**
- * Die Stimmung eines Moodmates. Das Paket kennt keine Temperaturen: Welche Messwerte oder
- * Ereignisse zu welcher Stimmung führen, entscheidet die nutzende Anwendung.
- * "hot" sieht aus wie "warm", mit Schweißtropfen und eigenen Sprüchen.
+ * Die Stimmung eines Moodmates: sein Gesicht. Wetter (`weather`) und Färbung (`tint`) sind davon unabhängig.
  */
-export type Mood = 'frozen' | 'cold' | 'neutral' | 'warm' | 'hot';
+export type Mood = 'neutral' | 'happy' | 'sad' | 'angry' | 'cold' | 'frozen';
 
-/** Das Aussehen: die Stimmung ohne "hot", das als "warm" plus Schweiß gezeichnet wird. */
-export type Look = Exclude<Mood, 'hot'>;
+/**
+ * Das Wetter um das Tier: Schnee, Eiszapfen, Sonne, Schweiß, Zittern und die passenden Sprüche. Das Paket kennt
+ * keine Temperaturen: Welche Messwerte zu welchem Wetter führen, entscheidet die nutzende Anwendung.
+ */
+export type Weather = 'frozen' | 'cold' | 'warm' | 'hot';
 
-export function lookOf(mood: Mood): { look: Look; isHot: boolean } {
-  return mood === 'hot' ? { look: 'warm', isHot: true } : { look: mood, isHot: false };
-}
+/** Färbung des Tiers; ohne Angabe behält es seine eigenen Farben. */
+export type Tint = 'blue' | 'yellow';
+
+/** Färbung, wie die Zeichnungen sie nachschlagen: `own` sind die eigenen Farben. */
+export type Shade = 'own' | Tint;
+
+export const MOODS: readonly Mood[] = ['neutral', 'happy', 'sad', 'angry', 'cold', 'frozen'];
+
+/** Ob die Zeichnung ihre offenen Augen zeigt; happy lacht sie zu, frozen hat X-Augen. */
+export const eyesOpen = (mood: Mood) => mood !== 'happy' && mood !== 'frozen';
 
 export interface PetProps {
   mood: Mood;
+  weather?: Weather;
+  tint?: Tint;
   size?: number;
   blinking?: boolean;
 }
 
-/** Was ein Tier von MoodmateSprite bekommt: das Aussehen, ob es schwitzt, und die Beschriftung für Screenreader */
+/** Was ein Tier von MoodmateSprite bekommt: Gesicht, Färbung, ob es warm ist, und die Beschriftung für Screenreader */
 export interface AnimalProps {
-  mood: Look;
-  isHot: boolean;
+  mood: Mood;
+  /** Warmes Wetter: manche Tiere öffnen das Maul, glänzen oder blasen eine Fontäne */
+  warm: boolean;
+  tint: Shade;
   size?: number;
   blinking?: boolean;
   ariaLabel: string;
 }
 
-export const BODY_FILL: Record<Look, string> = {
-  frozen:  '#dbeafe',
-  cold:    '#eff6ff',
-  neutral: '#f5efe5',
-  warm:    '#fef9c3',
+export const BODY_FILL: Record<Shade, string> = {
+  blue:   '#dbeafe',
+  own:    '#f5efe5',
+  yellow: '#fef9c3',
 };
 
 export const OUTLINE = '#3d2b1f';

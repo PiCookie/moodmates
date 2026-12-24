@@ -15,44 +15,41 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const EULE_FUR: Record<Look, string> = {
-  frozen:  '#c7d2fe', // eisblau
-  cold:    '#94a3b8', // kühles Grau
-  neutral: '#92400e', // warmes Braun
-  warm:    '#b45309', // satteres Braun
+const EULE_FUR: Record<Shade, string> = {
+  blue:   '#c7d2fe', // eisblau
+  own:    '#92400e', // warmes Braun
+  yellow: '#b45309', // satteres Braun
 };
 
-const EULE_BELLY: Record<Look, string> = {
-  frozen:  '#e0e7ff',
-  cold:    '#f1f5f9',
-  neutral: '#fef3c7',
-  warm:    '#fde68a',
+const EULE_BELLY: Record<Shade, string> = {
+  blue:   '#e0e7ff',
+  own:    '#fef3c7',
+  yellow: '#fde68a',
 };
 
-const EYE_RING: Record<Look, string> = {
-  frozen:  '#4338ca',
-  cold:    '#475569',
-  neutral: '#78350f',
-  warm:    '#92400e',
+const EYE_RING: Record<Shade, string> = {
+  blue:   '#4338ca',
+  own:    '#78350f',
+  yellow: '#92400e',
 };
 
-export function Owl({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur     = EULE_FUR[mood];
-  const belly   = EULE_BELLY[mood];
-  const eyeRing = EYE_RING[mood];
+export function Owl({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur     = EULE_FUR[tint];
+  const belly   = EULE_BELLY[tint];
+  const eyeRing = EYE_RING[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={32} />
-      <PetIcicles mood={mood} y={77} />
+      <PetIcicles y={77} />
 
       {/* ── Füße / Krallen ── */}
       <ellipse cx="24" cy="75" rx="7" ry="3" fill={fur} stroke={OUTLINE} strokeWidth="1" />
@@ -87,11 +84,11 @@ export function Owl({ mood, size = 80, blinking = false, ariaLabel }: AnimalProp
       <circle cx="24" cy="40" r="8" fill={eyeRing} opacity="0.25" />
       <circle cx="40" cy="40" r="8" fill={eyeRing} opacity="0.25" />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 25 }} right={{ x: 60, y: 25 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 25 }} right={{ x: 60, y: 25 }} />
+      <PetSun />
 
       {/* ── Augen (riesig — Hauptmerkmal) ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="18" y1="40" x2="30" y2="40" stroke={OUTLINE} strokeWidth="3" strokeLinecap="round" />
           <line x1="34" y1="40" x2="46" y2="40" stroke={OUTLINE} strokeWidth="3" strokeLinecap="round" />
@@ -107,22 +104,6 @@ export function Owl({ mood, size = 80, blinking = false, ariaLabel }: AnimalProp
         </>
       ))}
 
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 16, y1: 29, x2: 28, y2: 33 }}
-        rightBrow={{ x1: 36, y1: 33, x2: 48, y2: 29 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="24" cy="41" r="6" fill="white"   stroke={OUTLINE} strokeWidth="1" />
-          <circle cx="40" cy="41" r="6" fill="white"   stroke={OUTLINE} strokeWidth="1" />
-          <circle cx="24" cy="41" r="3.5" fill={OUTLINE} />
-          <circle cx="40" cy="41" r="3.5" fill={OUTLINE} />
-          <circle cx="22.5" cy="39.5" r="1.3" fill="white" opacity="0.65" />
-          <circle cx="38.5" cy="39.5" r="1.3" fill="white" opacity="0.65" />
-        </>
-      )}
-
       <PetFrozenEyes
         mood={mood}
         leftBox={{ l: 16, t: 32, r: 32, b: 48 }}
@@ -134,7 +115,7 @@ export function Owl({ mood, size = 80, blinking = false, ariaLabel }: AnimalProp
 
       <PetBlush mood={mood} leftCx={14} rightCx={50} cy={47} rx={5} ry={3} />
 
-      <PetScarf mood={mood} x={11} y={56} width={42} knotCx={52} knotCy={61} />
+      <PetScarf x={11} y={56} width={42} knotCx={52} knotCy={61} />
     </PetSvg>
   );
 }

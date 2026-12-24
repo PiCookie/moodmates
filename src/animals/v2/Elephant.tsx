@@ -14,39 +14,37 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../../shared';
-import { OUTLINE } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
+import { OUTLINE, eyesOpen } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../../petParts';
 
-const ELEFANT_FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#cbd5e1',
-  neutral: '#9fb0c6',
-  warm:    '#b3a9a3',
+const ELEFANT_FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#9fb0c6',
+  yellow: '#b3a9a3',
 };
 
-const ELEFANT_EAR_INNER: Record<Look, string> = {
-  frozen:  '#dbeafe',
-  cold:    '#e2e8f0',
-  neutral: '#e6b8c0',
-  warm:    '#eeb4a4',
+const ELEFANT_EAR_INNER: Record<Shade, string> = {
+  blue:   '#dbeafe',
+  own:    '#e6b8c0',
+  yellow: '#eeb4a4',
 };
 
 const IVORY = '#f8f1de';
 
-export function ElephantV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur      = ELEFANT_FUR[mood];
-  const earInner = ELEFANT_EAR_INNER[mood];
+export function ElephantV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur      = ELEFANT_FUR[tint];
+  const earInner = ELEFANT_EAR_INNER[tint];
   const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Schwanz ── */}
       <path d="M55,68 C61,68 64,64 62,59" {...line} />
@@ -86,17 +84,17 @@ export function ElephantV2({ mood, size = 80, blinking = false, ariaLabel }: Ani
       <path d="M33,18.5 Q31,15 31.5,12.5 M33,18.5 Q34.5,15 37,14" {...line} />
       <circle cx="33" cy="36" r="17.5" fill={fur} {...line} />
 
-      <PetSnowflakes mood={mood} left={{ x: 6, y: 13 }} right={{ x: 60, y: 16 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 6, y: 13 }} right={{ x: 60, y: 16 }} />
+      <PetSun />
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && blinking && (
+      {eyesOpen(mood) && blinking && (
         <>
           <line x1="21" y1="34" x2="26" y2="34" {...line} />
           <line x1="40" y1="34" x2="45" y2="34" {...line} />
         </>
       )}
-      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
+      {((eyesOpen(mood) && !blinking)) && (
         <>
           <ellipse cx="23.5" cy="34" rx="2.3" ry="2.9" fill={OUTLINE} />
           <ellipse cx="42.5" cy="34" rx="2.3" ry="2.9" fill={OUTLINE} />
@@ -104,12 +102,6 @@ export function ElephantV2({ mood, size = 80, blinking = false, ariaLabel }: Ani
           <circle cx="43.1" cy="32.8" r="0.9" fill="white" />
         </>
       )}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 20, y1: 27.5, x2: 26, y2: 29.5 }}
-        rightBrow={{ x1: 40, y1: 29.5, x2: 46, y2: 27.5 }}
-      />
 
       <PetFrozenEyes
         mood={mood}
@@ -119,7 +111,7 @@ export function ElephantV2({ mood, size = 80, blinking = false, ariaLabel }: Ani
 
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={42} rx={3.5} ry={2.5} />
 
-      <PetScarf mood={mood} x={17} y={50} width={32} knotCx={46} knotCy={57} />
+      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
 
       {/* ── Rüssel: oben offen, damit er nahtlos aus dem Gesicht wächst ── */}
       <path d="M28,37 C28,50 26.5,58 30,63 C34,68 43,66 43.5,59 C43.5,56 39.5,56 39,58.5 C38.5,62 35,61.5 35,58 C35,52 38,48 38,37" fill={fur} {...line} />

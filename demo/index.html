@@ -47,7 +47,7 @@
     button { font: inherit; color: inherit; cursor: pointer; }
     button.mood { border: 1px solid var(--line); background: var(--card); padding: 4px 12px; border-radius: 8px; }
     .seg button.mood { border: 0; background: transparent; font-size: .9rem; padding: 2px 12px; }
-    .seg button.mood:hover { background: var(--card); }
+    .seg button.mood:not([aria-pressed="true"]):hover { background: var(--card); }
     button.mood[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
     button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     select { font: inherit; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: inherit; }
@@ -138,17 +138,20 @@
   const MESSAGES_DE = lib.MESSAGES_DE ?? null;
   const { useState, useEffect, useRef } = React;
 
-  const MOODS = ['frozen', 'cold', 'neutral', 'warm', 'hot'];
+  const WEATHERS = ['frozen', 'cold', 'warm', 'hot'];
+  const TINTS = ['blue', 'yellow'];
   const h = React.createElement;
+  // Das npm-Paket (Rückfall) kennt Wetter noch nicht und zeigt alles über die Stimmung.
+  const MOODS = canDress ? ['neutral', 'happy', 'sad', 'angry', 'cold', 'frozen'] : ['frozen', 'cold', 'neutral', 'warm', 'hot'];
 
   // Kleidung: je Platz eine Auswahl, dazu die Extras zum Zuschalten. Beschriftungen in beiden Sprachen.
   const OUTFIT_SLOTS = ['head', 'eyes', 'neck'];
   const OUTFIT_ITEMS = { head: ['beanie', 'hat', 'crown', 'bow'], eyes: ['sunglasses', 'round-glasses'], neck: ['scarf'] };
   const EFFECTS = ['snow', 'icicles', 'sun', 'sweat'];
   const WORDS = {
-    en: { mood: 'Mood', outfit: 'Outfit', extras: 'Extras', head: 'Head', eyes: 'Eyes', neck: 'Neck', none: 'none', beanie: 'beanie', hat: 'sun hat', crown: 'crown', bow: 'bow',
+    en: { weather: 'Weather', tint: 'Tint', own: 'own colours', blue: 'blue', yellow: 'yellow', mood: 'Mood', outfit: 'Outfit', extras: 'Extras', head: 'Head', eyes: 'Eyes', neck: 'Neck', none: 'none', beanie: 'beanie', hat: 'sun hat', crown: 'crown', bow: 'bow',
       sunglasses: 'sunglasses', 'round-glasses': 'round glasses', scarf: 'scarf', snow: 'snow', icicles: 'icicles', sun: 'sun', sweat: 'sweat' },
-    de: { mood: 'Stimmung', outfit: 'Kleidung', extras: 'Extras', head: 'Kopf', eyes: 'Augen', neck: 'Hals', none: 'nichts', beanie: 'Mütze', hat: 'Sonnenhut', crown: 'Krone', bow: 'Schleife',
+    de: { weather: 'Wetter', tint: 'Färbung', own: 'eigene Farben', blue: 'blau', yellow: 'gelblich', mood: 'Stimmung', outfit: 'Kleidung', extras: 'Extras', head: 'Kopf', eyes: 'Augen', neck: 'Hals', none: 'nichts', beanie: 'Mütze', hat: 'Sonnenhut', crown: 'Krone', bow: 'Schleife',
       sunglasses: 'Sonnenbrille', 'round-glasses': 'runde Brille', scarf: 'Schal', snow: 'Schnee', icicles: 'Eiszapfen', sun: 'Sonne', sweat: 'Schweiß' },
   };
 
@@ -166,6 +169,17 @@
   function Moods({ language, M, mood, setMood }) {
     return h(Row, { title: (WORDS[language] ?? WORDS.en).mood, className: 'seg' },
       MOODS.map((m) => h(Toggle, { key: m, pressed: m === mood, onClick: () => setMood(m) }, M.moodLabels[m] ?? m)));
+  }
+
+  // Wetter und Färbung: höchstens eines, "nichts" schaltet ab.
+  function Sky({ language, M, weather, setWeather, tint, setTint }) {
+    const w = WORDS[language] ?? WORDS.en;
+    return h(React.Fragment, null,
+      h(Row, { title: w.weather, className: 'seg' },
+        [undefined, ...WEATHERS].map((x) => h(Toggle, { key: x ?? 'none', pressed: x === weather, onClick: () => setWeather(x) },
+          x ? M.moodLabels[x] : w.none))),
+      h(Row, { title: w.tint, className: 'seg' },
+        [undefined, ...TINTS].map((x) => h(Toggle, { key: x ?? 'own', pressed: x === tint, onClick: () => setTint(x) }, w[x ?? 'own']))));
   }
 
   function Wardrobe({ language, outfit, setOutfit, effects, setEffects }) {
@@ -187,7 +201,7 @@
       versions.map((d) => h(Toggle, { key: d, pressed: d === design, onClick: () => setDesign(d) }, d)));
   }
 
-  function Zoom({ type, mood, setMood, language, M, look, setOutfit, setEffects, startDesign, onNavigate, onClose }) {
+  function Zoom({ type, mood, setMood, language, M, look, sky, setOutfit, setEffects, startDesign, onNavigate, onClose }) {
     // Die Version lässt sich pro Tier durchschauen, ohne die Übersicht umzustellen.
     const [design, setDesign] = useState(startDesign);
     const versions = designsOf(type);
@@ -198,7 +212,7 @@
     const name = M.petNames[type] ?? type;
     // Für alle Tiere gleich groß und so bemessen, dass auch das breiteste (Narwal, doppelt so breit) hineinpasst.
     // Die Figur ist 4/3-mal so hoch wie breit.
-    const size = Math.max(80, Math.min(280, (window.innerWidth - 80) / 2, (window.innerHeight - (canDress ? 440 : 320)) * 0.75));
+    const size = Math.max(80, Math.min(280, (window.innerWidth - 80) / 2, (window.innerHeight - (canDress ? 520 : 320)) * 0.75));
     // Pfeil links/rechts blättert durch die Tiere in der Reihenfolge der Übersicht (am Ende geht es von vorn los).
     const onKeyDown = (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.tagName === 'SELECT') return;
@@ -219,6 +233,7 @@
         h('div', { className: 'panel' },
           h(Moods, { language, M, mood, setMood }),
           // Dieselbe Auswahl wie oben: was hier angezogen wird, tragen auch die Tiere in der Übersicht.
+          canDress && h(Sky, { language, M, ...sky }),
           canDress && h(Wardrobe, { language, ...look, setOutfit, setEffects }))));
   }
 
@@ -233,7 +248,10 @@
     const [design, setDesign] = useState('v1');
     const [outfit, setOutfit] = useState({});
     const [effects, setEffects] = useState([]);
-    const look = { outfit, effects };
+    const [weather, setWeather] = useState(undefined);
+    const [tint, setTint] = useState(undefined);
+    const sky = { weather, setWeather, tint, setTint };
+    const look = { outfit, effects, weather, tint };
     const M = language === 'de' && MESSAGES_DE ? MESSAGES_DE : MESSAGES_EN;
     const q = query.trim().toLowerCase();
     // Jede Art erscheint erst ab der Version, mit der sie dazugekommen ist.
@@ -266,6 +284,7 @@
               h('option', { value: 'en' }, 'English'),
               h('option', { value: 'de' }, 'Deutsch'))),
           h(Moods, { language, M, mood, setMood }),
+          canDress && h(Sky, { language, M, ...sky }),
           canDress && h(Wardrobe, { language, outfit, setOutfit, effects, setEffects }))),
       h('h2', null, `Species (${types.length} of ${available.length})`),
       groups.map((g) => h('section', { key: g.key },
@@ -291,7 +310,7 @@
         h('button', { className: 'mood', onClick: () => setSay({ text: sentence }) }, 'Say it')),
       h('div', { className: 'live-area' },
         MOODS.map((m) => h(Moodmate, { key: m, type: 'cat', design, ...look, mood: m, language, say, name: M.moodLabels[m] ?? m, size: 96 }))),
-      zoomed && h(Zoom, { type: zoomed, mood, setMood, language, M, look, setOutfit, setEffects, startDesign: design, onNavigate: navigate,
+      zoomed && h(Zoom, { type: zoomed, mood, setMood, language, M, look, sky, setOutfit, setEffects, startDesign: design, onNavigate: navigate,
         onClose: () => setZoomed(null) }));
   }
 

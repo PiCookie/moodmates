@@ -5,7 +5,7 @@
  * Ringelschwänzchen, gespaltene Hufe.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -13,44 +13,40 @@ import {
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#d3e1f7',
-  cold:    '#e3c6cc',
-  neutral: '#f9b9c6',
-  warm:    '#fbb3a8',
+const FUR: Record<Shade, string> = {
+  blue:   '#d3e1f7',
+  own:    '#f9b9c6',
+  yellow: '#fbb3a8',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#eef4fe',
-  cold:    '#f0dde1',
-  neutral: '#fdd5dd',
-  warm:    '#fdd0c6',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#eef4fe',
+  own:    '#fdd5dd',
+  yellow: '#fdd0c6',
 };
 
-const SNOUT: Record<Look, string> = {
-  frozen:  '#b6cdf0',
-  cold:    '#d2a9b2',
-  neutral: '#f08fa5',
-  warm:    '#f48f86',
+const SNOUT: Record<Shade, string> = {
+  blue:   '#b6cdf0',
+  own:    '#f08fa5',
+  yellow: '#f48f86',
 };
 
-const HOOF: Record<Look, string> = {
-  frozen:  '#93b4f0',
-  cold:    '#a78890',
-  neutral: '#c46a80',
-  warm:    '#c5645a',
+const HOOF: Record<Shade, string> = {
+  blue:   '#93b4f0',
+  own:    '#c46a80',
+  yellow: '#c5645a',
 };
 
-export function Pig({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const light = LIGHT[mood];
-  const snout = SNOUT[mood];
-  const hoof = HOOF[mood];
+export function Pig({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const light = LIGHT[tint];
+  const snout = SNOUT[tint];
+  const hoof = HOOF[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Ringelschwänzchen ── */}
       <path d="M50,60 C57,55 62,61.5 58,65 C55.8,66.8 53.6,64.4 55.6,63" {...line} strokeWidth="4.2" />
@@ -91,12 +87,12 @@ export function Pig({ mood, size = 80, blinking = false, ariaLabel }: AnimalProp
       <ellipse cx="30" cy="32.8" rx="1.15" ry="1.9" fill={OUTLINE} opacity="0.8" />
       <ellipse cx="36" cy="32.8" rx="1.15" ry="1.9" fill={OUTLINE} opacity="0.8" />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={24} eyeDx={10.5} mouthY={39.8} />
       <PetBlush mood={mood} leftCx={17.5} rightCx={48.5} cy={33.8} rx={3.4} ry={2.4} />
-      <PetScarf mood={mood} x={19} y={44} width={28} knotCx={44} knotCy={50} small />
+      <PetScarf x={19} y={44} width={28} knotCx={44} knotCy={50} small />
     </PetSvg>
   );
 }

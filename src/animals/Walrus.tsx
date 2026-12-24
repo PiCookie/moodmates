@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: lange Stoßzähne, dicke Schnurrhaar-Polster, massiger Körper, Flossen.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -12,27 +12,25 @@ import {
 import { OUTLINE } from '../shared';
 import { Face, IVORY, line } from './v2/shared';
 
-const SKIN: Record<Look, string> = {
-  frozen:  '#a3b6e0',
-  cold:    '#a98a80',
-  neutral: '#b57c60',
-  warm:    '#c27f60',
+const SKIN: Record<Shade, string> = {
+  blue:   '#a3b6e0',
+  own:    '#b57c60',
+  yellow: '#c27f60',
 };
 
-const PAD: Record<Look, string> = {
-  frozen:  '#dce8fb',
-  cold:    '#d9c4ba',
-  neutral: '#e8c3a4',
-  warm:    '#f0c4a0',
+const PAD: Record<Shade, string> = {
+  blue:   '#dce8fb',
+  own:    '#e8c3a4',
+  yellow: '#f0c4a0',
 };
 
-export function Walrus({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const skin = SKIN[mood];
+export function Walrus({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const skin = SKIN[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Massiger Körper ── */}
       <path d="M33,36 C47,36 51,48 52,58 C55,66 56,74 46,76 L20,76 C10,74 11,66 14,58 C15,48 19,36 33,36 Z" fill={skin} {...line} />
@@ -43,20 +41,20 @@ export function Walrus({ mood, size = 80, blinking = false, ariaLabel }: AnimalP
       <path d="M7,77 L10,73 M12,78 L14,74 M59,77 L56,73 M54,78 L52,74" {...line} strokeWidth="0.9" opacity="0.6" />
 
       {/* Schal unter dem Kopf, damit Kopf, Schnurrbart und Zähne darüber liegen */}
-      <PetScarf mood={mood} x={17} y={42.5} width={32} knotCx={47} knotCy={48.5} />
+      <PetScarf x={17} y={42.5} width={32} knotCx={47} knotCy={48.5} />
 
       {/* ── Kopf ── */}
       <ellipse cx="33" cy="29" rx="17.5" ry="16" fill={skin} {...line} />
 
       {/* ── Schnurrhaar-Polster und Nase ── */}
-      <path d="M33,33 C38,29.5 47,32 46,39 C45,45 37,45.5 33,42 C29,45.5 21,45 20,39 C19,32 28,29.5 33,33 Z" fill={PAD[mood]} {...line} strokeWidth="1.2" />
+      <path d="M33,33 C38,29.5 47,32 46,39 C45,45 37,45.5 33,42 C29,45.5 21,45 20,39 C19,32 28,29.5 33,33 Z" fill={PAD[tint]} {...line} strokeWidth="1.2" />
       {[[24, 37], [26.5, 40], [23.5, 41], [42, 37], [39.5, 40], [42.5, 41]].map(([cx, cy]) => (
         <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="0.6" fill={OUTLINE} opacity="0.6" />
       ))}
       <ellipse cx="33" cy="31.5" rx="3.4" ry="2.3" fill={OUTLINE} />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 14 }} right={{ x: 62, y: 16 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 14 }} right={{ x: 62, y: 16 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={23.5} eyeDx={8} mouthY={38} mouth={false} />
       <PetBlush mood={mood} leftCx={20.5} rightCx={45.5} cy={29.5} rx={2.8} ry={2.1} />

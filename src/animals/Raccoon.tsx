@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: dunkle Augenmaske, spitze Ohren, geringelter Schwanz, dunkle Pfoten.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -12,37 +12,34 @@ import {
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#b4c6ea',
-  cold:    '#a09ca2',
-  neutral: '#a39d9c',
-  warm:    '#ada096',
+const FUR: Record<Shade, string> = {
+  blue:   '#b4c6ea',
+  own:    '#a39d9c',
+  yellow: '#ada096',
 };
 
-const DARK: Record<Look, string> = {
-  frozen:  '#5d74a8',
-  cold:    '#59525c',
-  neutral: '#57494b',
-  warm:    '#60494a',
+const DARK: Record<Shade, string> = {
+  blue:   '#5d74a8',
+  own:    '#57494b',
+  yellow: '#60494a',
 };
 
 // Heller als die Maske, damit die dunklen Augen darauf sichtbar bleiben.
-const LIGHT: Record<Look, string> = {
-  frozen:  '#eef5ff',
-  cold:    '#e8e4e6',
-  neutral: '#f4efe8',
-  warm:    '#fcf0e0',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#eef5ff',
+  own:    '#f4efe8',
+  yellow: '#fcf0e0',
 };
 
-export function Raccoon({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const dark = DARK[mood];
-  const light = LIGHT[mood];
+export function Raccoon({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const dark = DARK[tint];
+  const light = LIGHT[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Geringelter Schwanz ── */}
       <path d="M42,72 C54,76 66,68 66,55 C66,48 57,47 55,53 C55,62 50,65 43,65 Z" fill={fur} {...line} />
@@ -78,12 +75,12 @@ export function Raccoon({ mood, size = 80, blinking = false, ariaLabel }: Animal
       <ellipse cx="33" cy="41" rx="9" ry="7" fill={light} />
       <ellipse cx="33" cy="36.5" rx="2.6" ry="1.9" fill={OUTLINE} />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 18 }} right={{ x: 62, y: 20 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 18 }} right={{ x: 62, y: 20 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={29.5} eyeDx={8.5} mouthY={40.5} />
       <PetBlush mood={mood} leftCx={19.5} rightCx={46.5} cy={39} rx={2.6} ry={2} />
-      <PetScarf mood={mood} x={20} y={45.5} width={26} knotCx={43} knotCy={51.5} small />
+      <PetScarf x={20} y={45.5} width={26} knotCx={43} knotCy={51.5} small />
     </PetSvg>
   );
 }

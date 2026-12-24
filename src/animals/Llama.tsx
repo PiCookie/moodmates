@@ -14,38 +14,36 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const LAMA_FUR: Record<Look, string> = {
-  frozen:  '#c7d2fe', // eisblau
-  cold:    '#e0f2fe', // hellblau-weiß
-  neutral: '#f5f0e8', // cremeweiß
-  warm:    '#fef3c7', // warmes Cremegelb
+const LAMA_FUR: Record<Shade, string> = {
+  blue:   '#c7d2fe', // eisblau
+  own:    '#f5f0e8', // cremeweiß
+  yellow: '#fef3c7', // warmes Cremegelb
 };
 
-const LAMA_BELLY: Record<Look, string> = {
-  frozen:  '#dbeafe',
-  cold:    '#f0f9ff',
-  neutral: '#fffbeb',
-  warm:    '#fef9f0',
+const LAMA_BELLY: Record<Shade, string> = {
+  blue:   '#dbeafe',
+  own:    '#fffbeb',
+  yellow: '#fef9f0',
 };
 
 const LAMA_EAR_INNER = '#fecdd3';
 
-export function Llama({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur   = LAMA_FUR[mood];
-  const belly = LAMA_BELLY[mood];
+export function Llama({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur   = LAMA_FUR[tint];
+  const belly = LAMA_BELLY[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={32} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Füße ── */}
       <ellipse cx="22" cy="74" rx="8"  ry="3.5" fill={fur} stroke={OUTLINE} strokeWidth="1" />
@@ -73,11 +71,11 @@ export function Llama({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
       <circle cx="30" cy="33.5" r="1"  fill={OUTLINE} opacity="0.55" />
       <circle cx="34" cy="32.5" r="1"  fill={OUTLINE} opacity="0.55" />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 22 }} right={{ x: 59, y: 22 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 22 }} right={{ x: 59, y: 22 }} />
+      <PetSun />
 
       {/* ── Augen — hoch am Kopf, leicht hochnäsige Stellung ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="22" y1="24" x2="29" y2="24" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="35" y1="24" x2="42" y2="24" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -91,20 +89,6 @@ export function Llama({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
         </>
       ))}
 
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 18, y1: 17, x2: 29, y2: 20 }}
-        rightBrow={{ x1: 35, y1: 20, x2: 46, y2: 17 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="25.5" cy="25" r="3.5" fill={OUTLINE} />
-          <circle cx="38.5" cy="25" r="3.5" fill={OUTLINE} />
-          <circle cx="24.3" cy="23.8" r="1.2" fill="white" opacity="0.65" />
-          <circle cx="37.3" cy="23.8" r="1.2" fill="white" opacity="0.65" />
-        </>
-      )}
-
       <PetFrozenEyes
         mood={mood}
         leftBox={{ l: 20, t: 19, r: 31, b: 30 }}
@@ -114,21 +98,18 @@ export function Llama({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
       <PetBlush mood={mood} leftCx={16} rightCx={48} cy={30} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M29,40 Q32,44 35,40" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {mood === 'warm' && (
+      {mood === 'neutral' && warm && (
         <path d="M28,40 Q32,45 36,40" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
-      {mood === 'cold' && (
-        <path d="M29,42 Q32,38 35,42" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'frozen' && (
         <path d="M27,41 Q30,37 32,41 Q34,37 37,41" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
       {/* ── Schal am Hals ── */}
-      <PetScarf mood={mood} x={16} y={51} width={32} knotCx={47} knotCy={56} small />
+      <PetScarf x={16} y={51} width={32} knotCx={47} knotCy={56} small />
     </PetSvg>
   );
 }

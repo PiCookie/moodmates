@@ -14,55 +14,51 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
 /** Gliedmaßen + Kopf */
-const TURTLE_LIMB: Record<Look, string> = {
-  frozen:  '#c7d2fe',
-  cold:    '#ccfbf1',
-  neutral: '#86efac',
-  warm:    '#d9f99d',
+const TURTLE_LIMB: Record<Shade, string> = {
+  blue:   '#c7d2fe',
+  own:    '#86efac',
+  yellow: '#d9f99d',
 };
 
-const TURTLE_LIMB_DARK: Record<Look, string> = {
-  frozen:  '#6366f1',
-  cold:    '#0d9488',
-  neutral: '#15803d',
-  warm:    '#65a30d',
+const TURTLE_LIMB_DARK: Record<Shade, string> = {
+  blue:   '#6366f1',
+  own:    '#15803d',
+  yellow: '#65a30d',
 };
 
 /** Panzer (Carapax) — braun/olive */
-const TURTLE_SHELL: Record<Look, string> = {
-  frozen:  '#6878a0',
-  cold:    '#7a6030',
-  neutral: '#7a5c1e',
-  warm:    '#8b6014',
+const TURTLE_SHELL: Record<Shade, string> = {
+  blue:   '#6878a0',
+  own:    '#7a5c1e',
+  yellow: '#8b6014',
 };
 
 /** Plastron (Bauch) — gelblich-creme */
-const TURTLE_BELLY: Record<Look, string> = {
-  frozen:  '#b8c8dc',
-  cold:    '#d8cc88',
-  neutral: '#d4c458',
-  warm:    '#dcc038',
+const TURTLE_BELLY: Record<Shade, string> = {
+  blue:   '#b8c8dc',
+  own:    '#d4c458',
+  yellow: '#dcc038',
 };
 
-export function Turtle({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const limb  = TURTLE_LIMB[mood];
-  const lDark = TURTLE_LIMB_DARK[mood];
-  const shell = TURTLE_SHELL[mood];
-  const belly = TURTLE_BELLY[mood];
+export function Turtle({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const limb  = TURTLE_LIMB[tint];
+  const lDark = TURTLE_LIMB_DARK[tint];
+  const shell = TURTLE_SHELL[tint];
+  const belly = TURTLE_BELLY[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={74} />
+      <PetIcicles y={74} />
 
       {/* ── Panzer (Carapax) im Hintergrund — braun, breiter Rand um Plastron ── */}
       <ellipse cx="32" cy="56" rx="22" ry="17" fill={shell} stroke={OUTLINE} strokeWidth="1.5" />
@@ -83,14 +79,14 @@ export function Turtle({ mood, size = 80, blinking = false, ariaLabel }: AnimalP
       <ellipse cx="22" cy="72" rx="8" ry="3.5" fill={limb} stroke={lDark} strokeWidth="1.5" />
       <ellipse cx="42" cy="72" rx="8" ry="3.5" fill={limb} stroke={lDark} strokeWidth="1.5" />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 44 }} right={{ x: 62, y: 39 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 44 }} right={{ x: 62, y: 39 }} />
+      <PetSun />
 
       {/* ── Kopf (grün, vorne) ── */}
       <circle cx="32" cy="30" r="13" fill={limb} stroke={lDark} strokeWidth="1.5" />
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="23" y1="27" x2="29" y2="27" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="35" y1="27" x2="41" y2="27" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -103,20 +99,6 @@ export function Turtle({ mood, size = 80, blinking = false, ariaLabel }: AnimalP
           <circle cx="36.8" cy="25.8" r="1.2" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 20, y1: 22, x2: 30, y2: 25 }}
-        rightBrow={{ x1: 34, y1: 25, x2: 44, y2: 22 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="26" cy="28" r="3.5" fill={OUTLINE} />
-          <circle cx="38" cy="28" r="3.5" fill={OUTLINE} />
-          <circle cx="24.8" cy="26.8" r="1.2" fill="white" opacity="0.65" />
-          <circle cx="36.8" cy="26.8" r="1.2" fill="white" opacity="0.65" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}
@@ -131,17 +113,14 @@ export function Turtle({ mood, size = 80, blinking = false, ariaLabel }: AnimalP
       <PetBlush mood={mood} leftCx={18} rightCx={46} cy={35} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M27,37 Q32,41 37,37" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
-      {mood === 'cold' && (
-        <path d="M27,39 Q32,35 37,39" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'frozen' && (
         <path d="M24,37 Q27,34 30,37 Q33,40 36,37 Q39,34 42,37" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={16} y={40} width={32} knotCx={47} knotCy={44} small />
+      <PetScarf x={16} y={40} width={32} knotCx={47} knotCy={44} small />
     </PetSvg>
   );
 }

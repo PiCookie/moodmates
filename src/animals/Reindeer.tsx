@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: großes verzweigtes Geweih, helle Halskrause, breite helle Schnauze, Hufe.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -12,43 +12,40 @@ import {
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#a3b6e0',
-  cold:    '#8c7a70',
-  neutral: '#8f6a52',
-  warm:    '#9c6f50',
+const FUR: Record<Shade, string> = {
+  blue:   '#a3b6e0',
+  own:    '#8f6a52',
+  yellow: '#9c6f50',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#eef5ff',
-  cold:    '#e6e0da',
-  neutral: '#f3ebe0',
-  warm:    '#faecd8',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#eef5ff',
+  own:    '#f3ebe0',
+  yellow: '#faecd8',
 };
 
-const ANTLER: Record<Look, string> = {
-  frozen:  '#c3d5f4',
-  cold:    '#c9b299',
-  neutral: '#dcb583',
-  warm:    '#e5ba7e',
+const ANTLER: Record<Shade, string> = {
+  blue:   '#c3d5f4',
+  own:    '#dcb583',
+  yellow: '#e5ba7e',
 };
 
 const LEFT_ANTLER = 'M27,20 C20,18 12,14 10,3 M12.5,10 L4,8 M17,15 L8,18 M20,17 L21,7';
 
-export function Reindeer({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const light = LIGHT[mood];
+export function Reindeer({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const light = LIGHT[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Großes verzweigtes Geweih (links, rechts gespiegelt) ── */}
       {[undefined, 'translate(66 0) scale(-1 1)'].map((transform) => (
         <g key={transform ?? 'left'} transform={transform}>
           <path d={LEFT_ANTLER} {...line} strokeWidth="5.6" />
-          <path d={LEFT_ANTLER} stroke={ANTLER[mood]} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={LEFT_ANTLER} stroke={ANTLER[tint]} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
         </g>
       ))}
 
@@ -82,12 +79,12 @@ export function Reindeer({ mood, size = 80, blinking = false, ariaLabel }: Anima
       <ellipse cx="33" cy="42" rx="10.5" ry="8" fill={light} />
       <ellipse cx="33" cy="37.5" rx="3.6" ry="2.5" fill={OUTLINE} />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 40 }} right={{ x: 62, y: 42 }} />
-      <PetSun mood={mood} cx={59} cy={43} />
+      <PetSnowflakes left={{ x: 3, y: 40 }} right={{ x: 62, y: 42 }} />
+      <PetSun cx={59} cy={43} />
 
       <Face mood={mood} blinking={blinking} eyeY={29} eyeDx={8} mouthY={42} />
       <PetBlush mood={mood} leftCx={21.5} rightCx={44.5} cy={36} rx={2.6} ry={2} />
-      <PetScarf mood={mood} x={20} y={47} width={26} knotCx={43} knotCy={53} small />
+      <PetScarf x={20} y={47} width={26} knotCx={43} knotCy={53} small />
     </PetSvg>
   );
 }

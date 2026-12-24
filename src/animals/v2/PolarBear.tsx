@@ -14,46 +14,43 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../../shared';
-import { OUTLINE } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
+import { OUTLINE, eyesOpen } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../../petParts';
 
-const EISBEAR_FUR: Record<Look, string> = {
-  frozen:  '#b9d6fb',
-  cold:    '#d3e4fb',
-  neutral: '#eef4fa',
-  warm:    '#fbf0da',
+const EISBEAR_FUR: Record<Shade, string> = {
+  blue:   '#b9d6fb',
+  own:    '#eef4fa',
+  yellow: '#fbf0da',
 };
 
-const EISBEAR_MUZZLE: Record<Look, string> = {
-  frozen:  '#dbeafe',
-  cold:    '#eef5ff',
-  neutral: '#ffffff',
-  warm:    '#fffaf0',
+const EISBEAR_MUZZLE: Record<Shade, string> = {
+  blue:   '#dbeafe',
+  own:    '#ffffff',
+  yellow: '#fffaf0',
 };
 
 // Innenohren
-const EISBEAR_SHADE: Record<Look, string> = {
-  frozen:  '#8fb4ee',
-  cold:    '#a9bfdc',
-  neutral: '#c3d0de',
-  warm:    '#e6c7a8',
+const EISBEAR_SHADE: Record<Shade, string> = {
+  blue:   '#8fb4ee',
+  own:    '#c3d0de',
+  yellow: '#e6c7a8',
 };
 
-export function PolarBearV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur    = EISBEAR_FUR[mood];
-  const muzzle = EISBEAR_MUZZLE[mood];
-  const shade  = EISBEAR_SHADE[mood];
+export function PolarBearV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur    = EISBEAR_FUR[tint];
+  const muzzle = EISBEAR_MUZZLE[tint];
+  const shade  = EISBEAR_SHADE[tint];
   const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Ohren ── */}
       {[20, 46].map((cx) => (
@@ -80,8 +77,8 @@ export function PolarBearV2({ mood, size = 80, blinking = false, ariaLabel }: An
       {/* ── Kopf ── */}
       <path d="M33,18 C42,18 47,23 48,31 C49,36 51,38 51,43 C51,50 43,54 33,54 C23,54 15,50 15,43 C15,38 17,36 18,31 C19,23 24,18 33,18 Z" fill={fur} {...line} />
 
-      <PetSnowflakes mood={mood} left={{ x: 5, y: 13 }} right={{ x: 61, y: 16 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 5, y: 13 }} right={{ x: 61, y: 16 }} />
+      <PetSun />
 
       {/* ── Lange Schnauze mit großer Nase ── */}
       <path d="M33,33 C38,33 39,37 42,40 C46,45.5 43,52 33,52 C23,52 20,45.5 24,40 C27,37 28,33 33,33 Z" fill={muzzle} />
@@ -90,22 +87,21 @@ export function PolarBearV2({ mood, size = 80, blinking = false, ariaLabel }: An
       <line x1="33" y1="44.5" x2="33" y2="47" {...line} strokeWidth="1.3" />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M28,46.5 Q30.5,49.5 33,47.0 Q35.5,49.5 38,46.5" {...line} strokeWidth="1.3" />
       )}
-      {mood === 'cold' && <path d="M29,49.5 Q33,45.5 37,49.5" {...line} strokeWidth="1.3" />}
       {mood === 'frozen' && (
         <path d="M27,48.0 Q28.5,46.0 30,48.0 Q31.5,50.0 33,48.0 Q34.5,46.0 36,48.0 Q37.5,50.0 39,48.0" {...line} strokeWidth="1.3" />
       )}
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && blinking && (
+      {eyesOpen(mood) && blinking && (
         <>
           <line x1="21.0" y1="32" x2="26.0" y2="32" {...line} />
           <line x1="40.0" y1="32" x2="45.0" y2="32" {...line} />
         </>
       )}
-      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
+      {((eyesOpen(mood) && !blinking)) && (
         <>
           <ellipse cx="23.5" cy="32" rx="2" ry="2.5" fill={OUTLINE} />
           <ellipse cx="42.5" cy="32" rx="2" ry="2.5" fill={OUTLINE} />
@@ -113,12 +109,6 @@ export function PolarBearV2({ mood, size = 80, blinking = false, ariaLabel }: An
           <circle cx="43.1" cy="30.9" r="0.9" fill="white" />
         </>
       )}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 20.0, y1: 25.5, x2: 26.0, y2: 27.5 }}
-        rightBrow={{ x1: 40.0, y1: 27.5, x2: 46.0, y2: 25.5 }}
-      />
 
       <PetFrozenEyes
         mood={mood}
@@ -128,7 +118,7 @@ export function PolarBearV2({ mood, size = 80, blinking = false, ariaLabel }: An
 
       <PetBlush mood={mood} leftCx={20.5} rightCx={45.5} cy={41} rx={3.5} ry={2.5} />
 
-      <PetScarf mood={mood} x={16} y={51} width={34} knotCx={46} knotCy={58} />
+      <PetScarf x={16} y={51} width={34} knotCx={46} knotCy={58} />
     </PetSvg>
   );
 }

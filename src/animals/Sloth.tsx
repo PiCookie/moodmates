@@ -14,39 +14,37 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetWorriedBrows,
+  
 } from '../petParts';
 
-const FAULTIER_FUR: Record<Look, string> = {
-  frozen:  '#c7d2fe', // eisblau
-  cold:    '#94a3b8', // kühles Grau
-  neutral: '#78716c', // graubraun
-  warm:    '#a8895a', // warmes Braun
+const FAULTIER_FUR: Record<Shade, string> = {
+  blue:   '#c7d2fe', // eisblau
+  own:    '#78716c', // graubraun
+  yellow: '#a8895a', // warmes Braun
 };
 
-const FAULTIER_BELLY: Record<Look, string> = {
-  frozen:  '#dbeafe',
-  cold:    '#cbd5e1',
-  neutral: '#a8a29e',
-  warm:    '#c4a57a',
+const FAULTIER_BELLY: Record<Shade, string> = {
+  blue:   '#dbeafe',
+  own:    '#a8a29e',
+  yellow: '#c4a57a',
 };
 
 const BRANCH   = '#8b5e3c';
 const EYE_MASK = '#1a1208'; // dunkle Augenmasken — Faultier-Hauptmerkmal
 
-export function Sloth({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur   = FAULTIER_FUR[mood];
-  const belly = FAULTIER_BELLY[mood];
+export function Sloth({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur   = FAULTIER_FUR[tint];
+  const belly = FAULTIER_BELLY[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={32} />
-      <PetIcicles mood={mood} y={77} />
+      <PetIcicles y={77} />
 
       {/* ── Ast (oben, Hauptpose-Element) ── */}
       <rect x="3" y="5" width="60" height="6" rx="3" fill={BRANCH} stroke={OUTLINE} strokeWidth="1.2" />
@@ -85,11 +83,11 @@ export function Sloth({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
       <ellipse cx="25.5" cy="39" rx="5.5" ry="5" fill={EYE_MASK} opacity="0.8" />
       <ellipse cx="38.5" cy="39" rx="5.5" ry="5" fill={EYE_MASK} opacity="0.8" />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 28 }} right={{ x: 60, y: 28 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 28 }} right={{ x: 60, y: 28 }} />
+      <PetSun />
 
       {/* ── Augen (weiß auf dunklen Masken, mit schläfrigem Augenlid) ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="22" y1="39" x2="29" y2="39" stroke="white" strokeWidth="2" strokeLinecap="round" />
           <line x1="35" y1="39" x2="42" y2="39" stroke="white" strokeWidth="2" strokeLinecap="round" />
@@ -108,22 +106,6 @@ export function Sloth({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
         </>
       ))}
 
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 18, y1: 32, x2: 29, y2: 35 }}
-        rightBrow={{ x1: 35, y1: 35, x2: 46, y2: 32 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="25.5" cy="39" r="3"   fill="white"   opacity="0.9" />
-          <circle cx="38.5" cy="39" r="3"   fill="white"   opacity="0.9" />
-          <circle cx="25.5" cy="39" r="1.7" fill={OUTLINE} />
-          <circle cx="38.5" cy="39" r="1.7" fill={OUTLINE} />
-          <circle cx="24.5" cy="38" r="0.7" fill="white"   opacity="0.7" />
-          <circle cx="37.5" cy="38" r="0.7" fill="white"   opacity="0.7" />
-        </>
-      )}
-
       {mood === 'frozen' && (
         <>
           {/* X-Augen auf dunklen Masken */}
@@ -141,20 +123,17 @@ export function Sloth({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
       <PetBlush mood={mood} leftCx={17} rightCx={47} cy={49} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M25,49 Q32,54 39,49" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {mood === 'warm' && (
+      {mood === 'neutral' && warm && (
         <path d="M24,49 Q32,55 40,49" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
-      {mood === 'cold' && (
-        <path d="M26,52 Q32,48 38,52" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'frozen' && (
         <path d="M24,51 Q27,47 30,51 Q33,55 36,51 Q39,47 42,51" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={11} y={54} width={42} knotCx={52} knotCy={59} />
+      <PetScarf x={11} y={54} width={42} knotCx={52} knotCy={59} />
     </PetSvg>
   );
 }

@@ -4,44 +4,41 @@
  * Erkennungsmerkmale: rostrotes Fell, helle Wangen und Brauenflecken, dunkle Beine, buschiger Ringelschwanz.
  */
 
-import type { Look, AnimalProps } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
-import { OUTLINE } from '../../shared';
+import { OUTLINE, eyesOpen } from '../../shared';
 import { Face, FrontLegs, line } from './shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#c9a08c',
-  neutral: '#d0682f',
-  warm:    '#c65a22',
+const FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#d0682f',
+  yellow: '#c65a22',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#eff6ff',
-  cold:    '#f6efe9',
-  neutral: '#fff1de',
-  warm:    '#ffead0',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#eff6ff',
+  own:    '#fff1de',
+  yellow: '#ffead0',
 };
 
-const DARK: Record<Look, string> = {
-  frozen:  '#5b7fd0',
-  cold:    '#6b463a',
-  neutral: '#6e3218',
-  warm:    '#642a12',
+const DARK: Record<Shade, string> = {
+  blue:   '#5b7fd0',
+  own:    '#6e3218',
+  yellow: '#642a12',
 };
 
-export function RedPandaV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const light = LIGHT[mood];
-  const dark = DARK[mood];
+export function RedPandaV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const light = LIGHT[tint];
+  const dark = DARK[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Buschiger, geringelter Schwanz ── */}
       <path d="M44,70 C56,71 60,62 58,50" {...line} strokeWidth="15" />
@@ -76,16 +73,16 @@ export function RedPandaV2({ mood, size = 80, blinking = false, ariaLabel }: Ani
       <path d="M24,37 C25,41 27,44 29,46 M42,37 C41,41 39,44 37,46" stroke={dark} strokeWidth="2.6" strokeLinecap="round" />
       <ellipse cx="33" cy="44" rx="7.5" ry="5.8" fill={light} />
       <ellipse cx="33" cy="41.3" rx="2.8" ry="2" fill={OUTLINE} />
-      {!((mood === 'neutral' || mood === 'warm') && blinking) && [24, 42].map((cx) => (
+      {!(eyesOpen(mood) && blinking) && [24, 42].map((cx) => (
         <ellipse key={cx} cx={cx} cy="34" rx="3.3" ry="3.8" fill="white" />
       ))}
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 10 }} right={{ x: 61, y: 12 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 10 }} right={{ x: 61, y: 12 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={34} eyeDx={9} mouthY={45} />
       <PetBlush mood={mood} leftCx={18} rightCx={48} cy={42} rx={3.2} ry={2.4} />
-      <PetScarf mood={mood} x={17} y={50} width={32} knotCx={46} knotCy={57} />
+      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
     </PetSvg>
   );
 }

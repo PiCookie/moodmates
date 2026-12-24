@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: Augenhöcker, lange breite Schnauze mit Zähnen, Zackenkamm am Schwanz, heller Bauch.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Mood, Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -12,25 +12,22 @@ import {
 import { OUTLINE } from '../shared';
 import { Face, IVORY, line } from './v2/shared';
 
-const SKIN: Record<Look, string> = {
-  frozen:  '#a9c8e8',
-  cold:    '#7f9c80',
-  neutral: '#6fa83c',
-  warm:    '#7dac34',
+const SKIN: Record<Shade, string> = {
+  blue:   '#a9c8e8',
+  own:    '#6fa83c',
+  yellow: '#7dac34',
 };
 
-const BELLY: Record<Look, string> = {
-  frozen:  '#eef5ff',
-  cold:    '#dde3c4',
-  neutral: '#e9efb0',
-  warm:    '#f7eca0',
+const BELLY: Record<Shade, string> = {
+  blue:   '#eef5ff',
+  own:    '#e9efb0',
+  yellow: '#f7eca0',
 };
 
-const SPIKE: Record<Look, string> = {
-  frozen:  '#6f8fd6',
-  cold:    '#54735c',
-  neutral: '#48782a',
-  warm:    '#567c22',
+const SPIKE: Record<Shade, string> = {
+  blue:   '#6f8fd6',
+  own:    '#48782a',
+  yellow: '#567c22',
 };
 
 const HEAD = 'M33,19 C43,19 48,23 48,29 C48,33 54,35 54,41 C54,47 45,49 33,49 C21,49 12,47 12,41 C12,35 18,33 18,29 C18,23 23,19 33,19 Z';
@@ -38,10 +35,13 @@ const HEAD = 'M33,19 C43,19 48,23 48,29 C48,33 54,35 54,41 C54,47 45,49 33,49 C2
 // Maullinie je Stimmung: lächelnd, nach unten gezogen oder bibbernd. `teeth` sind die Höhen der Linie
 // an den vier Zähnen, `corner` die Höhe der Mundwinkel.
 const SMILE = { path: 'M14,40 Q33,47 52,40', corner: 40, teeth: [41.2, 42.5, 42.5, 41.2] };
-const MOUTH: Record<Look, typeof SMILE> = {
+const FROWN = { path: 'M14,44 Q33,37 52,44', corner: 44, teeth: [42.8, 41.5, 41.5, 42.8] };
+const MOUTH: Record<Mood, typeof SMILE> = {
   neutral: SMILE,
-  warm:    SMILE,
-  cold:    { path: 'M14,44 Q33,37 52,44', corner: 44, teeth: [42.8, 41.5, 41.5, 42.8] },
+  happy:   SMILE,
+  sad:     FROWN,
+  angry:   FROWN,
+  cold:    FROWN,
   frozen:  {
     path: 'M14,42 Q17.5,39.5 21,42 Q25,44.5 29,42 Q33,39.5 37,42 Q41,44.5 45,42 Q48.5,39.5 52,42',
     corner: 42,
@@ -49,15 +49,15 @@ const MOUTH: Record<Look, typeof SMILE> = {
   },
 };
 
-export function Crocodile({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const skin = SKIN[mood];
-  const belly = BELLY[mood];
-  const spike = SPIKE[mood];
+export function Crocodile({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const skin = SKIN[tint];
+  const belly = BELLY[tint];
+  const spike = SPIKE[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Langer Schwanz mit Zackenkamm ── */}
       <path d="M51,58 L57,55 L56.5,60.5 L63,59 L60,64.5 L66,66 L60.5,69 Z" fill={spike} {...line} />
@@ -102,12 +102,12 @@ export function Crocodile({ mood, size = 80, blinking = false, ariaLabel }: Anim
         <ellipse key={cx} cx={cx} cy="34" rx="1.3" ry="1.7" fill={OUTLINE} opacity="0.75" />
       ))}
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 14 }} right={{ x: 62, y: 16 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 14 }} right={{ x: 62, y: 16 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={23} eyeDx={9} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={18} rightCx={48} cy={38} rx={2.8} ry={2.1} />
-      <PetScarf mood={mood} x={19} y={46.5} width={28} knotCx={45} knotCy={52.5} small />
+      <PetScarf x={19} y={46.5} width={28} knotCx={45} knotCy={52.5} small />
     </PetSvg>
   );
 }

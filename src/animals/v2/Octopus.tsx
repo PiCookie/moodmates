@@ -4,42 +4,40 @@
  * Erkennungsmerkmale: großer runder Kopf, sechs eingerollte Tentakel, große Augen.
  */
 
-import type { Look, AnimalProps } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
+import { eyesOpen } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#c7a9bd',
-  neutral: '#f27d9c',
-  warm:    '#ee6a8c',
+const FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#f27d9c',
+  yellow: '#ee6a8c',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#eff6ff',
-  cold:    '#efe2ea',
-  neutral: '#ffd3dd',
-  warm:    '#ffc6d2',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#eff6ff',
+  own:    '#ffd3dd',
+  yellow: '#ffc6d2',
 };
 
-const SPOT: Record<Look, string> = {
-  frozen:  '#93b4f0',
-  cold:    '#a9899f',
-  neutral: '#d95c7e',
-  warm:    '#cf4a6e',
+const SPOT: Record<Shade, string> = {
+  blue:   '#93b4f0',
+  own:    '#d95c7e',
+  yellow: '#cf4a6e',
 };
 
-export function OctopusV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const light = LIGHT[mood];
-  const spot = SPOT[mood];
+export function OctopusV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const light = LIGHT[tint];
+  const spot = SPOT[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Tentakel (Umriss) ── */}
       <path d="M20,50 C18,62 10,59 6,66 C4,72 10,75 12,70 M25,53 C26,66 17,68 18,74 C20,79 26,76 24,73 M31,54 C32,64 27,70 29,75 M35,54 C34,64 39,70 37,75 M41,53 C40,66 49,68 48,74 C46,79 40,76 42,73 M46,50 C48,62 56,59 60,66 C62,72 56,75 54,70" {...line} strokeWidth="8.5" />
@@ -61,15 +59,15 @@ export function OctopusV2({ mood, size = 80, blinking = false, ariaLabel }: Anim
         <ellipse cx="43" cy="24" rx="2.2" ry="1.7" />
       </g>
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 16 }} right={{ x: 61, y: 18 }} />
-      <PetSun mood={mood} cx={63} cy={12} />
-      {!((mood === 'neutral' || mood === 'warm') && blinking) && [23.5, 42.5].map((cx) => (
+      <PetSnowflakes left={{ x: 4, y: 16 }} right={{ x: 61, y: 18 }} />
+      <PetSun cx={63} cy={12} />
+      {!(eyesOpen(mood) && blinking) && [23.5, 42.5].map((cx) => (
         <ellipse key={cx} cx={cx} cy="37" rx="5.2" ry="5.6" fill="white" {...line} />
       ))}
 
       <Face mood={mood} blinking={blinking} eyeY={37} eyeDx={9.5} mouthY={47} />
       <PetBlush mood={mood} leftCx={18} rightCx={48} cy={46} rx={3.5} ry={2.5} />
-      <PetScarf mood={mood} x={15} y={52} width={36} knotCx={49} knotCy={59} />
+      <PetScarf x={15} y={52} width={36} knotCx={49} knotCy={59} />
     </PetSvg>
   );
 }

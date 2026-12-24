@@ -11,8 +11,8 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from "../shared";
-import { OUTLINE } from "../shared";
+import type { Shade, AnimalProps } from "../shared";
+import { OUTLINE, eyesOpen } from "../shared";
 import {
     PetSvg,
     PetShadow,
@@ -23,42 +23,38 @@ import {
     PetScarf,
 } from "../petParts";
 
-const BELUGA_FUR: Record<Look, string> = {
-    frozen: "#dbeafe",
-    cold: "#e0f2fe",
-    neutral: "#f8fafc",
-    warm: "#fef9f0",
+const BELUGA_FUR: Record<Shade, string> = {
+    blue:   "#dbeafe",
+    own:    "#f8fafc",
+    yellow: "#fef9f0",
 };
 
-const BELUGA_WATER: Record<Look, string> = {
-    frozen: "#bae6fd",
-    cold: "#7dd3fc",
-    neutral: "#98c4e8",
-    warm: "#70b0e0",
+const BELUGA_WATER: Record<Shade, string> = {
+    blue:   "#bae6fd",
+    own:    "#98c4e8",
+    yellow: "#70b0e0",
 };
 
 export function Beluga({
     size = 80,
     blinking = false,
-    mood,
+    mood, tint, warm,
     ariaLabel,
 }: AnimalProps) {
-    const fur = BELUGA_FUR[mood];
-    const water = BELUGA_WATER[mood];
-    const isWarm = mood === "warm";
-    const isCold = mood === "cold";
+    const fur = BELUGA_FUR[tint];
+    const water = BELUGA_WATER[tint];
     const isFrozen = mood === "frozen";
 
     return (
         <PetSvg
             size={size}
             viewBoxWidth={104}
-            shivering={isCold || isFrozen}
+
             ariaLabel={ariaLabel}
         >
             <PetShadow cx={33} />
             <g transform="scale(1.40) translate(-2, -1)">
-                <PetIcicles mood={mood} y={52} />
+                <PetIcicles y={52} />
 
                 {/* ── Schwanzstiel + Schwanzflosse — hinter Körper ── */}
                 <path
@@ -115,7 +111,7 @@ export function Beluga({
                 />
 
                 {/* ── Wasserfontäne (neutral + warm) ── */}
-                {(mood === "neutral" || isWarm) && (
+                {mood === 'neutral' && (
                     <>
                         <path
                             d="M14,23 Q6,10 2,8 Q8,5 14,8 Q20,5 26,8 Q22,10 14,23 Z"
@@ -131,14 +127,13 @@ export function Beluga({
                 )}
 
                 <PetSnowflakes
-                    mood={mood}
                     left={{ x: 2, y: 32 }}
                     right={{ x: 52, y: 26 }}
                 />
-                <PetSun mood={mood} />
+                <PetSun />
 
                 {/* ── Auge (neutral + warm) ── */}
-                {(mood === "neutral" || isWarm) &&
+                {eyesOpen(mood) &&
                     (blinking ? (
                         <line
                             x1="17"
@@ -161,27 +156,6 @@ export function Beluga({
                             />
                         </>
                     ))}
-
-                {/* ── Auge + Braue (cold) ── */}
-                {isCold && (
-                    <>
-                        <path
-                            d="M14,33 Q20,29 26,33"
-                            stroke={OUTLINE}
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            fill="none"
-                        />
-                        <circle cx="21" cy="38" r="4" fill={OUTLINE} />
-                        <circle
-                            cx="22"
-                            cy="37"
-                            r="1.5"
-                            fill="white"
-                            opacity="0.65"
-                        />
-                    </>
-                )}
 
                 {/* ── X-Auge + Braue (frozen) ── */}
                 {isFrozen && (
@@ -224,7 +198,7 @@ export function Beluga({
                 />
 
                 {/* ── Wangenrouge (warm) ── */}
-                {isWarm && (
+                {warm && (
                     <ellipse
                         cx="18"
                         cy="44"
@@ -237,7 +211,6 @@ export function Beluga({
 
                 <g transform="translate(13, -15) rotate(90, 18, 57)">
                     <PetScarf
-                        mood={mood}
                         x={4}
                         y={52}
                         width={28}

@@ -14,47 +14,44 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../../shared';
-import { OUTLINE } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
+import { OUTLINE, eyesOpen } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../../petParts';
 
-const TRICERATOPS_FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#bccfd6',
-  neutral: '#63b7a6',
-  warm:    '#86bd80',
+const TRICERATOPS_FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#63b7a6',
+  yellow: '#86bd80',
 };
 
-const TRICERATOPS_LIGHT: Record<Look, string> = {
-  frozen:  '#dbeafe',
-  cold:    '#dfeaee',
-  neutral: '#cdeee2',
-  warm:    '#eef0c2',
+const TRICERATOPS_LIGHT: Record<Shade, string> = {
+  blue:   '#dbeafe',
+  own:    '#cdeee2',
+  yellow: '#eef0c2',
 };
 
-const TRICERATOPS_ACCENT: Record<Look, string> = {
-  frozen:  '#93b4f0',
-  cold:    '#90a8b4',
-  neutral: '#3f9484',
-  warm:    '#e39a45',
+const TRICERATOPS_ACCENT: Record<Shade, string> = {
+  blue:   '#93b4f0',
+  own:    '#3f9484',
+  yellow: '#e39a45',
 };
 
 const IVORY = '#f8f1de';
 
-export function TriceratopsV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur    = TRICERATOPS_FUR[mood];
-  const light  = TRICERATOPS_LIGHT[mood];
-  const accent = TRICERATOPS_ACCENT[mood];
+export function TriceratopsV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur    = TRICERATOPS_FUR[tint];
+  const light  = TRICERATOPS_LIGHT[tint];
+  const accent = TRICERATOPS_ACCENT[tint];
   const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Nackenschild mit Höckern ── */}
       <ellipse cx="33" cy="30" rx="25" ry="21" fill={accent} {...line} />
@@ -99,25 +96,24 @@ export function TriceratopsV2({ mood, size = 80, blinking = false, ariaLabel }: 
       <path d="M46,29 C49,21 51,14 51,7 C45,11 40,17 38,22 Z" fill={IVORY} {...line} />
       <path d="M29.5,43 Q32,39 33,33 Q34,39 36.5,43 Q33,45 29.5,43 Z" fill={IVORY} {...line} />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 8 }} right={{ x: 62, y: 10 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 8 }} right={{ x: 62, y: 10 }} />
+      <PetSun />
 
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M28,49 Q30.5,52 33,49.5 Q35.5,52 38,49" {...line} strokeWidth="1.3" />
       )}
-      {mood === 'cold' && <path d="M29,52 Q33,48 37,52" {...line} strokeWidth="1.3" />}
       {mood === 'frozen' && (
         <path d="M27,50.5 Q28.5,48.5 30,50.5 Q31.5,52.5 33,50.5 Q34.5,48.5 36,50.5 Q37.5,52.5 39,50.5" {...line} strokeWidth="1.3" />
       )}
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && blinking && (
+      {eyesOpen(mood) && blinking && (
         <>
           <line x1="22" y1="34" x2="27" y2="34" {...line} />
           <line x1="39" y1="34" x2="44" y2="34" {...line} />
         </>
       )}
-      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
+      {((eyesOpen(mood) && !blinking)) && (
         <>
           <ellipse cx="24.5" cy="34" rx="2.3" ry="2.9" fill={OUTLINE} />
           <ellipse cx="41.5" cy="34" rx="2.3" ry="2.9" fill={OUTLINE} />
@@ -125,12 +121,6 @@ export function TriceratopsV2({ mood, size = 80, blinking = false, ariaLabel }: 
           <circle cx="42.1" cy="32.9" r="0.9" fill="white" />
         </>
       )}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 21, y1: 27.5, x2: 27, y2: 29.5 }}
-        rightBrow={{ x1: 39, y1: 29.5, x2: 45, y2: 27.5 }}
-      />
 
       <PetFrozenEyes
         mood={mood}
@@ -140,7 +130,7 @@ export function TriceratopsV2({ mood, size = 80, blinking = false, ariaLabel }: 
 
       <PetBlush mood={mood} leftCx={21} rightCx={45} cy={42} rx={3.5} ry={2.5} />
 
-      <PetScarf mood={mood} x={17} y={55} width={32} knotCx={46} knotCy={62} />
+      <PetScarf x={17} y={55} width={32} knotCx={46} knotCy={62} />
     </PetSvg>
   );
 }

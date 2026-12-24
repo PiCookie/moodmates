@@ -11,8 +11,8 @@
  *   frozen    < 0 °C  X-Auge, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from "../shared";
-import { OUTLINE } from "../shared";
+import type { Shade, AnimalProps } from "../shared";
+import { OUTLINE, eyesOpen } from "../shared";
 import {
     PetSvg,
     PetShadow,
@@ -23,25 +23,22 @@ import {
     PetScarf,
 } from "../petParts";
 
-const PALETTEN_FUR: Record<Look, string> = {
-    frozen: "#bfdbfe",
-    cold: "#60a5fa",
-    neutral: "#1d4ed8",
-    warm: "#2563eb",
+const PALETTEN_FUR: Record<Shade, string> = {
+    blue:   "#bfdbfe",
+    own:    "#1d4ed8",
+    yellow: "#2563eb",
 };
 
-const PALETTEN_BELLY: Record<Look, string> = {
-    frozen: "#eff6ff",
-    cold: "#dbeafe",
-    neutral: "#93c5fd",
-    warm: "#60a5fa",
+const PALETTEN_BELLY: Record<Shade, string> = {
+    blue:   "#eff6ff",
+    own:    "#93c5fd",
+    yellow: "#60a5fa",
 };
 
-const PALETTEN_TAIL: Record<Look, string> = {
-    frozen: "#e0f2fe",
-    cold: "#fde68a",
-    neutral: "#fbbf24",
-    warm: "#f59e0b",
+const PALETTEN_TAIL: Record<Shade, string> = {
+    blue:   "#e0f2fe",
+    own:    "#fbbf24",
+    yellow: "#f59e0b",
 };
 
 const BODY =
@@ -50,24 +47,22 @@ const BODY =
 export function BlueTang({
     size = 80,
     blinking = false,
-    mood,
+    mood, tint, warm,
     ariaLabel,
 }: AnimalProps) {
-    const fur = PALETTEN_FUR[mood];
-    const belly = PALETTEN_BELLY[mood];
-    const tail = PALETTEN_TAIL[mood];
-    const isWarm = mood === "warm";
-    const isCold = mood === "cold";
+    const fur = PALETTEN_FUR[tint];
+    const belly = PALETTEN_BELLY[tint];
+    const tail = PALETTEN_TAIL[tint];
     const isFrozen = mood === "frozen";
 
     return (
         <PetSvg
             size={size}
-            shivering={isCold || isFrozen}
+
             ariaLabel={ariaLabel}
         >
             <PetShadow cx={29} />
-            <PetIcicles mood={mood} y={66} />
+            <PetIcicles y={66} />
 
             {/* ── Schwanzflosse (gegabelt, gelb) — hinter Körper ── */}
             <path
@@ -127,14 +122,13 @@ export function BlueTang({
             />
 
             <PetSnowflakes
-                mood={mood}
                 left={{ x: 2, y: 34 }}
                 right={{ x: 54, y: 27 }}
             />
-            <PetSun mood={mood} />
+            <PetSun />
 
             {/* ── Auge (neutral + warm) ── */}
-            {(mood === "neutral" || isWarm) &&
+            {eyesOpen(mood) &&
                 (blinking ? (
                     <line
                         x1="12"
@@ -157,27 +151,6 @@ export function BlueTang({
                         />
                     </>
                 ))}
-
-            {/* ── Besorgte Braue + Auge (cold) ── */}
-            {isCold && (
-                <>
-                    <path
-                        d="M11,36 Q16,32 21,36"
-                        stroke={OUTLINE}
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        fill="none"
-                    />
-                    <circle cx="16" cy="40" r="4.5" fill={OUTLINE} />
-                    <circle
-                        cx="17"
-                        cy="39"
-                        r="1.5"
-                        fill="white"
-                        opacity="0.65"
-                    />
-                </>
-            )}
 
             {/* ── X-Auge (frozen) ── */}
             {isFrozen && (
@@ -213,7 +186,7 @@ export function BlueTang({
             {/* ── Mund ── */}
             <path
                 d={
-                    mood === "neutral" || isWarm
+                    mood === 'neutral'
                         ? "M11,47 Q14,49 17,46"
                         : "M11,47 Q14,44 17,47"
                 }
@@ -224,7 +197,7 @@ export function BlueTang({
             />
 
             {/* ── Wangenrouge (warm) ── */}
-            {isWarm && (
+            {warm && (
                 <ellipse
                     cx="20"
                     cy="47"
@@ -237,7 +210,6 @@ export function BlueTang({
 
             <g transform="translate(5, -20) rotate(90, 21, 59)">
                 <PetScarf
-                    mood={mood}
                     x={11}
                     y={54}
                     width={26}

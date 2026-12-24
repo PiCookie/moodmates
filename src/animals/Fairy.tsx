@@ -4,56 +4,52 @@
  * Erkennungsmerkmale: durchscheinende Flügel, Haarknoten mit Blume, Blütenkleid, Zauberstab mit Stern.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
-const SKIN: Record<Look, string> = {
-  frozen:  '#d3e0f7',
-  cold:    '#eecfc4',
-  neutral: '#f7d0b0',
-  warm:    '#f4c29a',
+const SKIN: Record<Shade, string> = {
+  blue:   '#d3e0f7',
+  own:    '#f7d0b0',
+  yellow: '#f4c29a',
 };
 
-const HAIR: Record<Look, string> = {
-  frozen:  '#8fa6e0',
-  cold:    '#8a6a86',
-  neutral: '#7a4a9e',
-  warm:    '#8d48a0',
+const HAIR: Record<Shade, string> = {
+  blue:   '#8fa6e0',
+  own:    '#7a4a9e',
+  yellow: '#8d48a0',
 };
 
-const DRESS: Record<Look, string> = {
-  frozen:  '#a9bfee',
-  cold:    '#8fb09a',
-  neutral: '#6cc46f',
-  warm:    '#7fcb5c',
+const DRESS: Record<Shade, string> = {
+  blue:   '#a9bfee',
+  own:    '#6cc46f',
+  yellow: '#7fcb5c',
 };
 
-const WING: Record<Look, string> = {
-  frozen:  '#e4eefc',
-  cold:    '#dde8f2',
-  neutral: '#cdeefa',
-  warm:    '#fbe6f4',
+const WING: Record<Shade, string> = {
+  blue:   '#e4eefc',
+  own:    '#cdeefa',
+  yellow: '#fbe6f4',
 };
 
-export function Fairy({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const skin = SKIN[mood];
-  const hair = HAIR[mood];
-  const dress = DRESS[mood];
+export function Fairy({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const skin = SKIN[tint];
+  const hair = HAIR[tint];
+  const dress = DRESS[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={76} />
+      <PetIcicles y={76} />
 
       {/* ── Flügel am Rücken ── */}
       {[undefined, 'translate(66 0) scale(-1 1)'].map((transform) => (
         <g key={transform ?? 'left'} transform={transform}>
-          <path d="M28,50 C18,30 2,30 2,42 C2,52 14,55 28,53 Z" fill={WING[mood]} {...line} />
-          <path d="M28,54 C16,54 5,60 8,68 C11,75 22,68 28,57 Z" fill={WING[mood]} {...line} />
+          <path d="M28,50 C18,30 2,30 2,42 C2,52 14,55 28,53 Z" fill={WING[tint]} {...line} />
+          <path d="M28,54 C16,54 5,60 8,68 C11,75 22,68 28,57 Z" fill={WING[tint]} {...line} />
           <path d="M25,50 C18,43 11,40 7,40 M25,56 C19,59 15,62 12,66" {...line} strokeWidth="0.8" opacity="0.45" />
         </g>
       ))}
@@ -89,12 +85,12 @@ export function Fairy({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
       ))}
       <circle cx="43" cy="16" r="1.8" fill="#fbbf24" />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 14 }} right={{ x: 61, y: 14 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 14 }} right={{ x: 61, y: 14 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={31} eyeDx={6.4} mouthY={37.5} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={36.5} rx={2.6} ry={2} />
-      <PetScarf mood={mood} x={23} y={42.5} width={20} knotCx={40} knotCy={48.5} small />
+      <PetScarf x={23} y={42.5} width={20} knotCx={40} knotCy={48.5} small />
     </PetSvg>
   );
 }

@@ -14,33 +14,30 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../../shared';
-import { OUTLINE } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
+import { OUTLINE, eyesOpen } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../../petParts';
 
-const SPINES: Record<Look, string> = {
-  frozen:  '#4f55a8',
-  cold:    '#475569',
-  neutral: '#3f2620',
-  warm:    '#4a2414',
+const SPINES: Record<Shade, string> = {
+  blue:   '#4f55a8',
+  own:    '#3f2620',
+  yellow: '#4a2414',
 };
 
-const CREAM: Record<Look, string> = {
-  frozen:  '#e0e7ff',
-  cold:    '#e8edf3',
-  neutral: '#f8e8cc',
-  warm:    '#fde3ae',
+const CREAM: Record<Shade, string> = {
+  blue:   '#e0e7ff',
+  own:    '#f8e8cc',
+  yellow: '#fde3ae',
 };
 
-const TAN: Record<Look, string> = {
-  frozen:  '#a5b4fc',
-  cold:    '#a3adbd',
-  neutral: '#b58d78',
-  warm:    '#c88a5c',
+const TAN: Record<Shade, string> = {
+  blue:   '#a5b4fc',
+  own:    '#b58d78',
+  yellow: '#c88a5c',
 };
 
 // Stachelkranz: abgerundete Zacken auf einer Ellipse, von links unten über den Kopf nach rechts unten.
@@ -51,15 +48,15 @@ const SPINE_PETALS = Array.from({ length: 21 }, (_, i) => {
   return { angle, x: 32 + 22 * Math.cos(rad), y: 50 + 23 * Math.sin(rad) };
 });
 
-export function HedgehogV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const spines = SPINES[mood];
-  const cream  = CREAM[mood];
-  const tan    = TAN[mood];
+export function HedgehogV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const spines = SPINES[tint];
+  const cream  = CREAM[tint];
+  const tan    = TAN[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={32} />
-      <PetIcicles mood={mood} y={76} />
+      <PetIcicles y={76} />
 
       {/* ── Stacheln ── */}
       <ellipse cx="32" cy="50" rx="23" ry="24" fill={spines} />
@@ -81,27 +78,27 @@ export function HedgehogV2({ mood, size = 80, blinking = false, ariaLabel }: Ani
       <circle cx="19" cy="33" r="2.2" fill={tan} />
       <circle cx="45" cy="33" r="2.2" fill={tan} />
 
-      <PetSnowflakes mood={mood} left={{ x: 6, y: 13 }} right={{ x: 58, y: 16 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 6, y: 13 }} right={{ x: 58, y: 16 }} />
+      <PetSun />
 
       {/* ── Schnauze ── */}
       <ellipse cx="32" cy="52.5" rx="7" ry="6.5" fill={tan} />
       <path d="M29.6,49.5 Q32,48.6 34.4,49.5 Q33.6,52.4 32,52.6 Q30.4,52.4 29.6,49.5 Z" fill={OUTLINE} />
       <line x1="32" y1="52.5" x2="32" y2="55" stroke={OUTLINE} strokeWidth="0.9" strokeLinecap="round" />
-      {mood === 'cold' || mood === 'frozen' ? (
-        <path d="M29.5,56.5 Q32,54 34.5,56.5" stroke={OUTLINE} strokeWidth="0.9" strokeLinecap="round" />
-      ) : (
+      {mood === 'neutral' ? (
         <path d="M29.5,54.5 Q32,57 34.5,54.5" stroke={OUTLINE} strokeWidth="0.9" strokeLinecap="round" />
-      )}
+      ) : mood === 'frozen' ? (
+        <path d="M29.5,56.5 Q32,54 34.5,56.5" stroke={OUTLINE} strokeWidth="0.9" strokeLinecap="round" />
+      ) : null}
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && blinking && (
+      {eyesOpen(mood) && blinking && (
         <>
           <line x1="21.5" y1="46" x2="26.5" y2="46" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" />
           <line x1="37.5" y1="46" x2="42.5" y2="46" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" />
         </>
       )}
-      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
+      {((eyesOpen(mood) && !blinking)) && (
         <>
           <ellipse cx="24" cy="46" rx="2.4" ry="3" fill={OUTLINE} />
           <ellipse cx="40" cy="46" rx="2.4" ry="3" fill={OUTLINE} />
@@ -109,12 +106,6 @@ export function HedgehogV2({ mood, size = 80, blinking = false, ariaLabel }: Ani
           <circle cx="39.2" cy="44.8" r="0.9" fill="white" />
         </>
       )}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 20, y1: 39, x2: 28, y2: 41 }}
-        rightBrow={{ x1: 36, y1: 41, x2: 44, y2: 39 }}
-      />
 
       <PetFrozenEyes
         mood={mood}
@@ -128,7 +119,7 @@ export function HedgehogV2({ mood, size = 80, blinking = false, ariaLabel }: Ani
       <ellipse cx="21" cy="64" rx="5" ry="3" fill={cream} stroke={OUTLINE} strokeWidth="1" transform="rotate(25 21 64)" />
       <ellipse cx="43" cy="64" rx="5" ry="3" fill={cream} stroke={OUTLINE} strokeWidth="1" transform="rotate(-25 43 64)" />
 
-      <PetScarf mood={mood} x={14} y={57} width={36} knotCx={46} knotCy={65} />
+      <PetScarf x={14} y={57} width={36} knotCx={46} knotCy={65} />
 
       {/* ── Füße mit Sohlen und Zehenballen ── */}
       {[22, 42].map((cx) => (

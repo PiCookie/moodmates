@@ -4,34 +4,32 @@
  * Erkennungsmerkmale: hohe Rückenflosse, sichelförmige Schwanzflosse, Kiemen und Zahnreihe.
  */
 
-import type { Look, AnimalProps } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, IVORY, line } from './shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#aab4c0',
-  neutral: '#8494a8',
-  warm:    '#7b8a9e',
+const FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#8494a8',
+  yellow: '#7b8a9e',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#eff6ff',
-  cold:    '#eef1f4',
-  neutral: '#f6f8fa',
-  warm:    '#fbf8f2',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#eff6ff',
+  own:    '#f6f8fa',
+  yellow: '#fbf8f2',
 };
 
-export function SharkV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const light = LIGHT[mood];
+export function SharkV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const light = LIGHT[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={66} />
+      <PetIcicles y={66} />
 
       {/* ── Hohe, spitze Rückenflosse ── */}
       <path d="M25,30 C28,18 36,11 45,9 C42,16 42,25 46,34 Z" fill={fur} {...line} />
@@ -45,7 +43,7 @@ export function SharkV2({ mood, size = 80, blinking = false, ariaLabel }: Animal
       <path d="M33,57 C35,67 42,73 51,73 C48,68 46,62 45,56" fill={fur} {...line} />
 
       {/* ── Breites Grinsen mit spitzen Zähnen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <>
           <path d="M13,48.5 C19,50.5 27,50.5 33,48.5 C32,56.5 28,60 23,60 C18,60 14,56.5 13,48.5 Z" fill="#7f1d1d" />
           <ellipse cx="23" cy="57" rx="5" ry="2.2" fill="#f87171" />
@@ -54,14 +52,14 @@ export function SharkV2({ mood, size = 80, blinking = false, ariaLabel }: Animal
         </>
       )}
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} right={{ x: 59, y: 9 }} />
-      <PetSun mood={mood} cx={62} cy={9} />
+      <PetSnowflakes left={{ x: 4, y: 18 }} right={{ x: 59, y: 9 }} />
+      <PetSun cx={62} cy={9} />
       <g transform="translate(-10 0)">
         <Face mood={mood} blinking={blinking} eyeY={39} eyeDx={7.5} mouthY={53} />
       </g>
       <PetBlush mood={mood} leftCx={11.5} rightCx={34.5} cy={46} rx={3} ry={2.2} />
       <g transform="rotate(105 44 48)">
-        <PetScarf mood={mood} x={29} y={43} width={35} knotCx={52} knotCy={43} />
+        <PetScarf x={29} y={43} width={35} knotCx={52} knotCy={43} />
       </g>
     </PetSvg>
   );

@@ -4,42 +4,39 @@
  * Erkennungsmerkmale: schwarz-weiße Streifen, Stehmähne, dunkle Schnauze, Hufe, Schwanzquaste.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
-const COAT: Record<Look, string> = {
-  frozen:  '#dbe8fb',
-  cold:    '#ecebee',
-  neutral: '#fdfbf7',
-  warm:    '#fff5e2',
+const COAT: Record<Shade, string> = {
+  blue:   '#dbe8fb',
+  own:    '#fdfbf7',
+  yellow: '#fff5e2',
 };
 
-const STRIPE: Record<Look, string> = {
-  frozen:  '#5d74a8',
-  cold:    '#55515a',
-  neutral: '#3b3238',
-  warm:    '#46342f',
+const STRIPE: Record<Shade, string> = {
+  blue:   '#5d74a8',
+  own:    '#3b3238',
+  yellow: '#46342f',
 };
 
-const MUZZLE: Record<Look, string> = {
-  frozen:  '#a9bbe0',
-  cold:    '#a8a1a6',
-  neutral: '#8d7f83',
-  warm:    '#977f7a',
+const MUZZLE: Record<Shade, string> = {
+  blue:   '#a9bbe0',
+  own:    '#8d7f83',
+  yellow: '#977f7a',
 };
 
-export function Zebra({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const coat = COAT[mood];
-  const stripe = STRIPE[mood];
+export function Zebra({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const coat = COAT[tint];
+  const stripe = STRIPE[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Schwanz mit Quaste ── */}
       <path d="M45,62 C54,56 60,56 60,61" {...line} />
@@ -75,17 +72,17 @@ export function Zebra({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
       <path d="M33,16 C43,16 49,23 49,32 C49,39 45,42 44,46 C43,52 38,54 33,54 C28,54 23,52 22,46 C21,42 17,39 17,32 C17,23 23,16 33,16 Z" fill={coat} {...line} />
       {/* Streifen auf Stirn und Wangen */}
       <path d="M31,16.5 L33,25 L35,16.5 Z M23.5,20 L29,26 L21,23.5 Z M42.5,20 L37,26 L45,23.5 Z M17.3,29 L23,32 L17.3,34.5 Z M48.7,29 L43,32 L48.7,34.5 Z M19,39 L25,39.5 L21,42.5 Z M47,39 L41,39.5 L45,42.5 Z" fill={stripe} />
-      <ellipse cx="33" cy="46" rx="10.5" ry="7.5" fill={MUZZLE[mood]} {...line} strokeWidth="1.2" />
+      <ellipse cx="33" cy="46" rx="10.5" ry="7.5" fill={MUZZLE[tint]} {...line} strokeWidth="1.2" />
       {[29, 37].map((cx) => (
         <ellipse key={cx} cx={cx} cy="43.5" rx="1.2" ry="1.6" fill={stripe} />
       ))}
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 12 }} right={{ x: 61, y: 14 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 12 }} right={{ x: 61, y: 14 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={32} eyeDx={8} mouthY={47.5} />
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={39} rx={2.8} ry={2.1} />
-      <PetScarf mood={mood} x={19} y={51} width={28} knotCx={44} knotCy={57} small />
+      <PetScarf x={19} y={51} width={28} knotCx={44} knotCy={57} small />
     </PetSvg>
   );
 }

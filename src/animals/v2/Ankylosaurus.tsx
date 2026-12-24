@@ -14,47 +14,44 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../../shared';
-import { OUTLINE } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
+import { OUTLINE, eyesOpen } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../../petParts';
 
-const ANKYLOSAURUS_FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#c5cfd3',
-  neutral: '#d6ad6c',
-  warm:    '#e2aa55',
+const ANKYLOSAURUS_FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#d6ad6c',
+  yellow: '#e2aa55',
 };
 
-const ANKYLOSAURUS_LIGHT: Record<Look, string> = {
-  frozen:  '#dbeafe',
-  cold:    '#e4eaec',
-  neutral: '#f4ddb0',
-  warm:    '#fbe3a4',
+const ANKYLOSAURUS_LIGHT: Record<Shade, string> = {
+  blue:   '#dbeafe',
+  own:    '#f4ddb0',
+  yellow: '#fbe3a4',
 };
 
-const ANKYLOSAURUS_ACCENT: Record<Look, string> = {
-  frozen:  '#7c9fe8',
-  cold:    '#8496a5',
-  neutral: '#9a6f3f',
-  warm:    '#a9672c',
+const ANKYLOSAURUS_ACCENT: Record<Shade, string> = {
+  blue:   '#7c9fe8',
+  own:    '#9a6f3f',
+  yellow: '#a9672c',
 };
 
 const IVORY = '#f8f1de';
 
-export function AnkylosaurusV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur    = ANKYLOSAURUS_FUR[mood];
-  const light  = ANKYLOSAURUS_LIGHT[mood];
-  const accent = ANKYLOSAURUS_ACCENT[mood];
+export function AnkylosaurusV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur    = ANKYLOSAURUS_FUR[tint];
+  const light  = ANKYLOSAURUS_LIGHT[tint];
+  const accent = ANKYLOSAURUS_ACCENT[tint];
   const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Schwanz mit Keule ── */}
       <path d="M48,59 C54,59 56.5,55 56.5,48 L60.5,48 C62.5,58 58,66 48,66 Z" fill={fur} {...line} />
@@ -85,27 +82,26 @@ export function AnkylosaurusV2({ mood, size = 80, blinking = false, ariaLabel }:
       <path d="M33,37 C45,37 50,43 50,52 C50,62 43,66 33,66 C23,66 16,62 16,52 C16,43 21,37 33,37 Z" fill={fur} {...line} />
       <ellipse cx="33" cy="58" rx="11" ry="6.5" fill={light} />
 
-      <PetSnowflakes mood={mood} left={{ x: 5, y: 16 }} right={{ x: 60, y: 20 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 5, y: 16 }} right={{ x: 60, y: 20 }} />
+      <PetSun />
 
       <circle cx="29.5" cy="55" r="1" fill={OUTLINE} />
       <circle cx="36.5" cy="55" r="1" fill={OUTLINE} />
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M28,58.5 Q30.5,61.5 33,59 Q35.5,61.5 38,58.5" {...line} strokeWidth="1.3" />
       )}
-      {mood === 'cold' && <path d="M29,61.5 Q33,57.5 37,61.5" {...line} strokeWidth="1.3" />}
       {mood === 'frozen' && (
         <path d="M27,60 Q28.5,58 30,60 Q31.5,62 33,60 Q34.5,58 36,60 Q37.5,62 39,60" {...line} strokeWidth="1.3" />
       )}
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && blinking && (
+      {eyesOpen(mood) && blinking && (
         <>
           <line x1="22" y1="49" x2="27" y2="49" {...line} />
           <line x1="39" y1="49" x2="44" y2="49" {...line} />
         </>
       )}
-      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
+      {((eyesOpen(mood) && !blinking)) && (
         <>
           <ellipse cx="24.5" cy="49" rx="2.3" ry="2.9" fill={OUTLINE} />
           <ellipse cx="41.5" cy="49" rx="2.3" ry="2.9" fill={OUTLINE} />
@@ -113,12 +109,6 @@ export function AnkylosaurusV2({ mood, size = 80, blinking = false, ariaLabel }:
           <circle cx="42.1" cy="47.9" r="0.9" fill="white" />
         </>
       )}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 21, y1: 42.5, x2: 27, y2: 44.5 }}
-        rightBrow={{ x1: 39, y1: 44.5, x2: 45, y2: 42.5 }}
-      />
 
       <PetFrozenEyes
         mood={mood}
@@ -128,7 +118,7 @@ export function AnkylosaurusV2({ mood, size = 80, blinking = false, ariaLabel }:
 
       <PetBlush mood={mood} leftCx={20.5} rightCx={45.5} cy={56} rx={3.5} ry={2.5} />
 
-      <PetScarf mood={mood} x={17} y={63} width={32} knotCx={46} knotCy={69} small />
+      <PetScarf x={17} y={63} width={32} knotCx={46} knotCy={69} small />
     </PetSvg>
   );
 }

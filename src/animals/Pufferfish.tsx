@@ -11,44 +11,41 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const KUGEL_FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#7dd3fc',
-  neutral: '#fbbf24',
-  warm:    '#f59e0b',
+const KUGEL_FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#fbbf24',
+  yellow: '#f59e0b',
 };
 
-const KUGEL_BELLY: Record<Look, string> = {
-  frozen:  '#eff6ff',
-  cold:    '#e0f2fe',
-  neutral: '#fef9c3',
-  warm:    '#fef3c7',
+const KUGEL_BELLY: Record<Shade, string> = {
+  blue:   '#eff6ff',
+  own:    '#fef9c3',
+  yellow: '#fef3c7',
 };
 
-const KUGEL_SPINE: Record<Look, string> = {
-  frozen:  '#6366f1',
-  cold:    '#0284c7',
-  neutral: '#92400e',
-  warm:    '#78350f',
+const KUGEL_SPINE: Record<Shade, string> = {
+  blue:   '#6366f1',
+  own:    '#92400e',
+  yellow: '#78350f',
 };
 
-export function Pufferfish({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur   = KUGEL_FUR[mood];
-  const belly = KUGEL_BELLY[mood];
-  const spine = KUGEL_SPINE[mood];
+export function Pufferfish({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur   = KUGEL_FUR[tint];
+  const belly = KUGEL_BELLY[tint];
+  const spine = KUGEL_SPINE[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={32} />
-      <PetIcicles mood={mood} y={77} />
+      <PetIcicles y={77} />
 
       {/* ── Stacheln (rundum verteilt, 12 Richtungen) ── */}
       <line x1="52" y1="50" x2="60" y2="50" stroke={spine} strokeWidth="2" strokeLinecap="round" />
@@ -72,11 +69,11 @@ export function Pufferfish({ mood, size = 80, blinking = false, ariaLabel }: Ani
       <ellipse cx="11" cy="52" rx="5" ry="3" fill={fur} stroke={OUTLINE} strokeWidth="1" transform="rotate(-20 11 52)" />
       <ellipse cx="53" cy="52" rx="5" ry="3" fill={fur} stroke={OUTLINE} strokeWidth="1" transform="rotate(20 53 52)" />
 
-      <PetSnowflakes mood={mood} left={{ x: 2, y: 28 }} right={{ x: 56, y: 28 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 2, y: 28 }} right={{ x: 56, y: 28 }} />
+      <PetSun />
 
       {/* ── Augen (groß, charakteristisch) ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="20" y1="43" x2="30" y2="43" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="34" y1="43" x2="44" y2="43" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -92,22 +89,6 @@ export function Pufferfish({ mood, size = 80, blinking = false, ariaLabel }: Ani
         </>
       ))}
 
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 18, y1: 36, x2: 29, y2: 40 }}
-        rightBrow={{ x1: 35, y1: 40, x2: 46, y2: 36 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="25" cy="44" r="5"   fill="white"   stroke={OUTLINE} strokeWidth="1" />
-          <circle cx="39" cy="44" r="5"   fill="white"   stroke={OUTLINE} strokeWidth="1" />
-          <circle cx="25" cy="44" r="3"   fill={OUTLINE} />
-          <circle cx="39" cy="44" r="3"   fill={OUTLINE} />
-          <circle cx="23.5" cy="42.5" r="1" fill="white" opacity="0.65" />
-          <circle cx="37.5" cy="42.5" r="1" fill="white" opacity="0.65" />
-        </>
-      )}
-
       <PetFrozenEyes
         mood={mood}
         leftBox={{ l: 17, t: 36, r: 33, b: 52 }}
@@ -117,20 +98,17 @@ export function Pufferfish({ mood, size = 80, blinking = false, ariaLabel }: Ani
       <PetBlush mood={mood} leftCx={14} rightCx={50} cy={52} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <ellipse cx="32" cy="58" rx="3" ry="2" fill={OUTLINE} opacity="0.7" />
       )}
-      {mood === 'warm' && (
+      {mood === 'neutral' && warm && (
         <path d="M28,57 Q32,62 36,57" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
-      {mood === 'cold' && (
-        <path d="M29,59 Q32,56 35,59" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'frozen' && (
         <path d="M27,58 Q29,55 32,58 Q35,61 37,58" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={12} y={58} width={40} knotCx={51} knotCy={63} />
+      <PetScarf x={12} y={58} width={40} knotCx={51} knotCy={63} />
     </PetSvg>
   );
 }

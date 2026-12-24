@@ -11,23 +11,23 @@
  */
 
 import type { AnimalProps } from '../shared';
-import { BODY_FILL, OUTLINE } from '../shared';
+import { BODY_FILL, OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
 const PENGUIN_BODY = '#1e3a5f';
 const ORANGE       = '#f97316';
 
-export function Penguin({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const face = BODY_FILL[mood];   // helles Bauch/Gesichts-Oval
+export function Penguin({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const face = BODY_FILL[tint];   // helles Bauch/Gesichts-Oval
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={74} />
+      <PetIcicles y={74} />
 
       {/* ── Flossen ── */}
       <ellipse cx="10" cy="56" rx="5" ry="11" fill={PENGUIN_BODY} stroke={OUTLINE} strokeWidth="1.5" transform="rotate(-25 10 56)" />
@@ -45,11 +45,11 @@ export function Penguin({ mood, size = 80, blinking = false, ariaLabel }: Animal
       <circle cx="32" cy="33" r="20" fill={PENGUIN_BODY} stroke={OUTLINE} strokeWidth="1.5" />
       <ellipse cx="32" cy="36" rx="12" ry="14" fill={face} />
 
-      <PetSnowflakes mood={mood} left={{ x: 5, y: 18 }} right={{ x: 60, y: 17 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 5, y: 18 }} right={{ x: 60, y: 17 }} />
+      <PetSun />
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="22.5" y1="30" x2="29.5" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="34.5" y1="30" x2="41.5" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -63,20 +63,6 @@ export function Penguin({ mood, size = 80, blinking = false, ariaLabel }: Animal
         </>
       ))}
 
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 19, y1: 23, x2: 30, y2: 26 }}
-        rightBrow={{ x1: 36, y1: 26, x2: 47, y2: 23 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="26" cy="31" r="3.5" fill={OUTLINE} />
-          <circle cx="38" cy="31" r="3.5" fill={OUTLINE} />
-          <circle cx="24.8" cy="29.8" r="1.2" fill="white" opacity="0.65" />
-          <circle cx="36.8" cy="29.8" r="1.2" fill="white" opacity="0.65" />
-        </>
-      )}
-
       <PetFrozenEyes
         mood={mood}
         leftBox={{ l: 19, t: 24, r: 31, b: 36 }}
@@ -87,20 +73,17 @@ export function Penguin({ mood, size = 80, blinking = false, ariaLabel }: Animal
 
       {/* ── Schnabel ── */}
       <path d="M26,37 Q32,33 38,37 L35,42 L29,42 Z" fill={ORANGE} stroke={OUTLINE} strokeWidth="0.8" strokeLinejoin="round" />
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M29,42 L35,42 Q33,47 32,48 Q31,47 29,42 Z" fill="#ea580c" stroke={OUTLINE} strokeWidth="0.8" strokeLinejoin="round" />
       )}
-      {mood === 'warm' && (
+      {mood === 'neutral' && warm && (
         <path d="M29,42 L35,42 Q33,50 32,51 Q31,50 29,42 Z" fill="#ea580c" stroke={OUTLINE} strokeWidth="0.8" strokeLinejoin="round" />
-      )}
-      {mood === 'cold' && (
-        <path d="M29,42 L35,42 L32,44 Z" fill="#ea580c" stroke={OUTLINE} strokeWidth="0.8" strokeLinejoin="round" />
       )}
       {mood === 'frozen' && (
         <path d="M29,42 L35,42 Q34,43 32,42 Q30,44 29,42 Z" fill="#ea580c" stroke={OUTLINE} strokeWidth="0.8" strokeLinejoin="round" />
       )}
 
-      <PetScarf mood={mood} x={10} y={51} width={44} knotCx={53} knotCy={56} />
+      <PetScarf x={10} y={51} width={44} knotCx={53} knotCy={56} />
     </PetSvg>
   );
 }

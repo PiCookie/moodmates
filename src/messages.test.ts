@@ -7,12 +7,15 @@ import { MESSAGES_EN } from './messages.en';
 import { MESSAGES_DE } from './messages.de';
 import { LANGUAGES } from './languages';
 import { ALL_PET_TYPES } from './pets';
-import type { Mood } from './shared';
+import type { Mood, Weather } from './shared';
 
-const MOODS: Mood[] = ['frozen', 'cold', 'neutral', 'warm', 'hot'];
+const MOODS: (Mood | Weather)[] = ['happy', 'sad', 'angry', 'frozen', 'cold', 'neutral', 'warm', 'hot'];
 const EVENT_KINDS: EventKind[] = ['first-frost', 'first-summer', 'heat-record', 'back-online'];
 
 const ENGLISH_SPEECH: PetMessages['speech'] = {
+  happy: ['Yay!'],
+  sad: ['Sniff.'],
+  angry: ['Grr!'],
   frozen: ['Brrr!'],
   cold: ['A bit chilly.'],
   neutral: ['Lovely day.'],

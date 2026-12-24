@@ -5,7 +5,7 @@
  * und Füßen, breiter flacher Schwanz.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -13,44 +13,40 @@ import {
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#c3d3ea',
-  cold:    '#a79c92',
-  neutral: '#8a6a52',
-  warm:    '#94704f',
+const FUR: Record<Shade, string> = {
+  blue:   '#c3d3ea',
+  own:    '#8a6a52',
+  yellow: '#94704f',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#eff6ff',
-  cold:    '#ddd6cf',
-  neutral: '#e6d3bb',
-  warm:    '#ecd8b4',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#eff6ff',
+  own:    '#e6d3bb',
+  yellow: '#ecd8b4',
 };
 
-const BILL: Record<Look, string> = {
-  frozen:  '#9ec0ee',
-  cold:    '#7f8e98',
-  neutral: '#5f7f92',
-  warm:    '#667f8a',
+const BILL: Record<Shade, string> = {
+  blue:   '#9ec0ee',
+  own:    '#5f7f92',
+  yellow: '#667f8a',
 };
 
-const WEB: Record<Look, string> = {
-  frozen:  '#9ec0ee',
-  cold:    '#b3a08c',
-  neutral: '#d9954f',
-  warm:    '#dc9a47',
+const WEB: Record<Shade, string> = {
+  blue:   '#9ec0ee',
+  own:    '#d9954f',
+  yellow: '#dc9a47',
 };
 
-export function Platypus({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const light = LIGHT[mood];
-  const bill = BILL[mood];
-  const web = WEB[mood];
+export function Platypus({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const light = LIGHT[tint];
+  const bill = BILL[tint];
+  const web = WEB[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Flacher, breiter Schwanz ── */}
       <path d="M44,68 C52,66 60,66 62,70 C60,76 52,76 44,73 Z" fill={fur} {...line} />
@@ -87,12 +83,12 @@ export function Platypus({ mood, size = 80, blinking = false, ariaLabel }: Anima
       <ellipse cx="37.5" cy="36.2" rx="1.1" ry="0.75" fill={OUTLINE} opacity="0.7" />
       <path d="M24,35.3 Q33,32.8 42,35.3" stroke="white" strokeWidth="1" strokeLinecap="round" opacity="0.3" />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 12 }} right={{ x: 61, y: 14 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 12 }} right={{ x: 61, y: 14 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={24.5} eyeDx={8} mouthY={41.5} />
       <PetBlush mood={mood} leftCx={17.5} rightCx={48.5} cy={34} rx={3} ry={2.2} />
-      <PetScarf mood={mood} x={18} y={47.5} width={30} knotCx={45} knotCy={53.5} small />
+      <PetScarf x={18} y={47.5} width={30} knotCx={45} knotCy={53.5} small />
     </PetSvg>
   );
 }

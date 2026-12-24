@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: langer Hals, lange Ohren, Wollschopf, flauschiger Körper, bunte Halsquasten.
  */
 
-import type { Look, AnimalProps } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -12,36 +12,33 @@ import {
 import { PINK } from '../../shared';
 import { Face, line } from './shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#dbeafe',
-  cold:    '#e6ecf3',
-  neutral: '#f1e2c8',
-  warm:    '#f6dfae',
+const FUR: Record<Shade, string> = {
+  blue:   '#dbeafe',
+  own:    '#f1e2c8',
+  yellow: '#f6dfae',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#eff6ff',
-  cold:    '#f7f9fb',
-  neutral: '#fff8ea',
-  warm:    '#fff3d6',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#eff6ff',
+  own:    '#fff8ea',
+  yellow: '#fff3d6',
 };
 
-const HOOF: Record<Look, string> = {
-  frozen:  '#6f8fd6',
-  cold:    '#8b8f99',
-  neutral: '#8a6a4c',
-  warm:    '#8c6540',
+const HOOF: Record<Shade, string> = {
+  blue:   '#6f8fd6',
+  own:    '#8a6a4c',
+  yellow: '#8c6540',
 };
 
-export function LlamaV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const light = LIGHT[mood];
-  const hoof = HOOF[mood];
+export function LlamaV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const light = LIGHT[tint];
+  const hoof = HOOF[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Flauschiger Körper ── */}
       <path d="M22,50 C17,48 13,52 15,56 C10,58 10,64 14,66 C12,71 17,75 22,73 C24,76 30,76 33,74 C36,76 42,76 44,73 C49,75 54,71 52,66 C56,64 56,58 51,56 C53,52 49,48 44,50 Z" fill={fur} {...line} />
@@ -74,12 +71,12 @@ export function LlamaV2({ mood, size = 80, blinking = false, ariaLabel }: Animal
       <ellipse cx="33" cy="32.5" rx="8" ry="6" fill={light} />
       <path d="M30.5,29.5 L32,30.8 M35.5,29.5 L34,30.8" {...line} strokeWidth="1.3" />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 24 }} right={{ x: 61, y: 26 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 24 }} right={{ x: 61, y: 26 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={24} eyeDx={8} mouthY={33} />
       <PetBlush mood={mood} leftCx={22.5} rightCx={43.5} cy={31} rx={3} ry={2.2} />
-      <PetScarf mood={mood} x={20} y={41} width={26} knotCx={43} knotCy={48} />
+      <PetScarf x={20} y={41} width={26} knotCx={43} knotCy={48} />
     </PetSvg>
   );
 }

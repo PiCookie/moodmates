@@ -4,44 +4,41 @@
  * Erkennungsmerkmale: aufrechte Wächter-Pose, dunkle Augenflecken, spitze Schnauze, Schwanz mit dunkler Spitze.
  */
 
-import type { Look, AnimalProps } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
-import { OUTLINE } from '../../shared';
+import { OUTLINE, eyesOpen } from '../../shared';
 import { Face, line } from './shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#d8d0c0',
-  neutral: '#d9b27c',
-  warm:    '#d6a161',
+const FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#d9b27c',
+  yellow: '#d6a161',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#eff6ff',
-  cold:    '#f1ede4',
-  neutral: '#f8e8c8',
-  warm:    '#fbe4b8',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#eff6ff',
+  own:    '#f8e8c8',
+  yellow: '#fbe4b8',
 };
 
-const DARK: Record<Look, string> = {
-  frozen:  '#93b4f0',
-  cold:    '#8f8377',
-  neutral: '#7d5a3a',
-  warm:    '#75502f',
+const DARK: Record<Shade, string> = {
+  blue:   '#93b4f0',
+  own:    '#7d5a3a',
+  yellow: '#75502f',
 };
 
-export function MeerkatV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const light = LIGHT[mood];
-  const dark = DARK[mood];
+export function MeerkatV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const light = LIGHT[tint];
+  const dark = DARK[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Schwanz mit dunkler Spitze ── */}
       <path d="M40,71 C50,74 56,68 55,59 C54,54 55,51 58,48" {...line} strokeWidth="6.5" />
@@ -73,18 +70,18 @@ export function MeerkatV2({ mood, size = 80, blinking = false, ariaLabel }: Anim
       {[25.5, 40.5].map((cx) => (
         <g key={cx}>
           <ellipse cx={cx} cy="26.5" rx="6" ry="6.5" fill={dark} />
-          {!((mood === 'neutral' || mood === 'warm') && blinking) && <ellipse cx={cx} cy="26.5" rx="3.8" ry="4.3" fill="white" />}
+          {!(eyesOpen(mood) && blinking) && <ellipse cx={cx} cy="26.5" rx="3.8" ry="4.3" fill="white" />}
         </g>
       ))}
       <ellipse cx="33" cy="38" rx="6.5" ry="5" fill={light} />
       <ellipse cx="33" cy="34.5" rx="2.8" ry="2" fill={OUTLINE} />
 
-      <PetSnowflakes mood={mood} left={{ x: 5, y: 16 }} right={{ x: 60, y: 18 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 5, y: 16 }} right={{ x: 60, y: 18 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={26.5} eyeDx={7.5} mouthY={38} />
       <PetBlush mood={mood} leftCx={21} rightCx={45} cy={34} rx={3} ry={2.2} />
-      <PetScarf mood={mood} x={21} y={42} width={24} knotCx={43} knotCy={48} small />
+      <PetScarf x={21} y={42} width={24} knotCx={43} knotCy={48} small />
     </PetSvg>
   );
 }

@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: lange aufrechte Ohren, Zähnchen, große Hinterpfoten, Puschelschwanz.
  */
 
-import type { Look, AnimalProps } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -12,28 +12,26 @@ import {
 import { PINK } from '../../shared';
 import { Face, line } from './shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#dbeafe',
-  cold:    '#e7ecf2',
-  neutral: '#ede0cf',
-  warm:    '#f8e8c0',
+const FUR: Record<Shade, string> = {
+  blue:   '#dbeafe',
+  own:    '#ede0cf',
+  yellow: '#f8e8c0',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#eff6ff',
-  cold:    '#f6f8fa',
-  neutral: '#fffaf3',
-  warm:    '#fff9e6',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#eff6ff',
+  own:    '#fffaf3',
+  yellow: '#fff9e6',
 };
 
-export function RabbitV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const light = LIGHT[mood];
+export function RabbitV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const light = LIGHT[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Ohren ── */}
       <path d="M24,30 C18,22 16,8 20,3 C25,0 30,10 31,28 Z M42,30 C48,22 50,8 46,3 C41,0 36,10 35,28 Z" fill={fur} {...line} />
@@ -65,16 +63,16 @@ export function RabbitV2({ mood, size = 80, blinking = false, ariaLabel }: Anima
       <path d="M33,23 C44,23 50,30 50,39 C50,49 43,54 33,54 C23,54 16,49 16,39 C16,30 22,23 33,23 Z" fill={fur} {...line} />
       <ellipse cx="33" cy="46.5" rx="8.5" ry="5.5" fill={light} />
       <path d="M30.8,43 Q33,42 35.2,43 Q34.4,45.4 33,45.6 Q31.6,45.4 30.8,43 Z" fill={PINK} {...line} strokeWidth="1" />
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M31,49 L31,52.5 Q33,53.5 35,52.5 L35,49 M33,49.5 L33,53" fill="white" {...line} strokeWidth="1" />
       )}
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 22 }} right={{ x: 61, y: 24 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 22 }} right={{ x: 61, y: 24 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={37} eyeDx={8} mouthY={47.5} />
       <PetBlush mood={mood} leftCx={21.5} rightCx={44.5} cy={44} rx={3.5} ry={2.5} />
-      <PetScarf mood={mood} x={18} y={51} width={30} knotCx={44} knotCy={58} />
+      <PetScarf x={18} y={51} width={30} knotCx={44} knotCy={58} />
     </PetSvg>
   );
 }

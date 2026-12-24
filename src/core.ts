@@ -5,7 +5,7 @@ export { ALL_PET_TYPES, COMING_SOON_PET_TYPES, randomPetType } from './pets';
 export type { PetType } from './pets';
 export { PET_CATEGORIES, petCategoryOf, petTypesIn } from './categories';
 export type { PetCategory } from './categories';
-export type { Mood } from './shared';
+export type { Mood, Weather, Tint } from './shared';
 export type { Outfit, Effect } from './outfit';
 export { pickEventMessage } from './events';
 export type { EventKind, DetectedEvent } from './events';
