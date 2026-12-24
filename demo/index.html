@@ -25,19 +25,35 @@
     main { max-width: 1000px; margin: 0 auto; }
     h1 { margin: 32px 0 4px; }
     .lead { margin: 0 0 24px; opacity: .75; }
-    .controls { z-index: 30; /* über den Sprechblasen */ display: flex; flex-wrap: wrap; gap: 12px 20px;
-                align-items: center; padding: 12px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
-    /* Auf dem Handy nimmt die Leiste zu viel Platz weg, deshalb klebt sie nur auf breiten Bildschirmen. */
-    @media (min-width: 700px) { .controls { position: sticky; top: 0; } }
-    .moods { display: flex; gap: 6px; flex-wrap: wrap; }
-    .wardrobe { align-items: center; flex-basis: 100%; gap: 6px 12px; }
-    button.mood { font: inherit; border: 1px solid var(--line); background: var(--card);
-                              color: inherit; padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+    :root { --control: 34px; }
+    .controls { z-index: 30; /* über den Sprechblasen */ padding: 12px 0; background: var(--bg); }
+    .panel { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 16px; align-items: center;
+             padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    .toolbar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 10px;
+               border-bottom: 1px solid var(--line); }
+    .toolbar input[type="search"] { flex: 1 1 200px; min-width: 0; }
+    .label { font-size: .75rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; opacity: .55; }
+    /* Zusammengehörige Knöpfe stecken in einem gemeinsamen Rahmen. */
+    .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; justify-self: start; padding: 2px; min-height: var(--control);
+           background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+    .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .field { display: flex; align-items: center; gap: 6px; height: var(--control); padding-left: 10px; min-width: 0;
+             background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+    .field span { font-size: .85rem; opacity: .6; }
+    .field select { flex: 1; min-width: 0; border: 0; background: transparent; padding: 0 6px 0 0; height: 100%; }
+    /* Auf dem Handy nimmt die Leiste zu viel Platz weg, deshalb klebt sie nur auf großen Bildschirmen. */
+    @media (min-width: 700px) and (min-height: 700px) { .controls { position: sticky; top: 0; } }
+    @media (max-width: 500px) { .panel { grid-template-columns: minmax(0, 1fr); gap: 6px; } .fields { grid-template-columns: minmax(0, 1fr); } }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button.mood { border: 1px solid var(--line); background: var(--card); padding: 4px 12px; border-radius: 8px; }
+    .seg button.mood { border: 0; background: transparent; font-size: .9rem; padding: 2px 12px; }
+    .seg button.mood:hover { background: var(--card); }
     button.mood[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-    select { font: inherit; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px;
-             background: var(--card); color: inherit; }
-    input[type="search"], input[type="text"] { font: inherit; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px;
-                           background: var(--card); color: inherit; }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    select { font: inherit; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: inherit; }
+    .toolbar select { height: var(--control); padding: 0 8px; background: var(--bg); }
+    input[type="search"], input[type="text"] { font: inherit; height: var(--control); padding: 0 12px; border: 1px solid var(--line);
+                           border-radius: 10px; background: var(--bg); color: inherit; }
     h2 { margin: 32px 0 12px; font-size: 1.1rem; }
     h3 { margin: 24px 0 8px; font-size: .95rem; color: var(--accent); }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(182px, 1fr)); /* passt zum breitesten Tier, dem Narwal */ gap: 10px; }
@@ -71,7 +87,7 @@
     .zoom-head h2 { margin: 0; }
     .zoom-nav { display: flex; gap: 8px; }
     .zoom-pet { display: flex; justify-content: center; padding-top: 40px; }
-    .zoom-body .moods { justify-content: center; }
+    .zoom-body .panel { align-self: stretch; background: transparent; }
     #status { padding: 24px 0; opacity: .7; }
     footer { margin-top: 40px; font-size: .85rem; opacity: .65; }
     a { color: var(--accent); }
@@ -130,28 +146,45 @@
   const OUTFIT_ITEMS = { head: ['beanie', 'hat', 'crown', 'bow'], eyes: ['sunglasses', 'round-glasses'], neck: ['scarf'] };
   const EFFECTS = ['snow', 'icicles', 'sun', 'sweat'];
   const WORDS = {
-    en: { head: 'Head', eyes: 'Eyes', neck: 'Neck', none: 'none', beanie: 'beanie', hat: 'sun hat', crown: 'crown', bow: 'bow',
+    en: { mood: 'Mood', outfit: 'Outfit', extras: 'Extras', head: 'Head', eyes: 'Eyes', neck: 'Neck', none: 'none', beanie: 'beanie', hat: 'sun hat', crown: 'crown', bow: 'bow',
       sunglasses: 'sunglasses', 'round-glasses': 'round glasses', scarf: 'scarf', snow: 'snow', icicles: 'icicles', sun: 'sun', sweat: 'sweat' },
-    de: { head: 'Kopf', eyes: 'Augen', neck: 'Hals', none: 'nichts', beanie: 'Mütze', hat: 'Sonnenhut', crown: 'Krone', bow: 'Schleife',
+    de: { mood: 'Stimmung', outfit: 'Kleidung', extras: 'Extras', head: 'Kopf', eyes: 'Augen', neck: 'Hals', none: 'nichts', beanie: 'Mütze', hat: 'Sonnenhut', crown: 'Krone', bow: 'Schleife',
       sunglasses: 'Sonnenbrille', 'round-glasses': 'runde Brille', scarf: 'Schal', snow: 'Schnee', icicles: 'Eiszapfen', sun: 'Sonne', sweat: 'Schweiß' },
   };
 
+  // Eine Zeile im Bedienfeld: Beschriftung links, Bedienelemente rechts.
+  function Row({ title, className, children }) {
+    return h(React.Fragment, null,
+      h('span', { className: 'label', 'aria-hidden': true }, title),
+      h('div', { className, role: 'group', 'aria-label': title }, children));
+  }
+
+  function Toggle({ pressed, onClick, children }) {
+    return h('button', { className: 'mood', 'aria-pressed': pressed, onClick }, children);
+  }
+
+  function Moods({ language, M, mood, setMood }) {
+    return h(Row, { title: (WORDS[language] ?? WORDS.en).mood, className: 'seg' },
+      MOODS.map((m) => h(Toggle, { key: m, pressed: m === mood, onClick: () => setMood(m) }, M.moodLabels[m] ?? m)));
+  }
+
   function Wardrobe({ language, outfit, setOutfit, effects, setEffects }) {
     const w = WORDS[language] ?? WORDS.en;
-    return h('div', { className: 'moods wardrobe', role: 'group', 'aria-label': 'Outfit' },
-      OUTFIT_SLOTS.map((slot) => h('label', { key: slot }, `${w[slot]} `,
-        h('select', { value: outfit[slot] ?? '', onChange: (e) => setOutfit({ ...outfit, [slot]: e.target.value || undefined }) },
-          h('option', { value: '' }, w.none),
-          OUTFIT_ITEMS[slot].map((item) => h('option', { key: item, value: item }, w[item]))))),
-      EFFECTS.map((effect) => h('button', { key: effect, className: 'mood', 'aria-pressed': effects.includes(effect),
-        onClick: () => setEffects(effects.includes(effect) ? effects.filter((x) => x !== effect) : [...effects, effect]) }, w[effect])));
+    return h(React.Fragment, null,
+      h(Row, { title: w.outfit, className: 'fields' },
+        OUTFIT_SLOTS.map((slot) => h('label', { key: slot, className: 'field' }, h('span', null, w[slot]),
+          h('select', { value: outfit[slot] ?? '', onChange: (e) => setOutfit({ ...outfit, [slot]: e.target.value || undefined }) },
+            h('option', { value: '' }, w.none),
+            OUTFIT_ITEMS[slot].map((item) => h('option', { key: item, value: item }, w[item])))))),
+      h(Row, { title: w.extras, className: 'seg' },
+        EFFECTS.map((effect) => h(Toggle, { key: effect, pressed: effects.includes(effect),
+          onClick: () => setEffects(effects.includes(effect) ? effects.filter((x) => x !== effect) : [...effects, effect]) }, w[effect]))));
   }
 
   // Ein <dialog> bringt Escape, Fokusfang und den abgedunkelten Hintergrund selbst mit.
   function Versions({ versions, design, setDesign }) {
-    return h('div', { className: 'moods', role: 'group', 'aria-label': 'Design version' },
-      versions.map((d) => h('button', { key: d, className: 'mood', 'aria-pressed': d === design,
-        onClick: () => setDesign(d) }, d)));
+    return h('div', { className: 'seg', role: 'group', 'aria-label': 'Design version' },
+      versions.map((d) => h(Toggle, { key: d, pressed: d === design, onClick: () => setDesign(d) }, d)));
   }
 
   function Zoom({ type, mood, setMood, language, M, look, setOutfit, setEffects, startDesign, onNavigate, onClose }) {
@@ -165,7 +198,7 @@
     const name = M.petNames[type] ?? type;
     // Für alle Tiere gleich groß und so bemessen, dass auch das breiteste (Narwal, doppelt so breit) hineinpasst.
     // Die Figur ist 4/3-mal so hoch wie breit.
-    const size = Math.max(80, Math.min(280, (window.innerWidth - 80) / 2, (window.innerHeight - (canDress ? 400 : 280)) * 0.75));
+    const size = Math.max(80, Math.min(280, (window.innerWidth - 80) / 2, (window.innerHeight - (canDress ? 440 : 320)) * 0.75));
     // Pfeil links/rechts blättert durch die Tiere in der Reihenfolge der Übersicht (am Ende geht es von vorn los).
     const onKeyDown = (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.tagName === 'SELECT') return;
@@ -183,11 +216,10 @@
             h('button', { className: 'mood', 'aria-label': 'Close', onClick: close }, '✕'))),
         h('div', { className: 'zoom-pet' }, h(Moodmate, { key: type, type, design: shown, ...look, mood, language, size })),
         versions.length > 1 && h(Versions, { versions, design: shown, setDesign }),
-        h('div', { className: 'moods', role: 'group', 'aria-label': 'Mood' },
-          MOODS.map((m) => h('button', { key: m, className: 'mood', 'aria-pressed': m === mood,
-            onClick: () => setMood(m) }, M.moodLabels[m] ?? m))),
-        // Dieselbe Auswahl wie oben: was hier angezogen wird, tragen auch die Tiere in der Übersicht.
-        canDress && h(Wardrobe, { language, ...look, setOutfit, setEffects })));
+        h('div', { className: 'panel' },
+          h(Moods, { language, M, mood, setMood }),
+          // Dieselbe Auswahl wie oben: was hier angezogen wird, tragen auch die Tiere in der Übersicht.
+          canDress && h(Wardrobe, { language, ...look, setOutfit, setEffects }))));
   }
 
   function App() {
@@ -225,16 +257,16 @@
 
     return h(React.Fragment, null,
       h('div', { className: 'controls' },
-        h('div', { className: 'moods', role: 'group', 'aria-label': 'Mood' },
-          MOODS.map((m) => h('button', { key: m, className: 'mood', 'aria-pressed': m === mood,
-            onClick: () => setMood(m) }, M.moodLabels[m] ?? m))),
-        DESIGNS && h(Versions, { versions: DESIGNS, design, setDesign }),
-        MESSAGES_DE && h('select', { 'aria-label': 'Language', value: language, onChange: (e) => setLanguage(e.target.value) },
-          h('option', { value: 'en' }, 'English'),
-          h('option', { value: 'de' }, 'Deutsch')),
-        h('input', { type: 'search', placeholder: `Search ${available.length} species`,
-          'aria-label': 'Search species', value: query, onChange: (e) => setQuery(e.target.value) }),
-        canDress && h(Wardrobe, { language, outfit, setOutfit, effects, setEffects })),
+        h('div', { className: 'panel' },
+          h('div', { className: 'toolbar' },
+            h('input', { type: 'search', placeholder: `Search ${available.length} species`,
+              'aria-label': 'Search species', value: query, onChange: (e) => setQuery(e.target.value) }),
+            DESIGNS && h(Versions, { versions: DESIGNS, design, setDesign }),
+            MESSAGES_DE && h('select', { 'aria-label': 'Language', value: language, onChange: (e) => setLanguage(e.target.value) },
+              h('option', { value: 'en' }, 'English'),
+              h('option', { value: 'de' }, 'Deutsch'))),
+          h(Moods, { language, M, mood, setMood }),
+          canDress && h(Wardrobe, { language, outfit, setOutfit, effects, setEffects }))),
       h('h2', null, `Species (${types.length} of ${available.length})`),
       groups.map((g) => h('section', { key: g.key },
         g.title && h('h3', null, `${g.title} (${g.types.length})`),
