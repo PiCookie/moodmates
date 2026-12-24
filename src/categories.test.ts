@@ -22,12 +22,12 @@ describe('Kategorien', () => {
   });
 
   it('hält die Reihenfolge von ALL_PET_TYPES innerhalb einer Kategorie', () => {
-    expect(petTypesIn('pets')).toEqual(['cat', 'dog', 'rabbit', 'hamster']);
+    expect(petTypesIn('pets')).toEqual(['cat', 'dog', 'rabbit', 'hamster', 'mouse', 'guinea-pig', 'budgie']);
   });
 
   it('kennt genau die vorgesehenen Kategorien in dieser Anzeigereihenfolge', () => {
     expect(PET_CATEGORIES).toEqual([
-      'pets', 'farm', 'africa', 'asia', 'australia', 'south-america', 'polar', 'nature', 'sea', 'dinosaurs', 'mythical', 'crawlies', 'humans',
+      'humans', 'pets', 'farm', 'africa', 'asia', 'australia', 'south-america', 'polar', 'nature', 'sea', 'dinosaurs', 'mythical', 'crawlies',
     ]);
   });
 
@@ -57,6 +57,10 @@ describe('Kategorien', () => {
 
   it('hat die sechs Asiaten in der Kategorie asia', () => {
     expect(petTypesIn('asia')).toEqual(['panda', 'tiger', 'red-panda', 'orangutan', 'peacock', 'snow-leopard']);
+  });
+
+  it('hat die sieben Haustiere in der Kategorie pets', () => {
+    expect(petTypesIn('pets')).toEqual(['cat', 'dog', 'rabbit', 'hamster', 'mouse', 'guinea-pig', 'budgie']);
   });
 
   it('hat die acht Hoftiere in der Kategorie farm', () => {
