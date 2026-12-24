@@ -37,8 +37,8 @@ describe('Zeichnungsversionen', () => {
     }
   });
 
-  it('hat bei den australischen und den Bauernhof-Arten und neuen Fabelwesen den Menschen und weiteren afrikanischen Arten den Krabbeltieren weiteren Hof-, Wald- und Polartieren nur eine Zeichnung (im neueren Stil)', () => {
-    for (const type of ['kangaroo', 'koala', 'platypus', 'wombat', 'pig', 'cow', 'chicken', 'sheep', 'unicorn', 'phoenix', 'mermaid', 'boy', 'girl', 'man', 'woman', 'grandfather', 'grandmother', 'giraffe', 'zebra', 'monkey', 'bee', 'ladybug', 'butterfly', 'snail', 'horse', 'goat', 'duck', 'donkey', 'squirrel', 'deer', 'raccoon', 'wolf', 'bat', 'walrus', 'reindeer', 'arctic-fox'] as const) {
+  it('hat bei den australischen und den Bauernhof-Arten und neuen Fabelwesen den Menschen und weiteren afrikanischen Arten den Krabbeltieren weiteren Hof-, Wald- Polar- und asiatischen Arten nur eine Zeichnung (im neueren Stil)', () => {
+    for (const type of ['kangaroo', 'koala', 'platypus', 'wombat', 'pig', 'cow', 'chicken', 'sheep', 'unicorn', 'phoenix', 'mermaid', 'boy', 'girl', 'man', 'woman', 'grandfather', 'grandmother', 'giraffe', 'zebra', 'monkey', 'bee', 'ladybug', 'butterfly', 'snail', 'horse', 'goat', 'duck', 'donkey', 'squirrel', 'deer', 'raccoon', 'wolf', 'bat', 'walrus', 'reindeer', 'arctic-fox', 'orangutan', 'peacock', 'snow-leopard'] as const) {
       expect(designsOf(type)).toEqual(['v1']);
     }
   });

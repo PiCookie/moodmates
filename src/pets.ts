@@ -17,6 +17,7 @@ export const ALL_PET_TYPES = [
   'horse', 'goat', 'duck', 'donkey',
   'squirrel', 'deer', 'raccoon', 'wolf', 'bat',
   'walrus', 'reindeer', 'arctic-fox',
+  'orangutan', 'peacock', 'snow-leopard',
 ] as const;
 
 export type PetType = (typeof ALL_PET_TYPES)[number];
