@@ -87,6 +87,9 @@ import { GuineaPig } from './animals/GuineaPig';
 import { Budgie } from './animals/Budgie';
 import { Crocodile } from './animals/Crocodile';
 import { Flamingo } from './animals/Flamingo';
+import { Yeti } from './animals/Yeti';
+import { Griffin } from './animals/Griffin';
+import { Fairy } from './animals/Fairy';
 import { CatV2 } from './animals/v2/Cat';
 import { DragonV2 } from './animals/v2/Dragon';
 import { PandaV2 } from './animals/v2/Panda';
@@ -224,6 +227,9 @@ export const PET_COMPONENTS: Record<PetType, ComponentType<AnimalProps>> = {
   budgie: Budgie,
   crocodile: Crocodile,
   flamingo: Flamingo,
+  yeti: Yeti,
+  griffin: Griffin,
+  fairy: Fairy,
 };
 
 // Zweite Zeichnung; der Typ erzwingt, dass PETS_WITH_V2 und diese Zuordnung zusammenpassen.

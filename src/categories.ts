@@ -25,7 +25,7 @@ const CATEGORY_OF: Record<PetType, PetCategory> = {
   'jellyfish': 'sea', 'seahorse': 'sea', 'starfish': 'sea', 'octopus': 'sea',
   'trex': 'dinosaurs', 'triceratops': 'dinosaurs', 'stegosaurus': 'dinosaurs',
   'brachiosaurus': 'dinosaurs', 'pteranodon': 'dinosaurs', 'ankylosaurus': 'dinosaurs',
-  'dragon': 'mythical', 'unicorn': 'mythical', 'phoenix': 'mythical', 'mermaid': 'mythical',
+  'dragon': 'mythical', 'unicorn': 'mythical', 'phoenix': 'mythical', 'mermaid': 'mythical', 'yeti': 'mythical', 'griffin': 'mythical', 'fairy': 'mythical',
   'bee': 'crawlies', 'ladybug': 'crawlies', 'butterfly': 'crawlies', 'snail': 'crawlies',
   'boy': 'humans', 'girl': 'humans', 'man': 'humans', 'woman': 'humans', 'grandfather': 'humans', 'grandmother': 'humans',
 };
