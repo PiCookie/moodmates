@@ -132,7 +132,7 @@
     // Die Version lässt sich pro Tier durchschauen, ohne die Übersicht umzustellen.
     const [design, setDesign] = useState(startDesign);
     const versions = designsOf(type);
-    const shown = versions.includes(design) ? design : 'v1';
+    const shown = versions.includes(design) ? design : versions[0];
     const ref = useRef(null);
     useEffect(() => { ref.current.showModal(); }, []);
     const close = () => ref.current.close();
@@ -173,7 +173,11 @@
     const [design, setDesign] = useState('v1');
     const M = language === 'de' && MESSAGES_DE ? MESSAGES_DE : MESSAGES_EN;
     const q = query.trim().toLowerCase();
-    const types = ALL_PET_TYPES.filter((t) =>
+    // Jede Art erscheint erst ab der Version, mit der sie dazugekommen ist.
+    const available = DESIGNS
+      ? ALL_PET_TYPES.filter((t) => DESIGNS.indexOf(designsOf(t)[0]) <= DESIGNS.indexOf(design))
+      : ALL_PET_TYPES;
+    const types = available.filter((t) =>
       !q || t.includes(q) || (M.petNames[t] ?? '').toLowerCase().includes(q));
     const groups = PET_CATEGORIES
       ? PET_CATEGORIES
@@ -197,9 +201,9 @@
         MESSAGES_DE && h('select', { 'aria-label': 'Language', value: language, onChange: (e) => setLanguage(e.target.value) },
           h('option', { value: 'en' }, 'English'),
           h('option', { value: 'de' }, 'Deutsch')),
-        h('input', { type: 'search', placeholder: `Search ${ALL_PET_TYPES.length} species`,
+        h('input', { type: 'search', placeholder: `Search ${available.length} species`,
           'aria-label': 'Search species', value: query, onChange: (e) => setQuery(e.target.value) })),
-      h('h2', null, `Species (${types.length} of ${ALL_PET_TYPES.length})`),
+      h('h2', null, `Species (${types.length} of ${available.length})`),
       groups.map((g) => h('section', { key: g.key },
         g.title && h('h3', null, `${g.title} (${g.types.length})`),
         h('div', { className: 'grid' },

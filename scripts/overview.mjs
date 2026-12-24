@@ -53,13 +53,16 @@ function cell(x, y, type, mood, label, design) {
     }, 'coming soon'));
 }
 
-// Arten, die es in der gewünschten Version nicht gibt, zeigt die Bibliothek in ihrer letzten vorhandenen Version.
+// Ein Bild zeigt nur die Arten, die es in seiner Version schon gibt (ab der ersten Version aus designsOf).
+const existsIn = (type, design) => DESIGNS.indexOf(designsOf(type)[0]) <= DESIGNS.indexOf(design);
+
+// Arten, die für eine spätere Version keine eigene Zeichnung haben, zeigt die Bibliothek in ihrer letzten vorhandenen.
 // Eine Fußnote im Bild nennt sie, je Ersatzversion eine Zeile (lange Zeilen werden umbrochen).
 const FOOTNOTE_CHARS = 150;
 
-function footnoteLines(design) {
+function footnoteLines(design, shown) {
   const byFallback = new Map();
-  for (const type of ALL_PET_TYPES) {
+  for (const type of shown) {
     const available = designsOf(type);
     if (available.includes(design)) continue;
     const fallback = available[available.length - 1];
@@ -79,14 +82,16 @@ function footnoteLines(design) {
 }
 
 export function renderOverview(design = 'v1') {
-  const footnote = footnoteLines(design);
+  const shown = ALL_PET_TYPES.filter((type) => existsIn(type, design));
+  const footnote = footnoteLines(design, shown);
   const width = PAD * 2 + COLS * CELL_W;
   const gridTop = PAD + TITLE_H;
 
   // Eine Überschrift und ein Raster je Kategorie, in der Reihenfolge von PET_CATEGORIES.
   let y = gridTop;
   const grid = PET_CATEGORIES.flatMap((category) => {
-    const types = petTypesIn(category);
+    const types = petTypesIn(category).filter((type) => shown.includes(type));
+    if (types.length === 0) return [];
     const top = y;
     y += CATEGORY_H + Math.ceil(types.length / COLS) * CELL_H;
     return [
@@ -107,13 +112,13 @@ export function renderOverview(design = 'v1') {
 
   const svg = h('svg', {
     xmlns: 'http://www.w3.org/2000/svg', width, height, viewBox: `0 0 ${width} ${height}`,
-    role: 'img', 'aria-label': `All ${ALL_PET_TYPES.length} moodmates species, ${design} drawings`,
+    role: 'img', 'aria-label': `All ${shown.length} moodmates species in ${design}`,
   },
     h('defs', null, h('filter', { id: BLUR_ID, x: '-20%', y: '-20%', width: '140%', height: '140%' },
       h('feGaussianBlur', { stdDeviation: 2.5 }))),
     h('rect', { width, height, rx: 16, fill: '#fbf8f2' }),
     h('text', { x: PAD, y: PAD + 26, fontFamily: FONT, fontSize: 24, fontWeight: 700, fill: INK },
-      `moodmates ${design}: ${ALL_PET_TYPES.length} species`),
+      `moodmates ${design}: ${shown.length} species`),
     ...grid,
     h('text', { x: width / 2, y: moodTop + 14, textAnchor: 'middle', fontFamily: FONT, fontSize: 16, fontWeight: 600, fill: INK },
       'One animal, five moods'),

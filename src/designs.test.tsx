@@ -16,9 +16,9 @@ const markup = (type: PetType, design?: Design) => {
 describe('Zeichnungsversionen', () => {
   afterEach(cleanup);
 
-  it('nennt für jede Art v1 und nur für die überarbeiteten auch v2', () => {
+  it('nennt für die überarbeiteten Arten v1 und v2, für alle anderen nur v2', () => {
     for (const type of ALL_PET_TYPES) {
-      const expected = (PETS_WITH_V2 as readonly PetType[]).includes(type) ? ['v1', 'v2'] : ['v1'];
+      const expected = (PETS_WITH_V2 as readonly PetType[]).includes(type) ? ['v1', 'v2'] : ['v2'];
       expect(designsOf(type)).toEqual(expected);
     }
   });
@@ -31,15 +31,15 @@ describe('Zeichnungsversionen', () => {
     expect(markup(type, 'v2')).not.toBe(markup(type, 'v1'));
   });
 
-  it('zeigt bei einer Art ohne v2 die v1-Zeichnung', () => {
+  it('zeigt bei einer Art mit nur einer Zeichnung in jeder Version diese', () => {
     for (const type of ALL_PET_TYPES.filter((t) => !(PETS_WITH_V2 as readonly PetType[]).includes(t))) {
       expect(markup(type, 'v2')).toBe(markup(type, 'v1'));
     }
   });
 
-  it('hat bei den australischen und den Bauernhof-Arten und neuen Fabelwesen den Menschen und weiteren afrikanischen Arten den Krabbeltieren weiteren Hof-, Wald- Polar- asiatischen Arten neuen Haus- afrikanischen Tieren und neuen Fabelwesen nur eine Zeichnung (im neueren Stil)', () => {
+  it('führt die später dazugekommenen Arten erst ab v2', () => {
     for (const type of ['kangaroo', 'koala', 'platypus', 'wombat', 'pig', 'cow', 'chicken', 'sheep', 'unicorn', 'phoenix', 'mermaid', 'boy', 'girl', 'man', 'woman', 'grandfather', 'grandmother', 'giraffe', 'zebra', 'monkey', 'bee', 'ladybug', 'butterfly', 'snail', 'horse', 'goat', 'duck', 'donkey', 'squirrel', 'deer', 'raccoon', 'wolf', 'bat', 'walrus', 'reindeer', 'arctic-fox', 'orangutan', 'peacock', 'snow-leopard', 'mouse', 'guinea-pig', 'budgie', 'crocodile', 'flamingo', 'yeti', 'griffin', 'fairy'] as const) {
-      expect(designsOf(type)).toEqual(['v1']);
+      expect(designsOf(type)).toEqual(['v2']);
     }
   });
 });

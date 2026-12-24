@@ -9,7 +9,7 @@ import type { Design } from './designs';
 
 export interface MoodmateSpriteProps extends PetProps {
   type: PetType;
-  /** Zeichnungsversion; Standard `'v1'`. Arten ohne zweite Version zeigen immer v1. */
+  /** Zeichnungsversion; Standard `'v1'`. Arten mit nur einer Zeichnung (siehe designsOf) zeigen immer diese. */
   design?: Design;
   /** Sprache der Texte (`'en'` oder `'de'`); Standard Englisch. Hier nur für die Beschriftung für Screenreader. */
   language?: Language;
