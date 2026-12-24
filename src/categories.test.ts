@@ -39,6 +39,10 @@ describe('Kategorien', () => {
     expect(petTypesIn('humans')).toEqual(['boy', 'girl', 'man', 'woman', 'grandfather', 'grandmother']);
   });
 
+  it('hat auch Giraffe, Zebra und Affe in der Kategorie africa', () => {
+    expect(petTypesIn('africa')).toEqual(['lion', 'elephant', 'hippo', 'meerkat', 'giraffe', 'zebra', 'monkey']);
+  });
+
   it('hat Schwein, Kuh, Huhn und Schaf in der Kategorie farm', () => {
     expect(petTypesIn('farm')).toEqual(['pig', 'cow', 'chicken', 'sheep']);
   });

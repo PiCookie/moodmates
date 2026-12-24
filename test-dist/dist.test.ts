@@ -43,7 +43,7 @@ describe('gebautes Paket (dist)', () => {
     const core = await import(resolve(DIST, 'core.js'));
 
     expect(Object.keys(core).sort()).toEqual([...CORE_EXPORTS].sort());
-    expect(core.ALL_PET_TYPES).toHaveLength(62);
+    expect(core.ALL_PET_TYPES).toHaveLength(65);
   });
 
   it('core lässt sich als CommonJS laden (z. B. aus einem Backend)', () => {

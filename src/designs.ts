@@ -1,7 +1,7 @@
 // Zeichnungsversionen. "v1" ist der Standard. Bei Igel, Capybara, Elefant, Bär, Eisbär und den Dinosauriern ist v1
 // die Zeichnung von vor 0.6.0 und v2 die in 0.6.0 neu gezeichnete. Arten ohne v2 zeigen auch bei design="v2" die
 // v1-Zeichnung. Das gilt für die australischen Arten (Känguru, Koala, Schnabeltier, Wombat) und die vom Bauernhof (Schwein,
-// Kuh, Huhn, Schaf) sowie Einhorn, Phönix, Meerjungfrau und die Menschen: sie sind einmal im neueren Stil gezeichnet und haben keine eigene v2.
+// Kuh, Huhn, Schaf) sowie Einhorn, Phönix, Meerjungfrau die Menschen sowie Giraffe, Zebra und Affe: sie sind einmal im neueren Stil gezeichnet und haben keine eigene v2.
 import type { PetType } from './pets';
 
 export type Design = 'v1' | 'v2';
