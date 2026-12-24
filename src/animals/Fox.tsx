@@ -9,7 +9,7 @@
  *   Schwanz → Füße → Körper → Kopf → Ohren → Gesicht
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -19,8 +19,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const FUCHS_FUR: Record<Look, string> = {
@@ -33,7 +33,7 @@ const FUCHS_FUR: Record<Look, string> = {
 const FUCHS_WHITE = '#f8fafc'; // Bauch, Gesichtsmaske, Schwanzspitze, Ohrinnen
 const TAIL_TIP    = '#f1f5f9'; // leicht getönte weiße Schwanzspitze
 
-export function Fox({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Fox({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur   = FUCHS_FUR[mood];
 
   return (
@@ -74,13 +74,11 @@ export function Fox({ mood, isHot, size = 80, blinking = false, ariaLabel }: Ani
       {/* ── Nasenrücken von Augen bis Nasenspitze (orange) ── */}
       <path d="M27,38 Q26,48 32,50 Q38,48 37,38 Q32,35 27,38 Z" fill={fur} />
 
-
       <PetSnowflakes mood={mood} left={{ x: 3, y: 28 }} right={{ x: 57, y: 28 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={16} />
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="23" y1="39" x2="29" y2="39" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="35" y1="39" x2="41" y2="39" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -93,14 +91,6 @@ export function Fox({ mood, isHot, size = 80, blinking = false, ariaLabel }: Ani
           <circle cx="36.8" cy="37.8" r="1.2" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 33, w: 13, h: 11, rx: 4 }}
-        leftX={17} rightX={34}
-        leftTemple={[17, 39, 9, 42]}
-        rightTemple={[47, 39, 55, 42]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -129,7 +119,7 @@ export function Fox({ mood, isHot, size = 80, blinking = false, ariaLabel }: Ani
       <PetBlush mood={mood} leftCx={17} rightCx={47} cy={49} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M28,55 Q32,58 36,55" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

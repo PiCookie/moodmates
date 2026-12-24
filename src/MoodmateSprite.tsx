@@ -40,7 +40,7 @@ export function MoodmateSprite({ type, design = 'v1', outfit, effects, messages,
   const anchors = ANCHORS[known];
   const anchor = v2 ? anchors.v2 : anchors.v1 ?? anchors.v2;
   return (
-    <WearContext.Provider value={{ outfit, effects, anchor }}>
+    <WearContext.Provider value={{ outfit, effects, anchor, sweating: isHot || effects?.includes('sweat') }}>
       <Pet mood={look} isHot={isHot} size={petProps.size} blinking={petProps.blinking} ariaLabel={ariaLabel} />
     </WearContext.Provider>
   );

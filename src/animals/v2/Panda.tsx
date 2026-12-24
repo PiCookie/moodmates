@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { OUTLINE } from '../../shared';
 import { Face, line } from './shared';
@@ -33,7 +33,7 @@ const PAD: Record<Look, string> = {
   warm:    '#9b857a',
 };
 
-export function PandaV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function PandaV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const black = BLACK[mood];
   const pad = PAD[mood];
@@ -66,7 +66,7 @@ export function PandaV2({ mood, isHot, size = 80, blinking = false, ariaLabel }:
       <path d="M33,18 C46,18 53,26 53,36 C53,47 44,53 33,53 C22,53 13,47 13,36 C13,26 20,18 33,18 Z" fill={fur} {...line} />
       <ellipse cx="23.5" cy="35" rx="6.5" ry="7.5" fill={black} transform="rotate(30 23.5 35)" />
       <ellipse cx="42.5" cy="35" rx="6.5" ry="7.5" fill={black} transform="rotate(-30 42.5 35)" />
-      {!(mood === 'neutral' && blinking) && [24, 42].map((cx) => (
+      {!((mood === 'neutral' || mood === 'warm') && blinking) && [24, 42].map((cx) => (
         <ellipse key={cx} cx={cx} cy="34" rx="3.4" ry="3.9" fill="white" />
       ))}
       <ellipse cx="33" cy="42" rx="3.4" ry="2.4" fill={OUTLINE} />
@@ -74,7 +74,6 @@ export function PandaV2({ mood, isHot, size = 80, blinking = false, ariaLabel }:
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 14 }} right={{ x: 61, y: 16 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={16} />
 
       <Face mood={mood} blinking={blinking} eyeY={34} eyeDx={9} mouthY={45.5} />
       <PetBlush mood={mood} leftCx={19} rightCx={47} cy={44} rx={3.5} ry={2.5} />

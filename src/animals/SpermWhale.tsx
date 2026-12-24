@@ -5,7 +5,7 @@
  * Farbe: dunkelgrau (Körper) + hellgrau (Bauch) — typische Pottwal-Färbung.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge + Wasserfontäne
+ *   warm    ≥ 22 °C  Wangenrouge + Wasserfontäne
  *   neutral  8–22 °C  Lächeln + Wasserfontäne
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,7 +18,7 @@ import {
     PetShadow,
     PetIcicles,
     PetSun,
-    PetSweat,
+    
     PetSnowflakes,
     PetScarf,
 } from "../petParts";
@@ -38,7 +38,6 @@ const POTTWAL_WATER: Record<Look, string> = {
 };
 
 export function SpermWhale({
-    isHot,
     size = 80,
     blinking = false,
     mood,
@@ -179,7 +178,6 @@ export function SpermWhale({
                     right={{ x: 52, y: 26 }}
                 />
                 <PetSun mood={mood} />
-                <PetSweat isHot={isHot} y={22} />
 
                 {/* ── Auge (cx=24, cy=43) ── */}
                 {(mood === "neutral" || isWarm) &&
@@ -205,45 +203,6 @@ export function SpermWhale({
                             />
                         </>
                     ))}
-
-                {/* ── Sonnenbrille (warm) ── */}
-                {isWarm && (
-                    <>
-                        <rect
-                            x="19"
-                            y="38"
-                            width="14"
-                            height="9"
-                            rx="2"
-                            fill={OUTLINE}
-                            opacity="0.9"
-                        />
-                        <rect
-                            x="20"
-                            y="39"
-                            width="12"
-                            height="7"
-                            rx="1.5"
-                            fill="#1e3a5f"
-                        />
-                        <line
-                            x1="19"
-                            y1="43"
-                            x2="4"
-                            y2="41"
-                            stroke={OUTLINE}
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                        />
-                        <circle
-                            cx="27"
-                            cy="43"
-                            r="2"
-                            fill="white"
-                            opacity="0.15"
-                        />
-                    </>
-                )}
 
                 {/* ── Auge + Braue (cold) ── */}
                 {isCold && (

@@ -16,7 +16,7 @@ const SPEECH: PetMessages['speech'] = {
 };
 
 // PetSweat zeichnet einen Tropfen in dieser Farbe; kein anderes Teil nutzt sie mit dieser Deckkraft
-const SWEAT = 'svg path[fill="#93c5fd"][opacity="0.85"]';
+const SWEAT = 'svg path.mm-sweat';
 
 describe('Moodmate: Stimmung bestimmt das Aussehen', () => {
   // Jedes Tier setzt "shivering" aus seiner eigenen Stimmung: so fällt ein Tier auf, das mood ignoriert.
@@ -54,7 +54,7 @@ describe('Moodmate: Stimmung bestimmt das Aussehen', () => {
   });
 });
 
-const SWEAT_PATH = /<path d="[^"]*" fill="#93c5fd" opacity="0.85"><\/path>/;
+const SWEAT_PATH = /<path class="mm-sweat"[^>]*><\/path>/;
 
 describe('Moodmate: Sprüche folgen der Stimmung', () => {
   it.each([

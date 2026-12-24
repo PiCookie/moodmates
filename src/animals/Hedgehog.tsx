@@ -8,7 +8,7 @@
  *   Stacheln → Körper → Kopf → Gesicht
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -19,8 +19,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const IGEL_FUR: Record<Look, string> = {
@@ -65,7 +65,7 @@ const SPINE_TIP: Record<Look, string> = {
   warm:    '#92400e',
 };
 
-export function Hedgehog({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Hedgehog({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur    = IGEL_FUR[mood];
   const belly  = IGEL_BELLY[mood];
   const head   = IGEL_HEAD[mood];
@@ -124,13 +124,12 @@ export function Hedgehog({ mood, isHot, size = 80, blinking = false, ariaLabel }
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 30 }} right={{ x: 60, y: 30 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={20} />
 
       {/* ── Schnauze (dunkel, untere Kopfhälfte) ── */}
       <path d="M26,52 Q24,59 32,63 Q40,59 38,52 Q32,50 26,52 Z" fill={snout} />
 
       {/* ── Augen (seitlich, auf Wangenhöhe) ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="21" y1="49" x2="30" y2="49" stroke={OUTLINE} strokeWidth="2" strokeLinecap="round" />
           <line x1="34" y1="49" x2="43" y2="49" stroke={OUTLINE} strokeWidth="2" strokeLinecap="round" />
@@ -145,14 +144,6 @@ export function Hedgehog({ mood, isHot, size = 80, blinking = false, ariaLabel }
           <circle cx="36.8" cy="47.8" r="1.2" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 43, w: 13, h: 12, rx: 4 }}
-        leftX={17} rightX={34}
-        leftTemple={[17, 49, 9, 52]}
-        rightTemple={[47, 49, 55, 52]}
-      />
 
       <PetWorriedBrows
         mood={mood}

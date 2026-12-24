@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: Dunkler Frack mit hellem Bauch/Gesicht, Flossen, Orangeschnabel + -füße.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, Schnabel leicht geöffnet
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -14,14 +14,14 @@ import type { AnimalProps } from '../shared';
 import { BODY_FILL, OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const PENGUIN_BODY = '#1e3a5f';
 const ORANGE       = '#f97316';
 
-export function Penguin({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Penguin({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const face = BODY_FILL[mood];   // helles Bauch/Gesichts-Oval
 
   return (
@@ -47,10 +47,9 @@ export function Penguin({ mood, isHot, size = 80, blinking = false, ariaLabel }:
 
       <PetSnowflakes mood={mood} left={{ x: 5, y: 18 }} right={{ x: 60, y: 17 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={14} />
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="22.5" y1="30" x2="29.5" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="34.5" y1="30" x2="41.5" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -63,14 +62,6 @@ export function Penguin({ mood, isHot, size = 80, blinking = false, ariaLabel }:
           <circle cx="36.8" cy="28.8" r="1.2" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 24, w: 14, h: 12, rx: 4 }}
-        leftX={14} rightX={38}
-        leftTemple={[14, 30, 8, 33]}
-        rightTemple={[52, 30, 58, 33]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -96,7 +87,7 @@ export function Penguin({ mood, isHot, size = 80, blinking = false, ariaLabel }:
 
       {/* ── Schnabel ── */}
       <path d="M26,37 Q32,33 38,37 L35,42 L29,42 Z" fill={ORANGE} stroke={OUTLINE} strokeWidth="0.8" strokeLinejoin="round" />
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M29,42 L35,42 Q33,47 32,48 Q31,47 29,42 Z" fill="#ea580c" stroke={OUTLINE} strokeWidth="0.8" strokeLinejoin="round" />
       )}
       {mood === 'warm' && (

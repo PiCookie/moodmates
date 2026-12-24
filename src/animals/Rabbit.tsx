@@ -5,7 +5,7 @@
  * Stupsnase, weißer Schwanzstummel.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -15,8 +15,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const HASE_FUR: Record<Look, string> = {
@@ -29,7 +29,7 @@ const HASE_FUR: Record<Look, string> = {
 const HASE_EAR_INNER = '#fca5a5';
 const HASE_NOSE      = '#f9a8d4';
 
-export function Rabbit({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Rabbit({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = HASE_FUR[mood];
 
   return (
@@ -62,10 +62,9 @@ export function Rabbit({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 20 }} right={{ x: 60, y: 20 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={15} />
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="23" y1="33" x2="30" y2="33" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="34" y1="33" x2="41" y2="33" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -78,14 +77,6 @@ export function Rabbit({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
           <circle cx="36.3" cy="31.8" r="1.2" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 27, w: 14, h: 12, rx: 4 }}
-        leftX={16} rightX={32}
-        leftTemple={[16, 33, 8, 36]}
-        rightTemple={[46, 33, 54, 36]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -113,7 +104,7 @@ export function Rabbit({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
       <PetBlush mood={mood} leftCx={16} rightCx={48} cy={45} rx={6} ry={3.5} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <>
           <line x1="32" y1="43" x2="32" y2="46" stroke={OUTLINE} strokeWidth="1.2" strokeLinecap="round" />
           <path d="M29,46 Q32,50 35,46" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />

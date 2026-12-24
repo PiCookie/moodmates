@@ -5,7 +5,7 @@
  * schwarzes Palettenstreifen-Muster (Signatur-Merkmal), Auge links.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  Lächeln
  *   cold     0–8 °C  besorgte Braue, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Auge, Eiszapfen, Schal, starkes Zittern
@@ -18,7 +18,7 @@ import {
     PetShadow,
     PetIcicles,
     PetSun,
-    PetSweat,
+    
     PetSnowflakes,
     PetScarf,
 } from "../petParts";
@@ -48,7 +48,6 @@ const BODY =
     "M11,43 Q11,30 25,29 Q40,30 47,38 Q51,43 47,49 Q40,57 25,57 Q11,57 11,43 Z";
 
 export function BlueTang({
-    isHot,
     size = 80,
     blinking = false,
     mood,
@@ -133,7 +132,6 @@ export function BlueTang({
                 right={{ x: 54, y: 27 }}
             />
             <PetSun mood={mood} />
-            <PetSweat isHot={isHot} y={20} />
 
             {/* ── Auge (neutral + warm) ── */}
             {(mood === "neutral" || isWarm) &&
@@ -159,30 +157,6 @@ export function BlueTang({
                         />
                     </>
                 ))}
-
-            {/* ── Sonnenbrille (warm) ── */}
-            {isWarm && (
-                <>
-                    <rect
-                        x="9"
-                        y="36"
-                        width="13"
-                        height="9"
-                        rx="2.5"
-                        fill={OUTLINE}
-                        opacity="0.9"
-                    />
-                    <rect
-                        x="10"
-                        y="37"
-                        width="11"
-                        height="7"
-                        rx="2"
-                        fill="#1e3a5f"
-                    />
-                    <circle cx="16" cy="40" r="2" fill="white" opacity="0.15" />
-                </>
-            )}
 
             {/* ── Besorgte Braue + Auge (cold) ── */}
             {isCold && (

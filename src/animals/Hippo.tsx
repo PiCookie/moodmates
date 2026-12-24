@@ -6,7 +6,7 @@
  * Warm: weit aufgerissenes Maul mit sichtbaren Zähnen.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + offenes Maul mit Zähnen + Wangenrouge
+ *   warm    ≥ 22 °C  offenes Maul mit Zähnen + Wangenrouge
  *   neutral  8–22 °C  runde Augen, geschlossenes Maul
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -16,8 +16,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const NILPFERD_FUR: Record<Look, string> = {
@@ -34,7 +34,7 @@ const NILPFERD_MUZZLE: Record<Look, string> = {
   warm:    '#a8b8c4',
 };
 
-export function Hippo({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Hippo({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur    = NILPFERD_FUR[mood];
   const muzzle = NILPFERD_MUZZLE[mood];
 
@@ -68,10 +68,9 @@ export function Hippo({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 16 }} right={{ x: 61, y: 16 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={12} />
 
       {/* ── Augen (klein, hoch oben) ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="21" y1="29" x2="27" y2="29" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="37" y1="29" x2="43" y2="29" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -84,14 +83,6 @@ export function Hippo({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
           <circle cx="38.9" cy="27.9" r="1.1" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 23, w: 12, h: 11, rx: 4 }}
-        leftX={16} rightX={34}
-        leftTemple={[16, 28, 8, 31]}
-        rightTemple={[46, 28, 54, 31]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -120,7 +111,7 @@ export function Hippo({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
       <PetBlush mood={mood} leftCx={14} rightCx={50} cy={44} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M26,54 Q32,58 38,54" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

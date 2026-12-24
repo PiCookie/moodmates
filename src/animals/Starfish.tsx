@@ -5,7 +5,7 @@
  * weißer Punktdekor auf den Armen, heller Bauchkreis, lächelndes Gesicht.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  zusammengekniffen-fröhliche Augen, Lächeln
  *   cold     0–8 °C  runde besorgte Augen, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Schneeflocken, starkes Zittern
@@ -18,7 +18,7 @@ import {
     PetIcicles,
     PetShadow,
     PetSun,
-    PetSweat,
+    
     PetSnowflakes,
     PetScarf,
 } from "../petParts";
@@ -31,7 +31,6 @@ const SEESTERN_COLOR: Record<Look, string> = {
 };
 
 export function Starfish({
-    isHot,
     size = 80,
     blinking = false,
     mood,
@@ -89,7 +88,6 @@ export function Starfish({
                 right={{ x: 56, y: 30 }}
             />
             <PetSun mood={mood} />
-            <PetSweat isHot={isHot} y={20} />
 
             {/* ── Fröhliche Kneifeaugen (neutral + warm) ── */}
             {(mood === "neutral" || isWarm) &&
@@ -132,68 +130,6 @@ export function Starfish({
                         />
                     </>
                 ))}
-
-            {/* ── Sonnenbrille (warm) ── */}
-            {isWarm && (
-                <>
-                    <rect
-                        x="24"
-                        y="37"
-                        width="8"
-                        height="7"
-                        rx="2"
-                        fill={OUTLINE}
-                        opacity="0.9"
-                    />
-                    <rect
-                        x="25"
-                        y="38"
-                        width="6"
-                        height="5"
-                        rx="1.5"
-                        fill="#1e3a5f"
-                    />
-                    <rect
-                        x="33"
-                        y="37"
-                        width="8"
-                        height="7"
-                        rx="2"
-                        fill={OUTLINE}
-                        opacity="0.9"
-                    />
-                    <rect
-                        x="34"
-                        y="38"
-                        width="6"
-                        height="5"
-                        rx="1.5"
-                        fill="#1e3a5f"
-                    />
-                    <line
-                        x1="32"
-                        y1="40"
-                        x2="33"
-                        y2="40"
-                        stroke={OUTLINE}
-                        strokeWidth="1"
-                    />
-                    <circle
-                        cx="28"
-                        cy="40"
-                        r="1.5"
-                        fill="white"
-                        opacity="0.15"
-                    />
-                    <circle
-                        cx="36"
-                        cy="40"
-                        r="1.5"
-                        fill="white"
-                        opacity="0.15"
-                    />
-                </>
-            )}
 
             {/* ── Besorgte Augen (cold) ── */}
             {isCold && (

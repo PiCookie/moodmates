@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
@@ -33,7 +33,7 @@ const BILL: Record<Look, string> = {
   warm:    '#fb7d12',
 };
 
-export function Duck({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Duck({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const feather = FEATHER[mood];
   const wing = WING[mood];
   const bill = BILL[mood];
@@ -71,7 +71,6 @@ export function Duck({ mood, isHot, size = 80, blinking = false, ariaLabel }: An
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 14 }} right={{ x: 62, y: 16 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={6} y={32} />
 
       <Face mood={mood} blinking={blinking} eyeY={27} eyeDx={7.5} mouthY={38} mouth={false} />
 

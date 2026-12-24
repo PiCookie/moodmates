@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
@@ -39,7 +39,7 @@ const WING: Record<Look, string> = {
   warm:    '#fbe6f4',
 };
 
-export function Fairy({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Fairy({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const skin = SKIN[mood];
   const hair = HAIR[mood];
   const dress = DRESS[mood];
@@ -91,7 +91,6 @@ export function Fairy({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 14 }} right={{ x: 61, y: 14 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={5} y={26} />
 
       <Face mood={mood} blinking={blinking} eyeY={31} eyeDx={6.4} mouthY={37.5} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={36.5} rx={2.6} ry={2} />

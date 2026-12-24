@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
@@ -46,7 +46,7 @@ const TOP: Record<Look, string> = {
   warm:    '#b277d0',
 };
 
-export function Mermaid({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Mermaid({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const skin = SKIN[mood];
   const hair = HAIR[mood];
   const tail = TAIL[mood];
@@ -83,7 +83,6 @@ export function Mermaid({ mood, isHot, size = 80, blinking = false, ariaLabel }:
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 12 }} right={{ x: 61, y: 10 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={5} y={28} />
 
       <Face mood={mood} blinking={blinking} eyeY={31.5} eyeDx={6.5} mouthY={38.5} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={37} rx={2.8} ry={2.1} />

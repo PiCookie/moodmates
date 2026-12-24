@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: Breiter Kopf, hervorquellende Kulleraugen, klebrige Zunge (warm).
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Zunge + Wangenrouge
+ *   warm    ≥ 22 °C  Zunge + Wangenrouge
  *   neutral  8–22 °C  Kulleraugen, breites Grinsen
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -15,8 +15,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const FROG_BODY: Record<Look, string> = {
@@ -33,7 +33,7 @@ const FROG_DARK: Record<Look, string> = {
   warm:    '#65a30d',
 };
 
-export function Frog({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Frog({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const body   = FROG_BODY[mood];
   const dark   = FROG_DARK[mood];
   // Eindeutige Mask-ID, da mehrere SVG-Instanzen gleichzeitig im DOM sein können. useId statt
@@ -74,10 +74,9 @@ export function Frog({ mood, isHot, size = 80, blinking = false, ariaLabel }: An
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 52 }} right={{ x: 60, y: 51 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={44} />
 
       {/* ── Augen-Pupillen ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <ellipse cx="20" cy="29" rx="6" ry="2.5" fill={OUTLINE} />
           <ellipse cx="44" cy="29" rx="6" ry="2.5" fill={OUTLINE} />
@@ -92,13 +91,6 @@ export function Frog({ mood, isHot, size = 80, blinking = false, ariaLabel }: An
       ))}
 
       {/* Frog sunglasses are larger (20×16 frames) to cover the bug-eyes */}
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 20, w: 20, h: 16, rx: 6 }}
-        leftX={10} rightX={36}
-        leftTemple={[10, 28, 4, 32]}
-        rightTemple={[56, 28, 62, 32]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -127,7 +119,7 @@ export function Frog({ mood, isHot, size = 80, blinking = false, ariaLabel }: An
       <PetBlush mood={mood} leftCx={13} rightCx={51} cy={50} rx={6} ry={3.5} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M16,51 Q32,62 48,51" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

@@ -5,7 +5,7 @@
  * Abweichend: Sonne links (cx=8) statt rechts — Mähne belegt rechte Ecke.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Zunge + Wangenrouge
+ *   warm    ≥ 22 °C  Zunge + Wangenrouge
  *   neutral  8–22 °C  runde Augen, breites Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -14,9 +14,9 @@
 import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
-  PetSvg, PetShadow, PetIcicles, PetSun, PetSweat,
+  PetSvg, PetShadow, PetIcicles, PetSun, 
   PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const LION_BODY: Record<Look, string> = {
@@ -29,7 +29,7 @@ const LION_BODY: Record<Look, string> = {
 const LION_MANE = '#f97316';
 const LION_NOSE = '#92400e';
 
-export function Lion({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Lion({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const body = LION_BODY[mood];
 
   return (
@@ -67,10 +67,8 @@ export function Lion({ mood, isHot, size = 80, blinking = false, ariaLabel }: An
       {/* Sonne links (cx=8) — Mähne belegt rechte Ecke */}
       <PetSun mood={mood} cx={8} cy={10} />
 
-      <PetSweat isHot={isHot} x={60} y={14} />
-
       {/* ── Augen ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="21" y1="34" x2="28" y2="34" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="36" y1="34" x2="43" y2="34" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -83,14 +81,6 @@ export function Lion({ mood, isHot, size = 80, blinking = false, ariaLabel }: An
           <circle cx="38"   cy="32.5" r="1.4" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 28, w: 14, h: 12, rx: 4 }}
-        leftX={14} rightX={38}
-        leftTemple={[14, 34, 8, 37]}
-        rightTemple={[52, 34, 58, 37]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -125,7 +115,7 @@ export function Lion({ mood, isHot, size = 80, blinking = false, ariaLabel }: An
       <PetBlush mood={mood} leftCx={14} rightCx={50} cy={47} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M25,51 Q32,57 39,51" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

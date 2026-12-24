@@ -6,7 +6,7 @@
 
 import type { Look, AnimalProps } from '../../shared';
 import {
-  PetSvg, PetShadow, PetIcicles, PetSun, PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
@@ -24,7 +24,7 @@ const DARK: Record<Look, string> = {
   warm:    '#c95fd8',
 };
 
-export function JellyfishV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function JellyfishV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const dark = DARK[mood];
 
@@ -48,7 +48,6 @@ export function JellyfishV2({ mood, isHot, size = 80, blinking = false, ariaLabe
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 16 }} right={{ x: 61, y: 18 }} />
       <PetSun mood={mood} cx={63} cy={12} />
-      <PetSweat isHot={isHot} x={3} y={16} />
 
       <Face mood={mood} blinking={blinking} eyeY={32} eyeDx={9} mouthY={39} />
       <PetBlush mood={mood} leftCx={17} rightCx={49} cy={38} rx={3.5} ry={2.4} />

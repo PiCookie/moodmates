@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { OUTLINE, PINK } from '../../shared';
 import { Face, FrontLegs, line } from './shared';
@@ -33,7 +33,7 @@ const STRIPE: Record<Look, string> = {
   warm:    '#43261a',
 };
 
-export function TigerV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function TigerV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
   const stripe = STRIPE[mood];
@@ -82,7 +82,6 @@ export function TigerV2({ mood, isHot, size = 80, blinking = false, ariaLabel }:
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 12 }} right={{ x: 61, y: 14 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={30} />
 
       <Face mood={mood} blinking={blinking} eyeY={33} eyeDx={8.5} mouthY={45} />
       <PetBlush mood={mood} leftCx={20} rightCx={46} cy={40} rx={3.2} ry={2.4} />

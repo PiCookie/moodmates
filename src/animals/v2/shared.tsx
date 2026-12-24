@@ -1,7 +1,7 @@
 // Gemeinsames für die v2-Zeichnungen: Umrisslinie, Gesicht (Augen, Brille, Brauen, Mund) und Zehennägel.
 import type { Look } from '../../shared';
 import { OUTLINE } from '../../shared';
-import { PetSunglasses, PetFrozenEyes, PetWorriedBrows } from '../../petParts';
+import { PetFrozenEyes, PetWorriedBrows } from '../../petParts';
 
 export const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
@@ -38,13 +38,13 @@ export function Face({ mood, blinking, eyeY, eyeDx, mouthY, mouth = true }: Face
       )}
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && blinking && (
+      {(mood === 'neutral' || mood === 'warm') && blinking && (
         <>
           <line x1={left - 2.5} y1={eyeY} x2={left + 2.5} y2={eyeY} {...line} />
           <line x1={right - 2.5} y1={eyeY} x2={right + 2.5} y2={eyeY} {...line} />
         </>
       )}
-      {((mood === 'neutral' && !blinking) || mood === 'cold') && (
+      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
         <>
           {[left, right].map((x) => (
             <g key={x}>
@@ -54,14 +54,6 @@ export function Face({ mood, blinking, eyeY, eyeDx, mouthY, mouth = true }: Face
           ))}
         </>
       )}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: eyeY - 5, w: 12, h: 10, rx: 4 }}
-        leftX={left - 6} rightX={right - 6}
-        leftTemple={[left - 6, eyeY, left - 7.5, eyeY - 1.5]}
-        rightTemple={[right + 6, eyeY, right + 7.5, eyeY - 1.5]}
-      />
 
       <PetWorriedBrows
         mood={mood}

@@ -8,7 +8,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
@@ -43,7 +43,7 @@ const BEAK: Record<Look, string> = {
 const LEFT_WING = 'M24,50 C15,48 6,39 7,22 C3,27 1,31 2,36 C0,34 -1,34 -3,32 C-4,41 0,46 4,48 C2,48 0,48 -2,47 C0,55 6,57 10,57 C8,59 7,59 5,59 C10,65 17,66 23,63 Z';
 const LEFT_WING_INNER = 'M22,53 C15,51 9,45 8,35 C6,40 7,44 10,47 C8,47 7,47 5,46 C7,52 11,54 15,54 C14,56 13,56 11,56 C14,60 18,61 22,59 Z';
 
-export function Phoenix({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Phoenix({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const outer = OUTER[mood];
   const middle = MIDDLE[mood];
   const inner = INNER[mood];
@@ -91,7 +91,6 @@ export function Phoenix({ mood, isHot, size = 80, blinking = false, ariaLabel }:
 
       <PetSnowflakes mood={mood} left={{ x: 5, y: 10 }} right={{ x: 61, y: 12 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={10} y={22} />
 
       <Face mood={mood} blinking={blinking} eyeY={29} eyeDx={7.5} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={23} rightCx={43} cy={36} rx={2.8} ry={2.1} />

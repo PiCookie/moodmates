@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
@@ -49,7 +49,7 @@ const BEAK: Record<Look, string> = {
 // Federn des Rads: Winkel um den Körpermittelpunkt.
 const FEATHERS = [-105, -75, -45, -15, 15, 45, 75, 105];
 
-export function Peacock({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Peacock({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const body = BODY[mood];
   const beak = BEAK[mood];
 
@@ -98,7 +98,6 @@ export function Peacock({ mood, isHot, size = 80, blinking = false, ariaLabel }:
 
       <PetSnowflakes mood={mood} left={{ x: 2, y: 8 }} right={{ x: 64, y: 8 }} />
       <PetSun mood={mood} cx={61} cy={8} />
-      <PetSweat isHot={isHot} x={0} y={24} />
 
       <Face mood={mood} blinking={blinking} eyeY={30} eyeDx={5.8} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={25} rightCx={41} cy={35.5} rx={2.4} ry={1.9} />

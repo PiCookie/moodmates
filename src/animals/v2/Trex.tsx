@@ -8,7 +8,7 @@
  *   Schwanz → Zacken → Körper → Ärmchen → Füße → Kopf → Gesicht → Schal
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,8 +18,8 @@ import type { Look, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../../petParts';
 
 const TREX_FUR: Record<Look, string> = {
@@ -45,7 +45,7 @@ const TREX_ACCENT: Record<Look, string> = {
 
 const IVORY = '#f8f1de';
 
-export function TrexV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function TrexV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur    = TREX_FUR[mood];
   const light  = TREX_LIGHT[mood];
   const accent = TREX_ACCENT[mood];
@@ -85,7 +85,6 @@ export function TrexV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
 
       <PetSnowflakes mood={mood} left={{ x: 5, y: 14 }} right={{ x: 61, y: 18 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={18} />
 
       {/* ── Nasenlöcher und Maul ── */}
       <circle cx="30" cy="38" r="1" fill={OUTLINE} />
@@ -102,13 +101,13 @@ export function TrexV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
       )}
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && blinking && (
+      {(mood === 'neutral' || mood === 'warm') && blinking && (
         <>
           <line x1="21" y1="29" x2="26" y2="29" {...line} />
           <line x1="40" y1="29" x2="45" y2="29" {...line} />
         </>
       )}
-      {((mood === 'neutral' && !blinking) || mood === 'cold') && (
+      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
         <>
           <ellipse cx="23.5" cy="29" rx="2.3" ry="2.9" fill={OUTLINE} />
           <ellipse cx="42.5" cy="29" rx="2.3" ry="2.9" fill={OUTLINE} />
@@ -116,14 +115,6 @@ export function TrexV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
           <circle cx="43.1" cy="27.9" r="0.9" fill="white" />
         </>
       )}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 24, w: 12, h: 10, rx: 4 }}
-        leftX={17.5} rightX={36.5}
-        leftTemple={[17.5, 29, 16, 27.5]}
-        rightTemple={[48.5, 29, 50, 27.5]}
-      />
 
       <PetWorriedBrows
         mood={mood}

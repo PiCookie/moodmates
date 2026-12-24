@@ -5,7 +5,7 @@
  * schwarze Ohren und Arme.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen (weiß auf schwarz), Eiszapfen, Schal, starkes Zittern
@@ -15,8 +15,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetWorriedBrows,
 } from '../petParts';
 
 const PANDA_FUR: Record<Look, string> = {
@@ -29,7 +29,7 @@ const PANDA_FUR: Record<Look, string> = {
 const PANDA_BLACK = '#1e1e1e';
 const PANDA_NOSE  = '#3d2b1f';
 
-export function Panda({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Panda({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = PANDA_FUR[mood];
 
   return (
@@ -57,14 +57,13 @@ export function Panda({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 30 }} right={{ x: 60, y: 28 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={14} />
 
       {/* ── Schwarze Augenringe (das Panda-Merkmal) ── */}
       <ellipse cx="24" cy="31" rx="6" ry="5" fill={PANDA_BLACK} />
       <ellipse cx="40" cy="31" rx="6" ry="5" fill={PANDA_BLACK} />
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="20" y1="31" x2="28" y2="31" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
           <line x1="36" y1="31" x2="44" y2="31" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
@@ -79,14 +78,6 @@ export function Panda({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
           <circle cx="38.8" cy="29.8" r="0.9" fill="white" opacity="0.8" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 25, w: 14, h: 11, rx: 4 }}
-        leftX={15} rightX={37}
-        leftTemple={[15, 30, 8, 33]}
-        rightTemple={[51, 30, 58, 33]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -121,7 +112,7 @@ export function Panda({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
       <PetBlush mood={mood} leftCx={14} rightCx={50} cy={43} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M28,44 Q32,48 36,44" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

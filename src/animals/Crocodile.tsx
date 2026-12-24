@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, IVORY, line } from './v2/shared';
@@ -49,7 +49,7 @@ const MOUTH: Record<Look, typeof SMILE> = {
   },
 };
 
-export function Crocodile({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Crocodile({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const skin = SKIN[mood];
   const belly = BELLY[mood];
   const spike = SPIKE[mood];
@@ -104,7 +104,6 @@ export function Crocodile({ mood, isHot, size = 80, blinking = false, ariaLabel 
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 14 }} right={{ x: 62, y: 16 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={4} y={30} />
 
       <Face mood={mood} blinking={blinking} eyeY={23} eyeDx={9} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={18} rightCx={48} cy={38} rx={2.8} ry={2.1} />

@@ -8,7 +8,7 @@
  *   Flügel → Kamm → Körper → Füße → Kopf → Schnabel → Gesicht → Schal
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,8 +18,8 @@ import type { Look, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../../petParts';
 
 const PTERANODON_FUR: Record<Look, string> = {
@@ -43,7 +43,7 @@ const PTERANODON_ACCENT: Record<Look, string> = {
   warm:    '#dc4a34',
 };
 
-export function PteranodonV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function PteranodonV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur    = PTERANODON_FUR[mood];
   const light  = PTERANODON_LIGHT[mood];
   const accent = PTERANODON_ACCENT[mood];
@@ -75,19 +75,18 @@ export function PteranodonV2({ mood, isHot, size = 80, blinking = false, ariaLab
 
       <PetSnowflakes mood={mood} left={{ x: 5, y: 18 }} right={{ x: 60, y: 26 }} />
       <PetSun mood={mood} cx={9} cy={12} />
-      <PetSweat isHot={isHot} x={57} y={28} />
 
       {/* ── Schnabel ── */}
       <path d="M25,37 C27,33.5 39,33.5 41,37 C39,44 36,49 33,53 C30,49 27,44 25,37 Z" fill={accent} {...line} />
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && blinking && (
+      {(mood === 'neutral' || mood === 'warm') && blinking && (
         <>
           <line x1="22.5" y1="29" x2="27.5" y2="29" {...line} />
           <line x1="38.5" y1="29" x2="43.5" y2="29" {...line} />
         </>
       )}
-      {((mood === 'neutral' && !blinking) || mood === 'cold') && (
+      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
         <>
           <ellipse cx="25" cy="29" rx="2.3" ry="2.9" fill={OUTLINE} />
           <ellipse cx="41" cy="29" rx="2.3" ry="2.9" fill={OUTLINE} />
@@ -95,14 +94,6 @@ export function PteranodonV2({ mood, isHot, size = 80, blinking = false, ariaLab
           <circle cx="41.6" cy="27.9" r="0.9" fill="white" />
         </>
       )}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 24, w: 12, h: 10, rx: 4 }}
-        leftX={19} rightX={35}
-        leftTemple={[19, 29, 17.5, 27.5]}
-        rightTemple={[47, 29, 48.5, 27.5]}
-      />
 
       <PetWorriedBrows
         mood={mood}

@@ -6,7 +6,7 @@
  * Look-Details: Feueratem (warm), Eisatem (frozen).
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Feueratem + Wangenrouge
+ *   warm    ≥ 22 °C  Feueratem + Wangenrouge
  *   neutral  8–22 °C  Schlitzaugen, geschlossenes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eisatem, Eiszapfen, Schal, starkes Zittern
@@ -16,8 +16,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const DRAGON_BODY: Record<Look, string> = {
@@ -30,7 +30,7 @@ const DRAGON_BODY: Record<Look, string> = {
 const DRAGON_HORN  = '#16a34a';  // dunkelgrüne Hörner
 const DRAGON_SCALE = '#15803d';  // Schuppen-Akzente
 
-export function Dragon({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Dragon({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const body = DRAGON_BODY[mood];
   // Schuppen passen sich der Look-Farbe an
   const scaleColor = mood === 'frozen' ? '#3b82f6' : mood === 'cold' ? '#059669' : mood === 'warm' ? '#d97706' : DRAGON_SCALE;
@@ -69,10 +69,9 @@ export function Dragon({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
 
       <PetSnowflakes mood={mood} left={{ x: 5, y: 22 }} right={{ x: 58, y: 22 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={14} />
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="21" y1="30" x2="29" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="35" y1="30" x2="43" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -88,14 +87,6 @@ export function Dragon({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
           <circle cx="37.5" cy="28.5" r="1.1" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 23, w: 14, h: 12, rx: 4 }}
-        leftX={17} rightX={33}
-        leftTemple={[17, 29, 8, 32]}
-        rightTemple={[47, 29, 58, 32]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -125,7 +116,7 @@ export function Dragon({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
       <PetBlush mood={mood} leftCx={15} rightCx={49} cy={43} rx={5} ry={3} />
 
       {/* ── Mund + Atem-Effekte ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M27,46 Q32,50 37,46" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

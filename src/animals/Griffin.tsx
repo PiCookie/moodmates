@@ -8,7 +8,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
@@ -42,7 +42,7 @@ const BEAK: Record<Look, string> = {
 
 const WING_PATH = 'M22,52 C14,48 8,40 2,30 C0,37 1,41 3,44 C0,44 -1,43 -3,42 C-2,49 2,53 7,54 C5,55 3,55 1,55 C5,61 13,63 22,62 Z';
 
-export function Griffin({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Griffin({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const lion = LION[mood];
   const feather = FEATHER[mood];
   const beak = BEAK[mood];
@@ -100,7 +100,6 @@ export function Griffin({ mood, isHot, size = 80, blinking = false, ariaLabel }:
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={5} y={22} />
 
       <Face mood={mood} blinking={blinking} eyeY={27} eyeDx={8} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={34} rx={2.6} ry={2} />

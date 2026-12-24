@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
@@ -25,7 +25,7 @@ const PINK: Record<Look, string> = {
   warm:    '#f8a8ac',
 };
 
-export function Mouse({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Mouse({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const pink = PINK[mood];
 
@@ -71,7 +71,6 @@ export function Mouse({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 40 }} right={{ x: 62, y: 44 }} />
       <PetSun mood={mood} cy={6} />
-      <PetSweat isHot={isHot} x={5} y={46} />
 
       <Face mood={mood} blinking={blinking} eyeY={29.5} eyeDx={7.5} mouthY={40} />
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={36} rx={2.8} ry={2.1} />

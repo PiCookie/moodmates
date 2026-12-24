@@ -8,7 +8,7 @@
  *   Füße → Körper → Hals → Ohren → Kopf → Schnauze → Gesicht
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,8 +18,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const LAMA_FUR: Record<Look, string> = {
@@ -38,7 +38,7 @@ const LAMA_BELLY: Record<Look, string> = {
 
 const LAMA_EAR_INNER = '#fecdd3';
 
-export function Llama({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Llama({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur   = LAMA_FUR[mood];
   const belly = LAMA_BELLY[mood];
 
@@ -75,10 +75,9 @@ export function Llama({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 22 }} right={{ x: 59, y: 22 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={13} />
 
       {/* ── Augen — hoch am Kopf, leicht hochnäsige Stellung ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="22" y1="24" x2="29" y2="24" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="35" y1="24" x2="42" y2="24" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -91,14 +90,6 @@ export function Llama({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
           <circle cx="37.3" cy="22.8" r="1.2" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 18, w: 13, h: 11, rx: 4 }}
-        leftX={16} rightX={33}
-        leftTemple={[16, 24, 8, 27]}
-        rightTemple={[46, 24, 54, 27]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -123,7 +114,7 @@ export function Llama({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
       <PetBlush mood={mood} leftCx={16} rightCx={48} cy={30} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M29,40 Q32,44 35,40" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

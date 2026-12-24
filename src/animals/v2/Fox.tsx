@@ -8,7 +8,7 @@ import type { Look, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, FrontLegs, line } from './shared';
 
@@ -33,7 +33,7 @@ const DARK: Record<Look, string> = {
   warm:    '#63321b',
 };
 
-export function FoxV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function FoxV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
   const dark = DARK[mood];
@@ -76,7 +76,6 @@ export function FoxV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} right={{ x: 61, y: 20 }} />
       <PetSun mood={mood} cx={63} cy={12} />
-      <PetSweat isHot={isHot} x={3} y={16} />
 
       <Face mood={mood} blinking={blinking} eyeY={33} eyeDx={8.5} mouthY={45.5} />
       <PetBlush mood={mood} leftCx={19} rightCx={47} cy={42} rx={3.2} ry={2.3} />

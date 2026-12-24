@@ -6,7 +6,7 @@
  * kleine schwarze Knopfaugen hoch am Kopf.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  Knopfaugen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -16,8 +16,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const HAMSTER_FUR: Record<Look, string> = {
@@ -29,7 +29,7 @@ const HAMSTER_FUR: Record<Look, string> = {
 
 const EAR_INNER = '#e8a090';
 
-export function Hamster({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Hamster({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur   = HAMSTER_FUR[mood];
 
   return (
@@ -59,10 +59,9 @@ export function Hamster({ mood, isHot, size = 80, blinking = false, ariaLabel }:
 
       <PetSnowflakes mood={mood} left={{ x: 2, y: 24 }} right={{ x: 59, y: 24 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={13} />
 
       {/* ── Augen (kleine schwarze Knopfaugen, hoch am Kopf) ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="26" y1="29" x2="31" y2="29" stroke={OUTLINE} strokeWidth="2" strokeLinecap="round" />
           <line x1="35" y1="29" x2="40" y2="29" stroke={OUTLINE} strokeWidth="2" strokeLinecap="round" />
@@ -75,14 +74,6 @@ export function Hamster({ mood, isHot, size = 80, blinking = false, ariaLabel }:
           <circle cx="36.5" cy="28" r="1.1" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 25, w: 11, h: 11, rx: 4 }}
-        leftX={23} rightX={32}
-        leftTemple={[23, 31, 8, 34]}
-        rightTemple={[43, 31, 52, 34]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -117,7 +108,7 @@ export function Hamster({ mood, isHot, size = 80, blinking = false, ariaLabel }:
       <PetBlush mood={mood} leftCx={14} rightCx={52} cy={49} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M30,45 Q33,49 36,45" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

@@ -24,7 +24,8 @@ should look different and why.
   - Snowflakes, icicles, sun and sweat drops become extras that can be switched on. The bluish tint of freezing
     animals goes away.
   - Both designs, `v1` (45 species) and `v2` (all 92).
-  - Order: first outfits and extras, then feelings; released together.
+  - Order: first outfits and extras, then feelings; released together. Scarf and sunglasses already no longer
+    follow from a mood.
 
 ### Package and project
 
@@ -194,7 +195,7 @@ which mood is decided by the app that uses the package. There is deliberately no
 app, and the same animals should work for other data.
 
 **The mood scale is a five-step cold-to-hot scale.**
-`frozen`, `cold`, `neutral`, `warm`, `hot`. The drawings (icicles, scarf, snowflakes, sunglasses, sun, sweat
+`frozen`, `cold`, `neutral`, `warm`, `hot`. The drawings (icicles, snowflakes, sun, sweat
 drops) and the default phrases are built around it. `hot` looks like `warm` plus sweat drops and has its own
 phrases. This is a comfort scale, not a general emotion scale. Emotions are planned, see "Planned" above.
 

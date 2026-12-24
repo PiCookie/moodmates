@@ -5,7 +5,7 @@
  * riesige Augen, kleine Seitenflossen.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspannter Ausdruck
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -15,8 +15,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const KUGEL_FUR: Record<Look, string> = {
@@ -40,7 +40,7 @@ const KUGEL_SPINE: Record<Look, string> = {
   warm:    '#78350f',
 };
 
-export function Pufferfish({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Pufferfish({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur   = KUGEL_FUR[mood];
   const belly = KUGEL_BELLY[mood];
   const spine = KUGEL_SPINE[mood];
@@ -74,10 +74,9 @@ export function Pufferfish({ mood, isHot, size = 80, blinking = false, ariaLabel
 
       <PetSnowflakes mood={mood} left={{ x: 2, y: 28 }} right={{ x: 56, y: 28 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={18} />
 
       {/* ── Augen (groß, charakteristisch) ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="20" y1="43" x2="30" y2="43" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="34" y1="43" x2="44" y2="43" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -92,14 +91,6 @@ export function Pufferfish({ mood, isHot, size = 80, blinking = false, ariaLabel
           <circle cx="37.5" cy="41.5" r="1" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 36, w: 14, h: 14, rx: 5 }}
-        leftX={14} rightX={33}
-        leftTemple={[14, 43, 6, 46]}
-        rightTemple={[47, 43, 55, 46]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -126,7 +117,7 @@ export function Pufferfish({ mood, isHot, size = 80, blinking = false, ariaLabel
       <PetBlush mood={mood} leftCx={14} rightCx={50} cy={52} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <ellipse cx="32" cy="58" rx="3" ry="2" fill={OUTLINE} opacity="0.7" />
       )}
       {mood === 'warm' && (

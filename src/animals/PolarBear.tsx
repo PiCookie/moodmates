@@ -9,7 +9,7 @@
  * Kategorie: 🐧 Polargebiete
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -19,8 +19,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const EISBEAR_FUR: Record<Look, string> = {
@@ -39,7 +39,7 @@ const EISBEAR_BELLY: Record<Look, string> = {
 
 const EISBEAR_EAR_INNER = '#fcd5ce';
 
-export function PolarBear({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function PolarBear({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur   = EISBEAR_FUR[mood];
   const belly = EISBEAR_BELLY[mood];
 
@@ -73,10 +73,9 @@ export function PolarBear({ mood, isHot, size = 80, blinking = false, ariaLabel 
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 22 }} right={{ x: 60, y: 22 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={14} />
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="23" y1="31" x2="30" y2="31" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="34" y1="31" x2="41" y2="31" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -89,14 +88,6 @@ export function PolarBear({ mood, isHot, size = 80, blinking = false, ariaLabel 
           <circle cx="36.3" cy="29.8" r="1.2" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 25, w: 13, h: 12, rx: 4 }}
-        leftX={17} rightX={32}
-        leftTemple={[17, 31, 8, 34]}
-        rightTemple={[45, 31, 54, 34]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -125,7 +116,7 @@ export function PolarBear({ mood, isHot, size = 80, blinking = false, ariaLabel 
       <PetBlush mood={mood} leftCx={15} rightCx={49} cy={45} rx={6} ry={3.5} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M29,43 Q32,47 35,43" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

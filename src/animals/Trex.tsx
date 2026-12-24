@@ -5,7 +5,7 @@
  * Look-Details: Feueratem (warm), Eisatem (frozen).
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Feueratem + Wangenrouge
+ *   warm    ≥ 22 °C  Feueratem + Wangenrouge
  *   neutral  8–22 °C  runde Augen, geschlossenes Lächeln
  *   cold     0–8 °C  besorgte Brauen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eisatem, Eiszapfen, Schal, starkes Zittern
@@ -15,8 +15,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const TREX_BODY: Record<Look, string> = {
@@ -26,7 +26,7 @@ const TREX_BODY: Record<Look, string> = {
   warm:    '#fbbf24',
 };
 
-export function Trex({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Trex({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const body  = TREX_BODY[mood];
 
   return (
@@ -68,10 +68,9 @@ export function Trex({ mood, isHot, size = 80, blinking = false, ariaLabel }: An
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} right={{ x: 54, y: 18 }} />
       <PetSun mood={mood} cx={56} cy={10} />
-      <PetSweat isHot={isHot} x={4} y={12} />
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="17" y1="28" x2="25" y2="28" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="31" y1="28" x2="39" y2="28" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -84,14 +83,6 @@ export function Trex({ mood, isHot, size = 80, blinking = false, ariaLabel }: An
           <circle cx="33.5" cy="26.5" r="1.2" fill="white" opacity="0.7" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 21, w: 14, h: 11, rx: 4 }}
-        leftX={13} rightX={29}
-        leftTemple={[13, 27, 4, 30]}
-        rightTemple={[43, 27, 52, 30]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -121,7 +112,7 @@ export function Trex({ mood, isHot, size = 80, blinking = false, ariaLabel }: An
       <PetBlush mood={mood} leftCx={10} rightCx={46} cy={40} rx={5} ry={3} />
 
       {/* ── Mund + Atem-Effekte ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M21,46 Q28,51 35,46" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

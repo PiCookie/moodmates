@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
@@ -32,7 +32,7 @@ const MUZZLE: Record<Look, string> = {
   warm:    '#977f7a',
 };
 
-export function Zebra({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Zebra({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const coat = COAT[mood];
   const stripe = STRIPE[mood];
 
@@ -82,7 +82,6 @@ export function Zebra({ mood, isHot, size = 80, blinking = false, ariaLabel }: A
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 12 }} right={{ x: 61, y: 14 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={28} />
 
       <Face mood={mood} blinking={blinking} eyeY={32} eyeDx={8} mouthY={47.5} />
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={39} rx={2.8} ry={2.1} />

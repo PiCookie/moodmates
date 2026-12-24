@@ -8,7 +8,7 @@
  *   Schwanz → Körper mit Hals → Hinterbeine → Vorderbeine → Flecken → Kopf → Gesicht → Schal
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,8 +18,8 @@ import type { Look, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../../petParts';
 
 const BRACHIOSAURUS_FUR: Record<Look, string> = {
@@ -45,7 +45,7 @@ const BRACHIOSAURUS_ACCENT: Record<Look, string> = {
 
 const IVORY = '#f8f1de';
 
-export function BrachiosaurusV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function BrachiosaurusV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur    = BRACHIOSAURUS_FUR[mood];
   const light  = BRACHIOSAURUS_LIGHT[mood];
   const accent = BRACHIOSAURUS_ACCENT[mood];
@@ -99,7 +99,6 @@ export function BrachiosaurusV2({ mood, isHot, size = 80, blinking = false, aria
 
       <PetSnowflakes mood={mood} left={{ x: 5, y: 40 }} right={{ x: 60, y: 36 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={6} y={30} />
 
       <circle cx="31" cy="25" r="1" fill={OUTLINE} />
       <circle cx="35" cy="25" r="1" fill={OUTLINE} />
@@ -112,13 +111,13 @@ export function BrachiosaurusV2({ mood, isHot, size = 80, blinking = false, aria
       )}
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && blinking && (
+      {(mood === 'neutral' || mood === 'warm') && blinking && (
         <>
           <line x1="24" y1="19" x2="29" y2="19" {...line} />
           <line x1="37" y1="19" x2="42" y2="19" {...line} />
         </>
       )}
-      {((mood === 'neutral' && !blinking) || mood === 'cold') && (
+      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
         <>
           <ellipse cx="26.5" cy="19" rx="2.3" ry="2.9" fill={OUTLINE} />
           <ellipse cx="39.5" cy="19" rx="2.3" ry="2.9" fill={OUTLINE} />
@@ -126,14 +125,6 @@ export function BrachiosaurusV2({ mood, isHot, size = 80, blinking = false, aria
           <circle cx="40.1" cy="17.9" r="0.9" fill="white" />
         </>
       )}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 14, w: 10, h: 10, rx: 4 }}
-        leftX={21.5} rightX={34.5}
-        leftTemple={[21.5, 19, 20, 17.5]}
-        rightTemple={[44.5, 19, 46, 17.5]}
-      />
 
       <PetWorriedBrows
         mood={mood}

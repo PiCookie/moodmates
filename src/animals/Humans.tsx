@@ -9,7 +9,7 @@ import type { ReactNode } from 'react';
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
@@ -40,7 +40,7 @@ interface FigureProps extends AnimalProps {
 }
 
 function Figure({
-  mood, isHot, size = 80, blinking = false, ariaLabel,
+  mood, size = 80, blinking = false, ariaLabel,
   tone, child = false, back, hair, top, clothes, front, mouthY = 38.5,
 }: FigureProps) {
   const skin = SKIN[tone][mood];
@@ -51,7 +51,6 @@ function Figure({
       <PetIcicles mood={mood} y={76} />
       <PetSnowflakes mood={mood} left={{ x: 4, y: 12 }} right={{ x: 61, y: 12 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={4} y={44} />
 
       {/* Kinder: um die Fußlinie verkleinert */}
       <g transform={child ? 'translate(33 80) scale(0.9) translate(-33 -80)' : undefined}>
@@ -103,9 +102,8 @@ function Torso({ color, bottom = 66 }: { color: string; bottom?: number }) {
   return <path d={`M27,43 C23,45 22,51 22,${bottom} L44,${bottom} C44,51 43,45 39,43 Z`} fill={color} {...line} />;
 }
 
-/** Runde Brille der Großeltern; bei Wärme trägt man die Sonnenbrille. */
-function Glasses({ mood }: { mood: Look }) {
-  if (mood === 'warm') return null;
+/** Runde Brille der Großeltern. */
+function Glasses() {
   return (
     <g {...line} strokeWidth="1.1" fill="none">
       <circle cx="26.5" cy="31.5" r="5" />
@@ -215,7 +213,7 @@ export function Grandfather(props: AnimalProps) {
         <path d="M30,16 Q33,11 36,14" {...line} strokeWidth="1.1" />
       </>}
       front={<>
-        <Glasses mood={mood} />
+        <Glasses />
         <path transform="translate(0 -1.6)" d="M33,37 C30,35.5 26,37 25,40.5 C28,40 31,41 33,39 C35,41 38,40 41,40.5 C40,37 36,35.5 33,37 Z" fill={hair} {...line} strokeWidth="1.1" />
       </>}
     />
@@ -238,7 +236,7 @@ export function Grandmother(props: AnimalProps) {
         {[54, 58].map((y) => <circle key={y} cx="33" cy={y} r="0.9" fill="#fdfaf3" />)}
       </>}
       hair={<path d="M18.5,32 C16,18 24,14 33,14 C42,14 50,18 47.5,32 C46,26 43,22 38,20 C36,22 34,22 33,20 C32,22 30,22 28,20 C23,22 20,26 18.5,32 Z" fill={hair} {...line} />}
-      front={<Glasses mood={mood} />}
+      front={<Glasses />}
     />
   );
 }

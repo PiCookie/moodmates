@@ -6,7 +6,7 @@
  * Vorderpfoten auf Brusthöhe angehoben.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen mit dunklen Ringen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen (weiß auf dunklen Ringen), Eiszapfen, Schal
@@ -16,8 +16,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetWorriedBrows,
 } from '../petParts';
 
 const ERDMAENNCHEN_FUR: Record<Look, string> = {
@@ -36,7 +36,7 @@ const ERDMAENNCHEN_BELLY: Record<Look, string> = {
 
 const EYE_RING = '#4a3220';
 
-export function Meerkat({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Meerkat({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur    = ERDMAENNCHEN_FUR[mood];
   const belly  = ERDMAENNCHEN_BELLY[mood];
 
@@ -84,10 +84,9 @@ export function Meerkat({ mood, isHot, size = 80, blinking = false, ariaLabel }:
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 13 }} right={{ x: 60, y: 13 }} />
       <PetSun mood={mood} cx={58} cy={10} />
-      <PetSweat isHot={isHot} x={6} y={12} />
 
       {/* ── Augen (innerhalb der Ringe, weiß-auf-dunkel) ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="21" y1="26" x2="29" y2="26" stroke="white" strokeWidth="2" strokeLinecap="round" />
           <line x1="35" y1="26" x2="43" y2="26" stroke="white" strokeWidth="2" strokeLinecap="round" />
@@ -102,15 +101,6 @@ export function Meerkat({ mood, isHot, size = 80, blinking = false, ariaLabel }:
           <circle cx="38" cy="25" r="0.8" fill="white"   opacity="0.7" />
         </>
       ))}
-
-      {/* ── Sonnenbrille (verdeckt Augenringe) ── */}
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 21, w: 12, h: 10, rx: 4 }}
-        leftX={17} rightX={33}
-        leftTemple={[17, 26, 8, 29]}
-        rightTemple={[45, 26, 54, 29]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -143,7 +133,7 @@ export function Meerkat({ mood, isHot, size = 80, blinking = false, ariaLabel }:
       <PetBlush mood={mood} leftCx={19} rightCx={45} cy={33} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M28,36 Q32,40 36,36" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

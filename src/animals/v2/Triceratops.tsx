@@ -8,7 +8,7 @@
  *   Schild → Schwanz → Körper → Hinterbeine → Vorderbeine → Kopf → Hörner → Gesicht → Schal
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,8 +18,8 @@ import type { Look, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../../petParts';
 
 const TRICERATOPS_FUR: Record<Look, string> = {
@@ -45,7 +45,7 @@ const TRICERATOPS_ACCENT: Record<Look, string> = {
 
 const IVORY = '#f8f1de';
 
-export function TriceratopsV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function TriceratopsV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur    = TRICERATOPS_FUR[mood];
   const light  = TRICERATOPS_LIGHT[mood];
   const accent = TRICERATOPS_ACCENT[mood];
@@ -101,7 +101,6 @@ export function TriceratopsV2({ mood, isHot, size = 80, blinking = false, ariaLa
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 8 }} right={{ x: 62, y: 10 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={2} y={34} />
 
       {(mood === 'neutral' || mood === 'warm') && (
         <path d="M28,49 Q30.5,52 33,49.5 Q35.5,52 38,49" {...line} strokeWidth="1.3" />
@@ -112,13 +111,13 @@ export function TriceratopsV2({ mood, isHot, size = 80, blinking = false, ariaLa
       )}
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && blinking && (
+      {(mood === 'neutral' || mood === 'warm') && blinking && (
         <>
           <line x1="22" y1="34" x2="27" y2="34" {...line} />
           <line x1="39" y1="34" x2="44" y2="34" {...line} />
         </>
       )}
-      {((mood === 'neutral' && !blinking) || mood === 'cold') && (
+      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
         <>
           <ellipse cx="24.5" cy="34" rx="2.3" ry="2.9" fill={OUTLINE} />
           <ellipse cx="41.5" cy="34" rx="2.3" ry="2.9" fill={OUTLINE} />
@@ -126,14 +125,6 @@ export function TriceratopsV2({ mood, isHot, size = 80, blinking = false, ariaLa
           <circle cx="42.1" cy="32.9" r="0.9" fill="white" />
         </>
       )}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 29, w: 12, h: 10, rx: 4 }}
-        leftX={18.5} rightX={35.5}
-        leftTemple={[18.5, 34, 17, 32.5]}
-        rightTemple={[47.5, 34, 49, 32.5]}
-      />
 
       <PetWorriedBrows
         mood={mood}

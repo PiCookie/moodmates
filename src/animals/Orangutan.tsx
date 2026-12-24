@@ -7,7 +7,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
@@ -36,7 +36,7 @@ const SKIN: Record<Look, string> = {
 // Offener Umriss des linken Arms, von der Schulter über die Zotteln zur Achsel.
 const ARM = 'M24,45.5 C14,48 5,58 4,71 L7,69 L8,74 L11,70 L13,74 C13,68 14,65 16.4,62';
 
-export function Orangutan({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Orangutan({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const skin = SKIN[mood];
 
@@ -75,7 +75,6 @@ export function Orangutan({ mood, isHot, size = 80, blinking = false, ariaLabel 
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={5} y={18} />
 
       <Face mood={mood} blinking={blinking} eyeY={31} eyeDx={6.8} mouthY={40} />
       <PetBlush mood={mood} leftCx={17} rightCx={49} cy={36} rx={3} ry={2.3} />

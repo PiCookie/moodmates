@@ -5,7 +5,7 @@
  * Stoßzähne (neutral/warm), mood-tinted Grautöne.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge + Stoßzähne
+ *   warm    ≥ 22 °C  Wangenrouge + Stoßzähne
  *   neutral  8–22 °C  runde Augen, Stoßzähne, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -15,8 +15,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const ELEFANT_FUR: Record<Look, string> = {
@@ -33,7 +33,7 @@ const ELEFANT_EAR_INNER: Record<Look, string> = {
   warm:    '#c4b5a5',
 };
 
-export function Elephant({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Elephant({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur   = ELEFANT_FUR[mood];
   const earInner = ELEFANT_EAR_INNER[mood];
 
@@ -90,10 +90,9 @@ export function Elephant({ mood, isHot, size = 80, blinking = false, ariaLabel }
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} right={{ x: 61, y: 18 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={13} />
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="23" y1="30" x2="30" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="34" y1="30" x2="41" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -106,14 +105,6 @@ export function Elephant({ mood, isHot, size = 80, blinking = false, ariaLabel }
           <circle cx="36.3" cy="28.8" r="1.2" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 24, w: 13, h: 12, rx: 4 }}
-        leftX={18} rightX={33}
-        leftTemple={[18, 30, 10, 33]}
-        rightTemple={[46, 30, 55, 33]}
-      />
 
       <PetWorriedBrows
         mood={mood}

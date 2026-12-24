@@ -8,7 +8,7 @@
  *   Schwanz → Körper → Rückenflosse → Brustflosse → Kopf → Krone → Gesicht
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Mono-Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Mono-Wangenrouge
  *   neutral  8–22 °C  einzelnes rundes Auge
  *   cold     0–8 °C  besorgte Braue, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Auge, Eiszapfen, Schal, starkes Zittern
@@ -22,7 +22,7 @@ import {
     PetShadow,
     PetIcicles,
     PetSun,
-    PetSweat,
+    
     PetSnowflakes,
     PetScarf,
 } from "../petParts";
@@ -53,7 +53,6 @@ const BODY =
     "M27,33 Q17,42 18,52 Q19,61 28,65 Q32,67 36,64 Q40,60 42,50 Q42,41 37,33 Z";
 
 export function Seahorse({
-    isHot,
     size = 80,
     blinking = false,
     mood,
@@ -284,10 +283,9 @@ export function Seahorse({
                 right={{ x: 54, y: 14 }}
             />
             <PetSun mood={mood} />
-            <PetSweat isHot={isHot} y={10} />
 
-            {/* ── Einzelnes Auge (neutral) ── */}
-            {mood === "neutral" &&
+            {/* ── Einzelnes Auge (neutral + warm) ── */}
+            {(mood === "neutral" || isWarm) &&
                 (blinking ? (
                     <line
                         x1="36"
@@ -311,53 +309,6 @@ export function Seahorse({
                     </>
                 ))}
 
-            {/* ── Mono-Sonnenbrille (warm) ── */}
-            {isWarm &&
-                (blinking ? (
-                    <line
-                        x1="36"
-                        y1="22"
-                        x2="28"
-                        y2="22"
-                        stroke={OUTLINE}
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                    />
-                ) : (
-                    <>
-                        <circle
-                            cx="32"
-                            cy="22"
-                            r="5.5"
-                            fill={OUTLINE}
-                            opacity="0.9"
-                        />
-                        <circle cx="32" cy="22" r="4.5" fill="#1e3a5f" />
-                        <circle
-                            cx="34"
-                            cy="20"
-                            r="1.5"
-                            fill="white"
-                            opacity="0.15"
-                        />
-                        <line
-                            x1="22"
-                            y1="18"
-                            x2="27"
-                            y2="20"
-                            stroke={OUTLINE}
-                            strokeWidth="1.2"
-                        />
-                        <line
-                            x1="37.5"
-                            y1="22"
-                            x2="41"
-                            y2="22"
-                            stroke={OUTLINE}
-                            strokeWidth="1.2"
-                        />
-                    </>
-                ))}
             {isWarm && (
                 <ellipse
                     cx="28"

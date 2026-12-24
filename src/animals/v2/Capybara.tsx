@@ -8,7 +8,7 @@
  *   Ohren → Körper → Schnauze → Gesicht → Pfoten → Schal
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, kleines Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,8 +18,8 @@ import type { Look, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../../petParts';
 
 const CAPY_BODY: Record<Look, string> = {
@@ -37,7 +37,7 @@ const CAPY_DARK: Record<Look, string> = {
   warm:    '#955629',
 };
 
-export function CapybaraV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function CapybaraV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const body = CAPY_BODY[mood];
   const dark = CAPY_DARK[mood];
   const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
@@ -62,7 +62,6 @@ export function CapybaraV2({ mood, isHot, size = 80, blinking = false, ariaLabel
 
       <PetSnowflakes mood={mood} left={{ x: 5, y: 20 }} right={{ x: 61, y: 24 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={24} />
 
       {/* ── Schnauzenpartie ── */}
       <path d="M33,32 C40,32 42,36 43,43 C44,49 40,51.5 33,51.5 C26,51.5 22,49 23,43 C24,36 26,32 33,32 Z" fill={dark} />
@@ -81,13 +80,13 @@ export function CapybaraV2({ mood, isHot, size = 80, blinking = false, ariaLabel
       )}
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && blinking && (
+      {(mood === 'neutral' || mood === 'warm') && blinking && (
         <>
           <line x1="18.5" y1="35" x2="23.5" y2="35" {...line} />
           <line x1="42.5" y1="35" x2="47.5" y2="35" {...line} />
         </>
       )}
-      {((mood === 'neutral' && !blinking) || mood === 'cold') && (
+      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
         <>
           <ellipse cx="21" cy="35" rx="2.3" ry="2.9" fill={OUTLINE} />
           <ellipse cx="45" cy="35" rx="2.3" ry="2.9" fill={OUTLINE} />
@@ -95,14 +94,6 @@ export function CapybaraV2({ mood, isHot, size = 80, blinking = false, ariaLabel
           <circle cx="45.6" cy="33.8" r="0.9" fill="white" />
         </>
       )}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 30, w: 11, h: 10, rx: 4 }}
-        leftX={17} rightX={38}
-        leftTemple={[17, 35, 15.5, 33.5]}
-        rightTemple={[49, 35, 50.5, 33.5]}
-      />
 
       <PetWorriedBrows
         mood={mood}

@@ -8,7 +8,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
@@ -41,7 +41,7 @@ const HOOF: Record<Look, string> = {
   warm:    '#c5645a',
 };
 
-export function Pig({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Pig({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
   const snout = SNOUT[mood];
@@ -93,7 +93,6 @@ export function Pig({ mood, isHot, size = 80, blinking = false, ariaLabel }: Ani
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={2} y={30} />
 
       <Face mood={mood} blinking={blinking} eyeY={24} eyeDx={10.5} mouthY={39.8} />
       <PetBlush mood={mood} leftCx={17.5} rightCx={48.5} cy={33.8} rx={3.4} ry={2.4} />

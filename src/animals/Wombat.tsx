@@ -8,7 +8,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, IVORY, line } from './v2/shared';
@@ -34,7 +34,7 @@ const DARK: Record<Look, string> = {
   warm:     '#7a6046',
 };
 
-export function Wombat({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Wombat({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const light = LIGHT[mood];
   const dark = DARK[mood];
@@ -87,7 +87,6 @@ export function Wombat({ mood, isHot, size = 80, blinking = false, ariaLabel }: 
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 16 }} right={{ x: 62, y: 18 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={2} y={30} />
 
       <Face mood={mood} blinking={blinking} eyeY={26.5} eyeDx={11} mouthY={42.6} />
       <PetBlush mood={mood} leftCx={17.5} rightCx={48.5} cy={36} rx={3.2} ry={2.4} />

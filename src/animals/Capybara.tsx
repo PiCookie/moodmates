@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: Großer Körper, breite rechteckig-runde Schnauze, kleine Ohren, hohe Augen.
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, kleines Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -14,8 +14,8 @@ import type { Look, AnimalProps } from '../shared';
 import { OUTLINE } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
 const CAPY_BODY: Record<Look, string> = {
@@ -32,7 +32,7 @@ const CAPY_DARK: Record<Look, string> = {
   warm:    '#8b5e1a',
 };
 
-export function Capybara({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Capybara({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const body = CAPY_BODY[mood];
   const dark = CAPY_DARK[mood];
 
@@ -55,7 +55,6 @@ export function Capybara({ mood, isHot, size = 80, blinking = false, ariaLabel }
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 44 }} right={{ x: 62, y: 39 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={36} />
 
       {/* ── Ohren ── */}
       <circle cx="21" cy="23" r="5.5" fill={body} stroke={dark} strokeWidth="1.5" />
@@ -68,7 +67,7 @@ export function Capybara({ mood, isHot, size = 80, blinking = false, ariaLabel }
       <ellipse cx="33" cy="38" rx="13" ry="7"  fill={body} stroke={dark} strokeWidth="1.5" />
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <line x1="20" y1="27" x2="27" y2="27" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="39" y1="27" x2="46" y2="27" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -83,14 +82,6 @@ export function Capybara({ mood, isHot, size = 80, blinking = false, ariaLabel }
       ))}
 
       {/* Capybara sunglasses are smaller (12×9 frames) */}
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 22, w: 12, h: 9, rx: 3.5 }}
-        leftX={19} rightX={35}
-        leftTemple={[19, 26, 13, 28]}
-        rightTemple={[47, 26, 53, 28]}
-        stegY={26}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -119,7 +110,7 @@ export function Capybara({ mood, isHot, size = 80, blinking = false, ariaLabel }
       <PetBlush mood={mood} leftCx={16} rightCx={50} cy={35} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M26,42 Q33,46 40,42" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

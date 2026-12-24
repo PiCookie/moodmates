@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: Hängeohren, runde Pupillenaugen, große Nase, Zunge (warm).
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Zunge + Wangenrouge
+ *   warm    ≥ 22 °C  Zunge + Wangenrouge
  *   neutral  8–22 °C  runde Augen, Hundelächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -14,11 +14,11 @@ import type { AnimalProps } from '../shared';
 import { BODY_FILL, OUTLINE, PINK } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../petParts';
 
-export function Dog({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Dog({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const body = BODY_FILL[mood];
 
   return (
@@ -49,10 +49,9 @@ export function Dog({ mood, isHot, size = 80, blinking = false, ariaLabel }: Ani
 
       <PetSnowflakes mood={mood} left={{ x: 5, y: 18 }} right={{ x: 60, y: 17 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} y={14} />
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && (blinking ? (
+      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
         <>
           <path d="M19,32 Q23,28 27,32" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" fill="none" />
           <path d="M37,32 Q41,28 45,32" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" fill="none" />
@@ -65,14 +64,6 @@ export function Dog({ mood, isHot, size = 80, blinking = false, ariaLabel }: Ani
           <circle cx="42.5" cy="30.5" r="1.3" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 26, w: 14, h: 12, rx: 4 }}
-        leftX={14} rightX={38}
-        leftTemple={[14, 32, 8, 35]}
-        rightTemple={[52, 32, 58, 35]}
-      />
 
       <PetWorriedBrows
         mood={mood}
@@ -101,7 +92,7 @@ export function Dog({ mood, isHot, size = 80, blinking = false, ariaLabel }: Ani
       <PetBlush mood={mood} leftCx={14} rightCx={50} cy={44} />
 
       {/* ── Mund ── */}
-      {mood === 'neutral' && (
+      {(mood === 'neutral' || mood === 'warm') && (
         <path d="M25,47 Q32,53 39,47" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'warm' && (

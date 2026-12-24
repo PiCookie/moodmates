@@ -14,7 +14,7 @@ For React 19, no runtime dependencies, no Tailwind needed.
 ![All 92 species and one animal in five moods, v2 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates-v2.svg)
 
 **Honest scope:** the moods are a five-step cold-to-hot scale (`frozen`, `cold`, `neutral`, `warm`, `hot`),
-and the drawings (icicles, scarf, sunglasses, sweat drops) and default phrases are built around it. It fits
+and the drawings (icicles, snowflakes, sun, sweat drops) and default phrases are built around it. It fits
 anything you can place on a cold-to-hot axis: a temperature, room climate, CPU or server load (cold = idle,
 hot = overloaded), a comfort level. It is **not** a general emotion set yet. Moods like sad, angry and happy
 and more events are planned, see [IDEAS.md](IDEAS.md).
@@ -63,7 +63,7 @@ Blinks, hops, shivers, talks from time to time and reacts to a tap.
 | Prop | Type | Default | |
 |---|---|---|---|
 | `design` | `'v1' \| 'v2'` | `'v1'` | Drawing version, also on `MoodmateSprite`. The first 45 species exist in `v1` and `v2`, the ones added later from `v2` on (see `designsOf(type)`). A species with only one drawing shows it whatever `design` says. For hedgehog, capybara, elephant, bear, polar bear and the six dinosaurs, `v1` is the drawing from before 0.6.0 and `v2` the one redrawn for 0.6.0 |
-| `outfit` | `{ head?, eyes?, neck? }` | none | Clothing, also on `MoodmateSprite`, one item per place: `head` `'beanie'`, `'hat'`, `'crown'` or `'bow'`; `eyes` `'sunglasses'` or `'round-glasses'`; `neck` `'scarf'` |
+| `outfit` | `{ head?, eyes?, neck? }` | none | Clothing, also on `MoodmateSprite`, one item per place: `head` `'beanie'`, `'hat'`, `'crown'` or `'bow'`; `eyes` `'sunglasses'` or `'round-glasses'`; `neck` `'scarf'`. No mood puts clothing on by itself |
 | `effects` | `('snow' \| 'icicles' \| 'sun' \| 'sweat')[]` | none | Extras around the moodmate, independent of the mood; also on `MoodmateSprite` |
 | `type` | `PetType` | required | One of 92 species, see `ALL_PET_TYPES`; each belongs to one [category](#categories) |
 | `mood` | `Mood` | required | Look, phrases and hopping follow it |

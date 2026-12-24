@@ -7,6 +7,8 @@ export interface Wear {
   outfit?: Outfit;
   effects?: readonly Effect[];
   anchor?: Anchor;
+  /** Schweißtropfen: bei "hot" oder als zugeschaltetes Extra */
+  sweating?: boolean;
 }
 
 export const WearContext = createContext<Wear>({});

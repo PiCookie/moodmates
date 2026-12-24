@@ -8,7 +8,7 @@
 import type { Look, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
@@ -40,7 +40,7 @@ const BEAK: Record<Look, string> = {
   warm:    '#f79b14',
 };
 
-export function Chicken({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function Chicken({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const feather = FEATHER[mood];
   const wing = WING[mood];
   const comb = COMB[mood];
@@ -88,7 +88,6 @@ export function Chicken({ mood, isHot, size = 80, blinking = false, ariaLabel }:
 
       <PetSnowflakes mood={mood} left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={2} y={30} />
 
       <Face mood={mood} blinking={blinking} eyeY={26.5} eyeDx={8.5} mouthY={38} mouth={false} />
       <PetBlush mood={mood} leftCx={19.5} rightCx={46.5} cy={34} rx={3.2} ry={2.3} />

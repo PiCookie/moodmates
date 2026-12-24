@@ -8,7 +8,7 @@
  *   Platten → Stacheln → hintere Beine → Körper mit Schwanz und vorderen Beinen → Kopf → Gesicht → Schal
  *
  * Look (the ranges below are only an example, the app decides):
- *   warm    ≥ 22 °C  Sonnenbrille + Wangenrouge
+ *   warm    ≥ 22 °C  Wangenrouge
  *   neutral  8–22 °C  runde Augen, entspanntes Lächeln
  *   cold     0–8 °C  besorgte Augen, Schal, Schneeflocken, Zittern
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
@@ -18,8 +18,8 @@ import type { Look, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
-  PetSunglasses, PetFrozenEyes, PetWorriedBrows,
+  PetSnowflakes, PetScarf, PetBlush,
+  PetFrozenEyes, PetWorriedBrows,
 } from '../../petParts';
 
 const STEGOSAURUS_FUR: Record<Look, string> = {
@@ -45,7 +45,7 @@ const STEGOSAURUS_ACCENT: Record<Look, string> = {
 
 const IVORY = '#f8f1de';
 
-export function StegosaurusV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function StegosaurusV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur    = STEGOSAURUS_FUR[mood];
   const light  = STEGOSAURUS_LIGHT[mood];
   const accent = STEGOSAURUS_ACCENT[mood];
@@ -100,7 +100,6 @@ export function StegosaurusV2({ mood, isHot, size = 80, blinking = false, ariaLa
 
       <PetSnowflakes mood={mood} left={{ x: 6, y: 18 }} right={{ x: 73, y: 18 }} />
       <PetSun mood={mood} cx={69} cy={12} />
-      <PetSweat isHot={isHot} x={2} y={27} />
 
       <circle cx="14" cy="49.5" r="1" fill={OUTLINE} />
       <circle cx="20" cy="49.5" r="1" fill={OUTLINE} />
@@ -113,13 +112,13 @@ export function StegosaurusV2({ mood, isHot, size = 80, blinking = false, ariaLa
       )}
 
       {/* ── Augen ── */}
-      {mood === 'neutral' && blinking && (
+      {(mood === 'neutral' || mood === 'warm') && blinking && (
         <>
           <line x1="9" y1="42" x2="14" y2="42" {...line} />
           <line x1="22" y1="42" x2="27" y2="42" {...line} />
         </>
       )}
-      {((mood === 'neutral' && !blinking) || mood === 'cold') && (
+      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
         <>
           <ellipse cx="11.5" cy="42" rx="2.3" ry="2.9" fill={OUTLINE} />
           <ellipse cx="24.5" cy="42" rx="2.3" ry="2.9" fill={OUTLINE} />
@@ -127,14 +126,6 @@ export function StegosaurusV2({ mood, isHot, size = 80, blinking = false, ariaLa
           <circle cx="25.1" cy="40.9" r="0.9" fill="white" />
         </>
       )}
-
-      <PetSunglasses
-        mood={mood}
-        frame={{ y: 37, w: 10, h: 10, rx: 4 }}
-        leftX={6.5} rightX={19.5}
-        leftTemple={[6.5, 42, 5, 40.5]}
-        rightTemple={[29.5, 42, 31, 40.5]}
-      />
 
       <PetWorriedBrows
         mood={mood}

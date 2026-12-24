@@ -8,7 +8,7 @@ import type { Look, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSweat, PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, IVORY, line } from './shared';
 
@@ -40,7 +40,7 @@ const BELLY: Record<Look, string> = {
   warm:    '#f8e28e',
 };
 
-export function TurtleV2({ mood, isHot, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+export function TurtleV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[mood];
   const spot = SPOT[mood];
   const shell = SHELL[mood];
@@ -83,7 +83,6 @@ export function TurtleV2({ mood, isHot, size = 80, blinking = false, ariaLabel }
 
       <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} right={{ x: 61, y: 20 }} />
       <PetSun mood={mood} />
-      <PetSweat isHot={isHot} x={3} y={16} />
 
       <Face mood={mood} blinking={blinking} eyeY={28} eyeDx={9} mouthY={37.5} />
       <PetBlush mood={mood} leftCx={19.5} rightCx={46.5} cy={36} rx={3.5} ry={2.5} />
