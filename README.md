@@ -3,11 +3,11 @@
 Small animated SVG animals and people that show a mood. 92 species, speech bubbles, a mood history bar.
 For React 19, no runtime dependencies, no Tailwind needed.
 
-**[Live demo](https://picookie.github.io/moodmates/demo/)**: all 92 species by category, every mood, search, speech bubbles, a switch between the `v1` and `v2` drawings and an enlarged view on tap that you can page through with the left and right arrow keys.
+**[Live demo](https://picookie.github.io/moodmates/demo/)**: all 92 species by category, every mood, search, speech bubbles, a switch between `v1` (the first 45 species) and `v2` (all of them) and an enlarged view on tap that you can page through with the left and right arrow keys.
 
 **`v1`** (default):
 
-![All 92 species and one animal in five moods, v1 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
+![All 45 species and one animal in five moods, v1 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
 
 **`v2`** (`design="v2"`):
 
@@ -62,7 +62,7 @@ Blinks, hops, shivers, talks from time to time and reacts to a tap.
 
 | Prop | Type | Default | |
 |---|---|---|---|
-| `design` | `'v1' \| 'v2'` | `'v1'` | Drawing version, also on `MoodmateSprite`. Every species has a `v1`, and all but the Australian ones, the farm ones, the unicorn, phoenix, mermaid, the humans, giraffe, zebra, monkey, the creepy crawlies, horse, goat, duck, donkey, squirrel, deer, raccoon, wolf, bat, walrus, reindeer, arctic fox, orangutan, peacock, snow leopard, mouse, guinea pig, budgie, crocodile, flamingo, yeti, griffin and fairy also a `v2` (see `designsOf(type)`; a species without `v2` shows its `v1` drawing). For hedgehog, capybara, elephant, bear, polar bear and the six dinosaurs, `v1` is the drawing from before 0.6.0 and `v2` the one redrawn for 0.6.0 |
+| `design` | `'v1' \| 'v2'` | `'v1'` | Drawing version, also on `MoodmateSprite`. The first 45 species exist in `v1` and `v2`, the ones added later from `v2` on (see `designsOf(type)`). A species with only one drawing shows it whatever `design` says. For hedgehog, capybara, elephant, bear, polar bear and the six dinosaurs, `v1` is the drawing from before 0.6.0 and `v2` the one redrawn for 0.6.0 |
 | `type` | `PetType` | required | One of 92 species, see `ALL_PET_TYPES`; each belongs to one [category](#categories) |
 | `mood` | `Mood` | required | Look, phrases and hopping follow it |
 | `size` | `number` | `80` | Pixels |

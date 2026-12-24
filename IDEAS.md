@@ -144,6 +144,9 @@ species today.
 - [x] **A second design, "v2", next to the current one (0.7.0).** The current drawings stay available as "v1". v2
   follows the style of the animals redrawn for 0.6.0 and is chosen with the `design` prop (`Moodmate`,
   `MoodmateSprite`) and in the demo. `designsOf(type)` lists the versions of a species.
+- [x] **A species belongs to the design it was added in.** Species drawn only once in the newer style count as
+  `v2`, not `v1`. Pickers, demo and overview pictures show a species from that design on. The library still draws it
+  for `design="v1"` (the default), so apps never show an empty spot.
 - [x] **The drawings from before 0.6.0 are back as "v1".** Hedgehog, capybara, elephant, bear, polar bear and the six
   dinosaurs were overwritten when they were redrawn for 0.6.0. The old drawings come back as `v1` (the default), the
   redrawn ones are their `v2`. Now every species has both versions. Note that `design="v1"` shows the old drawings
