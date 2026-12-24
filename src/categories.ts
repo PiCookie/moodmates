@@ -4,7 +4,7 @@ import type { PetType } from './pets';
 // Die Gruppen, in denen Tierarten für Auswahllisten und Übersichten angezeigt werden. Die Reihenfolge hier
 // ist die Reihenfolge der Anzeige. Die Anzeigenamen stehen in `categoryNames` (messages.en.ts).
 export const PET_CATEGORIES = [
-  'pets', 'farm', 'africa', 'asia', 'australia', 'south-america', 'antarctica', 'nature', 'sea', 'dinosaurs',
+  'pets', 'farm', 'africa', 'asia', 'australia', 'south-america', 'antarctica', 'nature', 'sea', 'dinosaurs', 'mythical',
 ] as const;
 
 export type PetCategory = (typeof PET_CATEGORIES)[number];
@@ -15,7 +15,7 @@ const CATEGORY_OF: Record<PetType, PetCategory> = {
   'cat': 'pets', 'dog': 'pets', 'rabbit': 'pets', 'hamster': 'pets',
   'pig': 'farm', 'cow': 'farm', 'chicken': 'farm', 'sheep': 'farm',
   'lion': 'africa', 'elephant': 'africa', 'hippo': 'africa', 'meerkat': 'africa',
-  'panda': 'asia', 'tiger': 'asia', 'red-panda': 'asia', 'dragon': 'asia',
+  'panda': 'asia', 'tiger': 'asia', 'red-panda': 'asia',
   'kangaroo': 'australia', 'koala': 'australia', 'platypus': 'australia', 'wombat': 'australia',
   'capybara': 'south-america', 'llama': 'south-america', 'sloth': 'south-america', 'piranha': 'south-america',
   'penguin': 'antarctica', 'seal': 'antarctica', 'polar-bear': 'antarctica',
@@ -25,6 +25,7 @@ const CATEGORY_OF: Record<PetType, PetCategory> = {
   'jellyfish': 'sea', 'seahorse': 'sea', 'starfish': 'sea', 'octopus': 'sea',
   'trex': 'dinosaurs', 'triceratops': 'dinosaurs', 'stegosaurus': 'dinosaurs',
   'brachiosaurus': 'dinosaurs', 'pteranodon': 'dinosaurs', 'ankylosaurus': 'dinosaurs',
+  'dragon': 'mythical', 'unicorn': 'mythical', 'phoenix': 'mythical', 'mermaid': 'mythical',
 };
 
 /** Kategorie einer Tierart. */
