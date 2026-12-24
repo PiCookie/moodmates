@@ -30,6 +30,7 @@
     /* Auf dem Handy nimmt die Leiste zu viel Platz weg, deshalb klebt sie nur auf breiten Bildschirmen. */
     @media (min-width: 700px) { .controls { position: sticky; top: 0; } }
     .moods { display: flex; gap: 6px; flex-wrap: wrap; }
+    .wardrobe { align-items: center; flex-basis: 100%; gap: 6px 12px; }
     button.mood { font: inherit; border: 1px solid var(--line); background: var(--card);
                               color: inherit; padding: 4px 12px; border-radius: 999px; cursor: pointer; }
     button.mood[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -79,7 +80,7 @@
 <body>
 <main>
   <h1>moodmates</h1>
-  <p class="lead">All species on one page. Pick a mood, search by name, tap an animal to see it enlarged. They blink, hop and talk on their own.</p>
+  <p class="lead">All species on one page. Pick a mood, dress them up, search by name, tap an animal to see it enlarged. They blink, hop and talk on their own.</p>
   <div id="root"><p id="status">Loading…</p></div>
   <footer>
     Loads <code>../dist</code> when it exists (after <code>pnpm build</code>), otherwise the
@@ -90,9 +91,12 @@
 <script type="module">
   const status = document.getElementById('status');
   let lib, css;
+  // Das npm-Paket (Rückfall) kennt Kleidung und Extras noch nicht; dann gibt es keine Auswahl.
+  let canDress = false;
   try {
     lib = await import('../dist/index.js');
     css = '../dist/styles.css';
+    canDress = true;
   } catch {
     try {
       lib = await import('https://esm.sh/moodmates?external=react');
@@ -121,6 +125,28 @@
   const MOODS = ['frozen', 'cold', 'neutral', 'warm', 'hot'];
   const h = React.createElement;
 
+  // Kleidung: je Platz eine Auswahl, dazu die Extras zum Zuschalten. Beschriftungen in beiden Sprachen.
+  const OUTFIT_SLOTS = ['head', 'eyes', 'neck'];
+  const OUTFIT_ITEMS = { head: ['beanie', 'hat', 'crown', 'bow'], eyes: ['sunglasses', 'round-glasses'], neck: ['scarf'] };
+  const EFFECTS = ['snow', 'icicles', 'sun', 'sweat'];
+  const WORDS = {
+    en: { head: 'Head', eyes: 'Eyes', neck: 'Neck', none: 'none', beanie: 'beanie', hat: 'sun hat', crown: 'crown', bow: 'bow',
+      sunglasses: 'sunglasses', 'round-glasses': 'round glasses', scarf: 'scarf', snow: 'snow', icicles: 'icicles', sun: 'sun', sweat: 'sweat' },
+    de: { head: 'Kopf', eyes: 'Augen', neck: 'Hals', none: 'nichts', beanie: 'Mütze', hat: 'Sonnenhut', crown: 'Krone', bow: 'Schleife',
+      sunglasses: 'Sonnenbrille', 'round-glasses': 'runde Brille', scarf: 'Schal', snow: 'Schnee', icicles: 'Eiszapfen', sun: 'Sonne', sweat: 'Schweiß' },
+  };
+
+  function Wardrobe({ language, outfit, setOutfit, effects, setEffects }) {
+    const w = WORDS[language] ?? WORDS.en;
+    return h('div', { className: 'moods wardrobe', role: 'group', 'aria-label': 'Outfit' },
+      OUTFIT_SLOTS.map((slot) => h('label', { key: slot }, `${w[slot]} `,
+        h('select', { value: outfit[slot] ?? '', onChange: (e) => setOutfit({ ...outfit, [slot]: e.target.value || undefined }) },
+          h('option', { value: '' }, w.none),
+          OUTFIT_ITEMS[slot].map((item) => h('option', { key: item, value: item }, w[item]))))),
+      EFFECTS.map((effect) => h('button', { key: effect, className: 'mood', 'aria-pressed': effects.includes(effect),
+        onClick: () => setEffects(effects.includes(effect) ? effects.filter((x) => x !== effect) : [...effects, effect]) }, w[effect])));
+  }
+
   // Ein <dialog> bringt Escape, Fokusfang und den abgedunkelten Hintergrund selbst mit.
   function Versions({ versions, design, setDesign }) {
     return h('div', { className: 'moods', role: 'group', 'aria-label': 'Design version' },
@@ -128,7 +154,7 @@
         onClick: () => setDesign(d) }, d)));
   }
 
-  function Zoom({ type, mood, setMood, language, M, startDesign, onNavigate, onClose }) {
+  function Zoom({ type, mood, setMood, language, M, look, setOutfit, setEffects, startDesign, onNavigate, onClose }) {
     // Die Version lässt sich pro Tier durchschauen, ohne die Übersicht umzustellen.
     const [design, setDesign] = useState(startDesign);
     const versions = designsOf(type);
@@ -139,10 +165,10 @@
     const name = M.petNames[type] ?? type;
     // Für alle Tiere gleich groß und so bemessen, dass auch das breiteste (Narwal, doppelt so breit) hineinpasst.
     // Die Figur ist 4/3-mal so hoch wie breit.
-    const size = Math.max(80, Math.min(280, (window.innerWidth - 80) / 2, (window.innerHeight - 280) * 0.75));
+    const size = Math.max(80, Math.min(280, (window.innerWidth - 80) / 2, (window.innerHeight - (canDress ? 400 : 280)) * 0.75));
     // Pfeil links/rechts blättert durch die Tiere in der Reihenfolge der Übersicht (am Ende geht es von vorn los).
     const onKeyDown = (e) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.tagName === 'SELECT') return;
       if (e.key === 'ArrowLeft') { e.preventDefault(); onNavigate(-1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); onNavigate(1); }
     };
@@ -155,11 +181,13 @@
             h('button', { className: 'mood', 'aria-label': 'Previous animal', title: 'Previous (←)', onClick: () => onNavigate(-1) }, '‹'),
             h('button', { className: 'mood', 'aria-label': 'Next animal', title: 'Next (→)', onClick: () => onNavigate(1) }, '›'),
             h('button', { className: 'mood', 'aria-label': 'Close', onClick: close }, '✕'))),
-        h('div', { className: 'zoom-pet' }, h(Moodmate, { key: type, type, design: shown, mood, language, size })),
+        h('div', { className: 'zoom-pet' }, h(Moodmate, { key: type, type, design: shown, ...look, mood, language, size })),
         versions.length > 1 && h(Versions, { versions, design: shown, setDesign }),
         h('div', { className: 'moods', role: 'group', 'aria-label': 'Mood' },
           MOODS.map((m) => h('button', { key: m, className: 'mood', 'aria-pressed': m === mood,
-            onClick: () => setMood(m) }, M.moodLabels[m] ?? m)))));
+            onClick: () => setMood(m) }, M.moodLabels[m] ?? m))),
+        // Dieselbe Auswahl wie oben: was hier angezogen wird, tragen auch die Tiere in der Übersicht.
+        canDress && h(Wardrobe, { language, ...look, setOutfit, setEffects })));
   }
 
   function App() {
@@ -171,6 +199,9 @@
     const [say, setSay] = useState(null);
     const [zoomed, setZoomed] = useState(null);
     const [design, setDesign] = useState('v1');
+    const [outfit, setOutfit] = useState({});
+    const [effects, setEffects] = useState([]);
+    const look = { outfit, effects };
     const M = language === 'de' && MESSAGES_DE ? MESSAGES_DE : MESSAGES_EN;
     const q = query.trim().toLowerCase();
     // Jede Art erscheint erst ab der Version, mit der sie dazugekommen ist.
@@ -202,7 +233,8 @@
           h('option', { value: 'en' }, 'English'),
           h('option', { value: 'de' }, 'Deutsch')),
         h('input', { type: 'search', placeholder: `Search ${available.length} species`,
-          'aria-label': 'Search species', value: query, onChange: (e) => setQuery(e.target.value) })),
+          'aria-label': 'Search species', value: query, onChange: (e) => setQuery(e.target.value) }),
+        canDress && h(Wardrobe, { language, outfit, setOutfit, effects, setEffects })),
       h('h2', null, `Species (${types.length} of ${available.length})`),
       groups.map((g) => h('section', { key: g.key },
         g.title && h('h3', null, `${g.title} (${g.types.length})`),
@@ -211,8 +243,8 @@
             const soon = COMING_SOON_PET_TYPES.includes(t);
             return h('div', { key: t, className: soon ? 'card soon' : 'card' },
               h('div', { className: 'pet' }, soon
-                ? h(MoodmateSprite, { type: t, design, mood, language, size: 84 })
-                : h(Moodmate, { type: t, design, mood, language, size: 84, onTap: () => setZoomed(t) })),
+                ? h(MoodmateSprite, { type: t, design, ...look, mood, language, size: 84 })
+                : h(Moodmate, { type: t, design, ...look, mood, language, size: 84, onTap: () => setZoomed(t) })),
               h('code', null, t),
               design !== 'v1' && designsOf(t).includes(design) && h('span', { className: 'badge' }, design),
               soon && h('span', { className: 'badge' }, 'coming soon'));
@@ -226,8 +258,8 @@
         h('input', { type: 'text', 'aria-label': 'Sentence', value: sentence, onChange: (e) => setSentence(e.target.value) }),
         h('button', { className: 'mood', onClick: () => setSay({ text: sentence }) }, 'Say it')),
       h('div', { className: 'live-area' },
-        MOODS.map((m) => h(Moodmate, { key: m, type: 'cat', design, mood: m, language, say, name: M.moodLabels[m] ?? m, size: 96 }))),
-      zoomed && h(Zoom, { type: zoomed, mood, setMood, language, M, startDesign: design, onNavigate: navigate,
+        MOODS.map((m) => h(Moodmate, { key: m, type: 'cat', design, ...look, mood: m, language, say, name: M.moodLabels[m] ?? m, size: 96 }))),
+      zoomed && h(Zoom, { type: zoomed, mood, setMood, language, M, look, setOutfit, setEffects, startDesign: design, onNavigate: navigate,
         onClose: () => setZoomed(null) }));
   }
 

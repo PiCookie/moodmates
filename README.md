@@ -3,7 +3,7 @@
 Small animated SVG animals and people that show a mood. 92 species, speech bubbles, a mood history bar.
 For React 19, no runtime dependencies, no Tailwind needed.
 
-**[Live demo](https://picookie.github.io/moodmates/demo/)**: all 92 species by category, every mood, search, speech bubbles, a switch between `v1` (the first 45 species) and `v2` (all of them) and an enlarged view on tap that you can page through with the left and right arrow keys.
+**[Live demo](https://picookie.github.io/moodmates/demo/)**: all 92 species by category, every mood, outfits and effects, search, speech bubbles, a switch between `v1` (the first 45 species) and `v2` (all of them) and an enlarged view on tap that you can page through with the left and right arrow keys.
 
 **`v1`** (default):
 
