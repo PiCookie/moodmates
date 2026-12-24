@@ -14,36 +14,34 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const ROBBE_FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe', // eisblau
-  cold:    '#94a3b8', // kältliches Grau
-  neutral: '#64748b', // slate-grau
-  warm:    '#78716c', // warmgrau/braun
+const ROBBE_FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe', // eisblau
+  own:    '#64748b', // slate-grau
+  yellow: '#78716c', // warmgrau/braun
 };
 
-const ROBBE_BELLY: Record<Look, string> = {
-  frozen:  '#dbeafe',
-  cold:    '#e2e8f0',
-  neutral: '#cbd5e1',
-  warm:    '#d6d3d1',
+const ROBBE_BELLY: Record<Shade, string> = {
+  blue:   '#dbeafe',
+  own:    '#cbd5e1',
+  yellow: '#d6d3d1',
 };
 
-export function Seal({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur   = ROBBE_FUR[mood];
-  const belly = ROBBE_BELLY[mood];
+export function Seal({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur   = ROBBE_FUR[tint];
+  const belly = ROBBE_BELLY[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={76} />
+      <PetIcicles y={76} />
 
       {/* ── Heckflossen (hinter Körper, gespreizt) ── */}
       <ellipse cx="18" cy="74" rx="10" ry="4" fill={fur} stroke={OUTLINE} strokeWidth="1.3" transform="rotate(-20 18 74)" />
@@ -65,11 +63,11 @@ export function Seal({ mood, size = 80, blinking = false, ariaLabel }: AnimalPro
       {/* ── Heller Maulbereich ── */}
       <ellipse cx="32" cy="40" rx="8" ry="6" fill={belly} opacity="0.7" />
 
-      <PetSnowflakes mood={mood} left={{ x: 5, y: 22 }} right={{ x: 59, y: 22 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 5, y: 22 }} right={{ x: 59, y: 22 }} />
+      <PetSun />
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="22" y1="30" x2="29" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="35" y1="30" x2="42" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -82,20 +80,6 @@ export function Seal({ mood, size = 80, blinking = false, ariaLabel }: AnimalPro
           <circle cx="37"   cy="28.5" r="1.4" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 17, y1: 23, x2: 29, y2: 26 }}
-        rightBrow={{ x1: 35, y1: 26, x2: 47, y2: 23 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="25.5" cy="31" r="4" fill={OUTLINE} />
-          <circle cx="38.5" cy="31" r="4" fill={OUTLINE} />
-          <circle cx="24"   cy="29.5" r="1.4" fill="white" opacity="0.65" />
-          <circle cx="37"   cy="29.5" r="1.4" fill="white" opacity="0.65" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}
@@ -118,20 +102,17 @@ export function Seal({ mood, size = 80, blinking = false, ariaLabel }: AnimalPro
       <PetBlush mood={mood} leftCx={15} rightCx={49} cy={45} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M29,43 Q32,47 35,43" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {mood === 'warm' && (
+      {mood === 'neutral' && warm && (
         <path d="M28,43 Q32,48 36,43" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
-      {mood === 'cold' && (
-        <path d="M29,45 Q32,41 35,45" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'frozen' && (
         <path d="M27,44 Q30,40 32,44 Q34,40 37,44" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={11} y={46} width={42} knotCx={52} knotCy={51} />
+      <PetScarf x={11} y={46} width={42} knotCx={52} knotCy={51} />
     </PetSvg>
   );
 }

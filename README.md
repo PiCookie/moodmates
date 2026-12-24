@@ -7,25 +7,23 @@ For React 19, no runtime dependencies, no Tailwind needed.
 
 **`v1`** (default):
 
-![All 45 species, one animal in five moods and in every piece of clothing, v1 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
+![All 45 species, one animal in every mood, weather and tint and in every piece of clothing, v1 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
 
 **`v2`** (`design="v2"`):
 
-![All 92 species, one animal in five moods and in every piece of clothing, v2 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates-v2.svg)
+![All 92 species, one animal in every mood, weather and tint and in every piece of clothing, v2 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates-v2.svg)
 
-**Honest scope:** the moods are a five-step cold-to-hot scale (`frozen`, `cold`, `neutral`, `warm`, `hot`),
-and the drawings (icicles, snowflakes, sun, sweat drops) and default phrases are built around it. It fits
-anything you can place on a cold-to-hot axis: a temperature, room climate, CPU or server load (cold = idle,
-hot = overloaded), a comfort level. It is **not** a general emotion set yet. Moods like sad, angry and happy
-and more events are planned, see [IDEAS.md](IDEAS.md).
+**Honest scope:** there are six faces and four kinds of weather. The weather is a cold-to-hot scale that fits
+anything you can place on that axis: a temperature, room climate, CPU or server load, a comfort level. More
+events are planned, see [IDEAS.md](IDEAS.md).
 
-The package knows moods, not data: your app decides which value leads to which mood.
+The package knows no data: your app decides which value leads to which mood and weather.
 
 ```tsx
 import { Moodmate } from 'moodmates';
 import 'moodmates/styles.css';
 
-<Moodmate type="cat" mood="warm" name="Mimi" />
+<Moodmate type="cat" mood="neutral" weather="warm" name="Mimi" />
 ```
 
 ## Install
@@ -38,17 +36,23 @@ Peer dependency: `react ^19`. Import `moodmates/styles.css` once in your app.
 
 ## Moods
 
-`'frozen' | 'cold' | 'neutral' | 'warm' | 'hot'`. `hot` looks like `warm`, plus sweat drops and its own phrases.
-You map your data to a mood. For example, from a temperature:
+Three things are chosen separately and combine freely:
+
+| Prop | Values | |
+|---|---|---|
+| `mood` | `'neutral'`, `'happy'`, `'sad'`, `'angry'`, `'cold'`, `'frozen'` | The face |
+| `weather` | `'frozen'`, `'cold'`, `'warm'`, `'hot'`, or nothing | Snowflakes, icicles, sun, sweat, shivering and weather phrases |
+| `tint` | `'blue'`, `'yellow'`, or nothing | Colours the figure; without it the species keeps its own colours |
+
+You map your data to them. For example, from a temperature:
 
 ```ts
-import type { Mood } from 'moodmates';
+import type { Weather } from 'moodmates';
 
-function moodFromTemperature(celsius: number | null): Mood {
-  if (celsius === null) return 'neutral';
+function weatherFromTemperature(celsius: number): Weather | undefined {
   if (celsius < 0) return 'frozen';
   if (celsius < 8) return 'cold';
-  if (celsius < 22) return 'neutral';
+  if (celsius < 22) return undefined;
   if (celsius < 28) return 'warm';
   return 'hot';
 }
@@ -58,15 +62,17 @@ function moodFromTemperature(celsius: number | null): Mood {
 
 ### `<Moodmate>`: the living animal
 
-Blinks, hops, shivers, talks from time to time and reacts to a tap.
+Blinks, hops (when neutral or happy), shivers, talks from time to time and reacts to a tap.
 
 | Prop | Type | Default | |
 |---|---|---|---|
 | `design` | `'v1' \| 'v2'` | `'v1'` | Drawing version, also on `MoodmateSprite`. The first 45 species exist in `v1` and `v2`, the ones added later from `v2` on (see `designsOf(type)`). A species with only one drawing shows it whatever `design` says. For hedgehog, capybara, elephant, bear, polar bear and the six dinosaurs, `v1` is the drawing from before 0.6.0 and `v2` the one redrawn for 0.6.0 |
 | `outfit` | `{ head?, eyes?, neck? }` | none | Clothing, also on `MoodmateSprite`, one item per place: `head` `'beanie'`, `'hat'`, `'crown'` or `'bow'`; `eyes` `'sunglasses'` or `'round-glasses'`; `neck` `'scarf'`. No mood puts clothing on by itself |
-| `effects` | `('snow' \| 'icicles' \| 'sun' \| 'sweat')[]` | none | Extras around the moodmate, independent of the mood; also on `MoodmateSprite` |
+| `effects` | `('snow' \| 'icicles' \| 'sun' \| 'sweat')[]` | none | Extras around the moodmate, in addition to those of the weather; also on `MoodmateSprite` |
 | `type` | `PetType` | required | One of 92 species, see `ALL_PET_TYPES`; each belongs to one [category](#categories) |
-| `mood` | `Mood` | required | Look, phrases and hopping follow it |
+| `mood` | `Mood` | required | The face. A mood other than `neutral` also chooses the phrases |
+| `weather` | `Weather` | none | Effects, shivering and, with a neutral face, the phrases; also on `MoodmateSprite` |
+| `tint` | `Tint` | none | `'blue'` or `'yellow'`; also on `MoodmateSprite` |
 | `size` | `number` | `80` | Pixels |
 | `name` | `string` | none | Name tag below the animal |
 | `event` | `{ kind: EventKind } \| null` | none | Shows an event bubble and hops three times (`'first-frost'`, `'first-summer'`, `'heat-record'`, `'back-online'`) |
@@ -81,17 +87,17 @@ Blinks, hops, shivers, talks from time to time and reacts to a tap.
 No timers, no bubble, no name. For lists, avatars and pickers.
 
 ```tsx
-<MoodmateSprite type="owl" mood="cold" size={52} />
+<MoodmateSprite type="owl" mood="neutral" weather="cold" size={52} />
 ```
 
-Props: `type` (required), `mood` (required), `size`, `design` (`'v1'` or `'v2'`, see above), `blinking`, `language` and `messages` (both only used for the
+Props: `type` (required), `mood` (required), `weather`, `tint`, `outfit`, `effects`, `size`, `design` (`'v1'` or `'v2'`, see above), `blinking`, `language` and `messages` (both only used for the
 screen reader label).
 An unknown `type` falls back to the cat.
 
 ### `<MoodHistoryBar>`: a colored bar with one segment per hour
 
 ```tsx
-<MoodHistoryBar moods={['cold', 'cold', 'neutral', 'warm', 'hot']} />
+<MoodHistoryBar moods={['cold', 'cold', 'neutral', 'warm', 'hot']} />  // weather or moods
 ```
 
 Props: `moods` (required), `language`, `messages`.
@@ -103,7 +109,7 @@ English (`'en'`, the default) and German (`'de'`) are built in. Choose one with 
 category names and the screen reader labels.
 
 ```tsx
-<Moodmate type="cat" mood="warm" language="de" />
+<Moodmate type="cat" mood="neutral" weather="warm" language="de" />
 ```
 
 `LANGUAGES` lists them, and `MESSAGES_EN` and `MESSAGES_DE` hold the texts (for example for a server, see
@@ -117,7 +123,7 @@ chosen `language`; fields you leave out come from that language (and from Englis
 
 | Field | Content |
 |---|---|
-| `speech` | Phrases per mood (`frozen`, `cold`, `neutral`, `warm`, `hot`) |
+| `speech` | Phrases per mood and weather (`neutral`, `happy`, `sad`, `angry`, `cold`, `frozen`, `warm`, `hot`) |
 | `events` | Phrases per event kind |
 | `moodLabels` | Names of the moods (legend, tooltips, screen reader) |
 | `petNames` | Display name per species |
@@ -166,11 +172,11 @@ pick it.
 
 ## Limitations (0.x)
 
-- The mood scale is cold-to-hot only, and the event kinds are a fixed list (`first-frost`, `first-summer`,
+- The faces and weathers are fixed lists, and so are the event kinds (`first-frost`, `first-summer`,
   `heat-record`, `back-online`). The speech phrases are about comfort, not about the weather, but the phrases of
   the first three events still are; pass your own via `messages`.
 - `Moodmate` blinks and hops on a fixed schedule. The speech can be switched off with `talk={false}`. Use `MoodmateSprite` for a silent picture.
-- All 92 species are in one bundle (about 380 kB minified, 83 kB gzip, with both languages).
+- All 92 species are in one bundle (about 350 kB minified, 80 kB gzip, with both languages).
 - The API may still change before 1.0.
 
 ## Accessibility

@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: runder Panzer mit Platten, heller Bauchpanzer, großer Kopf.
  */
 
-import type { Look, AnimalProps } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -12,44 +12,40 @@ import {
 } from '../../petParts';
 import { Face, IVORY, line } from './shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#b4d9cc',
-  neutral: '#97d678',
-  warm:    '#b5da68',
+const FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#97d678',
+  yellow: '#b5da68',
 };
 
-const SPOT: Record<Look, string> = {
-  frozen:  '#93b4f0',
-  cold:    '#8cbcae',
-  neutral: '#6fb556',
-  warm:    '#8db846',
+const SPOT: Record<Shade, string> = {
+  blue:   '#93b4f0',
+  own:    '#6fb556',
+  yellow: '#8db846',
 };
 
-const SHELL: Record<Look, string> = {
-  frozen:  '#7f9bd8',
-  cold:    '#8a7d62',
-  neutral: '#8a6a38',
-  warm:    '#99702f',
+const SHELL: Record<Shade, string> = {
+  blue:   '#7f9bd8',
+  own:    '#8a6a38',
+  yellow: '#99702f',
 };
 
-const BELLY: Record<Look, string> = {
-  frozen:  '#eff6ff',
-  cold:    '#e9e4cc',
-  neutral: '#f4e3a1',
-  warm:    '#f8e28e',
+const BELLY: Record<Shade, string> = {
+  blue:   '#eff6ff',
+  own:    '#f4e3a1',
+  yellow: '#f8e28e',
 };
 
-export function TurtleV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const spot = SPOT[mood];
-  const shell = SHELL[mood];
-  const belly = BELLY[mood];
+export function TurtleV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const spot = SPOT[tint];
+  const shell = SHELL[tint];
+  const belly = BELLY[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Panzer mit Platten ── */}
       <path d="M33,34 C50,34 61,47 61,60 C61,70 50,74 33,74 C16,74 5,70 5,60 C5,47 16,34 33,34 Z" fill={shell} {...line} />
@@ -81,12 +77,12 @@ export function TurtleV2({ mood, size = 80, blinking = false, ariaLabel }: Anima
       <circle cx="31" cy="33" r="0.8" fill={OUTLINE} />
       <circle cx="35" cy="33" r="0.8" fill={OUTLINE} />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} right={{ x: 61, y: 20 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 18 }} right={{ x: 61, y: 20 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={28} eyeDx={9} mouthY={37.5} />
       <PetBlush mood={mood} leftCx={19.5} rightCx={46.5} cy={36} rx={3.5} ry={2.5} />
-      <PetScarf mood={mood} x={17} y={43} width={32} knotCx={46} knotCy={50} />
+      <PetScarf x={17} y={43} width={32} knotCx={46} knotCy={50} />
     </PetSvg>
   );
 }

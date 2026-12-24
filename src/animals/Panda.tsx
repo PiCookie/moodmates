@@ -11,31 +11,30 @@
  *   frozen    < 0 °C  X-Augen (weiß auf schwarz), Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetWorriedBrows,
+  
 } from '../petParts';
 
-const PANDA_FUR: Record<Look, string> = {
-  frozen:  '#dbeafe',
-  cold:    '#f1f5f9',
-  neutral: '#f8f5f0',
-  warm:    '#fef9c3',
+const PANDA_FUR: Record<Shade, string> = {
+  blue:   '#dbeafe',
+  own:    '#f8f5f0',
+  yellow: '#fef9c3',
 };
 
 const PANDA_BLACK = '#1e1e1e';
 const PANDA_NOSE  = '#3d2b1f';
 
-export function Panda({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = PANDA_FUR[mood];
+export function Panda({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = PANDA_FUR[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={74} />
+      <PetIcicles y={74} />
 
       {/* ── Körper ── */}
       <ellipse cx="32" cy="63" rx="16" ry="12" fill={fur} stroke={OUTLINE} strokeWidth="1.5" />
@@ -55,15 +54,15 @@ export function Panda({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
       <circle cx="16" cy="17" r="7" fill={PANDA_BLACK} stroke={OUTLINE} strokeWidth="1.5" />
       <circle cx="48" cy="17" r="7" fill={PANDA_BLACK} stroke={OUTLINE} strokeWidth="1.5" />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 30 }} right={{ x: 60, y: 28 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 30 }} right={{ x: 60, y: 28 }} />
+      <PetSun />
 
       {/* ── Schwarze Augenringe (das Panda-Merkmal) ── */}
       <ellipse cx="24" cy="31" rx="6" ry="5" fill={PANDA_BLACK} />
       <ellipse cx="40" cy="31" rx="6" ry="5" fill={PANDA_BLACK} />
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="20" y1="31" x2="28" y2="31" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
           <line x1="36" y1="31" x2="44" y2="31" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
@@ -78,22 +77,6 @@ export function Panda({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
           <circle cx="38.8" cy="29.8" r="0.9" fill="white" opacity="0.8" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 17, y1: 22, x2: 29, y2: 25 }}
-        rightBrow={{ x1: 35, y1: 25, x2: 47, y2: 22 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="24" cy="31" r="3.5" fill="white" />
-          <circle cx="40" cy="31" r="3.5" fill="white" />
-          <circle cx="24" cy="31" r="2"   fill={PANDA_BLACK} />
-          <circle cx="40" cy="31" r="2"   fill={PANDA_BLACK} />
-          <circle cx="22.8" cy="29.8" r="0.9" fill="white" opacity="0.8" />
-          <circle cx="38.8" cy="29.8" r="0.9" fill="white" opacity="0.8" />
-        </>
-      )}
 
       {/* Frozen: weiße X-Augen auf den schwarzen Augenringen */}
       {mood === 'frozen' && (
@@ -112,20 +95,17 @@ export function Panda({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
       <PetBlush mood={mood} leftCx={14} rightCx={50} cy={43} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M28,44 Q32,48 36,44" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {mood === 'warm' && (
+      {mood === 'neutral' && warm && (
         <path d="M27,44 Q32,50 37,44" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
-      {mood === 'cold' && (
-        <path d="M28,46 Q32,42 36,46" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'frozen' && (
         <path d="M26,45 Q30,41 32,45 Q34,41 38,45" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={10} y={50} width={44} knotCx={53} knotCy={55} />
+      <PetScarf x={10} y={50} width={44} knotCx={53} knotCy={55} />
     </PetSvg>
   );
 }

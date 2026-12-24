@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: gelbes Gefieder, breiter flacher Schnabel, Flügel nach außen, Schwimmfüße, Federlocke.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -12,36 +12,33 @@ import {
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
 
-const FEATHER: Record<Look, string> = {
-  frozen:  '#d3e3fa',
-  cold:    '#efe2a0',
-  neutral: '#ffe066',
-  warm:    '#ffd84a',
+const FEATHER: Record<Shade, string> = {
+  blue:   '#d3e3fa',
+  own:    '#ffe066',
+  yellow: '#ffd84a',
 };
 
-const WING: Record<Look, string> = {
-  frozen:  '#b9d0f3',
-  cold:    '#ded086',
-  neutral: '#fbcf3c',
-  warm:    '#f8c32a',
+const WING: Record<Shade, string> = {
+  blue:   '#b9d0f3',
+  own:    '#fbcf3c',
+  yellow: '#f8c32a',
 };
 
-const BILL: Record<Look, string> = {
-  frozen:  '#b6c4ea',
-  cold:    '#d9965c',
-  neutral: '#f7891f',
-  warm:    '#fb7d12',
+const BILL: Record<Shade, string> = {
+  blue:   '#b6c4ea',
+  own:    '#f7891f',
+  yellow: '#fb7d12',
 };
 
-export function Duck({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const feather = FEATHER[mood];
-  const wing = WING[mood];
-  const bill = BILL[mood];
+export function Duck({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const feather = FEATHER[tint];
+  const wing = WING[tint];
+  const bill = BILL[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Schwanzfedern ── */}
       <path d="M46,62 C52,60 56,56 60,52 C61,60 58,68 50,70 Z" fill={wing} {...line} />
@@ -69,8 +66,8 @@ export function Duck({ mood, size = 80, blinking = false, ariaLabel }: AnimalPro
       {/* ── Kopf ── */}
       <ellipse cx="33" cy="30" rx="16.5" ry="16" fill={feather} {...line} />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 14 }} right={{ x: 62, y: 16 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 14 }} right={{ x: 62, y: 16 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={27} eyeDx={7.5} mouthY={38} mouth={false} />
 
@@ -80,7 +77,7 @@ export function Duck({ mood, size = 80, blinking = false, ariaLabel }: AnimalPro
       {[30, 36].map((cx) => <circle key={cx} cx={cx} cy="35.5" r="0.8" fill={OUTLINE} />)}
 
       <PetBlush mood={mood} leftCx={20.5} rightCx={45.5} cy={33.5} rx={2.8} ry={2.1} />
-      <PetScarf mood={mood} x={20} y={43.5} width={26} knotCx={43} knotCy={49.5} small />
+      <PetScarf x={20} y={43.5} width={26} knotCx={43} knotCy={49.5} small />
     </PetSvg>
   );
 }

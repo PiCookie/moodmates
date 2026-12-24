@@ -23,7 +23,8 @@ describe('Kleidung und Extras', () => {
   it.each(ALL_PET_TYPES)('zieht %s von sich aus keinen Schal an, auch wenn es kalt ist', (type) => {
     for (const design of designsOf(type)) {
       for (const mood of ['cold', 'frozen'] as const) {
-        expect(markup({ type, design, mood, outfit: { neck: 'scarf' } })).not.toBe(markup({ type, design, mood }));
+        const cold = { type, design, mood, weather: mood };
+        expect(markup({ ...cold, outfit: { neck: 'scarf' } })).not.toBe(markup(cold));
       }
     }
   });

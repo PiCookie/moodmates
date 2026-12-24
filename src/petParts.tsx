@@ -7,9 +7,10 @@
 
 import { useContext } from 'react';
 import type { ReactNode } from 'react';
-import type { Look } from './shared';
+import type { Mood } from './shared';
 import { OUTLINE } from './shared';
 import { WearContext } from './wear';
+import { FaceLayer } from './faceParts';
 import type { Anchor } from './anchors';
 import { OutfitLayer } from './outfitParts';
 
@@ -17,14 +18,13 @@ import { OutfitLayer } from './outfitParts';
 
 interface SvgProps {
   size: number;
-  shivering: boolean;
   ariaLabel: string;
   children: ReactNode;
   viewBoxWidth?: number;
 }
 
-export function PetSvg({ size, shivering, ariaLabel, children, viewBoxWidth = 66 }: SvgProps) {
-  const { outfit, anchor, sweating } = useContext(WearContext);
+export function PetSvg({ size, ariaLabel, children, viewBoxWidth = 66 }: SvgProps) {
+  const { outfit, effects, anchor, shivering, mood, blinking } = useContext(WearContext);
   return (
     <svg
       width={Math.round(size * (viewBoxWidth / 66))}
@@ -40,8 +40,9 @@ export function PetSvg({ size, shivering, ariaLabel, children, viewBoxWidth = 66
       aria-label={ariaLabel}
     >
       {children}
+      <FaceLayer mood={mood} anchor={anchor} blinking={blinking} />
       <OutfitLayer outfit={outfit} anchor={anchor} />
-      {sweating && <PetSweat anchor={anchor} />}
+      {effects?.includes('sweat') && <PetSweat anchor={anchor} />}
     </svg>
   );
 }
@@ -52,19 +53,18 @@ export function PetShadow({ cx = 32 }: { cx?: number }) {
   return <ellipse cx={cx} cy="86" rx="16" ry="2" fill="rgba(0,0,0,0.15)" />;
 }
 
-// ─── Icicles (frozen) ────────────────────────────────────────────────────────
+// ─── Icicles (Extra) ────────────────────────────────────────────────────────
 // leftX/rightX: x of left edge of outer icicles; center icicle is always at x=29–37
 
 interface IciclesProps {
-  mood: Look;
   y?: number;     // top y of icicles (default 73)
   leftX?: number; // default 19
   rightX?: number;// default 41
 }
 
-export function PetIcicles({ mood, y = 73, leftX = 19, rightX = 41 }: IciclesProps) {
+export function PetIcicles({ y = 73, leftX = 19, rightX = 41 }: IciclesProps) {
   const on = useContext(WearContext).effects?.includes('icicles');
-  if (mood !== 'frozen' && !on) return null;
+  if (!on) return null;
   const b  = y + 10;  // short icicle bottom
   const bl = y + 12;  // center icicle bottom (taller)
   const lm = leftX  + 3;
@@ -78,13 +78,13 @@ export function PetIcicles({ mood, y = 73, leftX = 19, rightX = 41 }: IciclesPro
   );
 }
 
-// ─── Sun (warm) ──────────────────────────────────────────────────────────────
+// ─── Sun (Wetter) ──────────────────────────────────────────────────────────────
 // Default right-corner position (cx=58, cy=12).
 // Pass cx/cy to reposition — e.g. Lion uses cx=8, cy=10 (left corner, mane blocks right).
 
-export function PetSun({ mood, cx = 58, cy = 12 }: { mood: Look; cx?: number; cy?: number }) {
+export function PetSun({ cx = 58, cy = 12 }: { cx?: number; cy?: number }) {
   const on = useContext(WearContext).effects?.includes('sun');
-  if (mood !== 'warm' && !on) return null;
+  if (!on) return null;
   return (
     <g opacity="0.9">
       <circle cx={cx}   cy={cy}   r="5"  fill="#fbbf24" />
@@ -139,14 +139,13 @@ function Snowflake({ cx, cy, r, diag, strokeWidth, opacity, color }: {
 }
 
 interface SnowflakesProps {
-  mood: Look;
   left: SnowflakeCenter;
   right?: SnowflakeCenter;
 }
 
-export function PetSnowflakes({ mood, left, right }: SnowflakesProps) {
+export function PetSnowflakes({ left, right }: SnowflakesProps) {
   const on = useContext(WearContext).effects?.includes('snow');
-  if (mood !== 'cold' && mood !== 'frozen' && !on) return null;
+  if (!on) return null;
   return (
     <>
       <Snowflake cx={left.x} cy={left.y} r={4} diag={2.6} strokeWidth={1.2} opacity={0.75} color="#93c5fd" />
@@ -161,7 +160,6 @@ export function PetSnowflakes({ mood, left, right }: SnowflakesProps) {
 // small=true: thinner scarf (height=9, rx=4.5, knotR=5) for turtle/capybara.
 
 interface ScarfProps {
-  mood?: Look;
   x: number;
   y: number;
   width: number;
@@ -190,7 +188,7 @@ export function PetScarf({ x, y, width, knotCx, knotCy, small = false }: ScarfPr
 // ─── Cheek Blush ─────────────────────────────────────────────────────────────
 
 interface BlushProps {
-  mood: Look;
+  mood: Mood;
   leftCx: number;
   rightCx: number;
   cy: number;
@@ -199,9 +197,14 @@ interface BlushProps {
 }
 
 export function PetBlush({ mood, leftCx, rightCx, cy, rx = 7, ry = 4 }: BlushProps) {
-  if (mood !== 'warm' && mood !== 'cold' && mood !== 'frozen') return null;
-  const fill    = mood === 'warm' ? '#fca5a5' : '#93c5fd';
-  const opacity = mood === 'warm' ? 0.5       : 0.4;
+  const warm = useContext(WearContext).warm;
+  // Frierende Gesichter haben blaue Wangen, warmes Wetter macht sie rot
+  const chilly = mood === 'frozen';
+  // Die übrigen Gesichter bringen ihre Wangen selbst mit (faceParts.tsx)
+  if (mood !== 'neutral' && !chilly) return null;
+  if (!chilly && !warm) return null;
+  const fill    = chilly ? '#93c5fd' : '#fca5a5';
+  const opacity = chilly ? 0.4       : 0.5;
   return (
     <>
       <ellipse cx={leftCx}  cy={cy} rx={rx} ry={ry} fill={fill} opacity={opacity} />
@@ -216,7 +219,7 @@ export function PetBlush({ mood, leftCx, rightCx, cy, rx = 7, ry = 4 }: BlushPro
 interface EyeBox { l: number; t: number; r: number; b: number }
 
 export function PetFrozenEyes({ mood, leftBox, rightBox }: {
-  mood: Look;
+  mood: Mood;
   leftBox: EyeBox;
   rightBox: EyeBox;
 }) {
@@ -227,25 +230,6 @@ export function PetFrozenEyes({ mood, leftBox, rightBox }: {
       <line x1={leftBox.r}  y1={leftBox.t}  x2={leftBox.l}  y2={leftBox.b}  stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
       <line x1={rightBox.l} y1={rightBox.t} x2={rightBox.r} y2={rightBox.b} stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
       <line x1={rightBox.r} y1={rightBox.t} x2={rightBox.l} y2={rightBox.b} stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
-    </>
-  );
-}
-
-// ─── Worried Eyebrows (cold) ─────────────────────────────────────────────────
-// Two slanted brow lines — inner end lower than outer end = worried look.
-
-interface BrowLine { x1: number; y1: number; x2: number; y2: number }
-
-export function PetWorriedBrows({ mood, leftBrow, rightBrow }: {
-  mood: Look;
-  leftBrow: BrowLine;
-  rightBrow: BrowLine;
-}) {
-  if (mood !== 'cold') return null;
-  return (
-    <>
-      <line x1={leftBrow.x1}  y1={leftBrow.y1}  x2={leftBrow.x2}  y2={leftBrow.y2}  stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" />
-      <line x1={rightBrow.x1} y1={rightBrow.y1} x2={rightBrow.x2} y2={rightBrow.y2} stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" />
     </>
   );
 }

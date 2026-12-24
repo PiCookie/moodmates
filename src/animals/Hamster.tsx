@@ -12,30 +12,29 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const HAMSTER_FUR: Record<Look, string> = {
-  frozen:  '#9fc8e8',
-  cold:    '#d4aa7c',
-  neutral: '#d08a45',
-  warm:    '#b87530',
+const HAMSTER_FUR: Record<Shade, string> = {
+  blue:   '#9fc8e8',
+  own:    '#d08a45',
+  yellow: '#b87530',
 };
 
 const EAR_INNER = '#e8a090';
 
-export function Hamster({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur   = HAMSTER_FUR[mood];
+export function Hamster({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur   = HAMSTER_FUR[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Füße ── */}
       <ellipse cx="23" cy="75" rx="8" ry="3.5" fill={fur} stroke={OUTLINE} strokeWidth="1" />
@@ -57,11 +56,11 @@ export function Hamster({ mood, size = 80, blinking = false, ariaLabel }: Animal
       {/* ── Gesicht: breite Ellipse für volle Backentaschen, einfarbig ── */}
       <ellipse cx="33" cy="38" rx="22" ry="14" fill={fur} stroke={OUTLINE} strokeWidth="1.5" />
 
-      <PetSnowflakes mood={mood} left={{ x: 2, y: 24 }} right={{ x: 59, y: 24 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 2, y: 24 }} right={{ x: 59, y: 24 }} />
+      <PetSun />
 
       {/* ── Augen (kleine schwarze Knopfaugen, hoch am Kopf) ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="26" y1="29" x2="31" y2="29" stroke={OUTLINE} strokeWidth="2" strokeLinecap="round" />
           <line x1="35" y1="29" x2="40" y2="29" stroke={OUTLINE} strokeWidth="2" strokeLinecap="round" />
@@ -74,20 +73,6 @@ export function Hamster({ mood, size = 80, blinking = false, ariaLabel }: Animal
           <circle cx="36.5" cy="28" r="1.1" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 22, y1: 22, x2: 31, y2: 25 }}
-        rightBrow={{ x1: 35, y1: 25, x2: 44, y2: 22 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="28.5" cy="30" r="3"   fill={OUTLINE} />
-          <circle cx="37.5" cy="30" r="3"   fill={OUTLINE} />
-          <circle cx="27.5" cy="29" r="1.1" fill="white" opacity="0.65" />
-          <circle cx="36.5" cy="29" r="1.1" fill="white" opacity="0.65" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}
@@ -108,20 +93,17 @@ export function Hamster({ mood, size = 80, blinking = false, ariaLabel }: Animal
       <PetBlush mood={mood} leftCx={14} rightCx={52} cy={49} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M30,45 Q33,49 36,45" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {mood === 'warm' && (
+      {mood === 'neutral' && warm && (
         <path d="M29,45 Q33,50 37,45" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
-      {mood === 'cold' && (
-        <path d="M30,47 Q33,43 36,47" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'frozen' && (
         <path d="M28,46 Q31,42 33,46 Q35,42 38,46" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={9} y={53} width={48} knotCx={55} knotCy={58} />
+      <PetScarf x={9} y={53} width={48} knotCx={55} knotCy={58} />
     </PetSvg>
   );
 }

@@ -4,42 +4,40 @@
  * Erkennungsmerkmale: blauer Körper, dunkle Palettenzeichnung, gelbe Schwanzflosse.
  */
 
-import type { Look, AnimalProps } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
+import { eyesOpen } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#8fa9d0',
-  neutral: '#3f86e8',
-  warm:    '#3577dc',
+const FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#3f86e8',
+  yellow: '#3577dc',
 };
 
-const DARK: Record<Look, string> = {
-  frozen:  '#7f9bd8',
-  cold:    '#4a5878',
-  neutral: '#1d3261',
-  warm:    '#1b2c55',
+const DARK: Record<Shade, string> = {
+  blue:   '#7f9bd8',
+  own:    '#1d3261',
+  yellow: '#1b2c55',
 };
 
-const TAIL: Record<Look, string> = {
-  frozen:  '#e0ecff',
-  cold:    '#e6dc9a',
-  neutral: '#fbd12f',
-  warm:    '#f8c51b',
+const TAIL: Record<Shade, string> = {
+  blue:   '#e0ecff',
+  own:    '#fbd12f',
+  yellow: '#f8c51b',
 };
 
-export function BlueTangV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const dark = DARK[mood];
-  const tail = TAIL[mood];
+export function BlueTangV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const dark = DARK[tint];
+  const tail = TAIL[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={66} />
+      <PetIcicles y={66} />
 
       {/* ── Gelbe Schwanzflosse, blaue Rücken- und Bauchflosse ── */}
       <path d="M50,41 C54,36 59,31 64,30 C61,38 61,54 64,62 C59,61 54,56 50,51 Z" fill={tail} {...line} />
@@ -53,9 +51,9 @@ export function BlueTangV2({ mood, size = 80, blinking = false, ariaLabel }: Ani
       {/* ── Seitenflosse mit gelbem Rand ── */}
       <path d="M36,49 C43,48 46,52 45,58 C39,60 35,56 36,49 Z" fill={tail} {...line} />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 16 }} right={{ x: 61, y: 18 }} />
-      <PetSun mood={mood} cx={63} cy={12} />
-      {!((mood === 'neutral' || mood === 'warm') && blinking) && [15.5, 30.5].map((cx) => (
+      <PetSnowflakes left={{ x: 4, y: 16 }} right={{ x: 61, y: 18 }} />
+      <PetSun cx={63} cy={12} />
+      {!(eyesOpen(mood) && blinking) && [15.5, 30.5].map((cx) => (
         <ellipse key={cx} cx={cx} cy="40" rx="5.2" ry="5.6" fill="white" {...line} />
       ))}
       <g transform="translate(-10 0)">
@@ -63,7 +61,7 @@ export function BlueTangV2({ mood, size = 80, blinking = false, ariaLabel }: Ani
       </g>
       <PetBlush mood={mood} leftCx={11.5} rightCx={34.5} cy={49} rx={3} ry={2.2} />
       <g transform="rotate(105 44 48)">
-        <PetScarf mood={mood} x={26} y={43} width={38} knotCx={52} knotCy={43} />
+        <PetScarf x={26} y={43} width={38} knotCx={52} knotCy={43} />
       </g>
     </PetSvg>
   );

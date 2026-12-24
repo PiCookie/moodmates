@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: runder Kopf ohne Ohren, Schnauzbart, Vorderflossen und gegabelte Schwanzflosse.
  */
 
-import type { Look, AnimalProps } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -12,36 +12,33 @@ import {
 } from '../../petParts';
 import { Face, line } from './shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#aab8c8',
-  neutral: '#93a4b8',
-  warm:    '#b0a294',
+const FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#93a4b8',
+  yellow: '#b0a294',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#eff6ff',
-  cold:    '#e8edf3',
-  neutral: '#e7ebf0',
-  warm:    '#efe6da',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#eff6ff',
+  own:    '#e7ebf0',
+  yellow: '#efe6da',
 };
 
-const SPOT: Record<Look, string> = {
-  frozen:  '#93b4f0',
-  cold:    '#8d9cb0',
-  neutral: '#74869c',
-  warm:    '#93857a',
+const SPOT: Record<Shade, string> = {
+  blue:   '#93b4f0',
+  own:    '#74869c',
+  yellow: '#93857a',
 };
 
-export function SealV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const light = LIGHT[mood];
-  const spot = SPOT[mood];
+export function SealV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const light = LIGHT[tint];
+  const spot = SPOT[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Kopf und Körper in einem Umriss ── */}
       <path d="M33,15 C45,15 52,24 52,35 C52,42 50,46 52,54 C55,66 52,75 42,75 L24,75 C14,75 11,66 14,54 C16,46 14,42 14,35 C14,24 21,15 33,15 Z" fill={fur} {...line} />
@@ -69,12 +66,12 @@ export function SealV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalP
       <ellipse cx="33" cy="39.5" rx="3" ry="2.2" fill={OUTLINE} />
       <path d="M23,42 L10,39.5 M23,45 L10,45.5 M43,42 L56,39.5 M43,45 L56,45.5" {...line} strokeWidth="0.9" opacity="0.55" />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} right={{ x: 61, y: 20 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 18 }} right={{ x: 61, y: 20 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={31} eyeDx={9} mouthY={44.5} />
       <PetBlush mood={mood} leftCx={19} rightCx={47} cy={39} rx={3.2} ry={2.3} />
-      <PetScarf mood={mood} x={15} y={50} width={36} knotCx={48} knotCy={57} />
+      <PetScarf x={15} y={50} width={36} knotCx={48} knotCy={57} />
     </PetSvg>
   );
 }

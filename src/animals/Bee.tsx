@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: gestreifter Hinterleib mit Stachel, durchsichtige Flügel, Fühler.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -12,39 +12,36 @@ import {
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
 
-const YELLOW: Record<Look, string> = {
-  frozen:  '#cfe0f7',
-  cold:    '#e9d488',
-  neutral: '#ffd23f',
-  warm:    '#ffc41f',
+const YELLOW: Record<Shade, string> = {
+  blue:   '#cfe0f7',
+  own:    '#ffd23f',
+  yellow: '#ffc41f',
 };
 
-const STRIPE: Record<Look, string> = {
-  frozen:  '#5d74a8',
-  cold:    '#55474a',
-  neutral: '#3d2b25',
-  warm:    '#4a2f22',
+const STRIPE: Record<Shade, string> = {
+  blue:   '#5d74a8',
+  own:    '#3d2b25',
+  yellow: '#4a2f22',
 };
 
-const WING: Record<Look, string> = {
-  frozen:  '#eef5ff',
-  cold:    '#e8f1f8',
-  neutral: '#dff2fb',
-  warm:    '#e6f6f8',
+const WING: Record<Shade, string> = {
+  blue:   '#eef5ff',
+  own:    '#dff2fb',
+  yellow: '#e6f6f8',
 };
 
-export function Bee({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const yellow = YELLOW[mood];
-  const stripe = STRIPE[mood];
+export function Bee({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const yellow = YELLOW[tint];
+  const stripe = STRIPE[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Flügel ── */}
       {[{ x: 11, a: -55 }, { x: 55, a: 55 }].map(({ x, a }) => (
-        <ellipse key={x} cx={x} cy="44" rx="8.5" ry="13.5" fill={WING[mood]} {...line} transform={`rotate(${a} ${x} 44)`} />
+        <ellipse key={x} cx={x} cy="44" rx="8.5" ry="13.5" fill={WING[tint]} {...line} transform={`rotate(${a} ${x} 44)`} />
       ))}
       <path d="M8,42 L17,48 M58,42 L49,48" {...line} strokeWidth="0.9" opacity="0.4" />
 
@@ -77,12 +74,12 @@ export function Bee({ mood, size = 80, blinking = false, ariaLabel }: AnimalProp
       <ellipse cx="33" cy="31" rx="17.5" ry="16" fill={yellow} {...line} />
       <path d="M29,15.6 Q33,21 37,15.6 Q33,14.4 29,15.6 Z" fill={OUTLINE} />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 16 }} right={{ x: 62, y: 18 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 16 }} right={{ x: 62, y: 18 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={30} eyeDx={7.5} mouthY={38} />
       <PetBlush mood={mood} leftCx={21.5} rightCx={44.5} cy={37} rx={3} ry={2.2} />
-      <PetScarf mood={mood} x={19} y={45} width={28} knotCx={44} knotCy={51} small />
+      <PetScarf x={19} y={45} width={28} knotCx={44} knotCy={51} small />
     </PetSvg>
   );
 }

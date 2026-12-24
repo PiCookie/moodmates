@@ -9,20 +9,20 @@
  */
 
 import type { AnimalProps } from '../shared';
-import { BODY_FILL, OUTLINE, PINK } from '../shared';
+import { BODY_FILL, OUTLINE, PINK, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-export function Cat({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const body = BODY_FILL[mood];
+export function Cat({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const body = BODY_FILL[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={30} />
-      <PetIcicles mood={mood} y={73} />
+      <PetIcicles y={73} />
 
       {/* ── Schwanz ── */}
       <path d="M46,66 Q62,58 58,46" stroke={OUTLINE} strokeWidth="3" strokeLinecap="round" fill="none" />
@@ -51,11 +51,11 @@ export function Cat({ mood, size = 80, blinking = false, ariaLabel }: AnimalProp
       <line x1="47" y1="39" x2="62" y2="37" stroke={OUTLINE} strokeWidth="1" strokeLinecap="round" opacity="0.6" />
       <line x1="47" y1="41" x2="62" y2="43" stroke={OUTLINE} strokeWidth="1" strokeLinecap="round" opacity="0.6" />
 
-      <PetSnowflakes mood={mood} left={{ x: 5, y: 24 }} right={{ x: 60, y: 17 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 5, y: 24 }} right={{ x: 60, y: 17 }} />
+      <PetSun />
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <rect x="19" y="33" width="9" height="1" rx="0.5" fill={OUTLINE} />
           <rect x="38" y="33" width="9" height="1" rx="0.5" fill={OUTLINE} />
@@ -67,18 +67,7 @@ export function Cat({ mood, size = 80, blinking = false, ariaLabel }: AnimalProp
         </>
       ))}
 
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 18, y1: 25, x2: 29, y2: 28 }}
-        rightBrow={{ x1: 37, y1: 28, x2: 48, y2: 25 }}
-      />
       {/* Schräge Strich-Augen (kalt) */}
-      {mood === 'cold' && (
-        <>
-          <line x1="19" y1="35" x2="29" y2="31" stroke={OUTLINE} strokeWidth="3" strokeLinecap="round" />
-          <line x1="37" y1="31" x2="47" y2="35" stroke={OUTLINE} strokeWidth="3" strokeLinecap="round" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}
@@ -92,17 +81,14 @@ export function Cat({ mood, size = 80, blinking = false, ariaLabel }: AnimalProp
       <PetBlush mood={mood} leftCx={14} rightCx={50} cy={46} />
 
       {/* ── Mund ── */}
-      {(mood === 'warm' || mood === 'neutral') && (
+      {(mood === 'neutral') && (
         <path d="M26,45 Q29,50 32,45 Q35,50 38,45" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
-      {mood === 'cold' && (
-        <path d="M26,49 Q32,44 38,49" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'frozen' && (
         <path d="M23,47 Q27,43 31,47 Q35,51 39,47 Q43,43 47,47" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={10} y={53} width={44} knotCx={53} knotCy={58} />
+      <PetScarf x={10} y={53} width={44} knotCx={53} knotCy={58} />
     </PetSvg>
   );
 }

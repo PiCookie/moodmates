@@ -11,36 +11,34 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const ELEFANT_FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#cbd5e1',
-  neutral: '#94a3b8',
-  warm:    '#a8a29e',
+const ELEFANT_FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#94a3b8',
+  yellow: '#a8a29e',
 };
 
-const ELEFANT_EAR_INNER: Record<Look, string> = {
-  frozen:  '#dbeafe',
-  cold:    '#e2e8f0',
-  neutral: '#b4bec8',
-  warm:    '#c4b5a5',
+const ELEFANT_EAR_INNER: Record<Shade, string> = {
+  blue:   '#dbeafe',
+  own:    '#b4bec8',
+  yellow: '#c4b5a5',
 };
 
-export function Elephant({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur   = ELEFANT_FUR[mood];
-  const earInner = ELEFANT_EAR_INNER[mood];
+export function Elephant({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur   = ELEFANT_FUR[tint];
+  const earInner = ELEFANT_EAR_INNER[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={32} />
-      <PetIcicles mood={mood} y={74} />
+      <PetIcicles y={74} />
 
       {/* ── Schwanz ── */}
       <path d="M44,62 Q53,56 51,48" stroke={OUTLINE} strokeWidth="5" strokeLinecap="round" fill="none" />
@@ -67,10 +65,10 @@ export function Elephant({ mood, size = 80, blinking = false, ariaLabel }: Anima
       <circle cx="32" cy="35" r="15" fill={fur} stroke={OUTLINE} strokeWidth="1.5" />
 
       {/* ── Schal ── */}
-      <PetScarf mood={mood} x={11} y={50} width={42} knotCx={52} knotCy={55} />
+      <PetScarf x={11} y={50} width={42} knotCx={52} knotCy={55} />
 
       {/* ── Stoßzähne (neutral + warm) — vor dem Rüssel, damit Rüssel sie überdeckt ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <>
           {/* Kubische Bézierkurve: Bogen nach außen, Spitze dreht nach innen */}
           <path d="M29,45 C19,51 17,58 25,62" stroke="#f5efe0" strokeWidth="3.5" strokeLinecap="round" fill="none" />
@@ -88,11 +86,11 @@ export function Elephant({ mood, size = 80, blinking = false, ariaLabel }: Anima
       <ellipse cx="18.5" cy="67" rx="1.5" ry="1" fill={OUTLINE} opacity="0.5" />
       <ellipse cx="21.5" cy="67" rx="1.5" ry="1" fill={OUTLINE} opacity="0.5" />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} right={{ x: 61, y: 18 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 18 }} right={{ x: 61, y: 18 }} />
+      <PetSun />
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="23" y1="30" x2="30" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="34" y1="30" x2="41" y2="30" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -105,20 +103,6 @@ export function Elephant({ mood, size = 80, blinking = false, ariaLabel }: Anima
           <circle cx="36.3" cy="28.8" r="1.2" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 20, y1: 23, x2: 31, y2: 26 }}
-        rightBrow={{ x1: 33, y1: 26, x2: 44, y2: 23 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="26.5" cy="31" r="3.5" fill={OUTLINE} />
-          <circle cx="37.5" cy="31" r="3.5" fill={OUTLINE} />
-          <circle cx="25.3" cy="29.8" r="1.2" fill="white" opacity="0.65" />
-          <circle cx="36.3" cy="29.8" r="1.2" fill="white" opacity="0.65" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}

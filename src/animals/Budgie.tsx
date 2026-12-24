@@ -4,50 +4,46 @@
  * Erkennungsmerkmale: gelbes Gesicht, gestreifter Hinterkopf, Wangenflecken, Hakenschnabel, langer Schwanz, Sitzstange.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
-const BODY: Record<Look, string> = {
-  frozen:  '#b7d0f7',
-  cold:    '#8fbfc4',
-  neutral: '#4fc3d9',
-  warm:    '#46c6d4',
+const BODY: Record<Shade, string> = {
+  blue:   '#b7d0f7',
+  own:    '#4fc3d9',
+  yellow: '#46c6d4',
 };
 
-const WING: Record<Look, string> = {
-  frozen:  '#dce8fb',
-  cold:    '#dcdcd4',
-  neutral: '#eaf6f8',
-  warm:    '#fbf6e2',
+const WING: Record<Shade, string> = {
+  blue:   '#dce8fb',
+  own:    '#eaf6f8',
+  yellow: '#fbf6e2',
 };
 
-const FACE: Record<Look, string> = {
-  frozen:  '#eef5ff',
-  cold:    '#ecdf9c',
-  neutral: '#ffe25c',
-  warm:    '#ffd83f',
+const FACE: Record<Shade, string> = {
+  blue:   '#eef5ff',
+  own:    '#ffe25c',
+  yellow: '#ffd83f',
 };
 
-const BEAK: Record<Look, string> = {
-  frozen:  '#b6c4ea',
-  cold:    '#c9a574',
-  neutral: '#f2a93b',
-  warm:    '#f7a82c',
+const BEAK: Record<Shade, string> = {
+  blue:   '#b6c4ea',
+  own:    '#f2a93b',
+  yellow: '#f7a82c',
 };
 
-export function Budgie({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const body = BODY[mood];
-  const face = FACE[mood];
-  const beak = BEAK[mood];
+export function Budgie({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const body = BODY[tint];
+  const face = FACE[tint];
+  const beak = BEAK[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={76} />
+      <PetIcicles y={76} />
 
       {/* ── Langer Schwanz ── */}
       <path d="M38,66 C44,72 50,79 54,86 C48,85 41,80 34,71 Z" fill={body} {...line} />
@@ -58,7 +54,7 @@ export function Budgie({ mood, size = 80, blinking = false, ariaLabel }: AnimalP
       {/* ── Flügel mit Wellenzeichnung ── */}
       {[undefined, 'translate(66 0) scale(-1 1)'].map((transform) => (
         <g key={transform ?? 'left'} transform={transform}>
-          <path d="M22,46 C14,50 11,60 14,70 C20,69 24,64 25,56 Z" fill={WING[mood]} {...line} />
+          <path d="M22,46 C14,50 11,60 14,70 C20,69 24,64 25,56 Z" fill={WING[tint]} {...line} />
           <path d="M15,57 Q18,59 21,56 M14.5,62 Q17.5,64 21,61 M15,66.5 Q17,68 19.5,66" {...line} strokeWidth="1" />
         </g>
       ))}
@@ -82,12 +78,12 @@ export function Budgie({ mood, size = 80, blinking = false, ariaLabel }: AnimalP
       <path d="M29.5,34.5 C30,32 36,32 36.5,34.5 Z" fill="#6c9be8" {...line} strokeWidth="1" />
       <path d="M29.5,34.5 C31,34 35,34 36.5,34.5 C36,38.5 34.5,41 33,41 C31.5,39 30,37 29.5,34.5 Z" fill={beak} {...line} strokeWidth="1.2" />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={28} eyeDx={8} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={19.5} rightCx={46.5} cy={34} rx={2.6} ry={2} />
-      <PetScarf mood={mood} x={21} y={43} width={24} knotCx={42} knotCy={49} small />
+      <PetScarf x={21} y={43} width={24} knotCx={42} knotCy={49} small />
     </PetSvg>
   );
 }

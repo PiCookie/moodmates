@@ -1,3 +1,4 @@
+import type { Mood } from './shared';
 // Reicht Kleidung und Extras an die gemeinsamen Bausteine der Zeichnungen (petParts) weiter.
 import { createContext } from 'react';
 import type { Effect, Outfit } from './outfit';
@@ -7,8 +8,13 @@ export interface Wear {
   outfit?: Outfit;
   effects?: readonly Effect[];
   anchor?: Anchor;
-  /** Schweißtropfen: bei "hot" oder als zugeschaltetes Extra */
-  sweating?: boolean;
+  /** Warmes Wetter: rote Wangen */
+  warm?: boolean;
+  /** Kaltes Wetter: das Tier zittert */
+  shivering?: boolean;
+  /** Für die Gesichter, die über der Zeichnung liegen */
+  mood?: Mood;
+  blinking?: boolean;
 }
 
 export const WearContext = createContext<Wear>({});

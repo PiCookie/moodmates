@@ -12,38 +12,36 @@
  *   frozen    < 0 °C  X-Augen (weiß auf dunklen Ringen), Eiszapfen, Schal
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetWorriedBrows,
+  
 } from '../petParts';
 
-const ERDMAENNCHEN_FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#fef3c7',
-  neutral: '#c4a882',
-  warm:    '#b08060',
+const ERDMAENNCHEN_FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#c4a882',
+  yellow: '#b08060',
 };
 
-const ERDMAENNCHEN_BELLY: Record<Look, string> = {
-  frozen:  '#eff6ff',
-  cold:    '#fffde7',
-  neutral: '#e8d5b7',
-  warm:    '#d4b896',
+const ERDMAENNCHEN_BELLY: Record<Shade, string> = {
+  blue:   '#eff6ff',
+  own:    '#e8d5b7',
+  yellow: '#d4b896',
 };
 
 const EYE_RING = '#4a3220';
 
-export function Meerkat({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur    = ERDMAENNCHEN_FUR[mood];
-  const belly  = ERDMAENNCHEN_BELLY[mood];
+export function Meerkat({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur    = ERDMAENNCHEN_FUR[tint];
+  const belly  = ERDMAENNCHEN_BELLY[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={32} />
-      <PetIcicles mood={mood} y={71} />
+      <PetIcicles y={71} />
 
       {/* ── Schwanz (hinter Körper, leicht geschwungen) ── */}
       <path d="M38,72 Q46,65 44,54 Q43,46 47,40" stroke={OUTLINE} strokeWidth="5" strokeLinecap="round" fill="none" />
@@ -82,11 +80,11 @@ export function Meerkat({ mood, size = 80, blinking = false, ariaLabel }: Animal
       <ellipse cx="25" cy="26" rx="5.5" ry="5" fill={EYE_RING} opacity="0.9" />
       <ellipse cx="39" cy="26" rx="5.5" ry="5" fill={EYE_RING} opacity="0.9" />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 13 }} right={{ x: 60, y: 13 }} />
-      <PetSun mood={mood} cx={58} cy={10} />
+      <PetSnowflakes left={{ x: 4, y: 13 }} right={{ x: 60, y: 13 }} />
+      <PetSun cx={58} cy={10} />
 
       {/* ── Augen (innerhalb der Ringe, weiß-auf-dunkel) ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="21" y1="26" x2="29" y2="26" stroke="white" strokeWidth="2" strokeLinecap="round" />
           <line x1="35" y1="26" x2="43" y2="26" stroke="white" strokeWidth="2" strokeLinecap="round" />
@@ -101,20 +99,6 @@ export function Meerkat({ mood, size = 80, blinking = false, ariaLabel }: Animal
           <circle cx="38" cy="25" r="0.8" fill="white"   opacity="0.7" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 18, y1: 18, x2: 29, y2: 21 }}
-        rightBrow={{ x1: 35, y1: 21, x2: 46, y2: 18 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="25" cy="27" r="3"   fill="white"   opacity="0.9" />
-          <circle cx="39" cy="27" r="3"   fill="white"   opacity="0.9" />
-          <circle cx="25" cy="27" r="1.8" fill={OUTLINE} />
-          <circle cx="39" cy="27" r="1.8" fill={OUTLINE} />
-        </>
-      )}
 
       {/* ── Frozen X-Augen (weiß auf dunklen Ringen) ── */}
       {mood === 'frozen' && (
@@ -133,20 +117,17 @@ export function Meerkat({ mood, size = 80, blinking = false, ariaLabel }: Animal
       <PetBlush mood={mood} leftCx={19} rightCx={45} cy={33} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M28,36 Q32,40 36,36" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {mood === 'warm' && (
+      {mood === 'neutral' && warm && (
         <path d="M27,36 Q32,41 37,36" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
-      {mood === 'cold' && (
-        <path d="M28,38 Q32,34 36,38" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'frozen' && (
         <path d="M26,37 Q29,33 32,37 Q35,33 38,37" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={21} y={39} width={22} knotCx={42} knotCy={44} small />
+      <PetScarf x={21} y={39} width={22} knotCx={42} knotCy={44} small />
     </PetSvg>
   );
 }

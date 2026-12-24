@@ -5,57 +5,53 @@
  * vorne Vogelkrallen, hinten Löwenpfoten.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
-const LION: Record<Look, string> = {
-  frozen:  '#a3b6e0',
-  cold:    '#bd9868',
-  neutral: '#d79a3f',
-  warm:    '#e3983a',
+const LION: Record<Shade, string> = {
+  blue:   '#a3b6e0',
+  own:    '#d79a3f',
+  yellow: '#e3983a',
 };
 
-const FEATHER: Record<Look, string> = {
-  frozen:  '#eef5ff',
-  cold:    '#eeebe6',
-  neutral: '#fbf5ea',
-  warm:    '#fff2da',
+const FEATHER: Record<Shade, string> = {
+  blue:   '#eef5ff',
+  own:    '#fbf5ea',
+  yellow: '#fff2da',
 };
 
-const WING: Record<Look, string> = {
-  frozen:  '#7f93c8',
-  cold:    '#80603f',
-  neutral: '#935f2c',
-  warm:    '#a05f26',
+const WING: Record<Shade, string> = {
+  blue:   '#7f93c8',
+  own:    '#935f2c',
+  yellow: '#a05f26',
 };
 
-const BEAK: Record<Look, string> = {
-  frozen:  '#b6c4ea',
-  cold:    '#d0aa60',
-  neutral: '#f8b52a',
-  warm:    '#ffc21f',
+const BEAK: Record<Shade, string> = {
+  blue:   '#b6c4ea',
+  own:    '#f8b52a',
+  yellow: '#ffc21f',
 };
 
 const WING_PATH = 'M22,52 C14,48 8,40 2,30 C0,37 1,41 3,44 C0,44 -1,43 -3,42 C-2,49 2,53 7,54 C5,55 3,55 1,55 C5,61 13,63 22,62 Z';
 
-export function Griffin({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const lion = LION[mood];
-  const feather = FEATHER[mood];
-  const beak = BEAK[mood];
+export function Griffin({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const lion = LION[tint];
+  const feather = FEATHER[tint];
+  const beak = BEAK[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Flügel hinter dem Körper ── */}
       {[undefined, 'translate(66 0) scale(-1 1)'].map((transform) => (
         <g key={transform ?? 'left'} transform={transform}>
-          <path d={WING_PATH} fill={WING[mood]} {...line} />
+          <path d={WING_PATH} fill={WING[tint]} {...line} />
           <path d="M6,44 Q12,50 20,54 M7,54 Q13,57 20,58" {...line} strokeWidth="0.9" opacity="0.5" />
         </g>
       ))}
@@ -63,7 +59,7 @@ export function Griffin({ mood, size = 80, blinking = false, ariaLabel }: Animal
       {/* ── Löwenschwanz mit Quaste ── */}
       <path d="M46,73 C58,77 65,70 62,62" {...line} strokeWidth="4.8" />
       <path d="M46,73 C58,77 65,70 62,62" stroke={lion} strokeWidth="2.4" strokeLinecap="round" fill="none" />
-      <path d="M62,55 C67,59 66,66 62,67 C58,65 58,59 62,55 Z" fill={WING[mood]} {...line} strokeWidth="1.2" />
+      <path d="M62,55 C67,59 66,66 62,67 C58,65 58,59 62,55 Z" fill={WING[tint]} {...line} strokeWidth="1.2" />
 
       {/* ── Löwenkörper ── */}
       <path d="M28,44 C20,47 16,55 16,64 C16,70 17,72 19,74 L47,74 C49,72 50,70 50,64 C50,55 46,47 38,44 Z" fill={lion} {...line} />
@@ -98,12 +94,12 @@ export function Griffin({ mood, size = 80, blinking = false, ariaLabel }: Animal
       {/* ── Hakenschnabel ── */}
       <path d="M26.5,33 C29,30.5 37,30.5 39.5,33 C39,38 36.5,42 33,44 C33,41 31,39 28.5,38 C27,36.5 26.5,35 26.5,33 Z" fill={beak} {...line} strokeWidth="1.3" />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={27} eyeDx={8} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={34} rx={2.6} ry={2} />
-      <PetScarf mood={mood} x={21} y={44.5} width={24} knotCx={42} knotCy={50.5} small />
+      <PetScarf x={21} y={44.5} width={24} knotCx={42} knotCy={50.5} small />
     </PetSvg>
   );
 }

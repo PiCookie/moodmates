@@ -12,40 +12,38 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Flügel hängen, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const PTERO_BODY: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#e0f2fe',
-  neutral: '#7dd3fc',
-  warm:    '#fbbf24',
+const PTERO_BODY: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#7dd3fc',
+  yellow: '#fbbf24',
 };
 
-const PTERO_WING: Record<Look, string> = {
-  frozen:  '#93c5fd',
-  cold:    '#bae6fd',
-  neutral: '#38bdf8',
-  warm:    '#f97316',
+const PTERO_WING: Record<Shade, string> = {
+  blue:   '#93c5fd',
+  own:    '#38bdf8',
+  yellow: '#f97316',
 };
 
-export function Pteranodon({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const body  = PTERO_BODY[mood];
-  const wing  = PTERO_WING[mood];
+export function Pteranodon({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const body  = PTERO_BODY[tint];
+  const wing  = PTERO_WING[tint];
 
   // Flügelform hängt von Stimmung ab
-  const wingOpenLeft  = mood === 'warm' || mood === 'neutral';
-  const wingOpenRight = mood === 'warm' || mood === 'neutral';
+  const wingOpenLeft  = mood === 'neutral';
+  const wingOpenRight = mood === 'neutral';
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={80} leftX={24} rightX={36} />
+      <PetIcicles y={80} leftX={24} rightX={36} />
 
       {/* ── Linker Flügel ── */}
       {wingOpenLeft ? (
@@ -62,7 +60,7 @@ export function Pteranodon({ mood, size = 80, blinking = false, ariaLabel }: Ani
       )}
 
       {/* Warm: leuchtender Flügelrand */}
-      {mood === 'warm' && (
+      {warm && (
         <>
           <line x1="3"  y1="26" x2="8"  y2="58" stroke="#fef08a" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
           <line x1="63" y1="26" x2="58" y2="58" stroke="#fef08a" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
@@ -91,11 +89,11 @@ export function Pteranodon({ mood, size = 80, blinking = false, ariaLabel }: Ani
       {/* Schnabel-Nasenöffnung */}
       <circle cx="46" cy="43" r="1" fill={OUTLINE} opacity="0.4" />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 16 }} right={{ x: 56, y: 16 }} />
-      <PetSun mood={mood} cx={56} cy={10} />
+      <PetSnowflakes left={{ x: 4, y: 16 }} right={{ x: 56, y: 16 }} />
+      <PetSun cx={56} cy={10} />
 
       {/* ── Auge (nur links sichtbar — Seitenansicht) ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <line x1="26" y1="40" x2="31" y2="40" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
       ) : (
         <>
@@ -103,18 +101,6 @@ export function Pteranodon({ mood, size = 80, blinking = false, ariaLabel }: Ani
           <circle cx="26.5" cy="38.5" r="1" fill="white" opacity="0.7" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 22, y1: 33, x2: 32, y2: 36 }}
-        rightBrow={{ x1: 34, y1: 36, x2: 42, y2: 33 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="28" cy="41" r="3.5" fill={OUTLINE} />
-          <circle cx="26.5" cy="39.5" r="1" fill="white" opacity="0.65" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}
@@ -125,14 +111,14 @@ export function Pteranodon({ mood, size = 80, blinking = false, ariaLabel }: Ani
       <PetBlush mood={mood} leftCx={20} rightCx={42} cy={46} rx={4} ry={2.5} />
 
       {/* ── Mund (am Schnabelansatz) ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M28,47 Q33,50 38,47" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {(mood === 'cold' || mood === 'frozen') && (
+      {mood === 'frozen' && (
         <path d="M28,47 Q33,44 38,47" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={20} y={51} width={24} knotCx={42} knotCy={56} small />
+      <PetScarf x={20} y={51} width={24} knotCx={42} knotCy={56} small />
     </PetSvg>
   );
 }

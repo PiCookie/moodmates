@@ -4,43 +4,40 @@
  * Erkennungsmerkmale: ausgebreitete Flughäute mit gezacktem Rand, sehr große Ohren, zwei kleine Fangzähne.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, IVORY, line } from './v2/shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#a3b6e0',
-  cold:    '#8a7694',
-  neutral: '#86649c',
-  warm:    '#93669a',
+const FUR: Record<Shade, string> = {
+  blue:   '#a3b6e0',
+  own:    '#86649c',
+  yellow: '#93669a',
 };
 
-const WING: Record<Look, string> = {
-  frozen:  '#7f93c8',
-  cold:    '#6a5874',
-  neutral: '#63467a',
-  warm:    '#714778',
+const WING: Record<Shade, string> = {
+  blue:   '#7f93c8',
+  own:    '#63467a',
+  yellow: '#714778',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#dce8fb',
-  cold:    '#d9ccd6',
-  neutral: '#e6cfe0',
-  warm:    '#f3cfd2',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#dce8fb',
+  own:    '#e6cfe0',
+  yellow: '#f3cfd2',
 };
 
-export function Bat({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const wing = WING[mood];
-  const light = LIGHT[mood];
+export function Bat({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const wing = WING[tint];
+  const light = LIGHT[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Flughäute (linke Seite, rechts gespiegelt) ── */}
       {[undefined, 'translate(66 0) scale(-1 1)'].map((transform) => (
@@ -68,16 +65,16 @@ export function Bat({ mood, size = 80, blinking = false, ariaLabel }: AnimalProp
       <path d="M33,25 C37,21 46,23 46,32 C46,40 40,44 33,44 C26,44 20,40 20,32 C20,23 29,21 33,25 Z" fill={light} />
 
       {/* ── Fangzähne unter dem Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M29.5,39.6 L30.8,43 L32,40.6 Z M36.5,39.6 L35.2,43 L34,40.6 Z" fill={IVORY} {...line} strokeWidth="0.8" />
       )}
 
-      <PetSnowflakes mood={mood} left={{ x: 2, y: 22 }} right={{ x: 63, y: 24 }} />
-      <PetSun mood={mood} cx={61} cy={28} />
+      <PetSnowflakes left={{ x: 2, y: 22 }} right={{ x: 63, y: 24 }} />
+      <PetSun cx={61} cy={28} />
 
       <Face mood={mood} blinking={blinking} eyeY={30.5} eyeDx={7} mouthY={38} />
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={36.5} rx={2.8} ry={2.1} />
-      <PetScarf mood={mood} x={21} y={43.5} width={24} knotCx={42} knotCy={49.5} small />
+      <PetScarf x={21} y={43.5} width={24} knotCx={42} knotCy={49.5} small />
     </PetSvg>
   );
 }

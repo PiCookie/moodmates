@@ -12,28 +12,27 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const BRACHIO_BODY: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#bbf7d0',
-  neutral: '#4ade80',
-  warm:    '#fbbf24',
+const BRACHIO_BODY: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#4ade80',
+  yellow: '#fbbf24',
 };
 
-export function Brachiosaurus({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const body  = BRACHIO_BODY[mood];
+export function Brachiosaurus({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const body  = BRACHIO_BODY[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={36} />
-      <PetIcicles mood={mood} y={74} leftX={20} rightX={42} />
+      <PetIcicles y={74} leftX={20} rightX={42} />
 
       {/* ── Schwanz (kurz, nach rechts) ── */}
       <path d="M52,62 C60,58 64,52 60,46" stroke={body} strokeWidth="5" strokeLinecap="round" fill="none" />
@@ -63,11 +62,11 @@ export function Brachiosaurus({ mood, size = 80, blinking = false, ariaLabel }: 
       {/* ── Kleiner Kopf oben ── */}
       <ellipse cx="14" cy="15" rx="10" ry="8" fill={body} stroke={OUTLINE} strokeWidth="1.5" />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 30 }} right={{ x: 54, y: 20 }} />
-      <PetSun mood={mood} cx={56} cy={10} />
+      <PetSnowflakes left={{ x: 4, y: 30 }} right={{ x: 54, y: 20 }} />
+      <PetSun cx={56} cy={10} />
 
       {/* ── Augen (klein, wegen kleinem Kopf) ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="7"  y1="13" x2="12" y2="13" stroke={OUTLINE} strokeWidth="2" strokeLinecap="round" />
           <line x1="16" y1="13" x2="21" y2="13" stroke={OUTLINE} strokeWidth="2" strokeLinecap="round" />
@@ -80,20 +79,6 @@ export function Brachiosaurus({ mood, size = 80, blinking = false, ariaLabel }: 
           <circle cx="17.8" cy="11.8" r="0.9" fill="white" opacity="0.7" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 5, y1: 8, x2: 13, y2: 10 }}
-        rightBrow={{ x1: 15, y1: 10, x2: 23, y2: 8 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="9"  cy="14" r="3" fill={OUTLINE} />
-          <circle cx="19" cy="14" r="3" fill={OUTLINE} />
-          <circle cx="7.8" cy="12.8" r="0.9" fill="white" opacity="0.65" />
-          <circle cx="17.8" cy="12.8" r="0.9" fill="white" opacity="0.65" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}
@@ -109,15 +94,15 @@ export function Brachiosaurus({ mood, size = 80, blinking = false, ariaLabel }: 
       <PetBlush mood={mood} leftCx={5} rightCx={23} cy={19} rx={3} ry={2} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M10,23 Q14,26 18,23" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {(mood === 'cold' || mood === 'frozen') && (
+      {mood === 'frozen' && (
         <path d="M10,23 Q14,20 18,23" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
       {/* Schal sitzt am Halsansatz */}
-      <PetScarf mood={mood} x={10} y={24} width={18} knotCx={26} knotCy={29} small />
+      <PetScarf x={10} y={24} width={18} knotCx={26} knotCy={29} small />
     </PetSvg>
   );
 }

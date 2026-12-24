@@ -3,11 +3,17 @@ import { render, screen, fireEvent, act } from '@testing-library/react';
 import { ALL_PET_TYPES } from './pets';
 import { Moodmate } from './Moodmate';
 import { MoodmateSprite } from './MoodmateSprite';
+import type { MoodmateSpriteProps } from './MoodmateSprite';
+import type { PetType } from './pets';
+import { designsOf } from './designs';
 import { MoodHistoryBar } from './MoodHistoryBar';
 import { MESSAGES_DE } from './messages.de';
 import type { PetMessages } from './messages';
 
 const SPEECH: PetMessages['speech'] = {
+  happy: ['Yay!'],
+  sad: ['Sniff.'],
+  angry: ['Grr!'],
   frozen: ['Brrr!'],
   cold: ['A bit chilly.'],
   neutral: ['Lovely day.'],
@@ -18,51 +24,76 @@ const SPEECH: PetMessages['speech'] = {
 // PetSweat zeichnet einen Tropfen in dieser Farbe; kein anderes Teil nutzt sie mit dieser Deckkraft
 const SWEAT = 'svg path.mm-sweat';
 
-describe('Moodmate: Stimmung bestimmt das Aussehen', () => {
-  // Jedes Tier setzt "shivering" aus seiner eigenen Stimmung: so fällt ein Tier auf, das mood ignoriert.
-  it.each([...ALL_PET_TYPES])('%s zittert bei "frozen" und "cold"', (type) => {
-    for (const mood of ['frozen', 'cold'] as const) {
-      const { container, unmount } = render(<Moodmate mood={mood} type={type} />);
-      expect(container.querySelector('svg.mm-shiver'), mood).not.toBeNull();
+// Das Label nennt Stimmung oder Wetter ("Cat: Hot" gegen "Cat: Warm") und gehört nicht zur Zeichnung
+const drawing = (props: Omit<MoodmateSpriteProps, 'type'>, type: PetType = 'cat') => {
+  const { container, unmount } = render(<MoodmateSprite type={type} {...props} />);
+  const html = container.innerHTML.replace(/ aria-label="[^"]*"/, '').replace(/(id="|url\(#|href="#)[^")]*/g, '$1');
+  unmount();
+  return html;
+};
+
+const SWEAT_PATH = /<path class="mm-sweat"[^>]*><\/path>/;
+
+describe('Moodmate: Wetter', () => {
+  it.each([...ALL_PET_TYPES])('%s zittert bei Kälte', (type) => {
+    for (const weather of ['frozen', 'cold'] as const) {
+      const { container, unmount } = render(<Moodmate mood="neutral" weather={weather} type={type} />);
+      expect(container.querySelector('svg.mm-shiver'), weather).not.toBeNull();
       unmount();
     }
   });
 
-  it.each([...ALL_PET_TYPES])('%s zittert bei "neutral", "warm" und "hot" nicht', (type) => {
-    for (const mood of ['neutral', 'warm', 'hot'] as const) {
-      const { container, unmount } = render(<Moodmate mood={mood} type={type} />);
-      expect(container.querySelector('svg.mm-shiver'), mood).toBeNull();
+  it.each([...ALL_PET_TYPES])('%s zittert nicht ohne Kälte, auch nicht mit frierendem Gesicht', (type) => {
+    for (const weather of [undefined, 'warm', 'hot'] as const) {
+      const { container, unmount } = render(<Moodmate mood="frozen" weather={weather} type={type} />);
+      expect(container.querySelector('svg.mm-shiver'), weather).toBeNull();
       unmount();
     }
   });
 
   it.each([...ALL_PET_TYPES])('%s schwitzt bei "hot", bei "warm" nicht', (type) => {
-    const hot = render(<MoodmateSprite mood="hot" type={type} />);
+    const hot = render(<MoodmateSprite mood="neutral" weather="hot" type={type} />);
     expect(hot.container.querySelector(SWEAT)).not.toBeNull();
     hot.unmount();
 
-    const warm = render(<MoodmateSprite mood="warm" type={type} />);
+    const warm = render(<MoodmateSprite mood="neutral" weather="warm" type={type} />);
     expect(warm.container.querySelector(SWEAT)).toBeNull();
   });
 
-  it('zeigt "hot" sonst wie "warm" (Gesicht, Körperfarbe)', () => {
-    // Das Label nennt die Stimmung ("Cat: Hot" gegen "Cat: Warm") und gehört nicht zur Zeichnung
-    const drawing = (mood: 'hot' | 'warm') =>
-      render(<MoodmateSprite mood={mood} type="cat" />).container.innerHTML.replace(/ aria-label="[^"]*"/, '');
-
-    expect(drawing('hot').replace(SWEAT_PATH, '')).toBe(drawing('warm'));
+  it('zeigt "hot" sonst wie "warm"', () => {
+    expect(drawing({ mood: 'neutral', weather: 'hot' }).replace(SWEAT_PATH, '')).toBe(drawing({ mood: 'neutral', weather: 'warm' }));
   });
 });
 
-const SWEAT_PATH = /<path class="mm-sweat"[^>]*><\/path>/;
+describe('Moodmate: Gesicht, Wetter und Färbung sind unabhängig', () => {
+  it.each([...ALL_PET_TYPES])('%s ändert mit der Stimmung nur das Gesicht', (type) => {
+    for (const design of designsOf(type)) {
+      const neutral = drawing({ mood: 'neutral', design }, type);
+      for (const mood of ['happy', 'sad', 'angry', 'cold', 'frozen'] as const) {
+        expect(drawing({ mood, design }, type), `${design} ${mood}`).not.toBe(neutral);
+      }
+    }
+  });
 
-describe('Moodmate: Sprüche folgen der Stimmung', () => {
+  it.each([...ALL_PET_TYPES])('%s wird nur durch tint gefärbt', (type) => {
+    for (const design of designsOf(type)) {
+      expect(drawing({ mood: 'neutral', design, tint: 'blue' }, type), design).not.toBe(drawing({ mood: 'neutral', design }, type));
+    }
+  });
+
+  it('zeigt alte Werte wie "warm" als neutrales Gesicht', () => {
+    expect(drawing({ mood: 'warm' as 'neutral' })).toBe(drawing({ mood: 'neutral' }));
+  });
+});
+
+describe('Moodmate: Sprüche', () => {
   it.each([
-    ['cold', 'A bit chilly.'],
-    ['warm', 'Warm!'],
-    ['hot', 'Too hot!'],
-  ] as const)('mood="%s" sagt %s', (mood, expected) => {
-    render(<Moodmate type="cat" mood={mood} messages={{ speech: SPEECH }} />);
+    ['cold', undefined, 'A bit chilly.'],
+    ['neutral', 'warm', 'Warm!'],
+    ['neutral', 'hot', 'Too hot!'],
+    ['frozen', 'hot', 'Brrr!'],
+  ] as const)('mood="%s" weather="%s" sagt %s', (mood, weather, expected) => {
+    render(<Moodmate type="cat" mood={mood} weather={weather} messages={{ speech: SPEECH }} />);
 
     fireEvent.click(screen.getByRole('button'));
 
@@ -71,16 +102,16 @@ describe('Moodmate: Sprüche folgen der Stimmung', () => {
 });
 
 describe('Moodmate: Hüpfen', () => {
-  it.each(['neutral', 'warm', 'hot'] as const)('hüpft bei mood="%s" nach dem Antippen', (mood) => {
-    const { container } = render(<Moodmate mood={mood} type="cat" />);
+  it.each([undefined, 'warm', 'hot'] as const)('hüpft bei weather="%s" nach dem Antippen', (weather) => {
+    const { container } = render(<Moodmate mood="neutral" weather={weather} type="cat" />);
 
     fireEvent.click(screen.getByRole('button'));
 
     expect(container.querySelector('.mm-pet__body.mm-hop')).not.toBeNull();
   });
 
-  it.each(['frozen', 'cold'] as const)('hüpft bei mood="%s" nicht', (mood) => {
-    const { container } = render(<Moodmate mood={mood} type="cat" />);
+  it.each(['frozen', 'cold'] as const)('hüpft bei weather="%s" nicht', (weather) => {
+    const { container } = render(<Moodmate mood="neutral" weather={weather} type="cat" />);
 
     fireEvent.click(screen.getByRole('button'));
 
@@ -243,7 +274,7 @@ describe('Sprache', () => {
   });
 
   it('Moodmate mit language="de" nennt das Tier auf Deutsch für Screenreader', () => {
-    render(<Moodmate type="cat" mood="warm" language="de" />);
+    render(<Moodmate type="cat" mood="neutral" weather="warm" language="de" />);
 
     expect(screen.getByRole('img', { name: 'Katze: Warm' })).toBeInTheDocument();
   });
@@ -269,7 +300,7 @@ describe('Sprache', () => {
   });
 
   it('ohne language bleibt alles englisch', () => {
-    render(<Moodmate type="cat" mood="warm" />);
+    render(<Moodmate type="cat" mood="neutral" weather="warm" />);
 
     expect(screen.getByRole('img', { name: 'Cat: Warm' })).toBeInTheDocument();
   });

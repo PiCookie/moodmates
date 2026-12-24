@@ -11,8 +11,8 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from "../shared";
-import { OUTLINE } from "../shared";
+import type { Shade, AnimalProps } from "../shared";
+import { OUTLINE, eyesOpen } from "../shared";
 import {
     PetSvg,
     PetShadow,
@@ -23,43 +23,39 @@ import {
     PetScarf,
 } from "../petParts";
 
-const POTTWAL_FUR: Record<Look, string> = {
-    frozen: "#8a9aaa",
-    cold: "#5a6a78",
-    neutral: "#3a4a58",
-    warm: "#2a3840",
+const POTTWAL_FUR: Record<Shade, string> = {
+    blue:   "#8a9aaa",
+    own:    "#3a4a58",
+    yellow: "#2a3840",
 };
 
-const POTTWAL_WATER: Record<Look, string> = {
-    frozen: "#bae6fd",
-    cold: "#7dd3fc",
-    neutral: "#98c4e8",
-    warm: "#70b0e0",
+const POTTWAL_WATER: Record<Shade, string> = {
+    blue:   "#bae6fd",
+    own:    "#98c4e8",
+    yellow: "#70b0e0",
 };
 
 export function SpermWhale({
     size = 80,
     blinking = false,
-    mood,
+    mood, tint, warm,
     ariaLabel,
 }: AnimalProps) {
-    const fur = POTTWAL_FUR[mood];
-    const water = POTTWAL_WATER[mood];
-    const isWarm = mood === "warm";
-    const isCold = mood === "cold";
+    const fur = POTTWAL_FUR[tint];
+    const water = POTTWAL_WATER[tint];
     const isFrozen = mood === "frozen";
 
     return (
         <PetSvg
             size={size}
             viewBoxWidth={104}
-            shivering={isCold || isFrozen}
+
             ariaLabel={ariaLabel}
         >
             <PetShadow cx={33} />
             {/* Alles außer Schatten um 5% skaliert, leicht nach links/oben verschoben */}
             <g transform="scale(1.40) translate(-2, -1)">
-                <PetIcicles mood={mood} y={52} />
+                <PetIcicles y={52} />
 
                 {/* ── Schwanzstiel + Schwanzflosse — hinter Körper ── */}
                 {/* Fläche ohne Stroke */}
@@ -129,7 +125,7 @@ export function SpermWhale({
                 />
 
                 {/* ── Wasserfontäne (neutral + warm) ── */}
-                {(mood === "neutral" || isWarm) && (
+                {mood === 'neutral' && (
                     <>
                         {/* V-Fächer */}
                         <path
@@ -173,14 +169,13 @@ export function SpermWhale({
                 )}
 
                 <PetSnowflakes
-                    mood={mood}
                     left={{ x: 2, y: 32 }}
                     right={{ x: 52, y: 26 }}
                 />
-                <PetSun mood={mood} />
+                <PetSun />
 
                 {/* ── Auge (cx=24, cy=43) ── */}
-                {(mood === "neutral" || isWarm) &&
+                {eyesOpen(mood) &&
                     (blinking ? (
                         <line
                             x1="24"
@@ -203,27 +198,6 @@ export function SpermWhale({
                             />
                         </>
                     ))}
-
-                {/* ── Auge + Braue (cold) ── */}
-                {isCold && (
-                    <>
-                        <path
-                            d="M20,38 Q26,34 32,38"
-                            stroke={OUTLINE}
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            fill="none"
-                        />
-                        <circle cx="27" cy="43" r="3" fill={OUTLINE} />
-                        <circle
-                            cx="28"
-                            cy="42"
-                            r="1.2"
-                            fill="white"
-                            opacity="0.65"
-                        />
-                    </>
-                )}
 
                 {/* ── X-Auge + Braue (frozen) ── */}
                 {isFrozen && (
@@ -257,7 +231,7 @@ export function SpermWhale({
                 )}
 
                 {/* ── Wangenrouge (warm) ── */}
-                {isWarm && (
+                {warm && (
                     <ellipse
                         cx="18"
                         cy="47"
@@ -270,7 +244,6 @@ export function SpermWhale({
 
                 <g transform="translate(19, -15) rotate(90, 18, 57)">
                     <PetScarf
-                        mood={mood}
                         x={4}
                         y={52}
                         width={28}

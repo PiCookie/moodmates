@@ -16,36 +16,34 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const DELFIN_FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#93c5fd',
-  neutral: '#64748b',
-  warm:    '#475569',
+const DELFIN_FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#64748b',
+  yellow: '#475569',
 };
 
-const DELFIN_BELLY: Record<Look, string> = {
-  frozen:  '#f0f9ff',
-  cold:    '#e0f2fe',
-  neutral: '#e2e8f0',
-  warm:    '#cbd5e1',
+const DELFIN_BELLY: Record<Shade, string> = {
+  blue:   '#f0f9ff',
+  own:    '#e2e8f0',
+  yellow: '#cbd5e1',
 };
 
-export function Dolphin({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur   = DELFIN_FUR[mood];
-  const belly = DELFIN_BELLY[mood];
+export function Dolphin({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur   = DELFIN_FUR[tint];
+  const belly = DELFIN_BELLY[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={32} />
-      <PetIcicles mood={mood} y={77} />
+      <PetIcicles y={77} />
 
       {/* ── Schwanzflosse (V-Form) ── */}
       <path d="M20,62 Q26,74 32,64 Q38,74 44,62 Z" fill={fur} stroke={OUTLINE} strokeWidth="1.5" strokeLinejoin="round" />
@@ -71,11 +69,11 @@ export function Dolphin({ mood, size = 80, blinking = false, ariaLabel }: Animal
         fill={fur} stroke={OUTLINE} strokeWidth="1.2" strokeLinejoin="round" />
       <path d="M25,34 Q32,48 39,34 Q35,31 32,30 Q29,31 25,34 Z" fill={belly} />
 
-      <PetSnowflakes mood={mood} left={{ x: 2, y: 14 }} right={{ x: 52, y: 14 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 2, y: 14 }} right={{ x: 52, y: 14 }} />
+      <PetSun />
 
       {/* ── Augen (seitlich im Kopfbereich) ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="19" y1="25" x2="28" y2="25" stroke={OUTLINE} strokeWidth="2.2" strokeLinecap="round" />
           <line x1="36" y1="25" x2="45" y2="25" stroke={OUTLINE} strokeWidth="2.2" strokeLinecap="round" />
@@ -89,20 +87,6 @@ export function Dolphin({ mood, size = 80, blinking = false, ariaLabel }: Animal
         </>
       ))}
 
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 16, y1: 18, x2: 28, y2: 22 }}
-        rightBrow={{ x1: 34, y1: 22, x2: 46, y2: 18 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="23" cy="26" r="4" fill={OUTLINE} />
-          <circle cx="41" cy="26" r="4" fill={OUTLINE} />
-          <circle cx="21.5" cy="24.5" r="1.4" fill="white" opacity="0.7" />
-          <circle cx="39.5" cy="24.5" r="1.4" fill="white" opacity="0.7" />
-        </>
-      )}
-
       <PetFrozenEyes
         mood={mood}
         leftBox={{ l: 15, t: 18, r: 31, b: 34 }}
@@ -112,23 +96,20 @@ export function Dolphin({ mood, size = 80, blinking = false, ariaLabel }: Animal
       <PetBlush mood={mood} leftCx={17} rightCx={47} cy={33} rx={4} ry={3} />
 
       {/* ── Delfin-Lächeln auf dem Rostrum ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M26,36 Q32,42 38,36" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {mood === 'warm' && (
+      {mood === 'neutral' && warm && (
         <>
           <path d="M25,36 Q32,43 39,36" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
           <ellipse cx="32" cy="42" rx="3" ry="2" fill="#f87171" />
         </>
       )}
-      {mood === 'cold' && (
-        <path d="M27,34 Q32,31 37,34" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
       {mood === 'frozen' && (
         <path d="M25,35 Q29,31 32,35 Q35,39 39,35" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-<PetScarf mood={mood} x={18} y={38} width={28} knotCx={45} knotCy={43} />
+<PetScarf x={18} y={38} width={28} knotCx={45} knotCy={43} />
     </PetSvg>
   );
 }

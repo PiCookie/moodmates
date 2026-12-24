@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: spitze Ohren, Stirnstreifen, Schnurrhaare, hochgebogener Schwanz.
  */
 
-import type { Look, AnimalProps } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -12,36 +12,33 @@ import {
 import { PINK } from '../../shared';
 import { Face, FrontLegs, line } from './shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#dbeafe',
-  cold:    '#e6ebf2',
-  neutral: '#f7ebdb',
-  warm:    '#fdedc4',
+const FUR: Record<Shade, string> = {
+  blue:   '#dbeafe',
+  own:    '#f7ebdb',
+  yellow: '#fdedc4',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#eff6ff',
-  cold:    '#f4f7fa',
-  neutral: '#fffaf2',
-  warm:    '#fff8e1',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#eff6ff',
+  own:    '#fffaf2',
+  yellow: '#fff8e1',
 };
 
-const ACCENT: Record<Look, string> = {
-  frozen:  '#93b4f0',
-  cold:    '#a7b4c4',
-  neutral: '#d99a5b',
-  warm:    '#e08a3c',
+const ACCENT: Record<Shade, string> = {
+  blue:   '#93b4f0',
+  own:    '#d99a5b',
+  yellow: '#e08a3c',
 };
 
-export function CatV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const light = LIGHT[mood];
-  const accent = ACCENT[mood];
+export function CatV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const light = LIGHT[tint];
+  const accent = ACCENT[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Schwanz: dicke Linie mit Umriss, geringelte Spitze ── */}
       <path d="M45,70 C57,73 63,65 59,55 C57,50 58,46 62,46" {...line} strokeWidth="9" />
@@ -72,12 +69,12 @@ export function CatV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
       {/* ── Schnurrhaare ── */}
       <path d="M19,42 L7,40 M19,45 L8,47 M47,42 L59,40 M47,45 L58,47" {...line} strokeWidth="0.9" opacity="0.6" />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 20 }} right={{ x: 61, y: 22 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 20 }} right={{ x: 61, y: 22 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={33.5} eyeDx={9} mouthY={44.5} />
       <PetBlush mood={mood} leftCx={19} rightCx={47} cy={40} rx={3.5} ry={2.5} />
-      <PetScarf mood={mood} x={17} y={49} width={32} knotCx={46} knotCy={56} />
+      <PetScarf x={17} y={49} width={32} knotCx={46} knotCy={56} />
     </PetSvg>
   );
 }

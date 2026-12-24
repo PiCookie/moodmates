@@ -1,6 +1,7 @@
 import type { PetType } from './pets';
 import type { PetProps } from './shared';
-import { lookOf } from './shared';
+import { MOODS } from './shared';
+import { WEATHER_EFFECTS } from './outfit';
 import { resolveMessages } from './messages';
 import type { PetMessages } from './messages';
 import type { Language } from './languages';
@@ -16,7 +17,7 @@ export interface MoodmateSpriteProps extends PetProps {
   design?: Design;
   /** Kleidung; Kopfbedeckung und Brille gibt es noch nicht für jede Art */
   outfit?: Outfit;
-  /** Extras wie Schneeflocken oder Sonne, unabhängig von der Stimmung */
+  /** Extras wie Schneeflocken oder Sonne, zusätzlich zu denen des Wetters */
   effects?: readonly Effect[];
   /** Sprache der Texte (`'en'` oder `'de'`); Standard Englisch. Hier nur für die Beschriftung für Screenreader. */
   language?: Language;
@@ -35,13 +36,20 @@ export function MoodmateSprite({ type, design = 'v1', outfit, effects, messages,
   const Pet = v2 ?? PET_COMPONENTS[known];
   const text = resolveMessages(messages, language);
   // Teil-Objekte ersetzen petNames als Ganzes; ein fehlender Name darf nicht als "undefined" erscheinen
-  const ariaLabel = text.spriteLabel(text.petNames[known] ?? known, text.moodLabels[petProps.mood]);
-  const { look, isHot } = lookOf(petProps.mood);
+  // Ältere Werte wie "warm" (z. B. aus gespeicherten Einstellungen) zeigen das neutrale Gesicht
+  const mood = MOODS.includes(petProps.mood) ? petProps.mood : 'neutral';
+  const { weather, tint } = petProps;
+  // Die Beschriftung nennt das Gefühl; beim neutralen Gesicht sagt das Wetter mehr
+  const state = mood === 'neutral' && weather ? weather : mood;
+  const ariaLabel = text.spriteLabel(text.petNames[known] ?? known, text.moodLabels[state]);
+  const warm = weather === 'warm' || weather === 'hot';
+  const shivering = weather === 'cold' || weather === 'frozen';
+  const allEffects = [...(weather ? WEATHER_EFFECTS[weather] : []), ...(effects ?? [])];
   const anchors = ANCHORS[known];
   const anchor = v2 ? anchors.v2 : anchors.v1 ?? anchors.v2;
   return (
-    <WearContext.Provider value={{ outfit, effects, anchor, sweating: isHot || effects?.includes('sweat') }}>
-      <Pet mood={look} isHot={isHot} size={petProps.size} blinking={petProps.blinking} ariaLabel={ariaLabel} />
+    <WearContext.Provider value={{ outfit, effects: allEffects, anchor, warm, shivering, mood, blinking: petProps.blinking }}>
+      <Pet mood={mood} warm={warm} tint={tint ?? 'own'} size={petProps.size} blinking={petProps.blinking} ariaLabel={ariaLabel} />
     </WearContext.Provider>
   );
 }

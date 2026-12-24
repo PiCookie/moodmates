@@ -4,43 +4,40 @@
  * Erkennungsmerkmale: Krönchen, Flossen am Kopf, geringelter Bauch, eingerollter Schwanz.
  */
 
-import type { Look, AnimalProps } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#d9b48c',
-  neutral: '#fba94c',
-  warm:    '#f89a32',
+const FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#fba94c',
+  yellow: '#f89a32',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#eff6ff',
-  cold:    '#f5ead9',
-  neutral: '#ffe9bd',
-  warm:    '#ffe2a8',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#eff6ff',
+  own:    '#ffe9bd',
+  yellow: '#ffe2a8',
 };
 
-const FIN: Record<Look, string> = {
-  frozen:  '#93b4f0',
-  cold:    '#b98d68',
-  neutral: '#f4777f',
-  warm:    '#ee6470',
+const FIN: Record<Shade, string> = {
+  blue:   '#93b4f0',
+  own:    '#f4777f',
+  yellow: '#ee6470',
 };
 
-export function SeahorseV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const light = LIGHT[mood];
-  const fin = FIN[mood];
+export function SeahorseV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const light = LIGHT[tint];
+  const fin = FIN[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Krönchen, Kopf- und Rückenflosse ── */}
       <path d="M25,16 C23,11 24,8 26,7 C28,8 29,10 30,11 C30,7 31,5 33,4 C35,5 36,7 36,11 C37,10 38,8 40,7 C42,8 43,11 41,16 Z M19,26 C12,21 8,26 12,30 C8,33 11,40 20,37 Z M47,26 C54,21 58,26 54,30 C58,33 55,40 46,37 Z M43,46 C51,43 57,48 54,52 C58,56 53,63 44,59 Z" fill={fin} {...line} />
@@ -52,12 +49,12 @@ export function SeahorseV2({ mood, size = 80, blinking = false, ariaLabel }: Ani
       <path d="M33,43 C39,43 41,50 41,55 C41,61 37,64 33,64 C29,64 25,61 25,55 C25,50 27,43 33,43 Z" fill={light} />
       <path d="M27,49 C30,50.5 36,50.5 39,49 M25.5,54 C29,56 37,56 40.5,54 M27,59 C30,61 36,61 39,59" {...line} strokeWidth="0.9" opacity="0.45" />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 16 }} right={{ x: 61, y: 18 }} />
-      <PetSun mood={mood} cx={63} cy={12} />
+      <PetSnowflakes left={{ x: 4, y: 16 }} right={{ x: 61, y: 18 }} />
+      <PetSun cx={63} cy={12} />
 
       <Face mood={mood} blinking={blinking} eyeY={24} eyeDx={8} mouthY={36} mouth={false} />
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={31.5} rx={3} ry={2.2} />
-      <PetScarf mood={mood} x={18} y={40} width={30} knotCx={44} knotCy={47} />
+      <PetScarf x={18} y={40} width={30} knotCx={44} knotCy={47} />
 
       {/* ── Röhrenmaul, gleich dick bis auf das leicht geweitete Ende: am Ansatz offen, damit es aus dem Gesicht herauswächst ── */}
       <path d="M32.1,30.6 L13,35.6 Q11,36 8.8,35.5 C5.4,36.4 7.8,45.4 11.2,44.5 Q12.8,42.9 14.8,42.4 L33.9,37.4" fill={fur} {...line} />

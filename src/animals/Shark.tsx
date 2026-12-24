@@ -12,8 +12,8 @@
  *   frozen    < 0 °C  X-Auge, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from "../shared";
-import { OUTLINE } from "../shared";
+import type { Shade, AnimalProps } from "../shared";
+import { OUTLINE, eyesOpen } from "../shared";
 import {
     PetSvg,
     PetShadow,
@@ -24,42 +24,38 @@ import {
     PetScarf,
 } from "../petParts";
 
-const HAI_FUR: Record<Look, string> = {
-    frozen: "#bfdbfe",
-    cold: "#7dd3fc",
-    neutral: "#64748b",
-    warm: "#475569",
+const HAI_FUR: Record<Shade, string> = {
+    blue:   "#bfdbfe",
+    own:    "#64748b",
+    yellow: "#475569",
 };
 
-const HAI_BELLY: Record<Look, string> = {
-    frozen: "#f0f9ff",
-    cold: "#e0f2fe",
-    neutral: "#e2e8f0",
-    warm: "#cbd5e1",
+const HAI_BELLY: Record<Shade, string> = {
+    blue:   "#f0f9ff",
+    own:    "#e2e8f0",
+    yellow: "#cbd5e1",
 };
 
 export function Shark({
     size = 80,
     blinking = false,
-    mood,
+    mood, tint, warm,
     ariaLabel,
 }: AnimalProps) {
-    const fur = HAI_FUR[mood];
-    const belly = HAI_BELLY[mood];
-    const isWarm = mood === "warm";
-    const isCold = mood === "cold";
+    const fur = HAI_FUR[tint];
+    const belly = HAI_BELLY[tint];
     const isFrozen = mood === "frozen";
 
     return (
         <PetSvg
             size={size}
             viewBoxWidth={104}
-            shivering={isCold || isFrozen}
+
             ariaLabel={ariaLabel}
         >
             <PetShadow cx={33} />
             <g transform="scale(1.55, 1.40) translate(-3, -1)">
-                <PetIcicles mood={mood} y={52} />
+                <PetIcicles y={52} />
 
                 {/* ── Schwanzflosse (heterozerk: oberer Lappen größer) ── */}
                 <path
@@ -195,11 +191,10 @@ export function Shark({
                 />
 
                 <PetSnowflakes
-                    mood={mood}
                     left={{ x: 2, y: 34 }}
                     right={{ x: 52, y: 20 }}
                 />
-                <PetSun mood={mood} />
+                <PetSun />
 
                 {/* ── Maul mit Zähnen (alle Moods) ── */}
                 <path
@@ -211,7 +206,7 @@ export function Shark({
                 />
 
                 {/* ── Auge (neutral + warm) ── */}
-                {(mood === "neutral" || isWarm) &&
+                {eyesOpen(mood) &&
                     (blinking ? (
                         <line
                             x1="17"
@@ -235,7 +230,7 @@ export function Shark({
                         </>
                     ))}
 
-                {isWarm && (
+                {warm && (
                     <ellipse
                         cx="22"
                         cy="48"
@@ -244,27 +239,6 @@ export function Shark({
                         fill="#fca5a5"
                         opacity="0.5"
                     />
-                )}
-
-                {/* ── Besorgte Braue + Auge (cold) ── */}
-                {isCold && (
-                    <>
-                        <path
-                            d="M12,35 Q17,31 22,35"
-                            stroke={OUTLINE}
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            fill="none"
-                        />
-                        <circle cx="20" cy="42" r="2.5" fill={OUTLINE} />
-                        <circle
-                            cx="21"
-                            cy="41"
-                            r="1"
-                            fill="white"
-                            opacity="0.65"
-                        />
-                    </>
                 )}
 
                 {/* ── X-Auge (frozen) ── */}
@@ -300,7 +274,6 @@ export function Shark({
 
                 <g transform="translate(13, -15) rotate(90, 18, 57)">
                     <PetScarf
-                        mood={mood}
                         x={4}
                         y={52}
                         width={28}

@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: große runde Ohren, herzförmiges helles Gesicht, Haarschopf, geringelter Schwanz, Banane.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -12,35 +12,32 @@ import {
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#a3b6e0',
-  cold:    '#96786a',
-  neutral: '#99603c',
-  warm:    '#a5633a',
+const FUR: Record<Shade, string> = {
+  blue:   '#a3b6e0',
+  own:    '#99603c',
+  yellow: '#a5633a',
 };
 
-const SKIN: Record<Look, string> = {
-  frozen:  '#dce8fb',
-  cold:    '#e8d2c2',
-  neutral: '#f6d3ac',
-  warm:    '#f7ca9c',
+const SKIN: Record<Shade, string> = {
+  blue:   '#dce8fb',
+  own:    '#f6d3ac',
+  yellow: '#f7ca9c',
 };
 
-const BANANA: Record<Look, string> = {
-  frozen:  '#cfe0f7',
-  cold:    '#e6d488',
-  neutral: '#ffd83d',
-  warm:    '#ffcf24',
+const BANANA: Record<Shade, string> = {
+  blue:   '#cfe0f7',
+  own:    '#ffd83d',
+  yellow: '#ffcf24',
 };
 
-export function Monkey({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const skin = SKIN[mood];
+export function Monkey({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const skin = SKIN[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Geringelter Schwanz ── */}
       <path d="M44,70 C57,75 64,66 61,58 C58,51 50,54 52,60 C53,63 57,63 57,60" {...line} strokeWidth="6.4" />
@@ -59,7 +56,7 @@ export function Monkey({ mood, size = 80, blinking = false, ariaLabel }: AnimalP
       <ellipse cx="23" cy="59" rx="4" ry="8.5" fill={fur} {...line} transform="rotate(-24 23 59)" />
       <ellipse cx="43" cy="59" rx="4" ry="8.5" fill={fur} {...line} transform="rotate(24 43 59)" />
       <circle cx="27" cy="66" r="3.5" fill={skin} {...line} />
-      <path d="M45,52 C46,64 37,72 23,68.5 C31,66.5 37,61 39,51 Z" fill={BANANA[mood]} {...line} strokeWidth="1.3" />
+      <path d="M45,52 C46,64 37,72 23,68.5 C31,66.5 37,61 39,51 Z" fill={BANANA[tint]} {...line} strokeWidth="1.3" />
       <path d="M39,51 L41,48.5 L44,49.5 L45,52" fill="#8a5a32" {...line} strokeWidth="1" />
       <circle cx="39.5" cy="63" r="3.5" fill={skin} {...line} />
 
@@ -79,12 +76,12 @@ export function Monkey({ mood, size = 80, blinking = false, ariaLabel }: AnimalP
         <circle key={cx} cx={cx} cy="36" r="0.9" fill={OUTLINE} />
       ))}
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 12 }} right={{ x: 61, y: 14 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 12 }} right={{ x: 61, y: 14 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={29.5} eyeDx={6.8} mouthY={40} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={36} rx={2.8} ry={2.1} />
-      <PetScarf mood={mood} x={18} y={45.5} width={30} knotCx={45} knotCy={51.5} small />
+      <PetScarf x={18} y={45.5} width={30} knotCx={45} knotCy={51.5} small />
     </PetSvg>
   );
 }

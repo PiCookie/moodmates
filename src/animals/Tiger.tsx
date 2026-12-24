@@ -14,46 +14,43 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const TIGER_FUR: Record<Look, string> = {
-  frozen:  '#c7d2fe',
-  cold:    '#fed7aa',
-  neutral: '#fb923c',
-  warm:    '#ea580c',
+const TIGER_FUR: Record<Shade, string> = {
+  blue:   '#c7d2fe',
+  own:    '#fb923c',
+  yellow: '#ea580c',
 };
 
-const TIGER_DARK: Record<Look, string> = {
-  frozen:  '#4338ca',
-  cold:    '#9a3412',
-  neutral: '#9a3412',
-  warm:    '#7c2d12',
+const TIGER_DARK: Record<Shade, string> = {
+  blue:   '#4338ca',
+  own:    '#9a3412',
+  yellow: '#7c2d12',
 };
 
-const TIGER_STRIPE: Record<Look, string> = {
-  frozen:  '#3730a3',
-  cold:    '#431407',
-  neutral: '#1c1917',
-  warm:    '#1c1917',
+const TIGER_STRIPE: Record<Shade, string> = {
+  blue:   '#3730a3',
+  own:    '#1c1917',
+  yellow: '#1c1917',
 };
 
 const TIGER_EAR_INNER = '#fff1f2';
 
-export function Tiger({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur    = TIGER_FUR[mood];
-  const dark   = TIGER_DARK[mood];
-  const stripe = TIGER_STRIPE[mood];
+export function Tiger({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur    = TIGER_FUR[tint];
+  const dark   = TIGER_DARK[tint];
+  const stripe = TIGER_STRIPE[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={74} />
+      <PetIcicles y={74} />
 
       {/* ── Schwanz (hinter Körper) ── */}
       {/* Round-Cap auf dark + fur → natürliche runde Spitze; black circle obendrauf = schwarze Spitze */}
@@ -92,8 +89,8 @@ export function Tiger({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
       {/* ── Heller Maulbereich ── */}
       <ellipse cx="32" cy="41" rx="10" ry="7" fill="white" opacity="0.25" />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 22 }} right={{ x: 60, y: 22 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 22 }} right={{ x: 60, y: 22 }} />
+      <PetSun />
 
       {/* ── Kopfstreifen (Stirn) ── */}
       <line x1="27" y1="20" x2="29" y2="27" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
@@ -107,7 +104,7 @@ export function Tiger({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
       <line x1="37" y1="39" x2="45" y2="39" stroke={stripe} strokeWidth="1.3" strokeLinecap="round" opacity="0.5" />
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="22" y1="31" x2="29" y2="31" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="35" y1="31" x2="42" y2="31" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -120,20 +117,6 @@ export function Tiger({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
           <circle cx="37.3" cy="29.8" r="1.2" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 18, y1: 23, x2: 30, y2: 26 }}
-        rightBrow={{ x1: 34, y1: 26, x2: 46, y2: 23 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="25.5" cy="32" r="3.5" fill={OUTLINE} />
-          <circle cx="38.5" cy="32" r="3.5" fill={OUTLINE} />
-          <circle cx="24.3" cy="30.8" r="1.2" fill="white" opacity="0.65" />
-          <circle cx="37.3" cy="30.8" r="1.2" fill="white" opacity="0.65" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}
@@ -154,17 +137,14 @@ export function Tiger({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
       <PetBlush mood={mood} leftCx={16} rightCx={48} cy={43} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M29,45 Q32,49 35,45" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
-      {mood === 'cold' && (
-        <path d="M29,47 Q32,43 35,47" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'frozen' && (
         <path d="M27,46 Q30,42 32,46 Q34,42 37,46" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={12} y={49} width={40} knotCx={51} knotCy={54} />
+      <PetScarf x={12} y={49} width={40} knotCx={51} knotCy={54} />
     </PetSvg>
   );
 }

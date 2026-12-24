@@ -35,13 +35,13 @@ describe('selbstenthaltenes Styling', () => {
   });
 
   it('lässt ein frierendes Tier zittern', () => {
-    const { container } = render(<Moodmate mood="frozen" type="dog" />);
+    const { container } = render(<Moodmate mood="neutral" weather="frozen" type="dog" />);
 
     expect(container.querySelector('svg.mm-shiver')).not.toBeNull();
   });
 
   it('lässt ein warmes Tier nach einem Klick hüpfen', () => {
-    const { container } = render(<Moodmate mood="warm" type="cat" />);
+    const { container } = render(<Moodmate mood="neutral" weather="warm" type="cat" />);
 
     fireEvent.click(screen.getByRole('button'));
 

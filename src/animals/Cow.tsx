@@ -5,7 +5,7 @@
  * großes rosa Maul, gespaltene Hufe, Schwanz mit Quaste.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -13,60 +13,54 @@ import {
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#f2f7fe',
-  cold:    '#f1f1f1',
-  neutral: '#fdfbf6',
-  warm:    '#fffaee',
+const FUR: Record<Shade, string> = {
+  blue:   '#f2f7fe',
+  own:    '#fdfbf6',
+  yellow: '#fffaee',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#ffffff',
-  cold:    '#ffffff',
-  neutral: '#ffffff',
-  warm:    '#ffffff',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#ffffff',
+  own:    '#ffffff',
+  yellow: '#ffffff',
 };
 
-const PATCH: Record<Look, string> = {
-  frozen:  '#9db6e0',
-  cold:    '#8a7f7a',
-  neutral: '#6b4a38',
-  warm:    '#74503a',
+const PATCH: Record<Shade, string> = {
+  blue:   '#9db6e0',
+  own:    '#6b4a38',
+  yellow: '#74503a',
 };
 
-const MUZZLE: Record<Look, string> = {
-  frozen:  '#c3d7f3',
-  cold:    '#e4c3c9',
-  neutral: '#f8b7c1',
-  warm:    '#fbb2ab',
+const MUZZLE: Record<Shade, string> = {
+  blue:   '#c3d7f3',
+  own:    '#f8b7c1',
+  yellow: '#fbb2ab',
 };
 
-const HOOF: Record<Look, string> = {
-  frozen:  '#93b4f0',
-  cold:    '#7c716c',
-  neutral: '#4a3a30',
-  warm:    '#52392b',
+const HOOF: Record<Shade, string> = {
+  blue:   '#93b4f0',
+  own:    '#4a3a30',
+  yellow: '#52392b',
 };
 
-const HORN: Record<Look, string> = {
-  frozen:  '#eaf2ff',
-  cold:    '#e9e3d8',
-  neutral: '#f4e6c4',
-  warm:    '#f7e4b8',
+const HORN: Record<Shade, string> = {
+  blue:   '#eaf2ff',
+  own:    '#f4e6c4',
+  yellow: '#f7e4b8',
 };
 
-export function Cow({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const light = LIGHT[mood];
-  const patch = PATCH[mood];
-  const muzzle = MUZZLE[mood];
-  const hoof = HOOF[mood];
-  const horn = HORN[mood];
+export function Cow({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const light = LIGHT[tint];
+  const patch = PATCH[tint];
+  const muzzle = MUZZLE[tint];
+  const hoof = HOOF[tint];
+  const horn = HORN[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Schwanz mit Quaste ── */}
       <path d="M51,57 C57,60 58,66 56,70" {...line} strokeWidth="1.6" />
@@ -118,12 +112,12 @@ export function Cow({ mood, size = 80, blinking = false, ariaLabel }: AnimalProp
       <ellipse cx="29.3" cy="34.6" rx="1.2" ry="1.7" fill={OUTLINE} opacity="0.75" />
       <ellipse cx="36.7" cy="34.6" rx="1.2" ry="1.7" fill={OUTLINE} opacity="0.75" />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={24.5} eyeDx={10.5} mouthY={39.6} />
       <PetBlush mood={mood} leftCx={17.5} rightCx={48.5} cy={34} rx={3.2} ry={2.3} />
-      <PetScarf mood={mood} x={19} y={44} width={28} knotCx={44} knotCy={50} small />
+      <PetScarf x={19} y={44} width={28} knotCx={44} knotCy={50} small />
     </PetSvg>
   );
 }

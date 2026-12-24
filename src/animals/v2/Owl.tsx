@@ -4,7 +4,8 @@
  * Erkennungsmerkmale: Federohren, große Augen im herzförmigen Gesicht, angelegte Flügel.
  */
 
-import type { Look, AnimalProps } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
+import { eyesOpen } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -13,36 +14,33 @@ import { Face, line } from './shared';
 
 const BEAK = '#f2a02b';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#a7abb5',
-  neutral: '#a8703f',
-  warm:    '#b57a3c',
+const FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#a8703f',
+  yellow: '#b57a3c',
 };
 
-const LIGHT: Record<Look, string> = {
-  frozen:  '#eff6ff',
-  cold:    '#eceef2',
-  neutral: '#f8e8c8',
-  warm:    '#fbe6b8',
+const LIGHT: Record<Shade, string> = {
+  blue:   '#eff6ff',
+  own:    '#f8e8c8',
+  yellow: '#fbe6b8',
 };
 
-const WING: Record<Look, string> = {
-  frozen:  '#93b4f0',
-  cold:    '#868c99',
-  neutral: '#86552e',
-  warm:    '#935e2a',
+const WING: Record<Shade, string> = {
+  blue:   '#93b4f0',
+  own:    '#86552e',
+  yellow: '#935e2a',
 };
 
-export function OwlV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const light = LIGHT[mood];
-  const wing = WING[mood];
+export function OwlV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const light = LIGHT[tint];
+  const wing = WING[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Kopf und Körper mit Federohren in einem Umriss ── */}
       <path d="M13,12 C19,13 24,16 27,19 C31,18 35,18 39,19 C42,16 47,13 53,12 C53,17 52,21 53,26 C56,33 55,41 55,47 C58,64 49,74 33,74 C17,74 8,64 11,47 C11,41 10,33 13,26 C14,21 13,17 13,12 Z" fill={fur} {...line} />
@@ -60,10 +58,10 @@ export function OwlV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
       {/* ── Krallenfüße ── */}
       <path d="M21,78 C20,74 22,72 26,72 C30,72 32,74 31,78 C30,79.5 28.5,79 28.5,77 C28,79.5 24,79.5 23.5,77 C23.5,79 22,79.5 21,78 Z M35,78 C34,74 36,72 40,72 C44,72 46,74 45,78 C44,79.5 42.5,79 42.5,77 C42,79.5 38,79.5 37.5,77 C37.5,79 36,79.5 35,78 Z" fill={BEAK} {...line} strokeWidth="1.1" />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 30 }} right={{ x: 61, y: 32 }} />
-      <PetSun mood={mood} cx={63} cy={12} />
+      <PetSnowflakes left={{ x: 4, y: 30 }} right={{ x: 61, y: 32 }} />
+      <PetSun cx={63} cy={12} />
       {/* ── Große Augäpfel; Pupillen, Brauen und Brille kommen aus Face ── */}
-      {!((mood === 'neutral' || mood === 'warm') && blinking) && [24.5, 41.5].map((cx) => (
+      {!(eyesOpen(mood) && blinking) && [24.5, 41.5].map((cx) => (
         <ellipse key={cx} cx={cx} cy="36" rx="6.8" ry="7" fill="white" {...line} />
       ))}
 
@@ -72,7 +70,7 @@ export function OwlV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
 
       <Face mood={mood} blinking={blinking} eyeY={36} eyeDx={8.5} mouthY={48} mouth={false} />
       <PetBlush mood={mood} leftCx={18} rightCx={48} cy={45} rx={3.2} ry={2.3} />
-      <PetScarf mood={mood} x={13} y={50} width={40} knotCx={49} knotCy={57} />
+      <PetScarf x={13} y={50} width={40} knotCx={49} knotCy={57} />
     </PetSvg>
   );
 }

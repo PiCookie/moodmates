@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import type { DetectedEvent, EventKind } from './events';
 import { pickEventMessage } from './events';
-import { lookOf }                      from './shared';
-import type { Mood }                   from './shared';
+import type { Mood, Tint, Weather }    from './shared';
 import { pickMessage, resolveMessages } from './messages';
 import type { PetMessages } from './messages';
 import type { Language } from './languages';
@@ -50,15 +49,19 @@ export interface MoodmateSay {
 const DEFAULT_SAY_MS = 4500;
 
 export interface MoodmateProps {
-  /** Stimmung des Tiers; Aussehen, Sprüche und Hüpfen folgen ihr. Die Anwendung entscheidet, wann welche gilt. */
+  /** Stimmung des Tiers: sein Gesicht. Die Anwendung entscheidet, wann welche gilt. */
   mood: Mood;
+  /** Wetter um das Tier: Schnee, Sonne, Schweiß, Zittern und passende Sprüche */
+  weather?: Weather;
+  /** Färbung; ohne Angabe die eigenen Farben */
+  tint?: Tint;
   size?: number;
   type: PetType;
   /** Zeichnungsversion; Standard `'v1'`. Arten ohne zweite Version zeigen immer v1. */
   design?: Design;
   /** Kleidung; Kopfbedeckung und Brille gibt es noch nicht für jede Art */
   outfit?: Outfit;
-  /** Extras wie Schneeflocken oder Sonne, unabhängig von der Stimmung */
+  /** Extras wie Schneeflocken oder Sonne, zusätzlich zu denen des Wetters */
   effects?: readonly Effect[];
   name?: string;
   event?: DetectedEvent | null;
@@ -122,7 +125,7 @@ function SpeechBubble({ text, variant, leftPx, size }: SpeechBubbleProps) {
   );
 }
 
-export function Moodmate({ mood, type, design, outfit, effects, size = 80, name, event, messages, language, say, talk = true, onTap }: MoodmateProps) {
+export function Moodmate({ mood, weather, tint, type, design, outfit, effects, size = 80, name, event, messages, language, say, talk = true, onTap }: MoodmateProps) {
   const text = resolveMessages(messages, language);
   const [blinking,       setBlinking]       = useState(false);
   const [hopping,        setHopping]        = useState(false);
@@ -130,10 +133,12 @@ export function Moodmate({ mood, type, design, outfit, effects, size = 80, name,
   const [speechVariant,  setSpeechVariant]  = useState<SpeechVariant | null>(null);
 
   // Refs damit die Timers immer den aktuellen Zustand lesen, ohne neu zu starten
-  const moodRef = useRef(mood);
+  // Sprüche: ein Gefühl geht vor, beim neutralen Gesicht spricht das Tier übers Wetter
+  const topic: Mood | Weather = mood !== 'neutral' ? mood : weather ?? 'neutral';
+  const topicRef = useRef(topic);
   const textRef = useRef(text);
   useEffect(() => {
-    moodRef.current = mood;
+    topicRef.current = topic;
     textRef.current = text;
   });
 
@@ -160,7 +165,7 @@ export function Moodmate({ mood, type, design, outfit, effects, size = 80, name,
 
   function showSpeech() {
     if (speechClearTimerRef.current) clearTimeout(speechClearTimerRef.current);
-    setSpeechText(pickMessage(moodRef.current, textRef.current));
+    setSpeechText(pickMessage(topicRef.current, textRef.current));
     setSpeechVariant(null);
     hop();
     speechClearTimerRef.current = setTimeout(() => {
@@ -210,9 +215,8 @@ export function Moodmate({ mood, type, design, outfit, effects, size = 80, name,
     if (say) saySentenceRef.current(say);
   }, [say]);
 
-  const { look }  = lookOf(mood);
-  const shivering = look === 'cold' || look === 'frozen';
-  const canHop    = look === 'neutral' || look === 'warm';
+  const shivering = weather === 'cold' || weather === 'frozen';
+  const canHop    = !shivering && (mood === 'neutral' || mood === 'happy');
 
   // ── Blinzeln (alle paar Sekunden) ────────────────────────────────────────
   useEffect(() => {
@@ -229,7 +233,7 @@ export function Moodmate({ mood, type, design, outfit, effects, size = 80, name,
     return () => timers.forEach(clearTimeout);
   }, []);
 
-  // ── Hüpfen (nur neutral + warm) ──────────────────────────────────────────
+  // ── Hüpfen (nicht beim Frieren) ──────────────────────────────────────────
   useEffect(() => {
     if (!canHop) return;
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -263,7 +267,7 @@ export function Moodmate({ mood, type, design, outfit, effects, size = 80, name,
     return () => timers.forEach(clearTimeout);
   }, [talk]);
 
-  const spriteProps = { mood, design, outfit, effects, size, blinking };
+  const spriteProps = { mood, weather, tint, design, outfit, effects, size, blinking };
 
   return (
     <div className="mm-pet">

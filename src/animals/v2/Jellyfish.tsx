@@ -4,34 +4,32 @@
  * Erkennungsmerkmale: runder Schirm mit Wellensaum, wellige Tentakel.
  */
 
-import type { Look, AnimalProps } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#c7d2fe',
-  cold:    '#c3c4ea',
-  neutral: '#d3a6fb',
-  warm:    '#e9a0f4',
+const FUR: Record<Shade, string> = {
+  blue:   '#c7d2fe',
+  own:    '#d3a6fb',
+  yellow: '#e9a0f4',
 };
 
-const DARK: Record<Look, string> = {
-  frozen:  '#93a4f0',
-  cold:    '#9391cf',
-  neutral: '#a86be8',
-  warm:    '#c95fd8',
+const DARK: Record<Shade, string> = {
+  blue:   '#93a4f0',
+  own:    '#a86be8',
+  yellow: '#c95fd8',
 };
 
-export function JellyfishV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const dark = DARK[mood];
+export function JellyfishV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const dark = DARK[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Wellige Tentakel ── */}
       <path d="M17,45 C12,53 20,60 14,70 M27,46 C23,56 31,64 26,76 M39,46 C43,56 35,64 40,76 M49,45 C54,53 46,60 52,70" {...line} strokeWidth="6.8" />
@@ -46,12 +44,12 @@ export function JellyfishV2({ mood, size = 80, blinking = false, ariaLabel }: An
         <ellipse cx="35" cy="24" rx="1.2" ry="1" />
       </g>
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 16 }} right={{ x: 61, y: 18 }} />
-      <PetSun mood={mood} cx={63} cy={12} />
+      <PetSnowflakes left={{ x: 4, y: 16 }} right={{ x: 61, y: 18 }} />
+      <PetSun cx={63} cy={12} />
 
       <Face mood={mood} blinking={blinking} eyeY={32} eyeDx={9} mouthY={39} />
       <PetBlush mood={mood} leftCx={17} rightCx={49} cy={38} rx={3.5} ry={2.4} />
-      <PetScarf mood={mood} x={11} y={43} width={40} knotCx={50} knotCy={49} />
+      <PetScarf x={11} y={43} width={40} knotCx={50} knotCy={49} />
     </PetSvg>
   );
 }

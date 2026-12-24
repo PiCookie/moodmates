@@ -11,44 +11,41 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const QUALLE_BELL: Record<Look, string> = {
-  frozen:  '#c7d2fe',
-  cold:    '#a5b4fc',
-  neutral: '#c084fc',
-  warm:    '#e879f9',
+const QUALLE_BELL: Record<Shade, string> = {
+  blue:   '#c7d2fe',
+  own:    '#c084fc',
+  yellow: '#e879f9',
 };
 
-const QUALLE_INNER: Record<Look, string> = {
-  frozen:  '#e0e7ff',
-  cold:    '#c7d2fe',
-  neutral: '#e9d5ff',
-  warm:    '#f5d0fe',
+const QUALLE_INNER: Record<Shade, string> = {
+  blue:   '#e0e7ff',
+  own:    '#e9d5ff',
+  yellow: '#f5d0fe',
 };
 
-const QUALLE_TENTACLE: Record<Look, string> = {
-  frozen:  '#818cf8',
-  cold:    '#7c3aed',
-  neutral: '#9333ea',
-  warm:    '#c026d3',
+const QUALLE_TENTACLE: Record<Shade, string> = {
+  blue:   '#818cf8',
+  own:    '#9333ea',
+  yellow: '#c026d3',
 };
 
-export function Jellyfish({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const bell     = QUALLE_BELL[mood];
-  const inner    = QUALLE_INNER[mood];
-  const tentacle = QUALLE_TENTACLE[mood];
+export function Jellyfish({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const bell     = QUALLE_BELL[tint];
+  const inner    = QUALLE_INNER[tint];
+  const tentacle = QUALLE_TENTACLE[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={32} />
-      <PetIcicles mood={mood} y={77} />
+      <PetIcicles y={77} />
 
       {/* ── Tentakel (hinter dem Schirm) ── */}
       <path d="M16,50 Q13,60 16,70 Q14,76 16,80" stroke={tentacle} strokeWidth="1.8" strokeLinecap="round" fill="none" />
@@ -64,11 +61,11 @@ export function Jellyfish({ mood, size = 80, blinking = false, ariaLabel }: Anim
       {/* Innerer Schimmer */}
       <path d="M14,40 Q14,20 32,18 Q50,20 50,40 Q40,48 32,48 Q24,48 14,40 Z" fill={inner} opacity="0.5" />
 
-      <PetSnowflakes mood={mood} left={{ x: 2, y: 20 }} right={{ x: 56, y: 20 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 2, y: 20 }} right={{ x: 56, y: 20 }} />
+      <PetSun />
 
       {/* ── Augen (groß, sanft, zentriert im Schirm) ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="21" y1="36" x2="29" y2="36" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="35" y1="36" x2="43" y2="36" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -84,22 +81,6 @@ export function Jellyfish({ mood, size = 80, blinking = false, ariaLabel }: Anim
         </>
       ))}
 
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 18, y1: 29, x2: 29, y2: 32 }}
-        rightBrow={{ x1: 35, y1: 32, x2: 46, y2: 29 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="25" cy="37" r="5"   fill="white"   stroke={OUTLINE} strokeWidth="1" />
-          <circle cx="39" cy="37" r="5"   fill="white"   stroke={OUTLINE} strokeWidth="1" />
-          <circle cx="25" cy="37" r="3"   fill={OUTLINE} />
-          <circle cx="39" cy="37" r="3"   fill={OUTLINE} />
-          <circle cx="23.5" cy="35.5" r="1.2" fill="white" opacity="0.65" />
-          <circle cx="37.5" cy="35.5" r="1.2" fill="white" opacity="0.65" />
-        </>
-      )}
-
       <PetFrozenEyes
         mood={mood}
         leftBox={{ l: 17, t: 29, r: 33, b: 45 }}
@@ -109,20 +90,17 @@ export function Jellyfish({ mood, size = 80, blinking = false, ariaLabel }: Anim
       <PetBlush mood={mood} leftCx={14} rightCx={50} cy={44} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M28,44 Q32,47 36,44" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {mood === 'warm' && (
+      {mood === 'neutral' && warm && (
         <path d="M26,43 Q32,48 38,43" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
-      {mood === 'cold' && (
-        <path d="M28,45 Q32,42 36,45" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'frozen' && (
         <path d="M26,45 Q29,41 32,45 Q35,49 38,45" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={10} y={44} width={44} knotCx={53} knotCy={49} />
+      <PetScarf x={10} y={44} width={44} knotCx={53} knotCy={49} />
     </PetSvg>
   );
 }

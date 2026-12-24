@@ -12,36 +12,34 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const TRIC_BODY: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#d9f99d',
-  neutral: '#84cc16',
-  warm:    '#fbbf24',
+const TRIC_BODY: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#84cc16',
+  yellow: '#fbbf24',
 };
 
-const TRIC_HORN: Record<Look, string> = {
-  frozen:  '#93c5fd',
-  cold:    '#65a30d',
-  neutral: '#4d7c0f',
-  warm:    '#d97706',
+const TRIC_HORN: Record<Shade, string> = {
+  blue:   '#93c5fd',
+  own:    '#4d7c0f',
+  yellow: '#d97706',
 };
 
-export function Triceratops({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const body  = TRIC_BODY[mood];
-  const horn  = TRIC_HORN[mood];
+export function Triceratops({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const body  = TRIC_BODY[tint];
+  const horn  = TRIC_HORN[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={32} />
-      <PetIcicles mood={mood} y={73} leftX={18} rightX={40} />
+      <PetIcicles y={73} leftX={18} rightX={40} />
 
       {/* ── Schwanz ── */}
       <path d="M50,62 C60,58 62,48 56,42" stroke={body} strokeWidth="5" strokeLinecap="round" fill="none" />
@@ -77,18 +75,18 @@ export function Triceratops({ mood, size = 80, blinking = false, ariaLabel }: An
       <polygon points="27,28 31,28 29,22" fill={horn} stroke={OUTLINE} strokeWidth="1" />
 
       {/* Sonne reflektiert auf Hornspitzen (warm) */}
-      {mood === 'warm' && (
+      {warm && (
         <>
           <circle cx="21" cy="12" r="2.5" fill="#fef08a" opacity="0.8" />
           <circle cx="35" cy="10" r="2.5" fill="#fef08a" opacity="0.8" />
         </>
       )}
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 22 }} right={{ x: 54, y: 22 }} />
-      <PetSun mood={mood} cx={57} cy={12} />
+      <PetSnowflakes left={{ x: 4, y: 22 }} right={{ x: 54, y: 22 }} />
+      <PetSun cx={57} cy={12} />
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="20" y1="36" x2="27" y2="36" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="33" y1="36" x2="40" y2="36" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -101,20 +99,6 @@ export function Triceratops({ mood, size = 80, blinking = false, ariaLabel }: An
           <circle cx="35.5" cy="34.5" r="1.2" fill="white" opacity="0.7" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 16, y1: 28, x2: 30, y2: 32 }}
-        rightBrow={{ x1: 32, y1: 32, x2: 44, y2: 28 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="23" cy="37" r="4" fill={OUTLINE} />
-          <circle cx="37" cy="37" r="4" fill={OUTLINE} />
-          <circle cx="21.5" cy="35.5" r="1.2" fill="white" opacity="0.65" />
-          <circle cx="35.5" cy="35.5" r="1.2" fill="white" opacity="0.65" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}
@@ -130,14 +114,14 @@ export function Triceratops({ mood, size = 80, blinking = false, ariaLabel }: An
       <PetBlush mood={mood} leftCx={14} rightCx={46} cy={46} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M24,52 Q30,56 36,52" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {(mood === 'cold' || mood === 'frozen') && (
+      {mood === 'frozen' && (
         <path d="M24,52 Q30,48 36,52" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={10} y={53} width={36} knotCx={44} knotCy={58} />
+      <PetScarf x={10} y={53} width={36} knotCx={44} knotCy={58} />
     </PetSvg>
   );
 }

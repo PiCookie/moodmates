@@ -4,43 +4,41 @@
  * Erkennungsmerkmale: runder Fisch mit rotem Bauch, Flossen und breitem Maul voller spitzer Zähnchen.
  */
 
-import type { Look, AnimalProps } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
+import { eyesOpen } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, IVORY, line } from './shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#b6c2cf',
-  neutral: '#7f93ad',
-  warm:    '#6f84a0',
+const FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#7f93ad',
+  yellow: '#6f84a0',
 };
 
-const BELLY: Record<Look, string> = {
-  frozen:  '#e9d5e6',
-  cold:    '#e59a92',
-  neutral: '#ee6a57',
-  warm:    '#e85540',
+const BELLY: Record<Shade, string> = {
+  blue:   '#e9d5e6',
+  own:    '#ee6a57',
+  yellow: '#e85540',
 };
 
-const FIN: Record<Look, string> = {
-  frozen:  '#93b4f0',
-  cold:    '#8d9bab',
-  neutral: '#5d7290',
-  warm:    '#52677f',
+const FIN: Record<Shade, string> = {
+  blue:   '#93b4f0',
+  own:    '#5d7290',
+  yellow: '#52677f',
 };
 
-export function PiranhaV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const belly = BELLY[mood];
-  const fin = FIN[mood];
+export function PiranhaV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const belly = BELLY[tint];
+  const fin = FIN[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Schwanz-, Rücken- und Seitenflossen ── */}
       <path d="M27,66 C23,70 20,73 19,77 C25,77 30,75 33,72 C36,75 41,77 47,77 C46,73 43,70 39,66 Z" fill={fin} {...line} />
@@ -55,7 +53,7 @@ export function PiranhaV2({ mood, size = 80, blinking = false, ariaLabel }: Anim
       <path d="M45,21 Q48,23 47.5,26 M50,27 Q53,29 52.5,32 M21,21 Q18,23 18.5,26 M16,27 Q13,29 13.5,32" {...line} strokeWidth="0.9" opacity="0.4" />
 
       {/* ── Breites Maul mit spitzen Zähnchen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <>
           <path d="M20,45 C27,48 39,48 46,45 C45,55 40,59 33,59 C26,59 21,55 20,45 Z" fill="#7f1d1d" {...line} />
           <ellipse cx="33" cy="55.5" rx="6" ry="2.6" fill="#f87171" />
@@ -66,17 +64,17 @@ export function PiranhaV2({ mood, size = 80, blinking = false, ariaLabel }: Anim
         </>
       )}
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 18 }} right={{ x: 61, y: 20 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 18 }} right={{ x: 61, y: 20 }} />
+      <PetSun />
 
       {/* ── Große Augäpfel; Pupillen, Brauen und Brille kommen aus Face ── */}
-      {!((mood === 'neutral' || mood === 'warm') && blinking) && [23, 43].map((cx) => (
+      {!(eyesOpen(mood) && blinking) && [23, 43].map((cx) => (
         <ellipse key={cx} cx={cx} cy="34" rx="5.8" ry="6.2" fill="white" {...line} />
       ))}
 
       <Face mood={mood} blinking={blinking} eyeY={34} eyeDx={10} mouthY={50} mouth={mood === 'cold' || mood === 'frozen'} />
       <PetBlush mood={mood} leftCx={17} rightCx={49} cy={43} rx={3.5} ry={2.5} />
-      <PetScarf mood={mood} x={15} y={57} width={36} knotCx={50} knotCy={63} />
+      <PetScarf x={15} y={57} width={36} knotCx={50} knotCy={63} />
     </PetSvg>
   );
 }

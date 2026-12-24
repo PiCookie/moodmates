@@ -5,54 +5,50 @@
  * Die Flammen sind blau (frozen) bis orangerot (warm).
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
-const OUTER: Record<Look, string> = {
-  frozen:  '#4f7fe0',
-  cold:    '#b9609a',
-  neutral: '#e8493a',
-  warm:    '#f0421f',
+const OUTER: Record<Shade, string> = {
+  blue:   '#4f7fe0',
+  own:    '#e8493a',
+  yellow: '#f0421f',
 };
 
-const MIDDLE: Record<Look, string> = {
-  frozen:  '#7fb0f5',
-  cold:    '#de8c86',
-  neutral: '#f7852b',
-  warm:    '#fb8a12',
+const MIDDLE: Record<Shade, string> = {
+  blue:   '#7fb0f5',
+  own:    '#f7852b',
+  yellow: '#fb8a12',
 };
 
-const INNER: Record<Look, string> = {
-  frozen:  '#cfe4fd',
-  cold:    '#f5cfa4',
-  neutral: '#fdc93c',
-  warm:    '#fedb33',
+const INNER: Record<Shade, string> = {
+  blue:   '#cfe4fd',
+  own:    '#fdc93c',
+  yellow: '#fedb33',
 };
 
-const BEAK: Record<Look, string> = {
-  frozen:  '#c9d8f5',
-  cold:    '#d9ac68',
-  neutral: '#f8b52a',
-  warm:    '#ffc21f',
+const BEAK: Record<Shade, string> = {
+  blue:   '#c9d8f5',
+  own:    '#f8b52a',
+  yellow: '#ffc21f',
 };
 
 const LEFT_WING = 'M24,50 C15,48 6,39 7,22 C3,27 1,31 2,36 C0,34 -1,34 -3,32 C-4,41 0,46 4,48 C2,48 0,48 -2,47 C0,55 6,57 10,57 C8,59 7,59 5,59 C10,65 17,66 23,63 Z';
 const LEFT_WING_INNER = 'M22,53 C15,51 9,45 8,35 C6,40 7,44 10,47 C8,47 7,47 5,46 C7,52 11,54 15,54 C14,56 13,56 11,56 C14,60 18,61 22,59 Z';
 
-export function Phoenix({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const outer = OUTER[mood];
-  const middle = MIDDLE[mood];
-  const inner = INNER[mood];
-  const beak = BEAK[mood];
+export function Phoenix({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const outer = OUTER[tint];
+  const middle = MIDDLE[tint];
+  const inner = INNER[tint];
+  const beak = BEAK[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Schwanzfedern ── */}
       <path d="M27,66 C22,74 12,72 8,81 C15,79 17,81 17,84 C22,80 28,79 30,72 Z M39,66 C44,74 54,72 58,81 C51,79 49,81 49,84 C44,80 38,79 36,72 Z" fill={outer} {...line} />
@@ -89,12 +85,12 @@ export function Phoenix({ mood, size = 80, blinking = false, ariaLabel }: Animal
       {/* ── Schnabel ── */}
       <path d="M28.5,34.5 C30.5,33 35.5,33 37.5,34.5 C36.5,38 34.5,40.5 33,42 C31.5,40.5 29.5,38 28.5,34.5 Z" fill={beak} {...line} strokeWidth="1.3" />
 
-      <PetSnowflakes mood={mood} left={{ x: 5, y: 10 }} right={{ x: 61, y: 12 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 5, y: 10 }} right={{ x: 61, y: 12 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={29} eyeDx={7.5} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={23} rightCx={43} cy={36} rx={2.8} ry={2.1} />
-      <PetScarf mood={mood} x={21} y={42} width={24} knotCx={42} knotCy={48} small />
+      <PetScarf x={21} y={42} width={24} knotCx={42} knotCy={48} small />
     </PetSvg>
   );
 }

@@ -11,8 +11,8 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from "../shared";
-import { OUTLINE } from "../shared";
+import type { Shade, AnimalProps } from "../shared";
+import { OUTLINE, eyesOpen } from "../shared";
 import {
     PetSvg,
     PetShadow,
@@ -23,32 +23,29 @@ import {
     PetScarf,
 } from "../petParts";
 
-const CLOWN_FUR: Record<Look, string> = {
-    frozen: "#fed7aa",
-    cold: "#c2410c",
-    neutral: "#ea580c",
-    warm: "#f97316",
+const CLOWN_FUR: Record<Shade, string> = {
+    blue:   "#fed7aa",
+    own:    "#ea580c",
+    yellow: "#f97316",
 };
 
 export function Clownfish({
     size = 80,
     blinking = false,
-    mood,
+    mood, tint, warm,
     ariaLabel,
 }: AnimalProps) {
-    const fur = CLOWN_FUR[mood];
-    const isWarm = mood === "warm";
-    const isCold = mood === "cold";
+    const fur = CLOWN_FUR[tint];
     const isFrozen = mood === "frozen";
 
     return (
         <PetSvg
             size={size}
-            shivering={isCold || isFrozen}
+
             ariaLabel={ariaLabel}
         >
             <PetShadow cx={30} />
-            <PetIcicles mood={mood} y={66} />
+            <PetIcicles y={66} />
 
             {/* ── Schwanzflosse — hinter Körper ── */}
             <path
@@ -132,14 +129,13 @@ export function Clownfish({
             />
 
             <PetSnowflakes
-                mood={mood}
                 left={{ x: 2, y: 34 }}
                 right={{ x: 54, y: 27 }}
             />
-            <PetSun mood={mood} />
+            <PetSun />
 
             {/* ── Auge (neutral + warm) ── */}
-            {(mood === "neutral" || isWarm) &&
+            {eyesOpen(mood) &&
                 (blinking ? (
                     <line
                         x1="15"
@@ -162,27 +158,6 @@ export function Clownfish({
                         />
                     </>
                 ))}
-
-            {/* ── Auge + Braue (cold) ── */}
-            {isCold && (
-                <>
-                    <path
-                        d="M14,36 Q19,32 24,36"
-                        stroke={OUTLINE}
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        fill="none"
-                    />
-                    <circle cx="19" cy="40" r="4.5" fill={OUTLINE} />
-                    <circle
-                        cx="20"
-                        cy="39"
-                        r="1.5"
-                        fill="white"
-                        opacity="0.65"
-                    />
-                </>
-            )}
 
             {/* ── X-Auge (frozen) ── */}
             {isFrozen && (
@@ -218,7 +193,7 @@ export function Clownfish({
             {/* ── Mund ── */}
             <path
                 d={
-                    mood === "neutral" || isWarm
+                    mood === 'neutral'
                         ? "M13,47 Q16,49 19,46"
                         : "M13,47 Q16,44 19,47"
                 }
@@ -229,7 +204,7 @@ export function Clownfish({
             />
 
             {/* ── Wangenrouge (warm) ── */}
-            {isWarm && (
+            {warm && (
                 <ellipse
                     cx="22"
                     cy="47"
@@ -242,7 +217,6 @@ export function Clownfish({
 
             <g transform="translate(5, -20) rotate(90, 22, 59)">
                 <PetScarf
-                    mood={mood}
                     x={12}
                     y={54}
                     width={26}

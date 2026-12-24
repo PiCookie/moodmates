@@ -13,36 +13,34 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, gefrorener Panzer, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const ANKY_BODY: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#d9f99d',
-  neutral: '#86efac',
-  warm:    '#fcd34d',
+const ANKY_BODY: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#86efac',
+  yellow: '#fcd34d',
 };
 
-const ANKY_ARMOR: Record<Look, string> = {
-  frozen:  '#93c5fd',
-  cold:    '#4ade80',
-  neutral: '#16a34a',
-  warm:    '#d97706',
+const ANKY_ARMOR: Record<Shade, string> = {
+  blue:   '#93c5fd',
+  own:    '#16a34a',
+  yellow: '#d97706',
 };
 
-export function Ankylosaurus({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const body  = ANKY_BODY[mood];
-  const armor = ANKY_ARMOR[mood];
+export function Ankylosaurus({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const body  = ANKY_BODY[tint];
+  const armor = ANKY_ARMOR[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={30} />
-      <PetIcicles mood={mood} y={74} leftX={14} rightX={36} />
+      <PetIcicles y={74} leftX={14} rightX={36} />
 
       {/* ── Schwanz mit Keule ── */}
       <path d="M50,62 C58,58 62,52 60,46" stroke={body} strokeWidth="5" strokeLinecap="round" fill="none" />
@@ -68,7 +66,7 @@ export function Ankylosaurus({ mood, size = 80, blinking = false, ariaLabel }: A
       <ellipse cx="24" cy="58" rx="3.5" ry="2.5" fill={armor} stroke={OUTLINE} strokeWidth="0.8" opacity="0.7" />
 
       {/* Panzer-Glanz bei warm */}
-      {mood === 'warm' && (
+      {warm && (
         <>
           <ellipse cx="36" cy="53" rx="2" ry="1.2" fill="#fef9c3" opacity="0.5" />
           <ellipse cx="28" cy="52" rx="2" ry="1.2" fill="#fef9c3" opacity="0.5" />
@@ -89,11 +87,11 @@ export function Ankylosaurus({ mood, size = 80, blinking = false, ariaLabel }: A
       <polygon points="3,51 7,51 4,44"  fill={armor} stroke={OUTLINE} strokeWidth="1" />
       <polygon points="15,51 19,51 17,44" fill={armor} stroke={OUTLINE} strokeWidth="1" />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 22 }} right={{ x: 52, y: 22 }} />
-      <PetSun mood={mood} cx={56} cy={12} />
+      <PetSnowflakes left={{ x: 3, y: 22 }} right={{ x: 52, y: 22 }} />
+      <PetSun cx={56} cy={12} />
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="5"  y1="54" x2="10" y2="54" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="13" y1="54" x2="18" y2="54" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -106,20 +104,6 @@ export function Ankylosaurus({ mood, size = 80, blinking = false, ariaLabel }: A
           <circle cx="14.5" cy="52.5" r="1" fill="white" opacity="0.7" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 3, y1: 47, x2: 12, y2: 50 }}
-        rightBrow={{ x1: 14, y1: 50, x2: 21, y2: 47 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="7"  cy="55" r="3.5" fill={OUTLINE} />
-          <circle cx="16" cy="55" r="3.5" fill={OUTLINE} />
-          <circle cx="5.5" cy="53.5" r="1" fill="white" opacity="0.65" />
-          <circle cx="14.5" cy="53.5" r="1" fill="white" opacity="0.65" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}
@@ -135,14 +119,14 @@ export function Ankylosaurus({ mood, size = 80, blinking = false, ariaLabel }: A
       <PetBlush mood={mood} leftCx={2} rightCx={20} cy={62} rx={3.5} ry={2.5} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M6,67 Q11,71 16,67" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {(mood === 'cold' || mood === 'frozen') && (
+      {mood === 'frozen' && (
         <path d="M6,67 Q11,64 16,67" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={-2} y={66} width={28} knotCx={24} knotCy={70} small />
+      <PetScarf x={-2} y={66} width={28} knotCx={24} knotCy={70} small />
     </PetSvg>
   );
 }

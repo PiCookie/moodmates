@@ -12,36 +12,34 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const NILPFERD_FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#cbd5e1',
-  neutral: '#94a3b8',
-  warm:    '#7c8fa0',
+const NILPFERD_FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#94a3b8',
+  yellow: '#7c8fa0',
 };
 
-const NILPFERD_MUZZLE: Record<Look, string> = {
-  frozen:  '#dbeafe',
-  cold:    '#e2e8f0',
-  neutral: '#b4bec8',
-  warm:    '#a8b8c4',
+const NILPFERD_MUZZLE: Record<Shade, string> = {
+  blue:   '#dbeafe',
+  own:    '#b4bec8',
+  yellow: '#a8b8c4',
 };
 
-export function Hippo({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur    = NILPFERD_FUR[mood];
-  const muzzle = NILPFERD_MUZZLE[mood];
+export function Hippo({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur    = NILPFERD_FUR[tint];
+  const muzzle = NILPFERD_MUZZLE[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={32} />
-      <PetIcicles mood={mood} y={73} />
+      <PetIcicles y={73} />
 
       {/* ── Körper (rund, ähnlich Elefant) ── */}
       <ellipse cx="32" cy="66" rx="15" ry="13" fill={fur} stroke={OUTLINE} strokeWidth="1.5" />
@@ -66,11 +64,11 @@ export function Hippo({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
       {/* ── Riesige Schnauze (Hauptmerkmal) ── */}
       <ellipse cx="32" cy="52" rx="14" ry="9" fill={muzzle} stroke={OUTLINE} strokeWidth="1.5" />
 
-      <PetSnowflakes mood={mood} left={{ x: 4, y: 16 }} right={{ x: 61, y: 16 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 4, y: 16 }} right={{ x: 61, y: 16 }} />
+      <PetSun />
 
       {/* ── Augen (klein, hoch oben) ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="21" y1="29" x2="27" y2="29" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="37" y1="29" x2="43" y2="29" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -83,20 +81,6 @@ export function Hippo({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
           <circle cx="38.9" cy="27.9" r="1.1" fill="white" opacity="0.65" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 17, y1: 21, x2: 28, y2: 24 }}
-        rightBrow={{ x1: 36, y1: 24, x2: 47, y2: 21 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="24" cy="30" r="3" fill={OUTLINE} />
-          <circle cx="40" cy="30" r="3" fill={OUTLINE} />
-          <circle cx="22.9" cy="28.9" r="1.1" fill="white" opacity="0.65" />
-          <circle cx="38.9" cy="28.9" r="1.1" fill="white" opacity="0.65" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}
@@ -111,10 +95,10 @@ export function Hippo({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
       <PetBlush mood={mood} leftCx={14} rightCx={50} cy={44} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M26,54 Q32,58 38,54" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {mood === 'warm' && (
+      {mood === 'neutral' && warm && (
         <>
           {/* Weit aufgerissenes Maul */}
           <path d="M22,54 Q32,64 42,54" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
@@ -125,14 +109,11 @@ export function Hippo({ mood, size = 80, blinking = false, ariaLabel }: AnimalPr
           <rect x="34" y="54" width="7" height="5" rx="2" stroke={OUTLINE} strokeWidth="0.8" fill="none" />
         </>
       )}
-      {mood === 'cold' && (
-        <path d="M26,56 Q32,52 38,56" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
       {mood === 'frozen' && (
         <path d="M24,55 Q27,51 30,55 Q33,51 36,55 Q39,51 42,55" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={11} y={58} width={42} knotCx={52} knotCy={63} />
+      <PetScarf x={11} y={58} width={42} knotCx={52} knotCy={63} />
     </PetSvg>
   );
 }

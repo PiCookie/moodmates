@@ -14,33 +14,30 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetWorriedBrows,
+  
 } from '../petParts';
 
-const ROTER_PANDA_FUR: Record<Look, string> = {
-  frozen:  '#c7d2fe',
-  cold:    '#fca5a5',
-  neutral: '#b45309',
-  warm:    '#92400e',
+const ROTER_PANDA_FUR: Record<Shade, string> = {
+  blue:   '#c7d2fe',
+  own:    '#b45309',
+  yellow: '#92400e',
 };
 
-const ROTER_PANDA_DARK: Record<Look, string> = {
-  frozen:  '#4338ca',
-  cold:    '#7f1d1d',
-  neutral: '#7c2d12',
-  warm:    '#431407',
+const ROTER_PANDA_DARK: Record<Shade, string> = {
+  blue:   '#4338ca',
+  own:    '#7c2d12',
+  yellow: '#431407',
 };
 
-const ROTER_PANDA_STRIPE: Record<Look, string> = {
-  frozen:  '#312e81',
-  cold:    '#450a0a',
-  neutral: '#1c0a06',
-  warm:    '#1c0a06',
+const ROTER_PANDA_STRIPE: Record<Shade, string> = {
+  blue:   '#312e81',
+  own:    '#1c0a06',
+  yellow: '#1c0a06',
 };
 
 /** Dunkle Augenringe — Waschbär-Hauptmerkmal */
@@ -50,15 +47,15 @@ const MUZZLE   = '#fef9f0';
 /** Weiße Ohreninnenseite */
 const EAR_INNER = '#fef2f2';
 
-export function RedPanda({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur    = ROTER_PANDA_FUR[mood];
-  const dark   = ROTER_PANDA_DARK[mood];
-  const stripe = ROTER_PANDA_STRIPE[mood];
+export function RedPanda({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur    = ROTER_PANDA_FUR[tint];
+  const dark   = ROTER_PANDA_DARK[tint];
+  const stripe = ROTER_PANDA_STRIPE[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={74} />
+      <PetIcicles y={74} />
 
       {/* ── Buschiger Schwanz (hinter Körper, voluminös mit Ringen) ── */}
       <path d="M44,72 Q56,67 57,52 Q57,39 50,35" stroke={OUTLINE} strokeWidth="13" strokeLinecap="round" fill="none" />
@@ -93,8 +90,8 @@ export function RedPanda({ mood, size = 80, blinking = false, ariaLabel }: Anima
       <ellipse cx="24" cy="31" rx="5.5" ry="5" fill={EYE_MASK} opacity="0.85" />
       <ellipse cx="40" cy="31" rx="5.5" ry="5" fill={EYE_MASK} opacity="0.85" />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 20 }} right={{ x: 60, y: 20 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 20 }} right={{ x: 60, y: 20 }} />
+      <PetSun />
 
       {/* ── Stirnstreifen (charakteristisches Muster) ── */}
       <line x1="28" y1="20" x2="30" y2="26" stroke={stripe} strokeWidth="1.4" strokeLinecap="round" opacity="0.5" />
@@ -102,7 +99,7 @@ export function RedPanda({ mood, size = 80, blinking = false, ariaLabel }: Anima
       <line x1="36" y1="20" x2="34" y2="26" stroke={stripe} strokeWidth="1.4" strokeLinecap="round" opacity="0.5" />
 
       {/* ── Augen (weiß auf dunklen Ringen) ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="20" y1="31" x2="28" y2="31" stroke="white" strokeWidth="2" strokeLinecap="round" />
           <line x1="36" y1="31" x2="44" y2="31" stroke="white" strokeWidth="2" strokeLinecap="round" />
@@ -117,20 +114,6 @@ export function RedPanda({ mood, size = 80, blinking = false, ariaLabel }: Anima
           <circle cx="39" cy="30" r="0.7" fill="white"   opacity="0.7" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 17, y1: 23, x2: 29, y2: 26 }}
-        rightBrow={{ x1: 35, y1: 26, x2: 47, y2: 23 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="24" cy="32" r="3"   fill="white"   opacity="0.9" />
-          <circle cx="40" cy="32" r="3"   fill="white"   opacity="0.9" />
-          <circle cx="24" cy="32" r="1.7" fill={OUTLINE} />
-          <circle cx="40" cy="32" r="1.7" fill={OUTLINE} />
-        </>
-      )}
 
       {/* ── Frozen: weiße X-Augen auf dunklen Ringen ── */}
       {mood === 'frozen' && (
@@ -149,20 +132,17 @@ export function RedPanda({ mood, size = 80, blinking = false, ariaLabel }: Anima
       <PetBlush mood={mood} leftCx={15} rightCx={49} cy={43} rx={5} ry={3} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M29,43 Q32,47 35,43" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {mood === 'warm' && (
+      {mood === 'neutral' && warm && (
         <path d="M28,43 Q32,48 36,43" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      )}
-      {mood === 'cold' && (
-        <path d="M29,45 Q32,41 35,45" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
       {mood === 'frozen' && (
         <path d="M27,44 Q30,40 32,44 Q34,40 37,44" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={14} y={47} width={36} knotCx={49} knotCy={52} small />
+      <PetScarf x={14} y={47} width={36} knotCx={49} knotCy={52} small />
     </PetSvg>
   );
 }

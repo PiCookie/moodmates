@@ -11,8 +11,8 @@
  *   frozen    < 0 °C  X-Augen, Schneeflocken, starkes Zittern
  */
 
-import type { Look, AnimalProps } from "../shared";
-import { OUTLINE } from "../shared";
+import type { Shade, AnimalProps } from "../shared";
+import { OUTLINE, eyesOpen } from "../shared";
 import {
     PetSvg,
     PetIcicles,
@@ -23,32 +23,29 @@ import {
     PetScarf,
 } from "../petParts";
 
-const SEESTERN_COLOR: Record<Look, string> = {
-    frozen: "#fde8d0",
-    cold: "#fdba74",
-    neutral: "#f97316",
-    warm: "#ea580c",
+const SEESTERN_COLOR: Record<Shade, string> = {
+    blue:   "#fde8d0",
+    own:    "#f97316",
+    yellow: "#ea580c",
 };
 
 export function Starfish({
     size = 80,
     blinking = false,
-    mood,
+    mood, tint, warm,
     ariaLabel,
 }: AnimalProps) {
-    const color = SEESTERN_COLOR[mood];
-    const isWarm = mood === "warm";
-    const isCold = mood === "cold";
+    const color = SEESTERN_COLOR[tint];
     const isFrozen = mood === "frozen";
 
     return (
         <PetSvg
             size={size}
-            shivering={isCold || isFrozen}
+
             ariaLabel={ariaLabel}
         >
             <PetShadow cx={33} />
-            <PetIcicles mood={mood} y={65} />
+            <PetIcicles y={65} />
 
             {/* ── Stern-Körper: dicke, organisch gerundete Arme ── */}
             {/* Außenpunkte r≈24, Innenpunkte r≈14, alle Übergänge als Q-Bezier */}
@@ -83,14 +80,13 @@ export function Starfish({
             <circle cx="26" cy="53" r="2.2" fill="white" opacity="0.7" />
 
             <PetSnowflakes
-                mood={mood}
                 left={{ x: 5, y: 36 }}
                 right={{ x: 56, y: 30 }}
             />
-            <PetSun mood={mood} />
+            <PetSun />
 
             {/* ── Fröhliche Kneifeaugen (neutral + warm) ── */}
-            {(mood === "neutral" || isWarm) &&
+            {eyesOpen(mood) &&
                 (blinking ? (
                     <>
                         <line
@@ -130,30 +126,6 @@ export function Starfish({
                         />
                     </>
                 ))}
-
-            {/* ── Besorgte Augen (cold) ── */}
-            {isCold && (
-                <>
-                    <path
-                        d="M26,39 Q29,36 31,39"
-                        stroke={OUTLINE}
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        fill="none"
-                    />
-                    <path
-                        d="M35,39 Q37,36 40,39"
-                        stroke={OUTLINE}
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        fill="none"
-                    />
-                    <circle cx="29" cy="42" r="2.5" fill={OUTLINE} />
-                    <circle cx="30" cy="41" r="1" fill="white" opacity="0.65" />
-                    <circle cx="37" cy="42" r="2.5" fill={OUTLINE} />
-                    <circle cx="38" cy="41" r="1" fill="white" opacity="0.65" />
-                </>
-            )}
 
             {/* ── X-Augen (frozen) ── */}
             {isFrozen && (
@@ -212,20 +184,18 @@ export function Starfish({
             )}
 
             {/* ── Mund ── */}
+            {(mood === 'neutral' || isFrozen) && (
             <path
-                d={
-                    isCold || isFrozen
-                        ? "M29,47 Q33,44 37,47"
-                        : "M28,47 Q33,53 38,47"
-                }
+                d={isFrozen ? "M29,47 Q33,44 37,47" : "M28,47 Q33,53 38,47"}
                 fill="none"
                 stroke={OUTLINE}
                 strokeWidth="1.5"
                 strokeLinecap="round"
             />
+            )}
 
             {/* ── Wangenrouge (warm) ── */}
-            {isWarm && (
+            {warm && (
                 <>
                     <ellipse
                         cx="24"
@@ -246,7 +216,6 @@ export function Starfish({
                 </>
             )}
             <PetScarf
-                mood={mood}
                 x={17}
                 y={48}
                 width={32}

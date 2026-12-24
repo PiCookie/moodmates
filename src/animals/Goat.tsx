@@ -4,7 +4,7 @@
  * Erkennungsmerkmale: geschwungene Hörner, seitlich abstehende Ohren, Kinnbart, Stummelschwanz, Hufe.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -12,36 +12,33 @@ import {
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
 
-const FUR: Record<Look, string> = {
-  frozen:  '#dbe8fb',
-  cold:    '#e6e0d8',
-  neutral: '#f4ecdf',
-  warm:    '#f8e9d0',
+const FUR: Record<Shade, string> = {
+  blue:   '#dbe8fb',
+  own:    '#f4ecdf',
+  yellow: '#f8e9d0',
 };
 
-const PATCH: Record<Look, string> = {
-  frozen:  '#a9bbe0',
-  cold:    '#b39c8c',
-  neutral: '#c99a70',
-  warm:    '#d29a68',
+const PATCH: Record<Shade, string> = {
+  blue:   '#a9bbe0',
+  own:    '#c99a70',
+  yellow: '#d29a68',
 };
 
-const HORN: Record<Look, string> = {
-  frozen:  '#8fa6cf',
-  cold:    '#8d7b6c',
-  neutral: '#a58660',
-  warm:    '#ae8a5c',
+const HORN: Record<Shade, string> = {
+  blue:   '#8fa6cf',
+  own:    '#a58660',
+  yellow: '#ae8a5c',
 };
 
-export function Goat({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur = FUR[mood];
-  const patch = PATCH[mood];
-  const horn = HORN[mood];
+export function Goat({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur = FUR[tint];
+  const patch = PATCH[tint];
+  const horn = HORN[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Stummelschwanz ── */}
       <path d="M46,62 C50,54 56,52 59,54 C58,60 54,65 48,66 Z" fill={fur} {...line} />
@@ -85,12 +82,12 @@ export function Goat({ mood, size = 80, blinking = false, ariaLabel }: AnimalPro
         <ellipse key={cx} cx={cx} cy="37.6" rx="1" ry="1.3" fill={OUTLINE} opacity="0.75" />
       ))}
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 18 }} right={{ x: 62, y: 20 }} />
-      <PetSun mood={mood} cx={59} cy={47} />
+      <PetSnowflakes left={{ x: 3, y: 18 }} right={{ x: 62, y: 20 }} />
+      <PetSun cx={59} cy={47} />
 
       <Face mood={mood} blinking={blinking} eyeY={30} eyeDx={7} mouthY={41} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={37} rx={2.6} ry={2} />
-      <PetScarf mood={mood} x={20} y={46.5} width={26} knotCx={43} knotCy={52.5} small />
+      <PetScarf x={20} y={46.5} width={26} knotCx={43} knotCy={52.5} small />
     </PetSvg>
   );
 }

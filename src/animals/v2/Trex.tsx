@@ -14,47 +14,44 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../../shared';
-import { OUTLINE } from '../../shared';
+import type { Shade, AnimalProps } from '../../shared';
+import { OUTLINE, eyesOpen } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../../petParts';
 
-const TREX_FUR: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#b4d3c6',
-  neutral: '#6fbf5e',
-  warm:    '#8cc24a',
+const TREX_FUR: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#6fbf5e',
+  yellow: '#8cc24a',
 };
 
-const TREX_LIGHT: Record<Look, string> = {
-  frozen:  '#dbeafe',
-  cold:    '#dbeae4',
-  neutral: '#d9efb4',
-  warm:    '#f3eca6',
+const TREX_LIGHT: Record<Shade, string> = {
+  blue:   '#dbeafe',
+  own:    '#d9efb4',
+  yellow: '#f3eca6',
 };
 
-const TREX_ACCENT: Record<Look, string> = {
-  frozen:  '#93b4f0',
-  cold:    '#86ab9c',
-  neutral: '#3f8f45',
-  warm:    '#e08a2e',
+const TREX_ACCENT: Record<Shade, string> = {
+  blue:   '#93b4f0',
+  own:    '#3f8f45',
+  yellow: '#e08a2e',
 };
 
 const IVORY = '#f8f1de';
 
-export function TrexV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const fur    = TREX_FUR[mood];
-  const light  = TREX_LIGHT[mood];
-  const accent = TREX_ACCENT[mood];
+export function TrexV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const fur    = TREX_FUR[tint];
+  const light  = TREX_LIGHT[tint];
+  const accent = TREX_ACCENT[tint];
   const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Schwanz ── */}
       <path d="M44,57 C55,59 64,66 64,72 C62,76 52,75 44,73 Z" fill={fur} {...line} />
@@ -83,31 +80,30 @@ export function TrexV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalP
       {/* ── Großer Kopf ── */}
       <path d="M33,15 C45,15 52,22 52,32 C52,44 45,53 33,53 C21,53 14,44 14,32 C14,22 21,15 33,15 Z" fill={fur} {...line} />
 
-      <PetSnowflakes mood={mood} left={{ x: 5, y: 14 }} right={{ x: 61, y: 18 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 5, y: 14 }} right={{ x: 61, y: 18 }} />
+      <PetSun />
 
       {/* ── Nasenlöcher und Maul ── */}
       <circle cx="30" cy="38" r="1" fill={OUTLINE} />
       <circle cx="36" cy="38" r="1" fill={OUTLINE} />
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <>
           <path d="M22,42 Q33,51 44,42" {...line} strokeWidth="1.3" />
           <path d="M25,44 L27,47.6 L29,45.7 Z M37,45.7 L39,47.6 L41,44 Z" fill="white" {...line} strokeWidth="0.8" />
         </>
       )}
-      {mood === 'cold' && <path d="M29,46.5 Q33,42.5 37,46.5" {...line} strokeWidth="1.3" />}
       {mood === 'frozen' && (
         <path d="M27,45 Q28.5,43 30,45 Q31.5,47 33,45 Q34.5,43 36,45 Q37.5,47 39,45" {...line} strokeWidth="1.3" />
       )}
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && blinking && (
+      {eyesOpen(mood) && blinking && (
         <>
           <line x1="21" y1="29" x2="26" y2="29" {...line} />
           <line x1="40" y1="29" x2="45" y2="29" {...line} />
         </>
       )}
-      {(((mood === 'neutral' || mood === 'warm') && !blinking) || mood === 'cold') && (
+      {((eyesOpen(mood) && !blinking)) && (
         <>
           <ellipse cx="23.5" cy="29" rx="2.3" ry="2.9" fill={OUTLINE} />
           <ellipse cx="42.5" cy="29" rx="2.3" ry="2.9" fill={OUTLINE} />
@@ -115,12 +111,6 @@ export function TrexV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalP
           <circle cx="43.1" cy="27.9" r="0.9" fill="white" />
         </>
       )}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 20, y1: 22.5, x2: 26, y2: 24.5 }}
-        rightBrow={{ x1: 40, y1: 24.5, x2: 46, y2: 22.5 }}
-      />
 
       <PetFrozenEyes
         mood={mood}
@@ -130,7 +120,7 @@ export function TrexV2({ mood, size = 80, blinking = false, ariaLabel }: AnimalP
 
       <PetBlush mood={mood} leftCx={19.5} rightCx={46.5} cy={37} rx={3.5} ry={2.5} />
 
-      <PetScarf mood={mood} x={16} y={50} width={34} knotCx={46} knotCy={57} />
+      <PetScarf x={16} y={50} width={34} knotCx={46} knotCy={57} />
     </PetSvg>
   );
 }

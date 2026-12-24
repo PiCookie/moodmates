@@ -12,36 +12,34 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, vereiste Platten, starkes Zittern
  */
 
-import type { Look, AnimalProps } from '../shared';
-import { OUTLINE } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
+import { OUTLINE, eyesOpen } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
-  PetFrozenEyes, PetWorriedBrows,
+  PetFrozenEyes, 
 } from '../petParts';
 
-const STEG_BODY: Record<Look, string> = {
-  frozen:  '#bfdbfe',
-  cold:    '#d9f99d',
-  neutral: '#86efac',
-  warm:    '#fcd34d',
+const STEG_BODY: Record<Shade, string> = {
+  blue:   '#bfdbfe',
+  own:    '#86efac',
+  yellow: '#fcd34d',
 };
 
-const STEG_PLATE: Record<Look, string> = {
-  frozen:  '#93c5fd',
-  cold:    '#4ade80',
-  neutral: '#22c55e',
-  warm:    '#f97316',
+const STEG_PLATE: Record<Shade, string> = {
+  blue:   '#93c5fd',
+  own:    '#22c55e',
+  yellow: '#f97316',
 };
 
-export function Stegosaurus({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const body  = STEG_BODY[mood];
-  const plate = STEG_PLATE[mood];
+export function Stegosaurus({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const body  = STEG_BODY[tint];
+  const plate = STEG_PLATE[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={73} leftX={17} rightX={39} />
+      <PetIcicles y={73} leftX={17} rightX={39} />
 
       {/* ── Stachelschwanz (Thagomizer) ── */}
       <path d="M52,60 C62,56 66,46 60,38" stroke={body} strokeWidth="5" strokeLinecap="round" fill="none" />
@@ -71,7 +69,7 @@ export function Stegosaurus({ mood, size = 80, blinking = false, ariaLabel }: An
       {/* Vordere Platten (kleiner) */}
       <polygon points="22,52 26,52 25,42 22,44" fill={plate} stroke={OUTLINE} strokeWidth="1" opacity="0.8" />
       {/* Plate-Glanz bei warm */}
-      {mood === 'warm' && (
+      {warm && (
         <>
           <line x1="40" y1="46" x2="40" y2="43" stroke="#fef9c3" strokeWidth="1" strokeLinecap="round" opacity="0.6" />
           <line x1="46" y1="45" x2="46" y2="42" stroke="#fef9c3" strokeWidth="1" strokeLinecap="round" opacity="0.6" />
@@ -82,11 +80,11 @@ export function Stegosaurus({ mood, size = 80, blinking = false, ariaLabel }: An
       {/* ── Kleiner Kopf ── */}
       <circle cx="16" cy="36" r="13" fill={body} stroke={OUTLINE} strokeWidth="1.5" />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 18 }} right={{ x: 55, y: 18 }} />
-      <PetSun mood={mood} cx={57} cy={10} />
+      <PetSnowflakes left={{ x: 3, y: 18 }} right={{ x: 55, y: 18 }} />
+      <PetSun cx={57} cy={10} />
 
       {/* ── Augen ── */}
-      {(mood === 'neutral' || mood === 'warm') && (blinking ? (
+      {eyesOpen(mood) && (blinking ? (
         <>
           <line x1="9"  y1="33" x2="15" y2="33" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
           <line x1="19" y1="33" x2="25" y2="33" stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
@@ -99,20 +97,6 @@ export function Stegosaurus({ mood, size = 80, blinking = false, ariaLabel }: An
           <circle cx="20.5" cy="31.5" r="1" fill="white" opacity="0.7" />
         </>
       ))}
-
-      <PetWorriedBrows
-        mood={mood}
-        leftBrow={{ x1: 6, y1: 26, x2: 17, y2: 29 }}
-        rightBrow={{ x1: 19, y1: 29, x2: 28, y2: 26 }}
-      />
-      {mood === 'cold' && (
-        <>
-          <circle cx="12" cy="34" r="3.5" fill={OUTLINE} />
-          <circle cx="22" cy="34" r="3.5" fill={OUTLINE} />
-          <circle cx="10.5" cy="32.5" r="1" fill="white" opacity="0.65" />
-          <circle cx="20.5" cy="32.5" r="1" fill="white" opacity="0.65" />
-        </>
-      )}
 
       <PetFrozenEyes
         mood={mood}
@@ -128,14 +112,14 @@ export function Stegosaurus({ mood, size = 80, blinking = false, ariaLabel }: An
       <PetBlush mood={mood} leftCx={5} rightCx={27} cy={43} rx={4} ry={2.5} />
 
       {/* ── Mund ── */}
-      {(mood === 'neutral' || mood === 'warm') && (
+      {mood === 'neutral' && (
         <path d="M11,48 Q16,52 21,48" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
-      {(mood === 'cold' || mood === 'frozen') && (
+      {mood === 'frozen' && (
         <path d="M11,48 Q16,44 21,48" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       )}
 
-      <PetScarf mood={mood} x={2} y={49} width={28} knotCx={28} knotCy={54} small />
+      <PetScarf x={2} y={49} width={28} knotCx={28} knotCy={54} small />
     </PetSvg>
   );
 }

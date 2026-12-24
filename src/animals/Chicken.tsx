@@ -5,51 +5,47 @@
  * Flügel an den Seiten, Schwanzfedern, Füße mit drei Zehen.
  */
 
-import type { Look, AnimalProps } from '../shared';
+import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
 
-const FEATHER: Record<Look, string> = {
-  frozen:  '#e0ebfa',
-  cold:    '#ecebe8',
-  neutral: '#fff7e8',
-  warm:    '#fff3d6',
+const FEATHER: Record<Shade, string> = {
+  blue:   '#e0ebfa',
+  own:    '#fff7e8',
+  yellow: '#fff3d6',
 };
 
-const WING: Record<Look, string> = {
-  frozen:  '#c3d7f3',
-  cold:    '#d9d4cc',
-  neutral: '#f6e3c3',
-  warm:    '#f6dcae',
+const WING: Record<Shade, string> = {
+  blue:   '#c3d7f3',
+  own:    '#f6e3c3',
+  yellow: '#f6dcae',
 };
 
-const COMB: Record<Look, string> = {
-  frozen:  '#93b4f0',
-  cold:    '#c97c78',
-  neutral: '#e8453c',
-  warm:    '#e5452f',
+const COMB: Record<Shade, string> = {
+  blue:   '#93b4f0',
+  own:    '#e8453c',
+  yellow: '#e5452f',
 };
 
-const BEAK: Record<Look, string> = {
-  frozen:  '#b6cdf0',
-  cold:    '#cfa56a',
-  neutral: '#f6a21e',
-  warm:    '#f79b14',
+const BEAK: Record<Shade, string> = {
+  blue:   '#b6cdf0',
+  own:    '#f6a21e',
+  yellow: '#f79b14',
 };
 
-export function Chicken({ mood, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  const feather = FEATHER[mood];
-  const wing = WING[mood];
-  const comb = COMB[mood];
-  const beak = BEAK[mood];
+export function Chicken({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  const feather = FEATHER[tint];
+  const wing = WING[tint];
+  const comb = COMB[tint];
+  const beak = BEAK[tint];
 
   return (
-    <PetSvg size={size} shivering={mood === 'cold' || mood === 'frozen'} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
-      <PetIcicles mood={mood} y={75} />
+      <PetIcicles y={75} />
 
       {/* ── Schwanzfedern (hinter dem Körper) ── */}
       {[{ x: 53, y: 55, a: 20 }, { x: 56, y: 61, a: 50 }, { x: 53, y: 49, a: -5 }].map(({ x, y, a }) => (
@@ -86,12 +82,12 @@ export function Chicken({ mood, size = 80, blinking = false, ariaLabel }: Animal
       <ellipse cx="33" cy="41.4" rx="2.4" ry="3.3" fill={comb} {...line} strokeWidth="1.2" />
       <path d="M28,32.4 C30,31 36,31 38,32.4 C37,35.8 35,38.2 33,39 C31,38.2 29,35.8 28,32.4 Z" fill={beak} {...line} strokeWidth="1.3" />
 
-      <PetSnowflakes mood={mood} left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
-      <PetSun mood={mood} />
+      <PetSnowflakes left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
+      <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={26.5} eyeDx={8.5} mouthY={38} mouth={false} />
       <PetBlush mood={mood} leftCx={19.5} rightCx={46.5} cy={34} rx={3.2} ry={2.3} />
-      <PetScarf mood={mood} x={20} y={42} width={26} knotCx={43} knotCy={48} small />
+      <PetScarf x={20} y={42} width={26} knotCx={43} knotCy={48} small />
     </PetSvg>
   );
 }

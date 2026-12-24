@@ -7,6 +7,9 @@ import type { PetMessages } from './messages';
 const CUSTOM: Partial<PetMessages> = {
   tapPet: 'Tap me',
   speech: {
+    happy: ['Yay!'],
+    sad: ['Sniff.'],
+    angry: ['Grr!'],
     frozen: ['Brrr!'],
     cold: ['A bit chilly.'],
     neutral: ['Lovely day.'],
@@ -19,7 +22,7 @@ const CUSTOM: Partial<PetMessages> = {
     'heat-record': ['Record heat!'],
     'back-online': ['Back online!'],
   },
-  moodLabels: { frozen: 'Icy', cold: 'Chilly', neutral: 'Fine', warm: 'Toasty', hot: 'Scorching' },
+  moodLabels: { happy: 'Glad', sad: 'Down', angry: 'Cross', frozen: 'Icy', cold: 'Chilly', neutral: 'Fine', warm: 'Toasty', hot: 'Scorching' },
   moodBarAriaLabel: 'Moods of the day',
   moodBarHourTitle: (hour, moodLabel) => `${hour}h - ${moodLabel}`,
 };

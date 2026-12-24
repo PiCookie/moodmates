@@ -1,0 +1,69 @@
+// Die Gesichter happy, sad, angry und cold. Sie liegen über der Zeichnung und richten sich nach deren Augen und Mund
+// (siehe anchors.ts), deshalb braucht nicht jede Art eigene. neutral und frozen zeichnet jede Art selbst.
+import { OUTLINE } from './shared';
+import type { Mood } from './shared';
+import type { Anchor } from './anchors';
+
+const line = { stroke: OUTLINE, strokeLinecap: 'round', strokeLinejoin: 'round', fill: 'none' } as const;
+
+export function FaceLayer({ mood, anchor, blinking }: { mood?: Mood; anchor?: Anchor; blinking?: boolean }) {
+  if (!anchor || !mood || mood === 'neutral' || mood === 'frozen') return null;
+  const { eyes, lens, mouth, darkEyes } = anchor;
+  // Von der Seite (ein Auge) liegt der Mund links vom Auge, dorthin zeigt auch die Braue
+  const inward = (i: number) => (eyes.length === 1 ? -1 : i === 0 ? 1 : -1);
+  const e = lens * 0.55;
+
+  return (
+    <g className="mm-face">
+      {eyes.map(([x, y], i) => {
+        const d = inward(i);
+        const brow = lens * 0.65;
+        return (
+          <g key={x}>
+            {mood === 'happy' && (blinking
+              ? <path d={`M${x - e},${y} L${x + e},${y}`} {...line} stroke={darkEyes ? '#fffaf2' : OUTLINE} strokeWidth="1.6" />
+              : <path d={`M${x - e},${y + 1} Q${x},${y - e - 0.8} ${x + e},${y + 1}`} {...line} stroke={darkEyes ? '#fffaf2' : OUTLINE} strokeWidth="1.6" />)}
+            {mood === 'sad' && <path d={`M${x - d * brow},${y - lens * 0.85} L${x + d * brow * 0.8},${y - lens * 1.3}`} {...line} strokeWidth="1.5" />}
+            {mood === 'angry' && <path d={`M${x - d * brow},${y - lens * 1.4} L${x + d * brow},${y - lens * 0.7}`} {...line} strokeWidth="2" />}
+            {mood === 'cold' && <path d={`M${x - d * brow},${y - lens * 0.95} Q${x},${y - lens * 1.4} ${x + d * brow * 0.8},${y - lens * 1.15}`} {...line} strokeWidth="1.4" />}
+            {(mood === 'happy' || mood === 'cold') && (
+              <ellipse cx={x - d * lens * 0.7} cy={y + lens * 1.1} rx={lens * 0.55} ry={lens * 0.35}
+                fill={mood === 'happy' ? '#f4a0b0' : '#93c5fd'} opacity="0.65" />
+            )}
+          </g>
+        );
+      })}
+      {mood === 'sad' && <Tear x={eyes[0]![0] - 1} y={eyes[0]![1] + lens * 0.7} />}
+      {mouth && <Mouth mood={mood} mouth={mouth} />}
+    </g>
+  );
+}
+
+function Tear({ x, y }: { x: number; y: number }) {
+  return (
+    <path d={`M${x},${y} C${x - 1.8},${y + 3} ${x - 2.3},${y + 4.5} ${x - 0.3},${y + 5} C${x + 1.9},${y + 5.2} ${x + 1.7},${y + 3} ${x},${y} Z`}
+      fill="#7cc4fa" stroke={OUTLINE} strokeWidth="0.7" strokeLinejoin="round" />
+  );
+}
+
+function Mouth({ mood, mouth: [x, y, half] }: { mood: Mood; mouth: [number, number, number] }) {
+  const w = Math.min(6, Math.max(2.5, half));
+  if (mood === 'happy') {
+    return (
+      <path d={`M${x - w},${y - 1} Q${x},${y} ${x + w},${y - 1} Q${x + w * 0.8},${y + w} ${x},${y + w} Q${x - w * 0.8},${y + w} ${x - w},${y - 1} Z`}
+        {...line} fill="#f08a8a" strokeWidth="1.3" />
+    );
+  }
+  if (mood === 'cold') {
+    // Klappernde Zähne, damit sich Frieren von Wut unterscheidet
+    const step = (w * 2 - 1) / 6;
+    const teeth = Array.from({ length: 7 }, (_, i) => `${x - w + 0.5 + i * step},${y + (i % 2 ? 1.1 : -0.7)}`);
+    return (
+      <>
+        <rect x={x - w} y={y - 2.2} width={w * 2} height="4.6" rx="1.6" {...line} fill="#fff" strokeWidth="1.2" />
+        <path d={`M${teeth.join(' L')}`} {...line} strokeWidth="0.8" />
+      </>
+    );
+  }
+  return <path d={`M${x - w * 0.8},${y + 1.8} Q${x},${y - 2.2} ${x + w * 0.8},${y + 1.8}`} {...line} strokeWidth="1.4" />;
+}

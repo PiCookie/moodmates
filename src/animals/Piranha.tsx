@@ -11,8 +11,8 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
-import type { Look, AnimalProps } from "../shared";
-import { OUTLINE } from "../shared";
+import type { Shade, AnimalProps } from "../shared";
+import { OUTLINE, eyesOpen } from "../shared";
 import {
     PetSvg,
     PetShadow,
@@ -23,41 +23,39 @@ import {
     PetScarf,
     PetBlush,
         PetFrozenEyes,
-    PetWorriedBrows,
+    
 } from "../petParts";
 
-const PIRANHA_FUR: Record<Look, string> = {
-    frozen: "#cbd5e1",
-    cold: "#94a3b8",
-    neutral: "#64748b",
-    warm: "#475569",
+const PIRANHA_FUR: Record<Shade, string> = {
+    blue:   "#cbd5e1",
+    own:    "#64748b",
+    yellow: "#475569",
 };
 
-const PIRANHA_BELLY: Record<Look, string> = {
-    frozen: "#fecaca",
-    cold: "#f87171",
-    neutral: "#ef4444",
-    warm: "#dc2626",
+const PIRANHA_BELLY: Record<Shade, string> = {
+    blue:   "#fecaca",
+    own:    "#ef4444",
+    yellow: "#dc2626",
 };
 
 export function Piranha({
     size = 80,
     blinking = false,
-    mood,
+    mood, tint, warm,
     ariaLabel,
 }: AnimalProps) {
-    const fur = PIRANHA_FUR[mood];
-    const belly = PIRANHA_BELLY[mood];
+    const fur = PIRANHA_FUR[tint];
+    const belly = PIRANHA_BELLY[tint];
     const throat = "#94a3b8";
 
     return (
         <PetSvg
             size={size}
-            shivering={mood === "cold" || mood === "frozen"}
+
             ariaLabel={ariaLabel}
         >
             <PetShadow cx={32} />
-            <PetIcicles mood={mood} y={77} />
+            <PetIcicles y={77} />
 
             {/* ── Schwanzflosse (V-Form, unten) ── */}
             <path
@@ -116,14 +114,13 @@ export function Piranha({
             />
 
             <PetSnowflakes
-                mood={mood}
                 left={{ x: 2, y: 24 }}
                 right={{ x: 54, y: 24 }}
             />
-            <PetSun mood={mood} />
+            <PetSun />
 
             {/* ── Augen ── */}
-            {(mood === "neutral" || mood === "warm") &&
+            {eyesOpen(mood) &&
                 (blinking ? (
                     <>
                         <line
@@ -166,32 +163,6 @@ export function Piranha({
                     </>
                 ))}
 
-            <PetWorriedBrows
-                mood={mood}
-                leftBrow={{ x1: 14, y1: 26, x2: 28, y2: 30 }}
-                rightBrow={{ x1: 36, y1: 30, x2: 50, y2: 26 }}
-            />
-            {mood === "cold" && (
-                <>
-                    <circle cx="22" cy="33" r="5" fill={OUTLINE} />
-                    <circle cx="42" cy="33" r="5" fill={OUTLINE} />
-                    <circle
-                        cx="20"
-                        cy="31"
-                        r="1.8"
-                        fill="white"
-                        opacity="0.65"
-                    />
-                    <circle
-                        cx="40"
-                        cy="31"
-                        r="1.8"
-                        fill="white"
-                        opacity="0.65"
-                    />
-                </>
-            )}
-
             <PetFrozenEyes
                 mood={mood}
                 leftBox={{ l: 13, t: 25, r: 31, b: 43 }}
@@ -208,11 +179,11 @@ export function Piranha({
             />
 
             {/* ── Mund ── */}
-            {(mood === "neutral" || mood === "warm") && (
+            {mood === 'neutral' && (
                 <>
                     <path
                         d={
-                            mood === "warm"
+                            warm
                                 ? "M12,46 L52,46 Q46,61 32,64 Q18,61 12,46 Z"
                                 : "M13,46 L51,46 Q46,60 32,63 Q18,60 13,46 Z"
                         }
@@ -220,7 +191,7 @@ export function Piranha({
                     />
                     <path
                         d={
-                            mood === "warm"
+                            warm
                                 ? "M12,46 Q32,65 52,46 Q46,61 32,64 Q18,61 12,46 Z"
                                 : "M13,46 Q32,64 51,46 Q46,60 32,63 Q18,60 13,46 Z"
                         }
@@ -237,7 +208,7 @@ export function Piranha({
                     />
                     <path
                         d={
-                            mood === "warm"
+                            warm
                                 ? "M12,46 Q15,54 18,54 Q21,53 25,58 Q28,55 32,60 Q36,55 39,58 Q43,53 46,54 Q49,54 52,46 Q46,61 32,64 Q18,61 12,46 Z"
                                 : "M13,46 Q16,54 19,54 Q22,53 25,58 Q28,55 32,60 Q36,55 39,58 Q42,53 45,54 Q48,54 51,46 Q46,60 32,63 Q18,60 13,46 Z"
                         }
@@ -248,7 +219,7 @@ export function Piranha({
                     />
                     <path
                         d={
-                            mood === "warm"
+                            warm
                                 ? "M12,46 Q15,54 18,46 Q21,54 24,46 Q27,54 30,46 Q33,54 36,46 Q39,54 42,46 Q45,54 48,46 Q50,53 52,46 Z"
                                 : "M13,46 Q16,54 19,46 Q22,54 25,46 Q28,54 31,46 Q34,54 37,46 Q40,54 43,46 Q46,53 50,46 Z"
                         }
@@ -258,15 +229,6 @@ export function Piranha({
                         strokeLinejoin="round"
                     />
                 </>
-            )}
-            {mood === "cold" && (
-                <path
-                    d="M24,55 Q32,52 40,55"
-                    stroke={OUTLINE}
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    fill="none"
-                />
             )}
             {mood === "frozen" && (
                 <path
@@ -279,7 +241,6 @@ export function Piranha({
             )}
 
             <PetScarf
-                mood={mood}
                 x={9}
                 y={57}
                 width={46}
