@@ -11,6 +11,7 @@ export const ALL_PET_TYPES = [
   'seahorse', 'starfish', 'octopus', 'kangaroo', 'koala', 'platypus',
   'wombat', 'pig', 'cow', 'chicken', 'sheep',
   'unicorn', 'phoenix', 'mermaid',
+  'boy', 'girl', 'man', 'woman', 'grandfather', 'grandmother',
 ] as const;
 
 export type PetType = (typeof ALL_PET_TYPES)[number];
