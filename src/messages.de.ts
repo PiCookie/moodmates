@@ -192,6 +192,8 @@ export const MESSAGES_DE: PetMessages = {
     'mouse': 'Maus',
     'guinea-pig': 'Meerschweinchen',
     'budgie': 'Wellensittich',
+    'crocodile': 'Krokodil',
+    'flamingo': 'Flamingo',
   },
   spriteLabel: (petName, moodLabel) => `${petName}: ${moodLabel}`,
   tapPet: 'Tier antippen',

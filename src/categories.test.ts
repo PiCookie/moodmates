@@ -40,7 +40,7 @@ describe('Kategorien', () => {
   });
 
   it('hat auch Giraffe, Zebra und Affe in der Kategorie africa', () => {
-    expect(petTypesIn('africa')).toEqual(['lion', 'elephant', 'hippo', 'meerkat', 'giraffe', 'zebra', 'monkey']);
+    expect(petTypesIn('africa')).toEqual(['lion', 'elephant', 'hippo', 'meerkat', 'giraffe', 'zebra', 'monkey', 'crocodile', 'flamingo']);
   });
 
   it('hat Biene, Marienkäfer, Schmetterling und Schnecke in der Kategorie crawlies', () => {
