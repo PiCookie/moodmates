@@ -61,6 +61,9 @@ export function ArcticFox({ mood, tint, size = 80, blinking = false, ariaLabel }
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={20} y={44.5} width={26} knotCx={43} knotCy={50.5} small />
+
       {/* ── Kopf mit pelzigen Wangen ── */}
       <path d="M33,17 C44,17 51,24 51,32 L56,37 L50,38 L53,43 L46,43 C43,47 38,48 33,48 C28,48 23,47 20,43 L13,43 L16,38 L10,37 L15,32 C15,24 22,17 33,17 Z" fill={fur} {...line} />
       <path d="M31,18 Q33,26 35,18 Z" fill={shade} />
@@ -71,7 +74,6 @@ export function ArcticFox({ mood, tint, size = 80, blinking = false, ariaLabel }
 
       <Face mood={mood} blinking={blinking} eyeY={29} eyeDx={8} mouthY={39.5} />
       <PetBlush mood={mood} leftCx={21.5} rightCx={44.5} cy={36} rx={2.8} ry={2.1} />
-      <PetScarf x={20} y={44.5} width={26} knotCx={43} knotCy={50.5} small />
     </PetSvg>
   );
 }

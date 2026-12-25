@@ -71,6 +71,9 @@ export function TigerV2({ mood, tint, size = 80, blinking = false, ariaLabel }: 
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
+
       {/* ── Kopf mit Wangenfell, Streifen und Schnauze ── */}
       <path d="M33,18 C46,18 52,26 52,35 L57,40 L51,41 L54,47 C49,47 44,53 33,53 C22,53 17,47 12,47 L15,41 L9,40 L14,35 C14,26 20,18 33,18 Z" fill={fur} {...line} />
       <path d="M33,19.5 L33,26 M27,20.5 L29.5,25 M39,20.5 L36.5,25 M14.5,36.5 L20,37.5 M15,43 L20,42 M51.5,36.5 L46,37.5 M51,43 L46,42" stroke={stripe} strokeWidth="2.2" strokeLinecap="round" />
@@ -82,7 +85,6 @@ export function TigerV2({ mood, tint, size = 80, blinking = false, ariaLabel }: 
 
       <Face mood={mood} blinking={blinking} eyeY={33} eyeDx={8.5} mouthY={45} />
       <PetBlush mood={mood} leftCx={20} rightCx={46} cy={40} rx={3.2} ry={2.4} />
-      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
     </PetSvg>
   );
 }

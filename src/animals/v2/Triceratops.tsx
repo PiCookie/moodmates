@@ -87,6 +87,9 @@ export function TriceratopsV2({ mood, tint, size = 80, blinking = false, ariaLab
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={17} y={53} width={32} knotCx={46} knotCy={60} />
+
       {/* ── Kopf mit Schnabel ── */}
       <path d="M33,19 C43,19 49,26 49,36 C49,49 42,56 33,56 C24,56 17,49 17,37 C17,26 23,19 33,19 Z" fill={fur} {...line} />
       <ellipse cx="33" cy="50" rx="9.5" ry="5" fill={light} />
@@ -130,7 +133,6 @@ export function TriceratopsV2({ mood, tint, size = 80, blinking = false, ariaLab
 
       <PetBlush mood={mood} leftCx={21} rightCx={45} cy={42} rx={3.5} ry={2.5} />
 
-      <PetScarf x={17} y={55} width={32} knotCx={46} knotCy={62} />
     </PetSvg>
   );
 }

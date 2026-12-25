@@ -74,6 +74,9 @@ export function Unicorn({ mood, tint, size = 80, blinking = false, ariaLabel }: 
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={19} y={51} width={28} knotCx={44} knotCy={57} small />
+
       {/* ── Kopf ── */}
       <path d="M33,17 C43,17 49,24 49,33 C49,40 45,43 44,46 C43,52 38,54 33,54 C28,54 23,52 22,46 C21,43 17,40 17,33 C17,24 23,17 33,17 Z" fill={coat} {...line} />
       <ellipse cx="33" cy="45.5" rx="10.5" ry="7.5" fill={MUZZLE[tint]} />
@@ -92,7 +95,6 @@ export function Unicorn({ mood, tint, size = 80, blinking = false, ariaLabel }: 
 
       <Face mood={mood} blinking={blinking} eyeY={31.5} eyeDx={8} mouthY={47.5} />
       <PetBlush mood={mood} leftCx={21} rightCx={45} cy={39} rx={3} ry={2.2} />
-      <PetScarf x={19} y={51} width={28} knotCx={44} knotCy={57} small />
     </PetSvg>
   );
 }

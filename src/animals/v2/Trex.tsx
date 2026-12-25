@@ -77,6 +77,9 @@ export function TrexV2({ mood, tint, size = 80, blinking = false, ariaLabel }: A
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={16} y={50} width={34} knotCx={46} knotCy={57} />
+
       {/* ── Großer Kopf ── */}
       <path d="M33,15 C45,15 52,22 52,32 C52,44 45,53 33,53 C21,53 14,44 14,32 C14,22 21,15 33,15 Z" fill={fur} {...line} />
 
@@ -120,7 +123,6 @@ export function TrexV2({ mood, tint, size = 80, blinking = false, ariaLabel }: A
 
       <PetBlush mood={mood} leftCx={19.5} rightCx={46.5} cy={37} rx={3.5} ry={2.5} />
 
-      <PetScarf x={16} y={50} width={34} knotCx={46} knotCy={57} />
     </PetSvg>
   );
 }

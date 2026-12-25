@@ -74,6 +74,9 @@ export function Reindeer({ mood, tint, size = 80, blinking = false, ariaLabel }:
       {/* ── Zottige Halskrause ── */}
       <path d="M22,47 L20,56 L25,54 L26,62 L31,58 L33,65 L35,58 L40,62 L41,54 L46,56 L44,47 Z" fill={light} {...line} />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={20} y={47} width={26} knotCx={43} knotCy={53} small />
+
       {/* ── Kopf mit breiter Schnauze ── */}
       <path d="M33,17 C43,17 48,24 48,32 C48,38 45,40 44,44 C43,49 38,51 33,51 C28,51 23,49 22,44 C21,40 18,38 18,32 C18,24 23,17 33,17 Z" fill={fur} {...line} />
       <ellipse cx="33" cy="42" rx="10.5" ry="8" fill={light} />
@@ -84,7 +87,6 @@ export function Reindeer({ mood, tint, size = 80, blinking = false, ariaLabel }:
 
       <Face mood={mood} blinking={blinking} eyeY={29} eyeDx={8} mouthY={42} />
       <PetBlush mood={mood} leftCx={21.5} rightCx={44.5} cy={36} rx={2.6} ry={2} />
-      <PetScarf x={20} y={47} width={26} knotCx={43} knotCy={53} small />
     </PetSvg>
   );
 }

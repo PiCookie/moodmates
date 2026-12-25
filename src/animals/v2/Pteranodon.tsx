@@ -67,6 +67,9 @@ export function PteranodonV2({ mood, tint, size = 80, blinking = false, ariaLabe
       <ellipse cx="26.5" cy="74" rx="5.5" ry="3" fill={accent} {...line} />
       <ellipse cx="39.5" cy="74" rx="5.5" ry="3" fill={accent} {...line} />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={18} y={47.5} width={30} knotCx={44} knotCy={54.5} />
+
       {/* ── Kopf ── */}
       <circle cx="33" cy="32" r="16" fill={fur} {...line} />
 
@@ -100,7 +103,6 @@ export function PteranodonV2({ mood, tint, size = 80, blinking = false, ariaLabe
 
       <PetBlush mood={mood} leftCx={21} rightCx={45} cy={36} rx={3.5} ry={2.5} />
 
-      <PetScarf x={18} y={50} width={30} knotCx={44} knotCy={57} />
     </PetSvg>
   );
 }

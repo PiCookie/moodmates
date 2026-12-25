@@ -69,6 +69,9 @@ export function DragonV2({ mood, tint, warm, size = 80, blinking = false, ariaLa
       <path d="M21,22 C16,21 11,17 10,11 C14,14 20,14 27,18 Z M45,22 C50,21 55,17 56,11 C52,14 46,14 39,18 Z" fill={IVORY} {...line} />
       <path d="M29.5,19 L33,12 L36.5,19 Z M15,32 L8,31 L14,39 Z M51,32 L58,31 L52,39 Z" fill={accent} {...line} />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
+
       {/* ── Kopf mit breiter Schnauze ── */}
       <path d="M33,17 C45,17 52,25 52,35 C52,47 43,53 33,53 C23,53 14,47 14,35 C14,25 21,17 33,17 Z" fill={fur} {...line} />
       <ellipse cx="33" cy="44" rx="11.5" ry="7" fill={light} />
@@ -81,7 +84,6 @@ export function DragonV2({ mood, tint, warm, size = 80, blinking = false, ariaLa
 
       <Face mood={mood} blinking={blinking} eyeY={31.5} eyeDx={9} mouthY={45} />
       <PetBlush mood={mood} leftCx={19.5} rightCx={46.5} cy={40} rx={3.2} ry={2.4} />
-      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
 
       {/* ── Atem: Feuer (warm), Eis (frozen) ── */}
       {mood === 'neutral' && warm && (

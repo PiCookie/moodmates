@@ -91,6 +91,9 @@ export function StegosaurusV2({ mood, tint, size = 80, blinking = false, ariaLab
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={4} y={56} width={30} knotCx={32} knotCy={62} small />
+
       {/* ── Kopf mit Schnauze ── */}
       <ellipse cx="18" cy="45" rx="15" ry="13.5" fill={fur} {...line} />
       <ellipse cx="17" cy="52" rx="10" ry="5.5" fill={light} />
@@ -131,7 +134,6 @@ export function StegosaurusV2({ mood, tint, size = 80, blinking = false, ariaLab
 
       <PetBlush mood={mood} leftCx={8} rightCx={28.5} cy={49} rx={3.5} ry={2.5} />
 
-      <PetScarf x={4} y={56} width={30} knotCx={32} knotCy={62} small />
     </PetSvg>
   );
 }

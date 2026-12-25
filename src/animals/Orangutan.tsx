@@ -61,6 +61,9 @@ export function Orangutan({ mood, tint, size = 80, blinking = false, ariaLabel }
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={19} y={47} width={28} knotCx={45} knotCy={53} small />
+
       {/* ── Kopf mit breiten Backenwülsten ── */}
       <path d="M33,14 C43,14 49,20 50,27 C56,31 56,40 51,44 C46,49 40,50 33,50 C26,50 20,49 15,44 C10,40 10,31 16,27 C17,20 23,14 33,14 Z" fill={CHEEK[tint]} {...line} />
       <path d="M33,14 C42,14 49,22 48,31 L45,27 L42,30 L39,22 L36,27 L33,21 L30,27 L27,22 L24,30 L21,27 L18,31 C17,22 24,14 33,14 Z" fill={fur} {...line} />
@@ -75,7 +78,6 @@ export function Orangutan({ mood, tint, size = 80, blinking = false, ariaLabel }
 
       <Face mood={mood} blinking={blinking} eyeY={31} eyeDx={6.8} mouthY={40} />
       <PetBlush mood={mood} leftCx={17} rightCx={49} cy={36} rx={3} ry={2.3} />
-      <PetScarf x={19} y={45.5} width={28} knotCx={45} knotCy={51.5} small />
     </PetSvg>
   );
 }

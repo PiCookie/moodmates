@@ -72,6 +72,9 @@ export function BearV2({ mood, tint, size = 80, blinking = false, ariaLabel }: A
       <ellipse cx="23.5" cy="62" rx="4.5" ry="8" fill={fur} {...line} transform="rotate(-28 23.5 62)" />
       <ellipse cx="42.5" cy="62" rx="4.5" ry="8" fill={fur} {...line} transform="rotate(28 42.5 62)" />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={16} y={50} width={34} knotCx={46} knotCy={57} />
+
       {/* ── Kopf mit breiten Wangen ── */}
       <path d="M33,19 C45,19 52,27 52,36 C52,47 44,53 33,53 C22,53 14,47 14,36 C14,27 21,19 33,19 Z" fill={fur} {...line} />
 
@@ -115,7 +118,6 @@ export function BearV2({ mood, tint, size = 80, blinking = false, ariaLabel }: A
 
       <PetBlush mood={mood} leftCx={20} rightCx={46} cy={42} rx={3.5} ry={2.5} />
 
-      <PetScarf x={16} y={50} width={34} knotCx={46} knotCy={57} />
     </PetSvg>
   );
 }

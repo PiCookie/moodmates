@@ -84,6 +84,9 @@ export function Peacock({ mood, tint, size = 80, blinking = false, ariaLabel }: 
         <circle key={cx} cx={cx} cy={cy} r="2.6" fill={body} {...line} strokeWidth="1.2" />
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={22} y={42.5} width={22} knotCx={41} knotCy={48.5} small />
+
       {/* ── Kopf ── */}
       <ellipse cx="33" cy="31" rx="13.5" ry="13.5" fill={body} {...line} />
       <path d="M33,24 C36,21 43,23 43,31 C43,38 38,42 33,42 C28,42 23,38 23,31 C23,23 30,21 33,24 Z" fill={FACE[tint]} />
@@ -96,7 +99,6 @@ export function Peacock({ mood, tint, size = 80, blinking = false, ariaLabel }: 
 
       <Face mood={mood} blinking={blinking} eyeY={30} eyeDx={5.8} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={25} rightCx={41} cy={35.5} rx={2.4} ry={1.9} />
-      <PetScarf x={22} y={42.5} width={22} knotCx={41} knotCy={48.5} small />
     </PetSvg>
   );
 }

@@ -1,13 +1,22 @@
 // Die Gesichter happy, sad, angry und cold. Sie liegen über der Zeichnung und richten sich nach deren Augen und Mund
 // (siehe anchors.ts), deshalb braucht nicht jede Art eigene. neutral und frozen zeichnet jede Art selbst.
+import type { ReactNode } from 'react';
 import { OUTLINE } from './shared';
 import type { Mood } from './shared';
 import type { Anchor } from './anchors';
 
 const line = { stroke: OUTLINE, strokeLinecap: 'round', strokeLinejoin: 'round', fill: 'none' } as const;
 
-export function FaceLayer({ mood, anchor, blinking }: { mood?: Mood; anchor?: Anchor; blinking?: boolean }) {
-  if (!anchor || !mood || mood === 'neutral' || mood === 'frozen') return null;
+interface FaceProps {
+  mood?: Mood;
+  anchor?: Anchor;
+  blinking?: boolean;
+  /** Liegt über dem Mund, aber unter der Träne, etwa ein Schnurrbart */
+  children?: ReactNode;
+}
+
+export function FaceLayer({ mood, anchor, blinking, children }: FaceProps) {
+  if (!anchor || !mood || mood === 'neutral' || mood === 'frozen') return <>{children}</>;
   const { eyes, lens, mouth, darkEyes } = anchor;
   // Von der Seite (ein Auge) liegt der Mund links vom Auge, dorthin zeigt auch die Braue
   const inward = (i: number) => (eyes.length === 1 ? -1 : i === 0 ? 1 : -1);
@@ -34,8 +43,9 @@ export function FaceLayer({ mood, anchor, blinking }: { mood?: Mood; anchor?: An
           </g>
         );
       })}
-      {mood === 'sad' && <Tear x={eyes[0]![0] - 1} y={eyes[0]![1] + lens * 0.7} />}
       {mouth && <Mouth mood={mood} mouth={mouth} />}
+      {children}
+      {mood === 'sad' && <Tear x={eyes[0]![0] - 1} y={eyes[0]![1] + lens * 0.7} />}
     </g>
   );
 }

@@ -87,6 +87,22 @@ describe('Moodmate: Gesicht, Wetter und Färbung sind unabhängig', () => {
     expect(container.querySelectorAll('path[stroke-width="1.8"]')).toHaveLength(2);
   });
 
+  // Junge, Schnecke und Fische verschieben ihren Kopf als Gruppe: das X muss dort sitzen, wo sonst das Auge ist
+  it.each([...ALL_PET_TYPES])('%s setzt die X-Augen in v2 auf die offenen Augen', (type) => {
+    const open = render(<MoodmateSprite type={type} design="v2" mood="neutral" />);
+    const eyes = [...open.container.querySelectorAll('ellipse[rx="2.3"][ry="2.9"]')]
+      .map((e) => [Number(e.getAttribute('cx')), Number(e.getAttribute('cy'))]);
+    open.unmount();
+
+    const frozen = render(<MoodmateSprite type={type} design="v2" mood="frozen" />);
+    const crosses = [...frozen.container.querySelectorAll('path[stroke-width="2.2"]')].map((path) => {
+      const [x1, y1, x2, y2] = path.getAttribute('d')!.match(/-?[\d.]+/g)!.map(Number);
+      return [(x1! + x2!) / 2, (y1! + y2!) / 2];
+    });
+    // Arten mit eigenen Augen (etwa Frosch oder Eule) haben keine solchen Ellipsen
+    if (eyes.length === 2 && crosses.length === 2) expect(crosses).toEqual(eyes);
+  });
+
   it('zeigt alte Werte wie "warm" als neutrales Gesicht', () => {
     expect(drawing({ mood: 'warm' as 'neutral' })).toBe(drawing({ mood: 'neutral' }));
   });

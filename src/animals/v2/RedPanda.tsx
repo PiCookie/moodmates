@@ -65,6 +65,9 @@ export function RedPandaV2({ mood, tint, size = 80, blinking = false, ariaLabel 
       <path d="M15,33 C10,24 10,16 13,13 C19,13 26,18 29,22 Z M51,33 C56,24 56,16 53,13 C47,13 40,18 37,22 Z" fill={fur} {...line} />
       <path d="M15.5,26 C13.5,21 13.5,18 15,17 C18,17.5 21.5,20 23.5,22 Z M50.5,26 C52.5,21 52.5,18 51,17 C48,17.5 44.5,20 42.5,22 Z" fill={light} />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
+
       {/* ── Breiter Kopf mit hellen Wangen, Brauenflecken und Tränenstreifen ── */}
       <path d="M33,19 C47,19 54,27 54,37 C54,47 44,53 33,53 C22,53 12,47 12,37 C12,27 19,19 33,19 Z" fill={fur} {...line} />
       <path d="M13.5,38 C18,37 22,41 24,46 C20,50 15,46 13.5,38 Z M52.5,38 C48,37 44,41 42,46 C46,50 51,46 52.5,38 Z" fill={light} />
@@ -82,7 +85,6 @@ export function RedPandaV2({ mood, tint, size = 80, blinking = false, ariaLabel 
 
       <Face mood={mood} blinking={blinking} eyeY={34} eyeDx={9} mouthY={45} />
       <PetBlush mood={mood} leftCx={18} rightCx={48} cy={42} rx={3.2} ry={2.4} />
-      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
     </PetSvg>
   );
 }

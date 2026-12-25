@@ -86,6 +86,9 @@ export function Griffin({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       {/* ── Federbrust ── */}
       <path d="M26,43 C21,45 19.5,50 21,55 Q24,56 26,53.5 L27,61 L31,57 L33,64 L35,57 L39,61 L40,53.5 Q42,56 45,55 C46.5,50 45,45 40,43 Z" fill={feather} {...line} />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={21} y={42.5} width={24} knotCx={42} knotCy={48.5} small />
+
       {/* ── Federohren und Adlerkopf ── */}
       <path d="M22,22 C17,17 15,11 16,5 C22,8 27,13 29,18 Z M44,22 C49,17 51,11 50,5 C44,8 39,13 37,18 Z" fill={lion} {...line} />
       <ellipse cx="33" cy="30" rx="16" ry="15.5" fill={feather} {...line} />
@@ -99,7 +102,6 @@ export function Griffin({ mood, tint, size = 80, blinking = false, ariaLabel }: 
 
       <Face mood={mood} blinking={blinking} eyeY={27} eyeDx={8} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={34} rx={2.6} ry={2} />
-      <PetScarf x={21} y={44.5} width={24} knotCx={42} knotCy={50.5} small />
     </PetSvg>
   );
 }

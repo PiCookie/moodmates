@@ -78,6 +78,9 @@ export function Phoenix({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       <path d="M22,22 C17,18 16,12 18,7 C20,12 23,13 25,13 C24,8 26,4 30,0 C30,6 33,8 35,10 C36,6 39,4 43,3 C41,8 43,11 45,13 C47,11 49,10 51,9 C50,15 48,19 44,22 Z" fill={outer} {...line} />
       <path d="M27,19 C25,15 27,11 29,8 C30,12 33,13 34,15 C36,12 38,11 39,10 C39,14 41,16 40,19 Z" fill={inner} />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={21} y={42} width={24} knotCx={42} knotCy={48} small />
+
       {/* ── Kopf ── */}
       <ellipse cx="33" cy="30" rx="15" ry="14" fill={middle} {...line} />
       <path d="M33,23 C38,23 44,28 44,34 C44,40 39,42.5 33,42.5 C27,42.5 22,40 22,34 C22,28 28,23 33,23 Z" fill={inner} />
@@ -90,7 +93,6 @@ export function Phoenix({ mood, tint, size = 80, blinking = false, ariaLabel }: 
 
       <Face mood={mood} blinking={blinking} eyeY={29} eyeDx={7.5} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={23} rightCx={43} cy={36} rx={2.8} ry={2.1} />
-      <PetScarf x={21} y={42} width={24} knotCx={42} knotCy={48} small />
     </PetSvg>
   );
 }

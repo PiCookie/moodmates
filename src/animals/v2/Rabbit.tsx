@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: lange aufrechte Ohren, Zähnchen, große Hinterpfoten, Puschelschwanz.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -25,6 +27,9 @@ const LIGHT: Record<Shade, string> = {
 };
 
 export function RabbitV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren, sonst ragen sie oben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const light = LIGHT[tint];
 
@@ -34,8 +39,10 @@ export function RabbitV2({ mood, tint, size = 80, blinking = false, ariaLabel }:
       <PetIcicles y={75} />
 
       {/* ── Ohren ── */}
-      <path d="M24,30 C18,22 16,8 20,3 C25,0 30,10 31,28 Z M42,30 C48,22 50,8 46,3 C41,0 36,10 35,28 Z" fill={fur} {...line} />
-      <path d="M24.5,24 C21,18 20,9 22,6.5 C25,6 27.5,14 28,24 Z M41.5,24 C45,18 46,9 44,6.5 C41,6 38.5,14 38,24 Z" fill={PINK} />
+      {!hatted && <>
+        <path d="M24,30 C18,22 16,8 20,3 C25,0 30,10 31,28 Z M42,30 C48,22 50,8 46,3 C41,0 36,10 35,28 Z" fill={fur} {...line} />
+        <path d="M24.5,24 C21,18 20,9 22,6.5 C25,6 27.5,14 28,24 Z M41.5,24 C45,18 46,9 44,6.5 C41,6 38.5,14 38,24 Z" fill={PINK} />
+      </>}
 
       {/* ── Puschelschwanz ── */}
       <circle cx="51" cy="63" r="6" fill="white" {...line} />
@@ -59,6 +66,9 @@ export function RabbitV2({ mood, tint, size = 80, blinking = false, ariaLabel }:
       <ellipse cx="27" cy="59" rx="4" ry="6" fill={fur} {...line} transform="rotate(-25 27 59)" />
       <ellipse cx="39" cy="59" rx="4" ry="6" fill={fur} {...line} transform="rotate(25 39 59)" />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={18} y={48.5} width={30} knotCx={44} knotCy={55.5} />
+
       {/* ── Kopf mit Schnäuzchen und Zähnen ── */}
       <path d="M33,23 C44,23 50,30 50,39 C50,49 43,54 33,54 C23,54 16,49 16,39 C16,30 22,23 33,23 Z" fill={fur} {...line} />
       <ellipse cx="33" cy="46.5" rx="8.5" ry="5.5" fill={light} />
@@ -72,7 +82,6 @@ export function RabbitV2({ mood, tint, size = 80, blinking = false, ariaLabel }:
 
       <Face mood={mood} blinking={blinking} eyeY={37} eyeDx={8} mouthY={47.5} />
       <PetBlush mood={mood} leftCx={21.5} rightCx={44.5} cy={44} rx={3.5} ry={2.5} />
-      <PetScarf x={18} y={51} width={30} knotCx={44} knotCy={58} />
     </PetSvg>
   );
 }

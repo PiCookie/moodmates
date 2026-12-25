@@ -69,6 +69,9 @@ export function Mermaid({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       <path d="M28,43 C25,48 25,53 25,57 Q33,61 41,57 C41,53 41,48 38,43 Z" fill={skin} {...line} />
       <path d="M26,49 Q33,46.5 40,49 L41,57 Q33,61 25,57 Z" fill={TOP[tint]} {...line} strokeWidth="1.2" />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={22} y={43} width={22} knotCx={41} knotCy={49} small />
+
       {/* ── Gesicht ── */}
       <ellipse cx="33" cy="30" rx="14.5" ry="15" fill={skin} {...line} />
 
@@ -81,7 +84,6 @@ export function Mermaid({ mood, tint, size = 80, blinking = false, ariaLabel }: 
 
       <Face mood={mood} blinking={blinking} eyeY={31.5} eyeDx={6.5} mouthY={38.5} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={37} rx={2.8} ry={2.1} />
-      <PetScarf x={22} y={43} width={22} knotCx={41} knotCy={49} small />
     </PetSvg>
   );
 }

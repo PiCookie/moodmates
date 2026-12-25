@@ -77,6 +77,9 @@ export function AnkylosaurusV2({ mood, tint, size = 80, blinking = false, ariaLa
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={17} y={63} width={32} knotCx={46} knotCy={69} small />
+
       {/* ── Hörnchen und breiter Kopf ── */}
       <path d="M19,46 L11,37 L25,40 Z M47,46 L55,37 L41,40 Z" fill={IVORY} {...line} />
       <path d="M33,37 C45,37 50,43 50,52 C50,62 43,66 33,66 C23,66 16,62 16,52 C16,43 21,37 33,37 Z" fill={fur} {...line} />
@@ -118,7 +121,6 @@ export function AnkylosaurusV2({ mood, tint, size = 80, blinking = false, ariaLa
 
       <PetBlush mood={mood} leftCx={20.5} rightCx={45.5} cy={56} rx={3.5} ry={2.5} />
 
-      <PetScarf x={17} y={63} width={32} knotCx={46} knotCy={69} small />
     </PetSvg>
   );
 }

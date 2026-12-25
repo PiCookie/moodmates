@@ -54,6 +54,9 @@ export function Ladybug({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       <path d="M26,16 C24,10 21,8 17,9 M40,16 C42,10 45,8 49,9" {...line} />
       {[17, 49].map((cx) => <circle key={cx} cx={cx} cy="9" r="2.6" fill={dark} {...line} />)}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={19} y={44} width={28} knotCx={44} knotCy={50} small />
+
       {/* ── Dunkler Kopf mit hellem Gesicht ── */}
       <ellipse cx="33" cy="30" rx="18" ry="17" fill={dark} {...line} />
       <path d="M33,21 C37,17 46,19 46,30 C46,40 40,45 33,45 C26,45 20,40 20,30 C20,19 29,17 33,21 Z" fill={FACE[tint]} />
@@ -63,7 +66,6 @@ export function Ladybug({ mood, tint, size = 80, blinking = false, ariaLabel }: 
 
       <Face mood={mood} blinking={blinking} eyeY={29.5} eyeDx={6.6} mouthY={38} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={36} rx={2.8} ry={2.1} />
-      <PetScarf x={19} y={42} width={28} knotCx={44} knotCy={48} small />
     </PetSvg>
   );
 }

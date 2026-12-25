@@ -67,6 +67,9 @@ export function LionV2({ mood, tint, size = 80, blinking = false, ariaLabel }: A
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
+
       {/* ── Kopf mit Schnauze ── */}
       <path d="M33,21 C43,21 49,27 49,36 C49,47 42,52 33,52 C24,52 17,47 17,36 C17,27 23,21 33,21 Z" fill={fur} {...line} />
       <ellipse cx="33" cy="44" rx="9.5" ry="6.5" fill={light} />
@@ -78,7 +81,6 @@ export function LionV2({ mood, tint, size = 80, blinking = false, ariaLabel }: A
 
       <Face mood={mood} blinking={blinking} eyeY={33} eyeDx={8} mouthY={45.5} />
       <PetBlush mood={mood} leftCx={21.5} rightCx={44.5} cy={40} rx={3.2} ry={2.4} />
-      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
     </PetSvg>
   );
 }

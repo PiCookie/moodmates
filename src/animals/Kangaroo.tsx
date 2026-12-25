@@ -68,6 +68,9 @@ export function Kangaroo({ mood, tint, size = 80, blinking = false, ariaLabel }:
       {/* ── Kleine Ärmchen vor der Brust ── */}
       <path d="M26,45 C23.5,50 25,53.5 29.5,52.5 C31,51 30,49 28,49 C27.5,48 27.5,46.5 27.5,44.5 M40,45 C42.5,50 41,53.5 36.5,52.5 C35,51 36,49 38,49 C38.5,48 38.5,46.5 38.5,44.5" fill={fur} {...line} />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={22} y={41.5} width={22} knotCx={42} knotCy={47.5} small />
+
       {/* ── Kopf mit heller Schnauze ── */}
       <path d="M33,14 C42,14 47,20 47,28 C47,35 41,39.5 37.5,43 C35.5,45 30.5,45 28.5,43 C25,39.5 19,35 19,28 C19,20 24,14 33,14 Z" fill={fur} {...line} />
       <ellipse cx="33" cy="37.5" rx="7.2" ry="6" fill={light} />
@@ -79,7 +82,6 @@ export function Kangaroo({ mood, tint, size = 80, blinking = false, ariaLabel }:
 
       <Face mood={mood} blinking={blinking} eyeY={25.5} eyeDx={7.5} mouthY={40} />
       <PetBlush mood={mood} leftCx={21.5} rightCx={44.5} cy={33} rx={3} ry={2.2} />
-      <PetScarf x={22} y={41.5} width={22} knotCx={42} knotCy={47.5} small />
     </PetSvg>
   );
 }

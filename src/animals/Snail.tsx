@@ -53,6 +53,9 @@ export function Snail({ mood, tint, size = 80, blinking = false, ariaLabel }: An
       ))}
       {[7, 35].map((cx) => <circle key={cx} cx={cx} cy="8.5" r="3.4" fill={skin} {...line} />)}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={9} y={44.5} width={27} knotCx={33} knotCy={50.5} small />
+
       {/* ── Kopf ── */}
       <ellipse cx="21" cy="33" rx="16" ry="14.5" fill={skin} {...line} />
 
@@ -64,7 +67,6 @@ export function Snail({ mood, tint, size = 80, blinking = false, ariaLabel }: An
         <Face mood={mood} blinking={blinking} eyeY={31} eyeDx={6.5} mouthY={39} />
       </g>
       <PetBlush mood={mood} leftCx={10.5} rightCx={31.5} cy={37.5} rx={2.8} ry={2.1} />
-      <PetScarf x={9} y={46} width={27} knotCx={33} knotCy={52} small />
     </PetSvg>
   );
 }

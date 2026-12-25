@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: graues Fell, sehr lange Ohren, große helle Schnauze, kurze Stehmähne, Schwanzquaste.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -31,6 +33,9 @@ const LIGHT: Record<Shade, string> = {
 };
 
 export function Donkey({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren, sonst ragen sie daneben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const dark = DARK[tint];
   const light = LIGHT[tint];
@@ -45,7 +50,7 @@ export function Donkey({ mood, tint, size = 80, blinking = false, ariaLabel }: A
       <path d="M60,58 C65,61 64,68 60,69 C56,67 56,61 60,58 Z" fill={dark} {...line} strokeWidth="1.2" />
 
       {/* ── Sehr lange Ohren ── */}
-      {[{ cx: 18, a: -28 }, { cx: 48, a: 28 }].map(({ cx, a }) => (
+      {!hatted && [{ cx: 18, a: -28 }, { cx: 48, a: 28 }].map(({ cx, a }) => (
         <g key={cx} transform={`rotate(${a} ${cx} 14)`}>
           <ellipse cx={cx} cy="14" rx="5.8" ry="15" fill={fur} {...line} />
           <ellipse cx={cx} cy="14" rx="2.8" ry="10.5" fill={dark} opacity="0.75" />
@@ -75,6 +80,9 @@ export function Donkey({ mood, tint, size = 80, blinking = false, ariaLabel }: A
       {/* ── Stehmähne ── */}
       <path d="M26,20 L27,12 L30,16 L33,9 L36,16 L39,12 L40,20 Z" fill={dark} {...line} />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={17} y={48.5} width={32} knotCx={46} knotCy={54.5} />
+
       {/* ── Kopf mit großer heller Schnauze ── */}
       <path d="M33,16 C43,16 49,23 49,32 C49,39 46,41 46,45 C46,52 40,55 33,55 C26,55 20,52 20,45 C20,41 17,39 17,32 C17,23 23,16 33,16 Z" fill={fur} {...line} />
       <ellipse cx="33" cy="46" rx="13" ry="8.6" fill={light} {...line} strokeWidth="1.1" />
@@ -87,7 +95,6 @@ export function Donkey({ mood, tint, size = 80, blinking = false, ariaLabel }: A
 
       <Face mood={mood} blinking={blinking} eyeY={31} eyeDx={8} mouthY={45} />
       <PetBlush mood={mood} leftCx={20.5} rightCx={45.5} cy={37.5} rx={2.6} ry={2} />
-      <PetScarf x={19} y={48.5} width={28} knotCx={44} knotCy={54.5} small />
     </PetSvg>
   );
 }

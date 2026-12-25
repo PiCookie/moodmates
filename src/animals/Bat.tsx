@@ -60,6 +60,9 @@ export function Bat({ mood, tint, size = 80, blinking = false, ariaLabel }: Anim
       <ellipse cx="33" cy="60" rx="12.5" ry="13.5" fill={fur} {...line} />
       <ellipse cx="33" cy="63" rx="7" ry="8" fill={light} />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={21} y={43.5} width={24} knotCx={42} knotCy={49.5} small />
+
       {/* ── Kopf ── */}
       <ellipse cx="33" cy="31" rx="17" ry="15.5" fill={fur} {...line} />
       <path d="M33,25 C37,21 46,23 46,32 C46,40 40,44 33,44 C26,44 20,40 20,32 C20,23 29,21 33,25 Z" fill={light} />
@@ -74,7 +77,6 @@ export function Bat({ mood, tint, size = 80, blinking = false, ariaLabel }: Anim
 
       <Face mood={mood} blinking={blinking} eyeY={30.5} eyeDx={7} mouthY={38} />
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={36.5} rx={2.8} ry={2.1} />
-      <PetScarf x={21} y={43.5} width={24} knotCx={42} knotCy={49.5} small />
     </PetSvg>
   );
 }

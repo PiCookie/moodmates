@@ -75,6 +75,9 @@ export function Wombat({ mood, tint, size = 80, blinking = false, ariaLabel }: A
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={17} y={44} width={32} knotCx={46} knotCy={50} />
+
       {/* ── Breiter, flacher Kopf ── */}
       <path d="M33,19.5 C46,19.5 54,24 54,32 C54,41 46,45.5 33,45.5 C20,45.5 12,41 12,32 C12,24 20,19.5 33,19.5 Z" fill={fur} {...line} />
 
@@ -87,7 +90,6 @@ export function Wombat({ mood, tint, size = 80, blinking = false, ariaLabel }: A
 
       <Face mood={mood} blinking={blinking} eyeY={26.5} eyeDx={11} mouthY={42.6} />
       <PetBlush mood={mood} leftCx={17.5} rightCx={48.5} cy={36} rx={3.2} ry={2.4} />
-      <PetScarf x={17} y={44} width={32} knotCx={46} knotCy={50} />
     </PetSvg>
   );
 }

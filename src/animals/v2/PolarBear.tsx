@@ -74,6 +74,9 @@ export function PolarBearV2({ mood, tint, size = 80, blinking = false, ariaLabel
         <line key={x} x1={x} y1="74.5" x2={x} y2="76.5" {...line} strokeWidth="1" />
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={16} y={51} width={34} knotCx={46} knotCy={58} />
+
       {/* ── Kopf ── */}
       <path d="M33,18 C42,18 47,23 48,31 C49,36 51,38 51,43 C51,50 43,54 33,54 C23,54 15,50 15,43 C15,38 17,36 18,31 C19,23 24,18 33,18 Z" fill={fur} {...line} />
 
@@ -118,7 +121,6 @@ export function PolarBearV2({ mood, tint, size = 80, blinking = false, ariaLabel
 
       <PetBlush mood={mood} leftCx={20.5} rightCx={45.5} cy={41} rx={3.5} ry={2.5} />
 
-      <PetScarf x={16} y={51} width={34} knotCx={46} knotCy={58} />
     </PetSvg>
   );
 }

@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: gelbes Gefieder, breiter flacher Schnabel, Flügel nach außen, Schwimmfüße, Federlocke.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -31,6 +33,9 @@ const BILL: Record<Shade, string> = {
 };
 
 export function Duck({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwindet die Federlocke, sonst ragt sie heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const feather = FEATHER[tint];
   const wing = WING[tint];
   const bill = BILL[tint];
@@ -61,7 +66,10 @@ export function Duck({ mood, tint, size = 80, blinking = false, ariaLabel }: Ani
       ))}
 
       {/* ── Federlocke ── */}
-      <path d="M30,15 C28,9 31,5 36,5 C34,7 34,9 37,9 C40,9 41,8 42,7 C42,11 39,14 36,15 Z" fill={feather} {...line} />
+      {!hatted && <path d="M30,15 C28,9 31,5 36,5 C34,7 34,9 37,9 C40,9 41,8 42,7 C42,11 39,14 36,15 Z" fill={feather} {...line} />}
+
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={20} y={43.5} width={26} knotCx={43} knotCy={49.5} small />
 
       {/* ── Kopf ── */}
       <ellipse cx="33" cy="30" rx="16.5" ry="16" fill={feather} {...line} />
@@ -77,7 +85,6 @@ export function Duck({ mood, tint, size = 80, blinking = false, ariaLabel }: Ani
       {[30, 36].map((cx) => <circle key={cx} cx={cx} cy="35.5" r="0.8" fill={OUTLINE} />)}
 
       <PetBlush mood={mood} leftCx={20.5} rightCx={45.5} cy={33.5} rx={2.8} ry={2.1} />
-      <PetScarf x={20} y={43.5} width={26} knotCx={43} knotCy={49.5} small />
     </PetSvg>
   );
 }

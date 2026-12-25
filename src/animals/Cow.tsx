@@ -103,6 +103,9 @@ export function Cow({ mood, tint, size = 80, blinking = false, ariaLabel }: Anim
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={19} y={41} width={28} knotCx={44} knotCy={47} small />
+
       {/* ── Runder Kopf mit Fleck ── */}
       <ellipse cx="33" cy="28.5" rx="16" ry="15" fill={fur} {...line} />
       <ellipse cx="30.4" cy="19.4" rx="3.5" ry="2.3" fill={patch} transform="rotate(-18 30.4 19.4)" />
@@ -117,7 +120,6 @@ export function Cow({ mood, tint, size = 80, blinking = false, ariaLabel }: Anim
 
       <Face mood={mood} blinking={blinking} eyeY={24.5} eyeDx={10.5} mouthY={39.6} />
       <PetBlush mood={mood} leftCx={17.5} rightCx={48.5} cy={34} rx={3.2} ry={2.3} />
-      <PetScarf x={19} y={44} width={28} knotCx={44} knotCy={50} small />
     </PetSvg>
   );
 }

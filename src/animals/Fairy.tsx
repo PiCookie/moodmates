@@ -75,6 +75,9 @@ export function Fairy({ mood, tint, size = 80, blinking = false, ariaLabel }: An
       <path d="M57,36 L58.8,40.6 L63.6,41 L60,44.2 L61.2,49 L57,46.4 L52.8,49 L54,44.2 L50.4,41 L55.2,40.6 Z" fill="#fbbf24" {...line} strokeWidth="1.1" />
       <circle cx="49.5" cy="57.5" r="3" fill={skin} {...line} />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={23} y={42.5} width={20} knotCx={40} knotCy={48.5} small />
+
       {/* ── Haarknoten, Kopf mit spitzen Ohren, Pony ── */}
       <circle cx="33" cy="12" r="7" fill={hair} {...line} />
       <path d="M20,28 L12,24 L19,36 Z M46,28 L54,24 L47,36 Z" fill={skin} {...line} />
@@ -90,7 +93,6 @@ export function Fairy({ mood, tint, size = 80, blinking = false, ariaLabel }: An
 
       <Face mood={mood} blinking={blinking} eyeY={31} eyeDx={6.4} mouthY={37.5} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={36.5} rx={2.6} ry={2} />
-      <PetScarf x={23} y={42.5} width={20} knotCx={40} knotCy={48.5} small />
     </PetSvg>
   );
 }

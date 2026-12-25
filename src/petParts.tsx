@@ -17,13 +17,15 @@ import { OutfitLayer } from './outfitParts';
 // ─── SVG Wrapper ─────────────────────────────────────────────────────────────
 
 interface SvgProps {
+  /** Was über dem Mund der Stimmungen liegen muss, etwa ein Schnurrbart */
+  overFace?: ReactNode;
   size: number;
   ariaLabel: string;
   children: ReactNode;
   viewBoxWidth?: number;
 }
 
-export function PetSvg({ size, ariaLabel, children, viewBoxWidth = 66 }: SvgProps) {
+export function PetSvg({ size, ariaLabel, children, viewBoxWidth = 66, overFace }: SvgProps) {
   const { outfit, effects, anchor, shivering, mood, blinking } = useContext(WearContext);
   return (
     <svg
@@ -40,7 +42,7 @@ export function PetSvg({ size, ariaLabel, children, viewBoxWidth = 66 }: SvgProp
       aria-label={ariaLabel}
     >
       {children}
-      <FaceLayer mood={mood} anchor={anchor} blinking={blinking} />
+      <FaceLayer mood={mood} anchor={anchor} blinking={blinking}>{overFace}</FaceLayer>
       <OutfitLayer outfit={outfit} anchor={anchor} />
       {effects?.includes('sweat') && <PetSweat anchor={anchor} />}
     </svg>
@@ -229,9 +231,12 @@ export function PetFrozenEyes({ mood, leftBox, rightBox }: {
     <>
       {[leftBox, rightBox].map((box, i) => {
         // Die Kästen der Zeichnungen sind teils viel größer als die Augen: das X richtet sich nach dem Auge
-        const eye = anchor?.eyes.length === 2 ? anchor.eyes[i] : undefined;
-        const [x, y] = eye ?? [(box.l + box.r) / 2, (box.t + box.b) / 2];
         const max = anchor ? Math.max(2.5, anchor.lens * 0.75) : Infinity;
+        // Nur zu große Kästen werden auf das Auge gesetzt. Passende bleiben, wo sie sind: manche Zeichnungen
+        // verschieben ihren Kopf als Gruppe, dort gelten die Augenpositionen aus anchors.ts nicht
+        const oversized = (box.r - box.l) / 2 > max;
+        const eye = oversized && anchor?.eyes.length === 2 ? anchor.eyes[i] : undefined;
+        const [x, y] = eye ?? [(box.l + box.r) / 2, (box.t + box.b) / 2];
         const w = Math.min((box.r - box.l) / 2, max);
         const h = Math.min((box.b - box.t) / 2, max);
         return (

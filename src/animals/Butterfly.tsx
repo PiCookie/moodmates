@@ -65,6 +65,9 @@ export function Butterfly({ mood, tint, size = 80, blinking = false, ariaLabel }
       {/* ── Eingerollte Fühler ── */}
       <path d="M28,17 C26,9 20,4 17,7 C15,10 18,12 20,10 M38,17 C40,9 46,4 49,7 C51,10 48,12 46,10" {...line} />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={22} y={42.5} width={22} knotCx={41} knotCy={48.5} small />
+
       {/* ── Kopf ── */}
       <ellipse cx="33" cy="30" rx="14.5" ry="14.5" fill={HEAD[tint]} {...line} />
       <path d="M19,27 C19,13 47,13 47,27 C42,22 38,21 33,23 C28,21 24,22 19,27 Z" fill={BODY[tint]} {...line} strokeWidth="1.2" />
@@ -74,7 +77,6 @@ export function Butterfly({ mood, tint, size = 80, blinking = false, ariaLabel }
 
       <Face mood={mood} blinking={blinking} eyeY={30.5} eyeDx={6.4} mouthY={37.5} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={36} rx={2.8} ry={2.1} />
-      <PetScarf x={22} y={42.5} width={22} knotCx={41} knotCy={48.5} small />
     </PetSvg>
   );
 }

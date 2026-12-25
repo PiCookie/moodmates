@@ -65,6 +65,9 @@ export function MeerkatV2({ mood, tint, size = 80, blinking = false, ariaLabel }
         <ellipse key={cx} cx={cx} cy="22" rx="4" ry="4.5" fill={dark} {...line} />
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={21} y={42} width={24} knotCx={43} knotCy={48} small />
+
       {/* ── Kopf mit Augenflecken und spitzer Schnauze ── */}
       <path d="M33,13 C43,13 48,20 48,28 C48,35 41,39 37,43 C35,45 31,45 29,43 C25,39 18,35 18,28 C18,20 23,13 33,13 Z" fill={fur} {...line} />
       {[25.5, 40.5].map((cx) => (
@@ -81,7 +84,6 @@ export function MeerkatV2({ mood, tint, size = 80, blinking = false, ariaLabel }
 
       <Face mood={mood} blinking={blinking} eyeY={26.5} eyeDx={7.5} mouthY={38} />
       <PetBlush mood={mood} leftCx={21} rightCx={45} cy={34} rx={3} ry={2.2} />
-      <PetScarf x={21} y={42} width={24} knotCx={43} knotCy={48} small />
     </PetSvg>
   );
 }

@@ -68,6 +68,9 @@ export function TurtleV2({ mood, tint, size = 80, blinking = false, ariaLabel }:
       {/* ── Vorderbeine ── */}
       <path d="M21,49 C13,50 7,58 8,65 C12,68 18,64 22,58 Z M45,49 C53,50 59,58 58,65 C54,68 48,64 44,58 Z" fill={fur} {...line} />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={17} y={43} width={32} knotCx={46} knotCy={50} />
+
       {/* ── Großer Kopf ── */}
       <path d="M33,13 C45,13 52,20 52,30 C52,40 44,46 33,46 C22,46 14,40 14,30 C14,20 21,13 33,13 Z" fill={fur} {...line} />
       <g fill={spot}>
@@ -82,7 +85,6 @@ export function TurtleV2({ mood, tint, size = 80, blinking = false, ariaLabel }:
 
       <Face mood={mood} blinking={blinking} eyeY={28} eyeDx={9} mouthY={37.5} />
       <PetBlush mood={mood} leftCx={19.5} rightCx={46.5} cy={36} rx={3.5} ry={2.5} />
-      <PetScarf x={17} y={43} width={32} knotCx={46} knotCy={50} />
     </PetSvg>
   );
 }

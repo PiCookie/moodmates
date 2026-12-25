@@ -66,6 +66,9 @@ export function FoxV2({ mood, tint, size = 80, blinking = false, ariaLabel }: An
       <path d="M19,26 C17.5,21 17,17 18,14 C21,16.5 24.5,19.5 26,22 Z M47,26 C48.5,21 49,17 48,14 C45,16.5 41.5,19.5 40,22 Z" fill={light} />
       <path d="M16,8 C15,10 14.3,12.5 14.3,15 L20.5,12 C19,10.5 17.5,9 16,8 Z M50,8 C51,10 51.7,12.5 51.7,15 L45.5,12 C47,10.5 48.5,9 50,8 Z" fill={dark} {...line} strokeWidth="1" />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={17} y={49} width={32} knotCx={46} knotCy={56} />
+
       {/* ── Kopf mit Wangenfell und heller Maske ── */}
       <path d="M33,19 C43,19 50,25 51,34 L57,42 L50,43 C47,49 41,52 33,52 C25,52 19,49 16,43 L9,42 L15,34 C16,25 23,19 33,19 Z" fill={fur} {...line} />
       <path d="M11.5,41.5 L16,42.5 C19,48.5 25,51 33,51 C41,51 47,48.5 50,42.5 L54.5,41.5 C47,39 39,36 33,41 C27,36 19,39 11.5,41.5 Z" fill={light} />
@@ -76,7 +79,6 @@ export function FoxV2({ mood, tint, size = 80, blinking = false, ariaLabel }: An
 
       <Face mood={mood} blinking={blinking} eyeY={33} eyeDx={8.5} mouthY={45.5} />
       <PetBlush mood={mood} leftCx={19} rightCx={47} cy={42} rx={3.2} ry={2.3} />
-      <PetScarf x={17} y={49} width={32} knotCx={46} knotCy={56} />
     </PetSvg>
   );
 }

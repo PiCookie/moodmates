@@ -71,7 +71,10 @@ export function Goat({ mood, tint, size = 80, blinking = false, ariaLabel }: Ani
         </g>
       ))}
 
-      {/* ── Kinnbart ── */}
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={20} y={44.5} width={26} knotCx={43} knotCy={50.5} small />
+
+      {/* ── Kinnbart: über dem Schal, unter dem Kopf ── */}
       <path d="M28,49 C29,55 31,59 33,63 C35,59 37,55 38,49 Z" fill={patch} {...line} />
 
       {/* ── Kopf ── */}
@@ -87,7 +90,6 @@ export function Goat({ mood, tint, size = 80, blinking = false, ariaLabel }: Ani
 
       <Face mood={mood} blinking={blinking} eyeY={30} eyeDx={7} mouthY={41} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={37} rx={2.6} ry={2} />
-      <PetScarf x={20} y={46.5} width={26} knotCx={43} knotCy={52.5} small />
     </PetSvg>
   );
 }

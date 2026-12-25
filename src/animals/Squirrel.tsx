@@ -57,6 +57,9 @@ export function Squirrel({ mood, tint, size = 80, blinking = false, ariaLabel }:
         <ellipse key={cx} cx={cx} cy="62" rx="3.6" ry="3" fill={fur} {...line} />
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={20} y={44.5} width={26} knotCx={43} knotCy={50.5} small />
+
       {/* ── Kopf mit hellen Wangen ── */}
       <path d="M33,16 C44,16 50,23 50,32 C50,42 42,48 33,48 C24,48 16,42 16,32 C16,23 22,16 33,16 Z" fill={fur} {...line} />
       <path d="M33,31 C36,27 45,29 45,36 C45,43 39,46 33,46 C27,46 21,43 21,36 C21,29 30,27 33,31 Z" fill={light} />
@@ -67,7 +70,6 @@ export function Squirrel({ mood, tint, size = 80, blinking = false, ariaLabel }:
 
       <Face mood={mood} blinking={blinking} eyeY={28.5} eyeDx={8} mouthY={39} />
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={35.5} rx={2.8} ry={2.1} />
-      <PetScarf x={20} y={44.5} width={26} knotCx={43} knotCy={50.5} small />
     </PetSvg>
   );
 }

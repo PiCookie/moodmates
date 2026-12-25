@@ -47,12 +47,21 @@ export function DogV2({ mood, tint, warm, size = 80, blinking = false, ariaLabel
       <path d="M22,47 C16,55 13,68 19,74 L47,74 C53,68 50,55 44,47 Z" fill={fur} {...line} />
       <ellipse cx="33" cy="59" rx="8.5" ry="8.5" fill={light} />
 
-      {/* ── Hinterpfoten ── */}
+      {/* ── Hinterpfoten mit Sohlen ── */}
       {[17, 49].map((cx) => (
-        <ellipse key={cx} cx={cx} cy="72" rx="6.5" ry="4.5" fill={fur} {...line} />
+        <g key={cx}>
+          <ellipse cx={cx} cy="70.5" rx="7" ry="6.5" fill={fur} {...line} />
+          <ellipse cx={cx} cy="72" rx="3.6" ry="3" fill={ears} />
+          {[-3, 0, 3].map((dx) => (
+            <circle key={dx} cx={cx + dx} cy={dx === 0 ? 66.3 : 67.2} r="1.1" fill={ears} />
+          ))}
+        </g>
       ))}
 
       <FrontLegs fur={fur} top={61} />
+
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={17} y={47.5} width={32} knotCx={46} knotCy={54.5} />
 
       {/* ── Kopf mit Augenfleck und Schnauze ── */}
       <path d="M33,16 C45,16 51,24 51,35 C51,47 43,53 33,53 C23,53 15,47 15,35 C15,24 21,16 33,16 Z" fill={fur} {...line} />
@@ -73,7 +82,6 @@ export function DogV2({ mood, tint, warm, size = 80, blinking = false, ariaLabel
 
       <Face mood={mood} blinking={blinking} eyeY={32} eyeDx={8.5} mouthY={45} />
       <PetBlush mood={mood} leftCx={21} rightCx={45} cy={40} rx={3.5} ry={2.5} />
-      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
     </PetSvg>
   );
 }

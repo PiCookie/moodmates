@@ -61,6 +61,9 @@ export function Koala({ mood, tint, size = 80, blinking = false, ariaLabel }: An
       <ellipse cx="24.5" cy="61" rx="4.4" ry="7.8" fill={fur} {...line} transform="rotate(-28 24.5 61)" />
       <ellipse cx="41.5" cy="61" rx="4.4" ry="7.8" fill={fur} {...line} transform="rotate(28 41.5 61)" />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={19} y={42} width={28} knotCx={44} knotCy={48} small />
+
       {/* ── Kopf ── */}
       <ellipse cx="33" cy="29" rx="18" ry="15.5" fill={fur} {...line} />
 
@@ -73,7 +76,6 @@ export function Koala({ mood, tint, size = 80, blinking = false, ariaLabel }: An
 
       <Face mood={mood} blinking={blinking} eyeY={25} eyeDx={10.5} mouthY={41.2} />
       <PetBlush mood={mood} leftCx={17.5} rightCx={48.5} cy={37} rx={3.5} ry={2.5} />
-      <PetScarf x={19} y={45.5} width={28} knotCx={44} knotCy={51.5} small />
     </PetSvg>
   );
 }

@@ -79,6 +79,9 @@ export function Pig({ mood, tint, size = 80, blinking = false, ariaLabel }: Anim
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={19} y={41.5} width={28} knotCx={44} knotCy={47.5} small />
+
       {/* ── Runder Kopf ── */}
       <ellipse cx="33" cy="28.5" rx="17" ry="15.5" fill={fur} {...line} />
 
@@ -92,7 +95,6 @@ export function Pig({ mood, tint, size = 80, blinking = false, ariaLabel }: Anim
 
       <Face mood={mood} blinking={blinking} eyeY={24} eyeDx={10.5} mouthY={39.8} />
       <PetBlush mood={mood} leftCx={17.5} rightCx={48.5} cy={33.8} rx={3.4} ry={2.4} />
-      <PetScarf x={19} y={44} width={28} knotCx={44} knotCy={50} small />
     </PetSvg>
   );
 }

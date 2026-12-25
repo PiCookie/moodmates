@@ -80,8 +80,8 @@ export function PandaV2({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       <path d="M38.2,64.5 L41.4,66.4 M47.2,49 L50.4,50.9" {...line} strokeWidth="1" />
       <path d="M56,37 C55,31 58,27 63,26 C63.5,31 61,36 56,37 Z M54,40.5 C49,37 48,32 49,29 C53.5,31 56,36 54,40.5 Z" fill="#9cc96b" {...line} strokeWidth="1.1" />
       <path d="M17,53 C16,63 23,69 32,67 C35,65 34,60 30,61 C25,62 23,57 24,52 Z M49,53 C50,61 45,65 37,64 C33,63 33,58 37,58 C41,59 43,56 42,52 Z" fill={black} {...line} />
-
-      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
+      {/* Schal vor den Armen; er beginnt erst am Kinn und verdeckt so den Kopf nicht */}
+      <PetScarf x={17} y={52} width={32} knotCx={46} knotCy={59} />
     </PetSvg>
   );
 }

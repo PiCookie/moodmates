@@ -68,6 +68,9 @@ export function Monkey({ mood, tint, size = 80, blinking = false, ariaLabel }: A
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={18} y={45.5} width={30} knotCx={45} knotCy={51.5} small />
+
       {/* ── Kopf mit Haarschopf und herzförmigem Gesicht ── */}
       <path d="M29,14 C29,9 32,7 36,6 C35,9 36,10 39,10 C38,12 37,13 37,15 Z" fill={fur} {...line} />
       <ellipse cx="33" cy="31" rx="18" ry="17.5" fill={fur} {...line} />
@@ -81,7 +84,6 @@ export function Monkey({ mood, tint, size = 80, blinking = false, ariaLabel }: A
 
       <Face mood={mood} blinking={blinking} eyeY={29.5} eyeDx={6.8} mouthY={40} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={36} rx={2.8} ry={2.1} />
-      <PetScarf x={18} y={45.5} width={30} knotCx={45} knotCy={51.5} small />
     </PetSvg>
   );
 }

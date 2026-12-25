@@ -63,6 +63,9 @@ export function Wolf({ mood, tint, size = 80, blinking = false, ariaLabel }: Ani
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={20} y={45.5} width={26} knotCx={43} knotCy={51.5} small />
+
       {/* ── Kopf mit buschigen Wangen und heller Schnauze ── */}
       <path d="M33,16 C44,16 50,23 50,31 L57,39 L49,40 L52,45 C46,45 41,49 33,49 C25,49 20,45 14,45 L17,40 L9,39 L16,31 C16,23 22,16 33,16 Z" fill={fur} {...line} />
       <path d="M33,29 C36,33 46,35 49,39 C45,45 40,47 33,47 C26,47 21,45 17,39 C20,35 30,33 33,29 Z" fill={light} />
@@ -73,7 +76,6 @@ export function Wolf({ mood, tint, size = 80, blinking = false, ariaLabel }: Ani
 
       <Face mood={mood} blinking={blinking} eyeY={28.5} eyeDx={8} mouthY={40} />
       <PetBlush mood={mood} leftCx={21.5} rightCx={44.5} cy={36} rx={2.8} ry={2.1} />
-      <PetScarf x={20} y={45.5} width={26} knotCx={43} knotCy={51.5} small />
     </PetSvg>
   );
 }

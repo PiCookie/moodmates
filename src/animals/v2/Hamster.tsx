@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: sehr breite Backentaschen, kleine runde Ohren, hält einen Sonnenblumenkern.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -26,6 +28,8 @@ const LIGHT: Record<Shade, string> = {
 const PINK = '#eeaa9c';
 
 export function HamsterV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter dem Sonnenhut verschwinden die Ohren, sonst ragen sie neben ihm heraus
+  const hatted = useContext(WearContext).outfit?.head === 'hat';
   const fur = FUR[tint];
   const light = LIGHT[tint];
 
@@ -35,7 +39,7 @@ export function HamsterV2({ mood, tint, size = 80, blinking = false, ariaLabel }
       <PetIcicles y={75} />
 
       {/* ── Ohren ── */}
-      {[19, 47].map((cx) => (
+      {!hatted && [19, 47].map((cx) => (
         <g key={cx}>
           <circle cx={cx} cy="24" r="6.5" fill={fur} {...line} />
           <circle cx={cx} cy="24" r="3.2" fill={PINK} />
@@ -50,6 +54,9 @@ export function HamsterV2({ mood, tint, size = 80, blinking = false, ariaLabel }
       {[21, 45].map((cx) => (
         <ellipse key={cx} cx={cx} cy="73.5" rx="6" ry="3.5" fill={PINK} {...line} />
       ))}
+
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={12} y={52} width={42} knotCx={50} knotCy={58} />
 
       {/* ── Kopf mit vollen Backentaschen ── */}
       <path d="M33,20 C43,20 49,26 51,34 C58,37 59,49 51,53 C46,56 40,56 33,56 C26,56 20,56 15,53 C7,49 8,37 15,34 C17,26 23,20 33,20 Z" fill={fur} {...line} />
@@ -68,7 +75,6 @@ export function HamsterV2({ mood, tint, size = 80, blinking = false, ariaLabel }
 
       <Face mood={mood} blinking={blinking} eyeY={33} eyeDx={9} mouthY={43.5} />
       <PetBlush mood={mood} leftCx={17} rightCx={49} cy={41} rx={4} ry={2.8} />
-      <PetScarf x={16} y={52} width={34} knotCx={47} knotCy={59} />
     </PetSvg>
   );
 }

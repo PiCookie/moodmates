@@ -68,6 +68,9 @@ export function Zebra({ mood, tint, size = 80, blinking = false, ariaLabel }: An
       <path d="M22,24 C17,18 15,10 17,7 C22,8 27,13 29,19 Z M44,24 C49,18 51,10 49,7 C44,8 39,13 37,19 Z" fill={coat} {...line} />
       <path d="M22,19 C20,16 19,13 19,11 C21.5,12 24,15 25.5,18 Z M44,19 C46,16 47,13 47,11 C44.5,12 42,15 40.5,18 Z" fill={stripe} />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={19} y={51} width={28} knotCx={44} knotCy={57} small />
+
       {/* ── Kopf ── */}
       <path d="M33,16 C43,16 49,23 49,32 C49,39 45,42 44,46 C43,52 38,54 33,54 C28,54 23,52 22,46 C21,42 17,39 17,32 C17,23 23,16 33,16 Z" fill={coat} {...line} />
       {/* Streifen auf Stirn und Wangen */}
@@ -82,7 +85,6 @@ export function Zebra({ mood, tint, size = 80, blinking = false, ariaLabel }: An
 
       <Face mood={mood} blinking={blinking} eyeY={32} eyeDx={8} mouthY={47.5} />
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={39} rx={2.8} ry={2.1} />
-      <PetScarf x={19} y={51} width={28} knotCx={44} knotCy={57} small />
     </PetSvg>
   );
 }

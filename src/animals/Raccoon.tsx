@@ -65,6 +65,9 @@ export function Raccoon({ mood, tint, size = 80, blinking = false, ariaLabel }: 
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={20} y={45.5} width={26} knotCx={43} knotCy={51.5} small />
+
       {/* ── Kopf mit Augenmaske ── */}
       <path d="M33,17 C45,17 51,25 52,33 L56,37 L50,39 C47,45 40,49 33,49 C26,49 19,45 16,39 L10,37 L14,33 C15,25 21,17 33,17 Z" fill={fur} {...line} />
       <path d="M33,29 C38,20 49,23 50,31 C50,37 43,39 37,35 C35,33.5 31,33.5 29,35 C23,39 16,37 16,31 C17,23 28,20 33,29 Z" fill={dark} />
@@ -80,7 +83,6 @@ export function Raccoon({ mood, tint, size = 80, blinking = false, ariaLabel }: 
 
       <Face mood={mood} blinking={blinking} eyeY={29.5} eyeDx={8.5} mouthY={40.5} />
       <PetBlush mood={mood} leftCx={19.5} rightCx={46.5} cy={39} rx={2.6} ry={2} />
-      <PetScarf x={20} y={45.5} width={26} knotCx={43} knotCy={51.5} small />
     </PetSvg>
   );
 }
