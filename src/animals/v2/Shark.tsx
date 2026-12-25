@@ -6,7 +6,7 @@
 
 import type { Shade, AnimalProps } from '../../shared';
 import {
-  PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
+  PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetWrapScarf, PetBlush,
 } from '../../petParts';
 import { Face, IVORY, line } from './shared';
 
@@ -38,9 +38,8 @@ export function SharkV2({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       <path d="M5,48 C8,35 18,27 30,27 C41,27 47,35 52,43 C55,39 57,30 65,23 C66,33 63,41 59,46 C62,51 63,58 61,66 C55,64 51,59 49,55 C44,63 36,68 27,68 C15,68 6,60 5,48 Z" fill={fur} {...line} />
       <path d="M6,52 C16,57 38,57 49,53.5 C44,62 36,67 27,67 C16,67 9,61 6,52 Z" fill={light} />
 
-      {/* ── Kiemen und Brustflosse ── */}
+      {/* ── Kiemen ── */}
       <path d="M38,43 Q36,48 38,53 M42,44 Q40,48.5 42,52.5 M46,45 Q44.5,48.5 46,51.5" {...line} strokeWidth="1.1" />
-      <path d="M33,57 C35,67 42,73 51,73 C48,68 46,62 45,56" fill={fur} {...line} />
 
       {/* ── Breites Grinsen mit spitzen Zähnen ── */}
       {mood === 'neutral' && (
@@ -58,9 +57,13 @@ export function SharkV2({ mood, tint, size = 80, blinking = false, ariaLabel }: 
         <Face mood={mood} blinking={blinking} eyeY={39} eyeDx={7.5} mouthY={53} />
       </g>
       <PetBlush mood={mood} leftCx={11.5} rightCx={34.5} cy={46} rx={3} ry={2.2} />
-      <g transform="rotate(105 44 48)">
-        <PetScarf x={29} y={43} width={35} knotCx={52} knotCy={43} />
-      </g>
+      <PetWrapScarf
+        band="M37,30 C47,37 51,54 39,65"
+        tail="M48,45 C53,48 56,43 60,46"
+        fringe="M60,43.5 L64.5,42.5 M61,46.5 L65,47 M59.5,49 L63.5,51.5"
+      />
+      {/* Brustflosse zuletzt, damit sie über dem Schal liegt */}
+      <path d="M33,57 C35,67 42,73 51,73 C48,68 46,62 45,56" fill={fur} {...line} />
     </PetSvg>
   );
 }

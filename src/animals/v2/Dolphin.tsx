@@ -6,7 +6,7 @@
 
 import type { Shade, AnimalProps } from '../../shared';
 import {
-  PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
+  PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetWrapScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
@@ -38,9 +38,6 @@ export function DolphinV2({ mood, tint, size = 80, blinking = false, ariaLabel }
       <path d="M2,52 C4,49 8,48 11,46 C12,33 20,26 30,26 C41,26 47,34 51,42 C54,42 56,38 55,33 C50,32 46.5,28 47,22 C52,22 56,25 58,28.5 C59,24 62,21 66,21 C66.5,28 64,33 60,35 C62,46 58,58 47,64 C41,67.5 35,68 28,68 C19,68 13,63 10,57 C6,57 3,55 2,52 Z" fill={fur} {...line} />
       <path d="M11,56.5 C20,53 37,59 52,52 C48,63 39,67 28,67 C19,67 14,63 11,56.5 Z" fill={light} />
 
-      {/* ── Brustflosse ── */}
-      <path d="M31,57 C31,66 37,72 45,73 C43,68 42,62 41,57" fill={fur} {...line} />
-
       {/* ── Schnabellinie als Mund ── */}
       {mood === 'neutral' && <path d="M3.5,52.5 C9,54 16,54.5 21,50.5" {...line} />}
       {mood === 'frozen' && <path d="M3.5,53 Q7,51 10,53 Q13,55 16,53 Q18,51.5 21,53.5" {...line} />}
@@ -51,9 +48,13 @@ export function DolphinV2({ mood, tint, size = 80, blinking = false, ariaLabel }
         <Face mood={mood} blinking={blinking} eyeY={40} eyeDx={7.5} mouthY={51} mouth={false} />
       </g>
       <PetBlush mood={mood} leftCx={11.5} rightCx={34.5} cy={48} rx={3} ry={2.2} />
-      <g transform="rotate(105 44 48)">
-        <PetScarf x={29} y={43} width={35} knotCx={52} knotCy={43} />
-      </g>
+      <PetWrapScarf
+        band="M37,29 C47,36 51,53 39,64"
+        tail="M48,45 C53,48 56,43 60,46"
+        fringe="M60,43.5 L64.5,42.5 M61,46.5 L65,47 M59.5,49 L63.5,51.5"
+      />
+      {/* Brustflosse zuletzt, damit sie über dem Schal liegt */}
+      <path d="M31,57 C31,66 37,72 45,73 C43,68 42,62 41,57" fill={fur} {...line} />
     </PetSvg>
   );
 }

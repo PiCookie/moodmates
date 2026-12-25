@@ -67,7 +67,7 @@ export function OctopusV2({ mood, tint, size = 80, blinking = false, ariaLabel }
 
       <Face mood={mood} blinking={blinking} eyeY={37} eyeDx={9.5} mouthY={47} />
       <PetBlush mood={mood} leftCx={18} rightCx={48} cy={46} rx={3.5} ry={2.5} />
-      <PetScarf x={15} y={52} width={36} knotCx={49} knotCy={59} />
+      <PetScarf x={11} y={52} width={44} knotCx={53} knotCy={59} />
     </PetSvg>
   );
 }

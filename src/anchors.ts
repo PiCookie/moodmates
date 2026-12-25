@@ -152,11 +152,11 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   'blue-whale': {
     v1: { head: { x: 15, y: 40, w: 20, bow: [15, 43], capY: 36 }, eyes: [[26.6, 56]], lens: 6.5 },
-    v2: { mouth: [23, 51.5, 6], sweat: [17.5, 30.8], head: { x: 23, y: 24, w: 26 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.2 },
+    v2: { mouth: [23, 51.5, 6], sweat: [17.5, 30.8], head: { x: 23, y: 24, w: 26, beanie: { y: 26, w: 34, height: 19 }, hat: { y: 27.5, w: 42, height: 20 } }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.2 },
   },
   'sperm-whale': {
     v1: { head: { x: 35, y: 40, w: 28 }, eyes: [[35, 59]], lens: 6.5 },
-    v2: { mouth: [23, 50.5, 6], sweat: [17.5, 29], head: { x: 23, y: 24, w: 28, capY: 23.5 }, eyes: [[15.5, 38], [30.5, 38]], lens: 5.5 },
+    v2: { mouth: [23, 50.5, 6], sweat: [17.5, 29], head: { x: 23, y: 24, w: 28, capY: 23.5, beanie: { y: 22.5, w: 35, height: 19 }, hat: { y: 23.5, w: 43, height: 19 } }, eyes: [[15.5, 38], [30.5, 38]], lens: 5.5 },
   },
   'killer-whale': {
     v1: { head: { x: 25, y: 36, w: 28 }, eyes: [[25, 54.5]], lens: 6.5 },
@@ -168,7 +168,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   narwhal: {
     v1: { head: { x: 54.5, y: 39, w: 28 }, eyes: [[54.5, 56]], lens: 6.5 },
-    v2: { mouth: [23, 51.5, 6], sweat: [20.5, 31.5], head: { x: 23, y: 26, w: 28, capY: 25.5 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
+    v2: { mouth: [23, 51.5, 6], sweat: [20.5, 31.5], head: { x: 23, y: 26, w: 28, capY: 25.5, beanie: { y: 26, w: 34, height: 19 }, hat: { y: 27.5, w: 42, height: 20 } }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
   },
   dolphin: {
     v1: { mouth: [32, 35, 7], sweat: [28, 14.5], head: { x: 32, y: 15, w: 17, capY: 10.5 }, eyes: [[23, 25], [41, 25]], lens: 5.5 },
@@ -184,11 +184,11 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   pufferfish: {
     v1: { mouth: [32, 58, 5], sweat: [31, 32.5], head: { x: 32, y: 31, w: 22, capY: 28.5 }, eyes: [[25, 43], [39, 43]], lens: 5.5 },
-    v2: { mouth: [33, 53.5, 6], sweat: [31, 28.5], head: { x: 33, y: 25.5, w: 27.5, capY: 24.5 }, eyes: [[23.5, 39], [42.5, 39]], lens: 5.5 },
+    v2: { mouth: [33, 53.5, 6], sweat: [31, 28.5], head: { x: 33, y: 25.5, w: 27.5, capY: 24.5, beanie: { y: 23, w: 35, height: 19 } }, eyes: [[23.5, 39], [42.5, 39]], lens: 5.5 },
   },
   jellyfish: {
     v1: { mouth: [32, 45, 6], head: { x: 32, y: 18, w: 23.5 }, eyes: [[25, 36], [39, 36]], lens: 5.5 },
-    v2: { mouth: [33, 40.5, 6], sweat: [22.5, 22.5], head: { x: 33, y: 15, w: 28 }, eyes: [[24, 32], [42, 32]], lens: 5.5 },
+    v2: { mouth: [33, 40.5, 6], sweat: [22.5, 22.5], head: { x: 33, y: 15, w: 28, beanie: { y: 15.5, w: 38, height: 20 }, hat: { y: 17, w: 46, height: 21 } }, eyes: [[24, 32], [42, 32]], lens: 5.5 },
   },
   seahorse: {
     v1: { sweat: [39.5, 25.5], head: { x: 32, y: 12, w: 18, capY: 7.5 }, eyes: [[32, 22]], lens: 6.5 },
@@ -200,7 +200,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   octopus: {
     v1: { mouth: [32, 62, 5], head: { x: 33, y: 26, w: 26 }, eyes: [[24, 51], [40, 51]], lens: 6.5 },
-    v2: { mouth: [33, 48.5, 6], head: { x: 33, y: 13.5, w: 28 }, eyes: [[23.5, 37], [42.5, 37]], lens: 5.5 },
+    v2: { mouth: [33, 48.5, 6], head: { x: 33, y: 13.5, w: 28, beanie: { y: 18, w: 38, height: 21 }, hat: { y: 20, w: 46, height: 22 } }, eyes: [[23.5, 37], [42.5, 37]], lens: 5.5 },
   },
   kangaroo: {
     v2: { mouth: [33, 41.5, 6], sweat: [29.5, 19.5], head: { x: 33, y: 14, w: 18, capY: 11, beanie: { y: 11.5, w: 31, height: 18 }, hat: { y: 13, w: 33, height: 17 } }, eyes: [[25.5, 25.5], [40.5, 25.5]], lens: 5.5 },

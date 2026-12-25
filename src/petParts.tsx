@@ -190,6 +190,29 @@ export function PetScarf({ x, y, width, knotCx, knotCy, small = false, thin = fa
   );
 }
 
+/**
+ * Schal für Tiere ohne Hals: ein Band, das der Körperform folgt, mit flatterndem Fransenende.
+ * `band` ist die Mittellinie um den Körper, `tail` die des losen Endes, `fringe` die Fransen.
+ */
+export function PetWrapScarf({ band, tail, fringe }: { band: string; tail: string; fringe: string }) {
+  const on = useContext(WearContext).outfit?.neck === 'scarf';
+  if (!on) return null;
+  const round = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+  return (
+    <>
+      <path d={fringe} stroke={OUTLINE} strokeWidth="3" {...round} />
+      <path d={fringe} stroke="#ef4444" strokeWidth="1.2" {...round} />
+      {[tail, band].map((d) => (
+        <g key={d}>
+          <path d={d} stroke={OUTLINE} strokeWidth="9.4" {...round} />
+          <path d={d} stroke="#ef4444" strokeWidth="6.6" {...round} />
+          <path d={d} stroke="#dc2626" strokeWidth="2" opacity="0.45" {...round} />
+        </g>
+      ))}
+    </>
+  );
+}
+
 // ─── Cheek Blush ─────────────────────────────────────────────────────────────
 
 interface BlushProps {

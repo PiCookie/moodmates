@@ -6,7 +6,7 @@
 
 import type { Shade, AnimalProps } from '../../shared';
 import {
-  PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
+  PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetWrapScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
@@ -44,18 +44,19 @@ export function BlueWhaleV2({ mood, tint, warm, size = 80, blinking = false, ari
       <path d="M7,52 C18,58 40,59 54,49 C52,62 41,68 28,68 C18,68 10,62 7,52 Z" fill={light} />
       <path d="M12,59 C22,63 38,63 48,58 M18,64 C25,66 35,66 41,64" {...line} strokeWidth="0.9" opacity="0.45" />
 
-      {/* ── Brustflosse ── */}
-      <path d="M33,57 C34,65 40,71 48,71 C46,66 44,61 43,56" fill={fur} {...line} />
-
       <PetSnowflakes left={{ x: 4, y: 18 }} right={{ x: 59, y: 9 }} />
       <PetSun cx={62} cy={9} />
       <g transform="translate(-10 0)">
         <Face mood={mood} blinking={blinking} eyeY={40} eyeDx={7.5} mouthY={50} />
       </g>
       <PetBlush mood={mood} leftCx={11.5} rightCx={34.5} cy={48} rx={3} ry={2.2} />
-      <g transform="rotate(105 44 48)">
-        <PetScarf x={29} y={43} width={35} knotCx={52} knotCy={43} />
-      </g>
+      <PetWrapScarf
+        band="M37,26.5 C48,34 52,53 40,65"
+        tail="M48,45 C53,48 56,43 60,46"
+        fringe="M60,43.5 L64.5,42.5 M61,46.5 L65,47 M59.5,49 L63.5,51.5"
+      />
+      {/* Brustflosse zuletzt, damit sie über dem Schal liegt */}
+      <path d="M33,57 C34,65 40,71 48,71 C46,66 44,61 43,56" fill={fur} {...line} />
     </PetSvg>
   );
 }

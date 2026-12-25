@@ -6,7 +6,7 @@
 
 import type { Shade, AnimalProps } from '../../shared';
 import {
-  PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
+  PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetWrapScarf, PetBlush,
 } from '../../petParts';
 import { Face, IVORY, line } from './shared';
 
@@ -49,9 +49,6 @@ export function NarwhalV2({ mood, tint, size = 80, blinking = false, ariaLabel }
         <ellipse cx="55" cy="45" rx="1.2" ry="1.6" />
       </g>
 
-      {/* ── Brustflosse ── */}
-      <path d="M33,57 C34,65 40,71 48,71 C46,66 44,61 43,56" fill={fur} {...line} />
-
       <PetSnowflakes left={{ x: -1, y: 34 }} right={{ x: 59, y: 9 }} />
       <PetSun cx={62} cy={9} />
       <g transform="translate(-10 0)">
@@ -61,9 +58,13 @@ export function NarwhalV2({ mood, tint, size = 80, blinking = false, ariaLabel }
       {/* ── Langer gedrehter Stoßzahn, sitzt als Nase mittig im Gesicht ── */}
       <path d="M22.9,48.6 L0,45 L23.1,43.4 Q24.8,46 22.9,48.6 Z" fill={IVORY} {...line} strokeWidth="1.2" />
       <path d="M18.6,47.4 L15.9,44.1 M14.7,46.8 L12.0,44.3 M10.8,46.3 L8.1,44.5 M6.9,45.8 L4.1,44.7" {...line} strokeWidth="0.9" />
-      <g transform="rotate(105 44 48)">
-        <PetScarf x={29} y={43} width={35} knotCx={52} knotCy={43} />
-      </g>
+      <PetWrapScarf
+        band="M37,27.5 C48,35 52,53 40,65"
+        tail="M48,45 C53,48 56,43 60,46"
+        fringe="M60,43.5 L64.5,42.5 M61,46.5 L65,47 M59.5,49 L63.5,51.5"
+      />
+      {/* Brustflosse zuletzt, damit sie über dem Schal liegt */}
+      <path d="M33,57 C34,65 40,71 48,71 C46,66 44,61 43,56" fill={fur} {...line} />
     </PetSvg>
   );
 }

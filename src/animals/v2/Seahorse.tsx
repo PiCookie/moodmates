@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: Krönchen, Flossen am Kopf, geringelter Bauch, eingerollter Schwanz.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
@@ -30,6 +32,9 @@ const FIN: Record<Shade, string> = {
 };
 
 export function SeahorseV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwindet das Krönchen
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const light = LIGHT[tint];
   const fin = FIN[tint];
@@ -40,7 +45,8 @@ export function SeahorseV2({ mood, tint, size = 80, blinking = false, ariaLabel 
       <PetIcicles y={75} />
 
       {/* ── Krönchen, Kopf- und Rückenflosse ── */}
-      <path d="M25,16 C23,11 24,8 26,7 C28,8 29,10 30,11 C30,7 31,5 33,4 C35,5 36,7 36,11 C37,10 38,8 40,7 C42,8 43,11 41,16 Z M19,26 C12,21 8,26 12,30 C8,33 11,40 20,37 Z M47,26 C54,21 58,26 54,30 C58,33 55,40 46,37 Z M43,46 C51,43 57,48 54,52 C58,56 53,63 44,59 Z" fill={fin} {...line} />
+      {!hatted && <path d="M25,16 C23,11 24,8 26,7 C28,8 29,10 30,11 C30,7 31,5 33,4 C35,5 36,7 36,11 C37,10 38,8 40,7 C42,8 43,11 41,16 Z" fill={fin} {...line} />}
+      <path d="M19,26 C12,21 8,26 12,30 C8,33 11,40 20,37 Z M47,26 C54,21 58,26 54,30 C58,33 55,40 46,37 Z M43,46 C51,43 57,48 54,52 C58,56 53,63 44,59 Z" fill={fin} {...line} />
 
       {/* ── Kopf, Körper und Ringelschwanz in einem durchgehenden Umriss ── */}
       <path d="M33,12 C43,12 49,19 49,28 C49,35 45,39 41,42 C47,47 49,56 44,62 C41,65.5 39,66.5 38.5,70 C37.5,76.5 31.5,80.5 24.5,80 C17,79.5 12.5,74.5 13.5,69 C14.5,64 20,62.5 24,64.5 C27.5,66.5 27,71 23.5,71.5 C21.8,71.8 20.5,70.5 21,69 C19,69.5 18.5,72 20.5,74 C24,76.8 30.5,74.5 30.5,69 C30.5,65.5 28.5,64.5 25.5,62 C19.5,57 19.5,48 25,42 C21,39 17,35 17,28 C17,19 23,12 33,12 Z" fill={fur} {...line} />

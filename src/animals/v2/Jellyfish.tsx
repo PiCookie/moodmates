@@ -49,7 +49,7 @@ export function JellyfishV2({ mood, tint, size = 80, blinking = false, ariaLabel
 
       <Face mood={mood} blinking={blinking} eyeY={32} eyeDx={9} mouthY={39} />
       <PetBlush mood={mood} leftCx={17} rightCx={49} cy={38} rx={3.5} ry={2.4} />
-      <PetScarf x={11} y={43} width={40} knotCx={50} knotCy={49} />
+      <PetScarf x={6} y={43} width={50} knotCx={55.5} knotCy={49} />
     </PetSvg>
   );
 }
