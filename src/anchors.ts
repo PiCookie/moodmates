@@ -60,7 +60,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   panda: {
     v1: { mouth: [32, 44, 6], darkEyes: true, head: { x: 32, y: 15, w: 26 }, eyes: [[25, 31], [39, 31]], lens: 5.5 },
-    v2: { mouth: [33, 47, 6], darkEyes: true, head: { x: 33, y: 18, w: 26 }, eyes: [[24, 34], [42, 34]], lens: 5.5 },
+    v2: { mouth: [33, 47, 6], darkEyes: true, head: { x: 33, y: 18, w: 26, beanie: { y: 19, w: 40, height: 23 }, hat: { y: 20.5, w: 45, height: 22 } }, eyes: [[24, 34], [42, 34]], lens: 5.5 },
   },
   dragon: {
     v1: { mouth: [32, 46, 5], head: { x: 32, y: 13, w: 26 }, eyes: [[25, 30], [39, 30]], lens: 5.5 },
@@ -84,11 +84,11 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   tiger: {
     v1: { mouth: [32, 45, 5], sweat: [23.5, 21], head: { x: 32, y: 18, w: 21, capY: 16.5 }, eyes: [[25.5, 31], [38.5, 31]], lens: 5 },
-    v2: { mouth: [33, 46.5, 6], head: { x: 33, y: 18, w: 28 }, eyes: [[24.5, 33], [41.5, 33]], lens: 5.5 },
+    v2: { mouth: [33, 46.5, 6], head: { x: 33, y: 18, w: 28, beanie: { y: 18.5, w: 36, height: 21 }, hat: { y: 20, w: 44, height: 22 } }, eyes: [[24.5, 33], [41.5, 33]], lens: 5.5 },
   },
   'red-panda': {
     v1: { mouth: [32, 43, 5], head: { x: 32, y: 18, w: 19.5, capY: 16.5 }, darkEyes: true, eyes: [[24, 31], [40, 31]], lens: 5.5 },
-    v2: { mouth: [33, 46.5, 6], head: { x: 33, y: 19, w: 27.5 }, eyes: [[24, 34], [42, 34]], lens: 5.5 },
+    v2: { mouth: [33, 46.5, 6], head: { x: 33, y: 19, w: 27.5, beanie: { y: 20, w: 40, height: 23 }, hat: { y: 21, w: 44, height: 22 } }, eyes: [[24, 34], [42, 34]], lens: 5.5 },
   },
   'polar-bear': {
     v1: { mouth: [32, 43, 5], head: { x: 32, y: 17, w: 26, capY: 16.5 }, eyes: [[26.5, 31], [37.5, 31]], lens: 4 },
@@ -311,13 +311,13 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { mouth: [33, 41, 6], head: { x: 33, y: 17, w: 28, capY: 14.5 }, eyes: [[25, 29], [41, 29]], lens: 5.5 },
   },
   orangutan: {
-    v2: { mouth: [33, 41.5, 6], sweat: [24.5, 21], head: { x: 33, y: 16, w: 24 }, eyes: [[26, 31], [40, 31]], lens: 5.5 },
+    v2: { mouth: [33, 41.5, 6], sweat: [24.5, 21], head: { x: 33, y: 16, w: 24, beanie: { y: 16.5, w: 38, height: 22 }, hat: { y: 18, w: 45, height: 22 } }, eyes: [[26, 31], [40, 31]], lens: 5.5 },
   },
   peacock: {
-    v2: { head: { x: 33, y: 18, w: 18, capY: 15.5 }, eyes: [[27, 30], [39, 30]], lens: 4.5 },
+    v2: { head: { x: 33, y: 18, w: 18, capY: 15.5, beanie: { y: 17, w: 31, height: 20 }, hat: { y: 18.5, w: 39, height: 21 } }, eyes: [[27, 30], [39, 30]], lens: 4.5 },
   },
   'snow-leopard': {
-    v2: { mouth: [33, 41.5, 6], head: { x: 33, y: 15, w: 24.5, capY: 14 }, eyes: [[25, 28.5], [41, 28.5]], lens: 5.5 },
+    v2: { mouth: [33, 41.5, 6], head: { x: 33, y: 15, w: 24.5, capY: 14, beanie: { y: 15, w: 38, height: 21 }, hat: { y: 16, w: 44, height: 22 } }, eyes: [[25, 28.5], [41, 28.5]], lens: 5.5 },
   },
   mouse: {
     v2: { mouth: [33, 41.5, 6], head: { x: 33, y: 18, w: 21, capY: 15 }, eyes: [[25.5, 29.5], [40.5, 29.5]], lens: 5.5 },

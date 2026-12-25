@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: helles Fell mit dunklen Rosetten, kleine runde Ohren, sehr dicker langer Schwanz.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -31,6 +33,9 @@ const LIGHT: Record<Shade, string> = {
 };
 
 export function SnowLeopard({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const spot = SPOT[tint];
   const light = LIGHT[tint];
@@ -48,7 +53,7 @@ export function SnowLeopard({ mood, tint, size = 80, blinking = false, ariaLabel
       ))}
 
       {/* ── Kleine runde Ohren ── */}
-      {[18.5, 47.5].map((cx) => (
+      {!hatted && [18.5, 47.5].map((cx) => (
         <g key={cx}>
           <circle cx={cx} cy="17" r="7" fill={fur} {...line} />
           <circle cx={cx} cy="17" r="3.4" fill={spot} />

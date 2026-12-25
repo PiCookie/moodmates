@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: rostrotes Fell, helle Wangen und Brauenflecken, dunkle Beine, buschiger Ringelschwanz.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -31,6 +33,9 @@ const DARK: Record<Shade, string> = {
 };
 
 export function RedPandaV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const light = LIGHT[tint];
   const dark = DARK[tint];
@@ -62,11 +67,13 @@ export function RedPandaV2({ mood, tint, size = 80, blinking = false, ariaLabel 
       <FrontLegs fur={dark} top={61} />
 
       {/* ── Spitze Ohren mit hellem Inneren ── */}
-      <path d="M15,33 C10,24 10,16 13,13 C19,13 26,18 29,22 Z M51,33 C56,24 56,16 53,13 C47,13 40,18 37,22 Z" fill={fur} {...line} />
-      <path d="M15.5,26 C13.5,21 13.5,18 15,17 C18,17.5 21.5,20 23.5,22 Z M50.5,26 C52.5,21 52.5,18 51,17 C48,17.5 44.5,20 42.5,22 Z" fill={light} />
+      {!hatted && <>
+        <path d="M15,33 C10,24 10,16 13,13 C19,13 26,18 29,22 Z M51,33 C56,24 56,16 53,13 C47,13 40,18 37,22 Z" fill={fur} {...line} />
+        <path d="M15.5,26 C13.5,21 13.5,18 15,17 C18,17.5 21.5,20 23.5,22 Z M50.5,26 C52.5,21 52.5,18 51,17 C48,17.5 44.5,20 42.5,22 Z" fill={light} />
+      </>}
 
       {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
-      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
+      <PetScarf x={17} y={47.5} width={32} knotCx={46} knotCy={54.5} />
 
       {/* ── Breiter Kopf mit hellen Wangen, Brauenflecken und Tränenstreifen ── */}
       <path d="M33,19 C47,19 54,27 54,37 C54,47 44,53 33,53 C22,53 12,47 12,37 C12,27 19,19 33,19 Z" fill={fur} {...line} />

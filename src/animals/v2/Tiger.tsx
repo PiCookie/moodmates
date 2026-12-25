@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: schwarze Streifen, runde Ohren, Wangenfell, geringelter Schwanz.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -31,6 +33,9 @@ const STRIPE: Record<Shade, string> = {
 };
 
 export function TigerV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const light = LIGHT[tint];
   const stripe = STRIPE[tint];
@@ -64,7 +69,7 @@ export function TigerV2({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       <FrontLegs fur={fur} top={61} />
 
       {/* ── Runde Ohren ── */}
-      {[18.5, 47.5].map((cx) => (
+      {!hatted && [18.5, 47.5].map((cx) => (
         <g key={cx}>
           <circle cx={cx} cy="21" r="7" fill={fur} {...line} />
           <circle cx={cx} cy="21" r="3.5" fill={light} />
@@ -72,7 +77,7 @@ export function TigerV2({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       ))}
 
       {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
-      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
+      <PetScarf x={17} y={47.5} width={32} knotCx={46} knotCy={54.5} />
 
       {/* ── Kopf mit Wangenfell, Streifen und Schnauze ── */}
       <path d="M33,18 C46,18 52,26 52,35 L57,40 L51,41 L54,47 C49,47 44,53 33,53 C22,53 17,47 12,47 L15,41 L9,40 L14,35 C14,26 20,18 33,18 Z" fill={fur} {...line} />

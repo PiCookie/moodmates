@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: zotteliges rotes Fell, sehr lange Arme, breite Backenwülste.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -34,6 +36,9 @@ const SKIN: Record<Shade, string> = {
 const ARM = 'M24,45.5 C14,48 5,58 4,71 L7,69 L8,74 L11,70 L13,74 C13,68 14,65 16.4,62';
 
 export function Orangutan({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwindet der Haarschopf, sonst ragt er oben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const skin = SKIN[tint];
 
@@ -62,13 +67,14 @@ export function Orangutan({ mood, tint, size = 80, blinking = false, ariaLabel }
       ))}
 
       {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
-      <PetScarf x={19} y={47} width={28} knotCx={45} knotCy={53} small />
+      <PetScarf x={14} y={47} width={38} knotCx={50} knotCy={53} small />
 
       {/* ── Kopf mit breiten Backenwülsten ── */}
       <path d="M33,14 C43,14 49,20 50,27 C56,31 56,40 51,44 C46,49 40,50 33,50 C26,50 20,49 15,44 C10,40 10,31 16,27 C17,20 23,14 33,14 Z" fill={CHEEK[tint]} {...line} />
-      <path d="M33,14 C42,14 49,22 48,31 L45,27 L42,30 L39,22 L36,27 L33,21 L30,27 L27,22 L24,30 L21,27 L18,31 C17,22 24,14 33,14 Z" fill={fur} {...line} />
-      <path d="M31,14 C31,9 35,7 38,8 C36,9 36,11 39,11 C38,13 37,14 36,15 Z" fill={fur} {...line} />
+      {/* Gesicht unter den Haaren, damit die Fransen darüber fallen */}
       <path d="M33,27 C37,22 46,24 46,32 C46,35 44,36 45,39 C45,45 39,47 33,47 C27,47 21,45 21,39 C22,36 20,35 20,32 C20,24 29,22 33,27 Z" fill={skin} />
+      <path d="M33,14 C42,14 49,22 48,31 L45.5,24 L42.5,25 L39,19 L36,22.5 L33,18 L30,22.5 L27,19 L23.5,25 L20.5,24 L18,31 C17,22 24,14 33,14 Z" fill={fur} {...line} />
+      {!hatted && <path d="M31,14 C31,9 35,7 38,8 C36,9 36,11 39,11 C38,13 37,14 36,15 Z" fill={fur} {...line} />}
       {[31.5, 34.5].map((cx) => (
         <circle key={cx} cx={cx} cy="36.5" r="0.9" fill={OUTLINE} />
       ))}
