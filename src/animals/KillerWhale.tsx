@@ -123,8 +123,8 @@ export function KillerWhale({
                     opacity="0.7"
                 />
 
-                {/* ── Wasserfontäne (neutral + warm) ── */}
-                {mood === 'neutral' && (
+                {/* ── Wasserfontäne ── */}
+                {mood !== 'frozen' && (
                     <>
                         <path
                             d="M22,28 Q14,10 10,8 Q16,5 22,8 Q28,5 34,8 Q30,10 22,28 Z"

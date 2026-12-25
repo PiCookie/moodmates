@@ -81,10 +81,10 @@ export function Panda({ mood, tint, warm, size = 80, blinking = false, ariaLabel
       {/* Frozen: weiße X-Augen auf den schwarzen Augenringen */}
       {mood === 'frozen' && (
         <>
-          <line x1="19" y1="26" x2="29" y2="36" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-          <line x1="29" y1="26" x2="19" y2="36" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-          <line x1="35" y1="26" x2="45" y2="36" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-          <line x1="45" y1="26" x2="35" y2="36" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="20.5" y1="27.5" x2="27.5" y2="34.5" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="27.5" y1="27.5" x2="20.5" y2="34.5" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="36.5" y1="27.5" x2="43.5" y2="34.5" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="43.5" y1="27.5" x2="36.5" y2="34.5" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
         </>
       )}
 

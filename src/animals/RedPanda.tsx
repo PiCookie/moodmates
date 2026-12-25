@@ -118,10 +118,10 @@ export function RedPanda({ mood, tint, warm, size = 80, blinking = false, ariaLa
       {/* ── Frozen: weiße X-Augen auf dunklen Ringen ── */}
       {mood === 'frozen' && (
         <>
-          <line x1="20" y1="27" x2="28" y2="35" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-          <line x1="28" y1="27" x2="20" y2="35" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-          <line x1="36" y1="27" x2="44" y2="35" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-          <line x1="44" y1="27" x2="36" y2="35" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="21" y1="28" x2="27" y2="34" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="27" y1="28" x2="21" y2="34" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="37" y1="28" x2="43" y2="34" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="43" y1="28" x2="37" y2="34" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
         </>
       )}
 

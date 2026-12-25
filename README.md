@@ -40,7 +40,7 @@ Three things are chosen separately and combine freely:
 
 | Prop | Values | |
 |---|---|---|
-| `mood` | `'neutral'`, `'happy'`, `'sad'`, `'angry'`, `'cold'`, `'frozen'` | The face |
+| `mood` | `'neutral'`, `'happy'`, `'sad'`, `'angry'`, `'cold'`, `'frozen'` | The face; `cold` squeezes its eyes shut and chatters its teeth |
 | `weather` | `'frozen'`, `'cold'`, `'warm'`, `'hot'`, or nothing | Snowflakes, icicles, sun, sweat, shivering and weather phrases |
 | `tint` | `'blue'`, `'yellow'`, or nothing | Colours the figure; without it the species keeps its own colours |
 

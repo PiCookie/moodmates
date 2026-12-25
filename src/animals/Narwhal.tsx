@@ -182,8 +182,8 @@ export function Narwhal({
                     opacity="0.4"
                 />
 
-                {/* ── Wasserfontäne (neutral + warm) ── */}
-                {mood === 'neutral' && (
+                {/* ── Wasserfontäne ── */}
+                {mood !== 'frozen' && (
                     <>
                         <path
                             d="M22,30 Q14,12 10,10 Q16,7 22,10 Q28,7 34,10 Q30,12 22,30 Z"

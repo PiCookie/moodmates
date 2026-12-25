@@ -67,14 +67,10 @@ export function Elephant({ mood, tint, size = 80, blinking = false, ariaLabel }:
       {/* ── Schal ── */}
       <PetScarf x={11} y={50} width={42} knotCx={52} knotCy={55} />
 
-      {/* ── Stoßzähne (neutral + warm) — vor dem Rüssel, damit Rüssel sie überdeckt ── */}
-      {mood === 'neutral' && (
-        <>
-          {/* Kubische Bézierkurve: Bogen nach außen, Spitze dreht nach innen */}
-          <path d="M29,45 C19,51 17,58 25,62" stroke="#f5efe0" strokeWidth="3.5" strokeLinecap="round" fill="none" />
-          <path d="M35,45 C45,51 47,58 39,62" stroke="#f5efe0" strokeWidth="3.5" strokeLinecap="round" fill="none" />
-        </>
-      )}
+      {/* ── Stoßzähne — vor dem Rüssel, damit Rüssel sie überdeckt ── */}
+        {/* Kubische Bézierkurve: Bogen nach außen, Spitze dreht nach innen */}
+        <path d="M29,45 C19,51 17,58 25,62" stroke="#f5efe0" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+        <path d="M35,45 C45,51 47,58 39,62" stroke="#f5efe0" strokeWidth="3.5" strokeLinecap="round" fill="none" />
 
       {/* ── Rüssel (Hauptmerkmal) — Outline zuerst (breit), dann Füllfarbe drüber (schmal) ── */}
       <path d="M32,40 Q18,54 20,68" stroke={OUTLINE} strokeWidth="12" strokeLinecap="round" fill="none" />
