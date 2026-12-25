@@ -51,8 +51,8 @@ export function ClownfishV2({ mood, tint, size = 80, blinking = false, ariaLabel
       <PetBlush mood={mood} leftCx={11.5} rightCx={34.5} cy={49} rx={3} ry={2.2} />
       <PetWrapScarf
         band="M37,26 C47,33 51,54 39,66"
-        tail="M48,45 C53,48 56,43 60,46"
-        fringe="M60,43.5 L64.5,42.5 M61,46.5 L65,47 M59.5,49 L63.5,51.5"
+        tail="M48,46 C54,47 57,52 56.5,59"
+        fringe="M54,60.5 L52.5,64.5 M56.5,61.5 L56.5,66 M59,60.5 L60.5,64.5"
       />
       {/* Brustflosse zuletzt, damit sie über dem Schal liegt */}
       <path d="M36,49 C43,48 46,52 45,58 C39,60 35,56 36,49 Z" fill={fur} {...line} />

@@ -210,7 +210,7 @@ export function Beluga({
                 )}
 
                 <g transform="translate(13, -15) rotate(90, 18, 57)">
-                    <PetScarf
+                    <PetScarf turned={90}
                         x={4}
                         y={52}
                         width={28}

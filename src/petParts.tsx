@@ -162,33 +162,52 @@ export function PetSnowflakes({ left, right }: SnowflakesProps) {
 }
 
 // ─── Scarf ───────────────────────────────────────────────────
-// small=true: thinner scarf (height=9, rx=4.5, knotR=5) for turtle/capybara.
+// small=true: thinner scarf (height=9) for turtle/capybara.
 
 interface ScarfProps {
   x: number;
   y: number;
   width: number;
+  /** Stelle, an der das lose Ende mit den Fransen über das Band hängt */
   knotCx: number;
   knotCy: number;
   small?: boolean;
   /** Schmales Band, wo zwischen Mund und Armen kein Platz für den normalen Schal ist */
   thin?: boolean;
+  /** Um wie viel Grad der ganze Schal gedreht wird; das lose Ende hängt trotzdem nach unten */
+  turned?: number;
 }
 
-export function PetScarf({ x, y, width, knotCx, knotCy, small = false, thin = false }: ScarfProps) {
+export function PetScarf({ x, y, width, knotCx, knotCy, small = false, thin = false, turned = 0 }: ScarfProps) {
   // Den Schal trägt ein Tier nur, wenn man ihn ihm anzieht; keine Stimmung tut das von sich aus.
   const on = useContext(WearContext).outfit?.neck === 'scarf';
   if (!on) return null;
-  const h     = thin ? 5.5  : small ? 9   : 10;
-  const rx    = thin ? 2.75 : small ? 4.5 : 5;
-  const knotR = thin ? 3.8  : small ? 5   : 6;
+  const h    = thin ? 5.5  : small ? 9   : 10;
+  const rx   = thin ? 2.75 : small ? 4.5 : 5;
+  const wide = thin ? 4    : small ? 6   : 6.6;
+  const drop = thin ? 4.5  : small ? 7   : 8;
   const edge = { stroke: OUTLINE, strokeWidth: 1.4 };
+  // Das Ende schwingt zu der Seite aus, auf der es am Band sitzt.
+  const side = knotCx >= x + width / 2 ? 1 : -1;
+  const endX = knotCx + 2 * side;
+  const endY = knotCy + drop;
+  const tail = `M${knotCx - side},${knotCy - 2} C${knotCx + side},${knotCy + 1} ${knotCx + 1.8 * side},${knotCy + drop / 2} ${endX},${endY}`;
+  const reach = wide * 0.4;
+  const fringe = [-1, 0, 1]
+    .map((i) => `M${endX + i * reach * 0.8},${endY + wide / 2 + 0.3} L${endX + i * reach * 1.15},${endY + wide / 2 + 3}`)
+    .join(' ');
+  const round = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
   return (
     <>
       <rect x={x} y={y} width={width} height={h} rx={rx} fill="#ef4444" {...edge} />
       <rect x={x} y={y + h * 0.45} width={width} height={h * 0.3} rx={h * 0.15} fill="#dc2626" opacity="0.3" />
-      <circle cx={knotCx} cy={knotCy} r={knotR}   fill="#ef4444" {...edge} />
-      <circle cx={knotCx} cy={knotCy} r={knotR - 2.5} fill="#dc2626" opacity="0.35" />
+      <g transform={turned ? `rotate(${-turned} ${knotCx} ${knotCy})` : undefined}>
+        <path d={fringe} stroke={OUTLINE} strokeWidth="2.6" {...round} />
+        <path d={fringe} stroke="#ef4444" strokeWidth="1" {...round} />
+        <path d={tail} stroke={OUTLINE} strokeWidth={wide + 2.8} {...round} />
+        <path d={tail} stroke="#ef4444" strokeWidth={wide} {...round} />
+        <path d={tail} stroke="#dc2626" strokeWidth={wide * 0.3} opacity="0.45" {...round} />
+      </g>
     </>
   );
 }

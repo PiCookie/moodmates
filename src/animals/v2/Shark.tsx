@@ -59,8 +59,8 @@ export function SharkV2({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       <PetBlush mood={mood} leftCx={11.5} rightCx={34.5} cy={46} rx={3} ry={2.2} />
       <PetWrapScarf
         band="M37,30 C47,37 51,54 39,65"
-        tail="M48,45 C53,48 56,43 60,46"
-        fringe="M60,43.5 L64.5,42.5 M61,46.5 L65,47 M59.5,49 L63.5,51.5"
+        tail="M48,46 C54,47 57,52 56.5,59"
+        fringe="M54,60.5 L52.5,64.5 M56.5,61.5 L56.5,66 M59,60.5 L60.5,64.5"
       />
       {/* Brustflosse zuletzt, damit sie über dem Schal liegt */}
       <path d="M33,57 C35,67 42,73 51,73 C48,68 46,62 45,56" fill={fur} {...line} />

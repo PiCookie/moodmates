@@ -93,7 +93,7 @@ export function StegosaurusV2({ mood, tint, size = 80, blinking = false, ariaLab
 
       {/* Schal hochkant um den Hals, unter dem Kopf */}
       <g transform="rotate(90 28.5 50)">
-        <PetScarf x={13.5} y={45.5} width={30} knotCx={41.5} knotCy={50} small />
+        <PetScarf turned={90} x={13.5} y={45.5} width={30} knotCx={41.5} knotCy={50} small />
       </g>
 
       {/* ── Kopf mit Schnauze ── */}
