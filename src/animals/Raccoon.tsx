@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: dunkle Augenmaske, spitze Ohren, geringelter Schwanz, dunkle Pfoten.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -32,6 +34,9 @@ const LIGHT: Record<Shade, string> = {
 };
 
 export function Raccoon({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren, sonst ragen sie daneben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const dark = DARK[tint];
   const light = LIGHT[tint];
@@ -46,8 +51,10 @@ export function Raccoon({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       <path d="M65.6,59 L55.2,56.5 L54.5,60.5 L63.8,65 Z M59.5,70.5 L52,64 L48.5,65 L53.5,73 Z M64,50 C61,47.5 57,48.5 55.8,51.5 L65.8,53.5 Z" fill={dark} />
 
       {/* ── Spitze Ohren ── */}
-      <path d="M17,28 C12,20 12,12 15,9 C21,10 27,15 29,20 Z M49,28 C54,20 54,12 51,9 C45,10 39,15 37,20 Z" fill={fur} {...line} />
-      <path d="M18,23 C15.5,19 15.5,15 16.5,13 C20,14 23,17 25,20 Z M48,23 C50.5,19 50.5,15 49.5,13 C46,14 43,17 41,20 Z" fill={dark} />
+      {!hatted && <>
+        <path d="M17,28 C12,20 12,12 15,9 C21,10 27,15 29,20 Z M49,28 C54,20 54,12 51,9 C45,10 39,15 37,20 Z" fill={fur} {...line} />
+        <path d="M18,23 C15.5,19 15.5,15 16.5,13 C20,14 23,17 25,20 Z M48,23 C50.5,19 50.5,15 49.5,13 C46,14 43,17 41,20 Z" fill={dark} />
+      </>}
 
       {/* ── Körper ── */}
       <path d="M28,46 C20,48 17,56 17,64 C17,70 19,73 22,74 L44,74 C47,73 49,70 49,64 C49,56 46,48 38,46 Z" fill={fur} {...line} />

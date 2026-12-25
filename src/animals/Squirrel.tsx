@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: großer buschiger Schweif, Pinselohren, Eichel in den Pfoten.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -25,6 +27,9 @@ const LIGHT: Record<Shade, string> = {
 };
 
 export function Squirrel({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren, sonst ragen sie daneben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const light = LIGHT[tint];
 
@@ -38,8 +43,10 @@ export function Squirrel({ mood, tint, size = 80, blinking = false, ariaLabel }:
       <path d="M48,71 C58,70 62,62 60,52 C58,44 52,40 55,31 C50,36 53,45 55,52 C57,62 54,68 48,71 Z" fill={light} opacity="0.8" />
 
       {/* ── Pinselohren ── */}
-      <path d="M20,24 C16,18 16,12 18,8 C23,10 27,14 28,19 Z M46,24 C50,18 50,12 48,8 C43,10 39,14 38,19 Z" fill={fur} {...line} />
-      <path d="M18,8 L15,3 M18,8 L18,2 M48,8 L51,3 M48,8 L48,2" {...line} />
+      {!hatted && <>
+        <path d="M20,24 C16,18 16,12 18,8 C23,10 27,14 28,19 Z M46,24 C50,18 50,12 48,8 C43,10 39,14 38,19 Z" fill={fur} {...line} />
+        <path d="M18,8 L15,3 M18,8 L18,2 M48,8 L51,3 M48,8 L48,2" {...line} />
+      </>}
 
       {/* ── Körper mit hellem Bauch ── */}
       <path d="M28,46 C20,48 17,56 17,64 C17,70 19,73 22,74 L44,74 C47,73 49,70 49,64 C49,56 46,48 38,46 Z" fill={fur} {...line} />
@@ -50,15 +57,17 @@ export function Squirrel({ mood, tint, size = 80, blinking = false, ariaLabel }:
         <ellipse key={cx} cx={cx} cy="74" rx="7.5" ry="4.2" fill={fur} {...line} />
       ))}
 
-      {/* ── Eichel in den Pfoten ── */}
-      <path d="M28,59 C28,66 30,70 33,71 C36,70 38,66 38,59 Z" fill="#c98a45" {...line} strokeWidth="1.2" />
-      <path d="M26.5,59 C27,54 39,54 39.5,59 Z M33,55 L34,52" fill="#8a5a32" {...line} strokeWidth="1.2" />
-      {[26.5, 39.5].map((cx) => (
-        <ellipse key={cx} cx={cx} cy="62" rx="3.6" ry="3" fill={fur} {...line} />
-      ))}
-
       {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
       <PetScarf x={20} y={44.5} width={26} knotCx={43} knotCy={50.5} small />
+
+      {/* ── Eichel in den Pfoten, vor dem Schal ── */}
+      <g transform="translate(0 -2.5)">
+        <path d="M28,59 C28,66 30,70 33,71 C36,70 38,66 38,59 Z" fill="#c98a45" {...line} strokeWidth="1.2" />
+        <path d="M26.5,59 C27,54 39,54 39.5,59 Z M33,55 L34,52" fill="#8a5a32" {...line} strokeWidth="1.2" />
+        {[26.5, 39.5].map((cx) => (
+          <ellipse key={cx} cx={cx} cy="62" rx="3.6" ry="3" fill={fur} {...line} />
+        ))}
+      </g>
 
       {/* ── Kopf mit hellen Wangen ── */}
       <path d="M33,16 C44,16 50,23 50,32 C50,42 42,48 33,48 C24,48 16,42 16,32 C16,23 22,16 33,16 Z" fill={fur} {...line} />

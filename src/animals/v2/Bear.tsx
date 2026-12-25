@@ -14,6 +14,8 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import { OUTLINE, eyesOpen } from '../../shared';
 import {
@@ -36,6 +38,9 @@ const BAER_LIGHT: Record<Shade, string> = {
 };
 
 export function BearV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren, sonst ragen sie daneben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur   = BAER_FUR[tint];
   const light = BAER_LIGHT[tint];
   const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
@@ -46,7 +51,7 @@ export function BearV2({ mood, tint, size = 80, blinking = false, ariaLabel }: A
       <PetIcicles y={75} />
 
       {/* ── Ohren ── */}
-      {[18.5, 47.5].map((cx) => (
+      {!hatted && [18.5, 47.5].map((cx) => (
         <g key={cx}>
           <circle cx={cx} cy="23" r="6.5" fill={fur} {...line} />
           <circle cx={cx} cy="23" r="3.2" fill={light} />
@@ -73,7 +78,7 @@ export function BearV2({ mood, tint, size = 80, blinking = false, ariaLabel }: A
       <ellipse cx="42.5" cy="62" rx="4.5" ry="8" fill={fur} {...line} transform="rotate(28 42.5 62)" />
 
       {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
-      <PetScarf x={16} y={50} width={34} knotCx={46} knotCy={57} />
+      <PetScarf x={16} y={47} width={34} knotCx={46} knotCy={54} />
 
       {/* ── Kopf mit breiten Wangen ── */}
       <path d="M33,19 C45,19 52,27 52,36 C52,47 44,53 33,53 C22,53 14,47 14,36 C14,27 21,19 33,19 Z" fill={fur} {...line} />

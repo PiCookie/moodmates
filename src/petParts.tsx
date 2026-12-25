@@ -168,20 +168,22 @@ interface ScarfProps {
   knotCx: number;
   knotCy: number;
   small?: boolean;
+  /** Schmales Band, wo zwischen Mund und Armen kein Platz für den normalen Schal ist */
+  thin?: boolean;
 }
 
-export function PetScarf({ x, y, width, knotCx, knotCy, small = false }: ScarfProps) {
+export function PetScarf({ x, y, width, knotCx, knotCy, small = false, thin = false }: ScarfProps) {
   // Den Schal trägt ein Tier nur, wenn man ihn ihm anzieht; keine Stimmung tut das von sich aus.
   const on = useContext(WearContext).outfit?.neck === 'scarf';
   if (!on) return null;
-  const h     = small ? 9   : 10;
-  const rx    = small ? 4.5 : 5;
-  const knotR = small ? 5   : 6;
+  const h     = thin ? 5.5  : small ? 9   : 10;
+  const rx    = thin ? 2.75 : small ? 4.5 : 5;
+  const knotR = thin ? 3.8  : small ? 5   : 6;
   const edge = { stroke: OUTLINE, strokeWidth: 1.4 };
   return (
     <>
       <rect x={x} y={y} width={width} height={h} rx={rx} fill="#ef4444" {...edge} />
-      <rect x={x} y={y + 4} width={width} height="3" rx="1.5" fill="#dc2626" opacity="0.3" />
+      <rect x={x} y={y + h * 0.45} width={width} height={h * 0.3} rx={h * 0.15} fill="#dc2626" opacity="0.3" />
       <circle cx={knotCx} cy={knotCy} r={knotR}   fill="#ef4444" {...edge} />
       <circle cx={knotCx} cy={knotCy} r={knotR - 2.5} fill="#dc2626" opacity="0.35" />
     </>

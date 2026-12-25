@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: große spitze Ohren, buschige Wangen, helle Schnauze und Brust, buschiger Schwanz.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -25,6 +27,9 @@ const LIGHT: Record<Shade, string> = {
 };
 
 export function Wolf({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren, sonst ragen sie daneben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const light = LIGHT[tint];
 
@@ -38,8 +43,10 @@ export function Wolf({ mood, tint, size = 80, blinking = false, ariaLabel }: Ani
       <path d="M64,48 C60,52 56,52 55,57 C58,56 60,59 62,57 C63,60 64,60 65,61 C66,57 65.5,52 64,48 Z" fill={light} {...line} strokeWidth="1.1" />
 
       {/* ── Große spitze Ohren ── */}
-      <path d="M17,29 C13,18 13,8 16,4 C22,7 28,13 30,19 Z M49,29 C53,18 53,8 50,4 C44,7 38,13 36,19 Z" fill={fur} {...line} />
-      <path d="M19,23 C17,17 16.5,12 17.5,9 C21,11 24,15 26,19 Z M47,23 C49,17 49.5,12 48.5,9 C45,11 42,15 40,19 Z" fill={light} />
+      {!hatted && <>
+        <path d="M17,29 C13,18 13,8 16,4 C22,7 28,13 30,19 Z M49,29 C53,18 53,8 50,4 C44,7 38,13 36,19 Z" fill={fur} {...line} />
+        <path d="M19,23 C17,17 16.5,12 17.5,9 C21,11 24,15 26,19 Z M47,23 C49,17 49.5,12 48.5,9 C45,11 42,15 40,19 Z" fill={light} />
+      </>}
 
       {/* ── Körper mit heller Brust ── */}
       <path d="M28,46 C20,48 17,56 17,64 C17,70 19,73 22,74 L44,74 C47,73 49,70 49,64 C49,56 46,48 38,46 Z" fill={fur} {...line} />

@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: ausgebreitete Flughäute mit gezacktem Rand, sehr große Ohren, zwei kleine Fangzähne.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -30,6 +32,9 @@ const LIGHT: Record<Shade, string> = {
 };
 
 export function Bat({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren, sonst ragen sie daneben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const wing = WING[tint];
   const light = LIGHT[tint];
@@ -48,8 +53,10 @@ export function Bat({ mood, tint, size = 80, blinking = false, ariaLabel }: Anim
       ))}
 
       {/* ── Sehr große Ohren ── */}
-      <path d="M19,29 C11,20 9,9 11,3 C19,5 27,12 30,19 Z M47,29 C55,20 57,9 55,3 C47,5 39,12 36,19 Z" fill={fur} {...line} />
-      <path d="M19,23 C15,18 13.5,12 13.5,9 C18,11 22,15 25,19 Z M47,23 C51,18 52.5,12 52.5,9 C48,11 44,15 41,19 Z" fill={light} />
+      {!hatted && <>
+        <path d="M19,29 C11,20 9,9 11,3 C19,5 27,12 30,19 Z M47,29 C55,20 57,9 55,3 C47,5 39,12 36,19 Z" fill={fur} {...line} />
+        <path d="M19,23 C15,18 13.5,12 13.5,9 C18,11 22,15 25,19 Z M47,23 C51,18 52.5,12 52.5,9 C48,11 44,15 41,19 Z" fill={light} />
+      </>}
 
       {/* ── Füße ── */}
       {[28, 38].map((x) => (
