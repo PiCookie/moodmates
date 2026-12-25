@@ -14,6 +14,8 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import { OUTLINE, eyesOpen } from '../../shared';
 import {
@@ -43,6 +45,9 @@ const TREX_ACCENT: Record<Shade, string> = {
 const IVORY = '#f8f1de';
 
 export function TrexV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Kopfzacken
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur    = TREX_FUR[tint];
   const light  = TREX_LIGHT[tint];
   const accent = TREX_ACCENT[tint];
@@ -57,7 +62,7 @@ export function TrexV2({ mood, tint, size = 80, blinking = false, ariaLabel }: A
       <path d="M44,57 C55,59 64,66 64,72 C62,76 52,75 44,73 Z" fill={fur} {...line} />
 
       {/* ── Kopfzacken ── */}
-      <path d="M21,21 L24,11 L30,17 Z M28,17 L33,7 L38,17 Z M36,17 L42,11 L45,21 Z" fill={accent} {...line} />
+      {!hatted && <path d="M21,21 L24,11 L30,17 Z M28,17 L33,7 L38,17 Z M36,17 L42,11 L45,21 Z" fill={accent} {...line} />}
 
       {/* ── Körper mit hellem Bauch ── */}
       <path d="M22,46 C16,54 15,66 19,73 L47,73 C51,66 50,54 44,46 Z" fill={fur} {...line} />
@@ -76,6 +81,9 @@ export function TrexV2({ mood, tint, size = 80, blinking = false, ariaLabel }: A
           ))}
         </g>
       ))}
+
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={16} y={47.5} width={34} knotCx={46} knotCy={54.5} />
 
       {/* ── Großer Kopf ── */}
       <path d="M33,15 C45,15 52,22 52,32 C52,44 45,53 33,53 C21,53 14,44 14,32 C14,22 21,15 33,15 Z" fill={fur} {...line} />
@@ -120,7 +128,6 @@ export function TrexV2({ mood, tint, size = 80, blinking = false, ariaLabel }: A
 
       <PetBlush mood={mood} leftCx={19.5} rightCx={46.5} cy={37} rx={3.5} ry={2.5} />
 
-      <PetScarf x={16} y={50} width={34} knotCx={46} knotCy={57} />
     </PetSvg>
   );
 }

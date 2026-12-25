@@ -216,7 +216,7 @@ export function Clownfish({
             )}
 
             <g transform="translate(5, -20) rotate(90, 22, 59)">
-                <PetScarf
+                <PetScarf turned={90}
                     x={12}
                     y={54}
                     width={26}

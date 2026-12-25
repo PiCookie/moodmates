@@ -14,6 +14,8 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import { OUTLINE, eyesOpen } from '../../shared';
 import {
@@ -36,6 +38,9 @@ const CAPY_DARK: Record<Shade, string> = {
 };
 
 export function CapybaraV2({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const body = CAPY_BODY[tint];
   const dark = CAPY_DARK[tint];
   const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
@@ -46,10 +51,12 @@ export function CapybaraV2({ mood, tint, warm, size = 80, blinking = false, aria
       <PetIcicles y={75} />
 
       {/* ── Ohren (hinter dem Kopf) ── */}
-      <ellipse cx="20" cy="25" rx="4.5" ry="5.5" fill={body} {...line} transform="rotate(-30 20 25)" />
-      <ellipse cx="46" cy="25" rx="4.5" ry="5.5" fill={body} {...line} transform="rotate(30 46 25)" />
-      <path d="M18.5,22.5 Q21,23 21.5,25.5" {...line} strokeWidth="1.2" />
-      <path d="M47.5,22.5 Q45,23 44.5,25.5" {...line} strokeWidth="1.2" />
+      {!hatted && <>
+        <ellipse cx="20" cy="25" rx="4.5" ry="5.5" fill={body} {...line} transform="rotate(-30 20 25)" />
+        <ellipse cx="46" cy="25" rx="4.5" ry="5.5" fill={body} {...line} transform="rotate(30 46 25)" />
+        <path d="M18.5,22.5 Q21,23 21.5,25.5" {...line} strokeWidth="1.2" />
+        <path d="M47.5,22.5 Q45,23 44.5,25.5" {...line} strokeWidth="1.2" />
+      </>}
 
       {/* ── Kopf und Körper in einem Umriss ── */}
       <path

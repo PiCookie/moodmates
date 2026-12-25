@@ -59,6 +59,9 @@ export function Mouse({ mood, tint, size = 80, blinking = false, ariaLabel }: An
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={20} y={45} width={26} knotCx={43} knotCy={51} small />
+
       {/* ── Kopf ── */}
       <path d="M33,18 C43,18 49,26 49,34 C49,43 41,49 33,49 C25,49 17,43 17,34 C17,26 23,18 33,18 Z" fill={fur} {...line} />
       <path d="M31,19 C31,15 33,13 36,13 C35,15 35,16 38,16 Z" fill={fur} {...line} />
@@ -72,7 +75,6 @@ export function Mouse({ mood, tint, size = 80, blinking = false, ariaLabel }: An
 
       <Face mood={mood} blinking={blinking} eyeY={29.5} eyeDx={7.5} mouthY={40} />
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={36} rx={2.8} ry={2.1} />
-      <PetScarf x={20} y={45} width={26} knotCx={43} knotCy={51} small />
     </PetSvg>
   );
 }

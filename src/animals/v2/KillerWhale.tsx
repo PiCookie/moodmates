@@ -6,7 +6,7 @@
 
 import type { Shade, AnimalProps } from '../../shared';
 import {
-  PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
+  PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetWrapScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
@@ -51,18 +51,19 @@ export function KillerWhaleV2({ mood, tint, warm, size = 80, blinking = false, a
         <ellipse key={cx} cx={cx} cy="38" rx="6" ry="6.2" fill={light} />
       ))}
 
-      {/* ── Brustflosse ── */}
-      <path d="M33,57 C34,66 40,73 49,73 C47,67 45,62 44,56" fill={fur} {...line} />
-
       <PetSnowflakes left={{ x: 4, y: 18 }} right={{ x: 59, y: 9 }} />
       <PetSun cx={62} cy={9} />
       <g transform="translate(-10 0)">
         <Face mood={mood} blinking={blinking} eyeY={38} eyeDx={7.5} mouthY={50} />
       </g>
       <PetBlush mood={mood} leftCx={11.5} rightCx={34.5} cy={48} rx={3} ry={2.2} />
-      <g transform="rotate(105 44 48)">
-        <PetScarf x={29} y={43} width={35} knotCx={52} knotCy={43} />
-      </g>
+      <PetWrapScarf
+        band="M37,27.5 C48,35 52,53 40,65"
+        tail="M48,46 C54,47 57,52 56.5,59"
+        fringe="M54,60.5 L52.5,64.5 M56.5,61.5 L56.5,66 M59,60.5 L60.5,64.5"
+      />
+      {/* Brustflosse zuletzt, damit sie über dem Schal liegt */}
+      <path d="M33,57 C34,66 40,73 49,73 C47,67 45,62 44,56" fill={fur} {...line} />
     </PetSvg>
   );
 }

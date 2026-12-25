@@ -77,6 +77,9 @@ export function Deer({ mood, tint, size = 80, blinking = false, ariaLabel }: Ani
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={20} y={45.5} width={26} knotCx={43} knotCy={51.5} small />
+
       {/* ── Kopf mit heller Schnauze ── */}
       <path d="M33,16 C43,16 49,23 49,32 C49,42 41,49 33,49 C25,49 17,42 17,32 C17,23 23,16 33,16 Z" fill={fur} {...line} />
       <ellipse cx="33" cy="40" rx="9.5" ry="7.5" fill={light} />
@@ -87,7 +90,6 @@ export function Deer({ mood, tint, size = 80, blinking = false, ariaLabel }: Ani
 
       <Face mood={mood} blinking={blinking} eyeY={28.5} eyeDx={8} mouthY={40} />
       <PetBlush mood={mood} leftCx={21.5} rightCx={44.5} cy={36} rx={2.8} ry={2.1} />
-      <PetScarf x={20} y={45.5} width={26} knotCx={43} knotCy={51.5} small />
     </PetSvg>
   );
 }

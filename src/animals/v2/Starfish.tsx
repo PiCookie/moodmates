@@ -51,7 +51,7 @@ export function StarfishV2({ mood, tint, size = 80, blinking = false, ariaLabel 
 
       <Face mood={mood} blinking={blinking} eyeY={44} eyeDx={7.5} mouthY={52} />
       <PetBlush mood={mood} leftCx={21} rightCx={45} cy={50} rx={3.2} ry={2.3} />
-      <PetScarf x={15.5} y={55.5} width={32} knotCx={44.5} knotCy={60.5} />
+      <PetScarf x={12.5} y={55.5} width={38} knotCx={47.5} knotCy={60.5} />
     </PetSvg>
   );
 }

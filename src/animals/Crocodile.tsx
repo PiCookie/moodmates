@@ -80,6 +80,9 @@ export function Crocodile({ mood, tint, size = 80, blinking = false, ariaLabel }
       <ellipse cx="21" cy="59" rx="3.8" ry="6.5" fill={skin} {...line} transform="rotate(32 21 59)" />
       <ellipse cx="45" cy="59" rx="3.8" ry="6.5" fill={skin} {...line} transform="rotate(-32 45 59)" />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={19} y={46.5} width={28} knotCx={45} knotCy={52.5} small />
+
       {/* ── Kopf mit Augenhöckern und breiter Schnauze ── */}
       {/* Erst die Umrisse in doppelter Breite, dann die Füllungen darüber: so bleibt zwischen
           Höckern und Gesicht keine Linie stehen. */}
@@ -107,7 +110,6 @@ export function Crocodile({ mood, tint, size = 80, blinking = false, ariaLabel }
 
       <Face mood={mood} blinking={blinking} eyeY={23} eyeDx={9} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={18} rightCx={48} cy={38} rx={2.8} ry={2.1} />
-      <PetScarf x={19} y={46.5} width={28} knotCx={45} knotCy={52.5} small />
     </PetSvg>
   );
 }

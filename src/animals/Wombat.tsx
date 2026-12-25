@@ -75,19 +75,23 @@ export function Wombat({ mood, tint, size = 80, blinking = false, ariaLabel }: A
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={13} y={41.5} width={40} knotCx={50} knotCy={47.5} />
+
       {/* ── Breiter, flacher Kopf ── */}
       <path d="M33,19.5 C46,19.5 54,24 54,32 C54,41 46,45.5 33,45.5 C20,45.5 12,41 12,32 C12,24 20,19.5 33,19.5 Z" fill={fur} {...line} />
 
       {/* ── Große, nackte Nase ── */}
-      <path d="M33,29.5 C41,29.5 44.5,31.5 44,35 C43.5,38.5 38.5,40 33,40 C27.5,40 22.5,38.5 22,35 C21.5,31.5 25,29.5 33,29.5 Z" fill={OUTLINE} />
-      <ellipse cx="29" cy="32.4" rx="3.6" ry="1" fill="white" opacity="0.3" />
+      <g transform="translate(33 33.5) scale(0.92) translate(-33 -35)">
+        <path d="M33,29.5 C41,29.5 44.5,31.5 44,35 C43.5,38.5 38.5,40 33,40 C27.5,40 22.5,38.5 22,35 C21.5,31.5 25,29.5 33,29.5 Z" fill={OUTLINE} />
+        <ellipse cx="29" cy="32.4" rx="3.6" ry="1" fill="white" opacity="0.3" />
+      </g>
 
       <PetSnowflakes left={{ x: 3, y: 16 }} right={{ x: 62, y: 18 }} />
       <PetSun />
 
-      <Face mood={mood} blinking={blinking} eyeY={26.5} eyeDx={11} mouthY={42.6} />
+      <Face mood={mood} blinking={blinking} eyeY={26.5} eyeDx={11} mouthY={40.4} />
       <PetBlush mood={mood} leftCx={17.5} rightCx={48.5} cy={36} rx={3.2} ry={2.4} />
-      <PetScarf x={17} y={44} width={32} knotCx={46} knotCy={50} />
     </PetSvg>
   );
 }

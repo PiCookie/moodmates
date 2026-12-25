@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: rote Flügeldecken mit schwarzen Punkten, dunkler Kopf mit hellem Gesicht, Fühler.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -30,6 +32,9 @@ const FACE: Record<Shade, string> = {
 };
 
 export function Ladybug({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Fühler, sonst ragen sie daneben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const shell = SHELL[tint];
   const dark = DARK[tint];
 
@@ -51,8 +56,13 @@ export function Ladybug({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       ))}
 
       {/* ── Fühler ── */}
-      <path d="M26,16 C24,10 21,8 17,9 M40,16 C42,10 45,8 49,9" {...line} />
-      {[17, 49].map((cx) => <circle key={cx} cx={cx} cy="9" r="2.6" fill={dark} {...line} />)}
+      {!hatted && <>
+        <path d="M26,16 C24,10 21,8 17,9 M40,16 C42,10 45,8 49,9" {...line} />
+        {[17, 49].map((cx) => <circle key={cx} cx={cx} cy="9" r="2.6" fill={dark} {...line} />)}
+      </>}
+
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={14} y={42} width={38} knotCx={49} knotCy={48} />
 
       {/* ── Dunkler Kopf mit hellem Gesicht ── */}
       <ellipse cx="33" cy="30" rx="18" ry="17" fill={dark} {...line} />
@@ -63,7 +73,6 @@ export function Ladybug({ mood, tint, size = 80, blinking = false, ariaLabel }: 
 
       <Face mood={mood} blinking={blinking} eyeY={29.5} eyeDx={6.6} mouthY={38} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={36} rx={2.8} ry={2.1} />
-      <PetScarf x={19} y={42} width={28} knotCx={44} knotCy={48} small />
     </PetSvg>
   );
 }

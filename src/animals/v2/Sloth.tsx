@@ -69,6 +69,9 @@ export function SlothV2({ mood, tint, size = 80, blinking = false, ariaLabel }: 
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={17} y={50.5} width={32} knotCx={46} knotCy={57.5} />
+
       {/* ── Kopf mit hellem Gesicht und schrägen Augenstreifen ── */}
       <path d="M33,23 C44,23 51,30 51,40 C51,50 43,56 33,56 C23,56 15,50 15,40 C15,30 22,23 33,23 Z" fill={fur} {...line} />
       <path d="M33,28 C37,25 47,30 47,40 C47,49 41,53 33,53 C25,53 19,49 19,40 C19,30 29,25 33,28 Z" fill={light} />
@@ -83,7 +86,6 @@ export function SlothV2({ mood, tint, size = 80, blinking = false, ariaLabel }: 
 
       <Face mood={mood} blinking={blinking} eyeY={39.5} eyeDx={7.5} mouthY={48.5} />
       <PetBlush mood={mood} leftCx={21} rightCx={45} cy={49} rx={3.2} ry={2.2} />
-      <PetScarf x={17} y={53} width={32} knotCx={46} knotCy={60} />
     </PetSvg>
   );
 }

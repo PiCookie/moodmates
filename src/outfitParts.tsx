@@ -52,17 +52,24 @@ function Head({ item, head }: { item: NonNullable<Outfit['head']>; head: Anchor[
   );
 }
 
-function Eyes({ item, eyes, lens }: { item: NonNullable<Outfit['eyes']>; eyes: Anchor['eyes']; lens: number }) {
+interface EyesProps {
+  item: NonNullable<Outfit['eyes']>;
+  eyes: Anchor['eyes'];
+  lens: number;
+  temples?: boolean;
+}
+
+function Eyes({ item, eyes, lens, temples = true }: EyesProps) {
   const dark = item === 'sunglasses';
   const [first] = eyes;
   const last = eyes[eyes.length - 1];
   return (
     <>
       {/* Bügel und Steg */}
-      <path d={`M${first[0] - lens},${first[1]} l-4,-1`} {...line} fill="none" />
+      {temples && <path d={`M${first[0] - lens},${first[1]} l-4,-1`} {...line} fill="none" />}
       {eyes.length > 1 && (
         <path
-          d={`M${last[0] + lens},${last[1]} l4,-1 M${first[0] + lens},${first[1] - 0.5} Q${(first[0] + last[0]) / 2},${first[1] - 3} ${last[0] - lens},${last[1] - 0.5}`}
+          d={`${temples ? `M${last[0] + lens},${last[1]} l4,-1 ` : ''}M${first[0] + lens},${first[1] - 0.5} Q${(first[0] + last[0]) / 2},${first[1] - 3} ${last[0] - lens},${last[1] - 0.5}`}
           {...line} fill="none"
         />
       )}
@@ -82,7 +89,7 @@ export function OutfitLayer({ outfit, anchor }: { outfit?: Outfit; anchor?: Anch
   if (!outfit || !anchor) return null;
   return (
     <>
-      {outfit.eyes && <Eyes item={outfit.eyes} eyes={anchor.eyes} lens={anchor.lens} />}
+      {outfit.eyes && <Eyes item={outfit.eyes} eyes={anchor.eyes} lens={anchor.lens} temples={anchor.temples} />}
       {outfit.head && <Head item={outfit.head} head={anchor.head} />}
     </>
   );

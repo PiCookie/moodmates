@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: spitze Ohren mit dunklen Spitzen, Wangenfell, buschiger Schwanz mit weißer Spitze.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import { OUTLINE } from '../../shared';
 import {
@@ -31,6 +33,9 @@ const DARK: Record<Shade, string> = {
 };
 
 export function FoxV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren, sonst ragen sie daneben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const light = LIGHT[tint];
   const dark = DARK[tint];
@@ -62,9 +67,14 @@ export function FoxV2({ mood, tint, size = 80, blinking = false, ariaLabel }: An
       <FrontLegs fur={fur} top={56} />
 
       {/* ── Spitze Ohren mit dunklen Spitzen ── */}
-      <path d="M17,31 C14,23 13,13 16,8 C22,11 28,17 30,22 Z M49,31 C52,23 53,13 50,8 C44,11 38,17 36,22 Z" fill={fur} {...line} />
-      <path d="M19,26 C17.5,21 17,17 18,14 C21,16.5 24.5,19.5 26,22 Z M47,26 C48.5,21 49,17 48,14 C45,16.5 41.5,19.5 40,22 Z" fill={light} />
-      <path d="M16,8 C15,10 14.3,12.5 14.3,15 L20.5,12 C19,10.5 17.5,9 16,8 Z M50,8 C51,10 51.7,12.5 51.7,15 L45.5,12 C47,10.5 48.5,9 50,8 Z" fill={dark} {...line} strokeWidth="1" />
+      {!hatted && <>
+        <path d="M17,31 C14,23 13,13 16,8 C22,11 28,17 30,22 Z M49,31 C52,23 53,13 50,8 C44,11 38,17 36,22 Z" fill={fur} {...line} />
+        <path d="M19,26 C17.5,21 17,17 18,14 C21,16.5 24.5,19.5 26,22 Z M47,26 C48.5,21 49,17 48,14 C45,16.5 41.5,19.5 40,22 Z" fill={light} />
+        <path d="M16,8 C15,10 14.3,12.5 14.3,15 L20.5,12 C19,10.5 17.5,9 16,8 Z M50,8 C51,10 51.7,12.5 51.7,15 L45.5,12 C47,10.5 48.5,9 50,8 Z" fill={dark} {...line} strokeWidth="1" />
+      </>}
+
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={17} y={49} width={32} knotCx={46} knotCy={56} />
 
       {/* ── Kopf mit Wangenfell und heller Maske ── */}
       <path d="M33,19 C43,19 50,25 51,34 L57,42 L50,43 C47,49 41,52 33,52 C25,52 19,49 16,43 L9,42 L15,34 C16,25 23,19 33,19 Z" fill={fur} {...line} />
@@ -76,7 +86,6 @@ export function FoxV2({ mood, tint, size = 80, blinking = false, ariaLabel }: An
 
       <Face mood={mood} blinking={blinking} eyeY={33} eyeDx={8.5} mouthY={45.5} />
       <PetBlush mood={mood} leftCx={19} rightCx={47} cy={42} rx={3.2} ry={2.3} />
-      <PetScarf x={17} y={49} width={32} knotCx={46} knotCy={56} />
     </PetSvg>
   );
 }

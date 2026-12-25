@@ -71,7 +71,7 @@ export function SealV2({ mood, tint, size = 80, blinking = false, ariaLabel }: A
 
       <Face mood={mood} blinking={blinking} eyeY={31} eyeDx={9} mouthY={44.5} />
       <PetBlush mood={mood} leftCx={19} rightCx={47} cy={39} rx={3.2} ry={2.3} />
-      <PetScarf x={15} y={50} width={36} knotCx={48} knotCy={57} />
+      <PetScarf x={12} y={50} width={42} knotCx={51} knotCy={57} />
     </PetSvg>
   );
 }

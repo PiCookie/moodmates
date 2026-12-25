@@ -56,6 +56,9 @@ export function GuineaPig({ mood, tint, size = 80, blinking = false, ariaLabel }
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={13} y={44} width={40} knotCx={49} knotCy={49.5} />
+
       {/* ── Kopf mit Blesse ── */}
       <path d="M33,17 C45,17 52,25 52,35 C52,45 44,50 33,50 C22,50 14,45 14,35 C14,25 21,17 33,17 Z" fill={white} {...line} />
       <path d="M28,17.8 C19,20 14,27 14,35 C14,40 17,44 21,46 C28,40 31,28 28,17.8 Z" fill={orange} />
@@ -75,7 +78,6 @@ export function GuineaPig({ mood, tint, size = 80, blinking = false, ariaLabel }
 
       <Face mood={mood} blinking={blinking} eyeY={29.5} eyeDx={8.5} mouthY={40.5} />
       <PetBlush mood={mood} leftCx={21} rightCx={45} cy={37.5} rx={2.8} ry={2.1} />
-      <PetScarf x={19} y={46} width={28} knotCx={44} knotCy={52} small />
     </PetSvg>
   );
 }

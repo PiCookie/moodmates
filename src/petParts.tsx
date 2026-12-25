@@ -17,13 +17,17 @@ import { OutfitLayer } from './outfitParts';
 // ─── SVG Wrapper ─────────────────────────────────────────────────────────────
 
 interface SvgProps {
+  /** Was über dem Mund der Stimmungen liegen muss, etwa ein Schnurrbart */
+  overFace?: ReactNode;
+  /** Was noch vor der Kleidung liegen muss, etwa ein Stoßzahn vor der Brille */
+  overWear?: ReactNode;
   size: number;
   ariaLabel: string;
   children: ReactNode;
   viewBoxWidth?: number;
 }
 
-export function PetSvg({ size, ariaLabel, children, viewBoxWidth = 66 }: SvgProps) {
+export function PetSvg({ size, ariaLabel, children, viewBoxWidth = 66, overFace, overWear }: SvgProps) {
   const { outfit, effects, anchor, shivering, mood, blinking } = useContext(WearContext);
   return (
     <svg
@@ -40,8 +44,9 @@ export function PetSvg({ size, ariaLabel, children, viewBoxWidth = 66 }: SvgProp
       aria-label={ariaLabel}
     >
       {children}
-      <FaceLayer mood={mood} anchor={anchor} blinking={blinking} />
+      <FaceLayer mood={mood} anchor={anchor} blinking={blinking}>{overFace}</FaceLayer>
       <OutfitLayer outfit={outfit} anchor={anchor} />
+      {overWear}
       {effects?.includes('sweat') && <PetSweat anchor={anchor} />}
     </svg>
   );
@@ -157,30 +162,76 @@ export function PetSnowflakes({ left, right }: SnowflakesProps) {
 }
 
 // ─── Scarf ───────────────────────────────────────────────────
-// small=true: thinner scarf (height=9, rx=4.5, knotR=5) for turtle/capybara.
+// small=true: thinner scarf (height=9) for turtle/capybara.
 
 interface ScarfProps {
   x: number;
   y: number;
   width: number;
+  /** Stelle, an der das lose Ende mit den Fransen über das Band hängt */
   knotCx: number;
   knotCy: number;
   small?: boolean;
+  /** Schmales Band, wo zwischen Mund und Armen kein Platz für den normalen Schal ist */
+  thin?: boolean;
+  /** Um wie viel Grad der ganze Schal gedreht wird; das lose Ende hängt trotzdem nach unten */
+  turned?: number;
 }
 
-export function PetScarf({ x, y, width, knotCx, knotCy, small = false }: ScarfProps) {
+export function PetScarf({ x, y, width, knotCx, knotCy, small = false, thin = false, turned = 0 }: ScarfProps) {
   // Den Schal trägt ein Tier nur, wenn man ihn ihm anzieht; keine Stimmung tut das von sich aus.
   const on = useContext(WearContext).outfit?.neck === 'scarf';
   if (!on) return null;
-  const h     = small ? 9   : 10;
-  const rx    = small ? 4.5 : 5;
-  const knotR = small ? 5   : 6;
+  const h    = thin ? 5.5  : small ? 9   : 10;
+  const rx   = thin ? 2.75 : small ? 4.5 : 5;
+  const wide = thin ? 4    : small ? 6   : 6.6;
+  const drop = thin ? 4.5  : small ? 7   : 8;
+  const edge = { stroke: OUTLINE, strokeWidth: 1.4 };
+  // Das Ende schwingt zu der Seite aus, auf der es am Band sitzt.
+  const side = knotCx >= x + width / 2 ? 1 : -1;
+  const endX = knotCx + 2 * side;
+  const endY = knotCy + drop;
+  const tail = `M${knotCx - side},${knotCy - 2} C${knotCx + side},${knotCy + 1} ${knotCx + 1.8 * side},${knotCy + drop / 2} ${endX},${endY}`;
+  const reach = wide * 0.4;
+  const fringe = [-1, 0, 1]
+    .map((i) => `M${endX + i * reach * 0.8},${endY + wide / 2 + 0.3} L${endX + i * reach * 1.15},${endY + wide / 2 + 3}`)
+    .join(' ');
+  const round = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
   return (
     <>
-      <rect x={x} y={y} width={width} height={h} rx={rx} fill="#ef4444" />
-      <rect x={x} y={y + 4} width={width} height="3" rx="1.5" fill="#dc2626" opacity="0.3" />
-      <circle cx={knotCx} cy={knotCy} r={knotR}   fill="#ef4444" />
-      <circle cx={knotCx} cy={knotCy} r={knotR - 2.5} fill="#dc2626" opacity="0.35" />
+      <rect x={x} y={y} width={width} height={h} rx={rx} fill="#ef4444" {...edge} />
+      <rect x={x} y={y + h * 0.45} width={width} height={h * 0.3} rx={h * 0.15} fill="#dc2626" opacity="0.3" />
+      <g transform={turned ? `rotate(${-turned} ${knotCx} ${knotCy})` : undefined}>
+        <path d={fringe} stroke={OUTLINE} strokeWidth="2.6" {...round} />
+        <path d={fringe} stroke="#ef4444" strokeWidth="1" {...round} />
+        <path d={tail} stroke={OUTLINE} strokeWidth={wide + 2.8} {...round} />
+        <path d={tail} stroke="#ef4444" strokeWidth={wide} {...round} />
+        <path d={tail} stroke="#dc2626" strokeWidth={wide * 0.3} opacity="0.45" {...round} />
+      </g>
+    </>
+  );
+}
+
+/**
+ * Schal für Tiere ohne Hals: ein Band, das der Körperform folgt, mit flatterndem Fransenende.
+ * `band` ist die Mittellinie um den Körper, `tail` die des losen Endes, `fringe` die Fransen.
+ * Ohne `band` ist nur das lose Ende zu sehen.
+ */
+export function PetWrapScarf({ band, tail, fringe }: { band?: string; tail: string; fringe: string }) {
+  const on = useContext(WearContext).outfit?.neck === 'scarf';
+  if (!on) return null;
+  const round = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+  return (
+    <>
+      <path d={fringe} stroke={OUTLINE} strokeWidth="3" {...round} />
+      <path d={fringe} stroke="#ef4444" strokeWidth="1.2" {...round} />
+      {[tail, band].filter((d) => d !== undefined).map((d) => (
+        <g key={d}>
+          <path d={d} stroke={OUTLINE} strokeWidth="9.4" {...round} />
+          <path d={d} stroke="#ef4444" strokeWidth="6.6" {...round} />
+          <path d={d} stroke="#dc2626" strokeWidth="2" opacity="0.45" {...round} />
+        </g>
+      ))}
     </>
   );
 }
@@ -229,9 +280,12 @@ export function PetFrozenEyes({ mood, leftBox, rightBox }: {
     <>
       {[leftBox, rightBox].map((box, i) => {
         // Die Kästen der Zeichnungen sind teils viel größer als die Augen: das X richtet sich nach dem Auge
-        const eye = anchor?.eyes.length === 2 ? anchor.eyes[i] : undefined;
-        const [x, y] = eye ?? [(box.l + box.r) / 2, (box.t + box.b) / 2];
         const max = anchor ? Math.max(2.5, anchor.lens * 0.75) : Infinity;
+        // Nur zu große Kästen werden auf das Auge gesetzt. Passende bleiben, wo sie sind: manche Zeichnungen
+        // verschieben ihren Kopf als Gruppe, dort gelten die Augenpositionen aus anchors.ts nicht
+        const oversized = (box.r - box.l) / 2 > max;
+        const eye = oversized && anchor?.eyes.length === 2 ? anchor.eyes[i] : undefined;
+        const [x, y] = eye ?? [(box.l + box.r) / 2, (box.t + box.b) / 2];
         const w = Math.min((box.r - box.l) / 2, max);
         const h = Math.min((box.b - box.t) / 2, max);
         return (

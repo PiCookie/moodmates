@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: gewellte Mähne, runde Ohren, Schwanz mit Quaste, Schnurrhaare.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -31,6 +33,9 @@ const MANE: Record<Shade, string> = {
 };
 
 export function LionV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren, sonst ragen sie daneben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const light = LIGHT[tint];
   const mane = MANE[tint];
@@ -60,12 +65,15 @@ export function LionV2({ mood, tint, size = 80, blinking = false, ariaLabel }: A
       <path d="M33,14 A5.8,5.8 0 0 1 42.8,16.4 A5.8,5.8 0 0 1 50.3,23.1 A5.8,5.8 0 0 1 53.8,32.5 A5.8,5.8 0 0 1 52.6,42.4 A5.8,5.8 0 0 1 46.9,50.7 A5.8,5.8 0 0 1 38,55.4 A5.8,5.8 0 0 1 28,55.4 A5.8,5.8 0 0 1 19.1,50.7 A5.8,5.8 0 0 1 13.4,42.4 A5.8,5.8 0 0 1 12.2,32.5 A5.8,5.8 0 0 1 15.7,23.1 A5.8,5.8 0 0 1 23.2,16.4 A5.8,5.8 0 0 1 33,14 Z" fill={mane} {...line} />
 
       {/* ── Ohren ── */}
-      {[20, 46].map((cx) => (
+      {!hatted && [20, 46].map((cx) => (
         <g key={cx}>
           <circle cx={cx} cy="22" r="6" fill={fur} {...line} />
           <circle cx={cx} cy="22" r="3" fill={PINK} />
         </g>
       ))}
+
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={17} y={47.5} width={32} knotCx={46} knotCy={54.5} />
 
       {/* ── Kopf mit Schnauze ── */}
       <path d="M33,21 C43,21 49,27 49,36 C49,47 42,52 33,52 C24,52 17,47 17,36 C17,27 23,21 33,21 Z" fill={fur} {...line} />
@@ -78,7 +86,6 @@ export function LionV2({ mood, tint, size = 80, blinking = false, ariaLabel }: A
 
       <Face mood={mood} blinking={blinking} eyeY={33} eyeDx={8} mouthY={45.5} />
       <PetBlush mood={mood} leftCx={21.5} rightCx={44.5} cy={40} rx={3.2} ry={2.4} />
-      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
     </PetSvg>
   );
 }

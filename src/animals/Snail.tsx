@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: Schneckenhaus mit Spirale, Stielaugen-Fühler, weicher Kriechfuß.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -30,6 +32,9 @@ const SWIRL: Record<Shade, string> = {
 };
 
 export function Snail({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Fühler, sonst ragen sie daneben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const skin = SKIN[tint];
 
   return (
@@ -45,13 +50,16 @@ export function Snail({ mood, tint, size = 80, blinking = false, ariaLabel }: An
       <path d="M12,40 C10,56 8,64 5,72 C3,78 8,79 16,79 L55,79 C64,79 66,74 62,73 C52,73 42,72 36,66 C33,60 32,52 32,40 Z" fill={skin} {...line} />
 
       {/* ── Fühler mit Knubbeln ── */}
-      {['M14,22 C12,15 10,12 7,9', 'M28,22 C30,15 32,12 35,9'].map((d) => (
+      {!hatted && ['M14,22 C12,15 10,12 7,9', 'M28,22 C30,15 32,12 35,9'].map((d) => (
         <g key={d}>
           <path d={d} {...line} strokeWidth="4.6" />
           <path d={d} stroke={skin} strokeWidth="2.2" strokeLinecap="round" fill="none" />
         </g>
       ))}
-      {[7, 35].map((cx) => <circle key={cx} cx={cx} cy="8.5" r="3.4" fill={skin} {...line} />)}
+      {!hatted && [7, 35].map((cx) => <circle key={cx} cx={cx} cy="8.5" r="3.4" fill={skin} {...line} />)}
+
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={9} y={44.5} width={27} knotCx={33} knotCy={50.5} small />
 
       {/* ── Kopf ── */}
       <ellipse cx="21" cy="33" rx="16" ry="14.5" fill={skin} {...line} />
@@ -64,7 +72,6 @@ export function Snail({ mood, tint, size = 80, blinking = false, ariaLabel }: An
         <Face mood={mood} blinking={blinking} eyeY={31} eyeDx={6.5} mouthY={39} />
       </g>
       <PetBlush mood={mood} leftCx={10.5} rightCx={31.5} cy={37.5} rx={2.8} ry={2.1} />
-      <PetScarf x={9} y={46} width={27} knotCx={33} knotCy={52} small />
     </PetSvg>
   );
 }

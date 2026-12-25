@@ -5,6 +5,8 @@
  * Die Flammen sind blau (frozen) bis orangerot (warm).
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -40,6 +42,9 @@ const LEFT_WING = 'M24,50 C15,48 6,39 7,22 C3,27 1,31 2,36 C0,34 -1,34 -3,32 C-4
 const LEFT_WING_INNER = 'M22,53 C15,51 9,45 8,35 C6,40 7,44 10,47 C8,47 7,47 5,46 C7,52 11,54 15,54 C14,56 13,56 11,56 C14,60 18,61 22,59 Z';
 
 export function Phoenix({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwindet der Flammenschopf
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const outer = OUTER[tint];
   const middle = MIDDLE[tint];
   const inner = INNER[tint];
@@ -75,8 +80,13 @@ export function Phoenix({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       <path d="M33,50 C39,50 42,56 41,62 C40,67 37,70 33,71 C29,70 26,67 25,62 C24,56 27,50 33,50 Z" fill={inner} />
 
       {/* ── Flammenschopf ── */}
-      <path d="M22,22 C17,18 16,12 18,7 C20,12 23,13 25,13 C24,8 26,4 30,0 C30,6 33,8 35,10 C36,6 39,4 43,3 C41,8 43,11 45,13 C47,11 49,10 51,9 C50,15 48,19 44,22 Z" fill={outer} {...line} />
-      <path d="M27,19 C25,15 27,11 29,8 C30,12 33,13 34,15 C36,12 38,11 39,10 C39,14 41,16 40,19 Z" fill={inner} />
+      {!hatted && <>
+        <path d="M22,22 C17,18 16,12 18,7 C20,12 23,13 25,13 C24,8 26,4 30,0 C30,6 33,8 35,10 C36,6 39,4 43,3 C41,8 43,11 45,13 C47,11 49,10 51,9 C50,15 48,19 44,22 Z" fill={outer} {...line} />
+        <path d="M27,19 C25,15 27,11 29,8 C30,12 33,13 34,15 C36,12 38,11 39,10 C39,14 41,16 40,19 Z" fill={inner} />
+      </>}
+
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={21} y={42} width={24} knotCx={42} knotCy={48} small />
 
       {/* ── Kopf ── */}
       <ellipse cx="33" cy="30" rx="15" ry="14" fill={middle} {...line} />
@@ -90,7 +100,6 @@ export function Phoenix({ mood, tint, size = 80, blinking = false, ariaLabel }: 
 
       <Face mood={mood} blinking={blinking} eyeY={29} eyeDx={7.5} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={23} rightCx={43} cy={36} rx={2.8} ry={2.1} />
-      <PetScarf x={21} y={42} width={24} knotCx={42} knotCy={48} small />
     </PetSvg>
   );
 }

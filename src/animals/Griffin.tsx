@@ -5,6 +5,8 @@
  * vorne Vogelkrallen, hinten Löwenpfoten.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -39,6 +41,9 @@ const BEAK: Record<Shade, string> = {
 const WING_PATH = 'M22,52 C14,48 8,40 2,30 C0,37 1,41 3,44 C0,44 -1,43 -3,42 C-2,49 2,53 7,54 C5,55 3,55 1,55 C5,61 13,63 22,62 Z';
 
 export function Griffin({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden Federohren und Schopf
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const lion = LION[tint];
   const feather = FEATHER[tint];
   const beak = BEAK[tint];
@@ -86,10 +91,13 @@ export function Griffin({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       {/* ── Federbrust ── */}
       <path d="M26,43 C21,45 19.5,50 21,55 Q24,56 26,53.5 L27,61 L31,57 L33,64 L35,57 L39,61 L40,53.5 Q42,56 45,55 C46.5,50 45,45 40,43 Z" fill={feather} {...line} />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={21} y={42.5} width={24} knotCx={42} knotCy={48.5} small />
+
       {/* ── Federohren und Adlerkopf ── */}
-      <path d="M22,22 C17,17 15,11 16,5 C22,8 27,13 29,18 Z M44,22 C49,17 51,11 50,5 C44,8 39,13 37,18 Z" fill={lion} {...line} />
+      {!hatted && <path d="M22,22 C17,17 15,11 16,5 C22,8 27,13 29,18 Z M44,22 C49,17 51,11 50,5 C44,8 39,13 37,18 Z" fill={lion} {...line} />}
       <ellipse cx="33" cy="30" rx="16" ry="15.5" fill={feather} {...line} />
-      <path d="M31,15 C31,11 33,9 36,9 C35,11 35,12 38,12 Z" fill={feather} {...line} />
+      {!hatted && <path d="M31,15 C31,11 33,9 36,9 C35,11 35,12 38,12 Z" fill={feather} {...line} />}
 
       {/* ── Hakenschnabel ── */}
       <path d="M26.5,33 C29,30.5 37,30.5 39.5,33 C39,38 36.5,42 33,44 C33,41 31,39 28.5,38 C27,36.5 26.5,35 26.5,33 Z" fill={beak} {...line} strokeWidth="1.3" />
@@ -99,7 +107,6 @@ export function Griffin({ mood, tint, size = 80, blinking = false, ariaLabel }: 
 
       <Face mood={mood} blinking={blinking} eyeY={27} eyeDx={8} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={34} rx={2.6} ry={2} />
-      <PetScarf x={21} y={44.5} width={24} knotCx={42} knotCy={50.5} small />
     </PetSvg>
   );
 }

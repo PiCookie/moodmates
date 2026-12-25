@@ -14,6 +14,8 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import { OUTLINE, eyesOpen } from '../../shared';
 import {
@@ -49,6 +51,8 @@ const SPINE_PETALS = Array.from({ length: 21 }, (_, i) => {
 });
 
 export function HedgehogV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Mit Schal rutschen die Pfötchen tiefer, damit er oberhalb von ihnen liegt
+  const armY = useContext(WearContext).outfit?.neck === 'scarf' ? 66.5 : 64;
   const spines = SPINES[tint];
   const cream  = CREAM[tint];
   const tan    = TAN[tint];
@@ -115,11 +119,13 @@ export function HedgehogV2({ mood, tint, size = 80, blinking = false, ariaLabel 
 
       <PetBlush mood={mood} leftCx={19.5} rightCx={44.5} cy={55} rx={3.5} ry={2.5} />
 
-      {/* ── Pfötchen auf dem Bauch ── */}
-      <ellipse cx="21" cy="64" rx="5" ry="3" fill={cream} stroke={OUTLINE} strokeWidth="1" transform="rotate(25 21 64)" />
-      <ellipse cx="43" cy="64" rx="5" ry="3" fill={cream} stroke={OUTLINE} strokeWidth="1" transform="rotate(-25 43 64)" />
+      {/* Schmaler Schal zwischen Mund und Pfötchen, die dafür etwas tiefer rutschen */}
+      <PetScarf x={12.5} y={58.8} width={39} knotCx={49} knotCy={61.5} thin />
 
-      <PetScarf x={14} y={57} width={36} knotCx={46} knotCy={65} />
+      {/* ── Pfötchen auf dem Bauch ── */}
+      <ellipse cx="21" cy={armY} rx="5" ry="3" fill={cream} stroke={OUTLINE} strokeWidth="1" transform={`rotate(25 21 ${armY})`} />
+      <ellipse cx="43" cy={armY} rx="5" ry="3" fill={cream} stroke={OUTLINE} strokeWidth="1" transform={`rotate(-25 43 ${armY})`} />
+
 
       {/* ── Füße mit Sohlen und Zehenballen ── */}
       {[22, 42].map((cx) => (

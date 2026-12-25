@@ -5,12 +5,14 @@
  * Die Kinder sind etwas kleiner gezeichnet.
  */
 
+import { useContext } from 'react';
 import type { ReactNode } from 'react';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
+import { WearContext } from '../wear';
 import { Face, line } from './v2/shared';
 
 type Tone = 'light' | 'tan' | 'brown';
@@ -36,17 +38,19 @@ interface FigureProps extends AnimalProps {
   clothes: ReactNode;
   /** Was über dem Gesicht liegt (Brille, Schnurrbart). */
   front?: ReactNode;
+  /** Liegt auch über dem Mund der Stimmungen; nur für Erwachsene, ohne die Verkleinerung der Kinder */
+  overMouth?: ReactNode;
   mouthY?: number;
 }
 
 function Figure({
   mood, tint, size = 80, blinking = false, ariaLabel,
-  tone, child = false, back, hair, top, clothes, front, mouthY = 38.5,
+  tone, child = false, back, hair, top, clothes, front, overMouth, mouthY = 38.5,
 }: FigureProps) {
   const skin = SKIN[tone][tint];
 
   return (
-    <PetSvg size={size} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel} overFace={overMouth}>
       <PetShadow cx={33} />
       <PetIcicles y={76} />
       <PetSnowflakes left={{ x: 4, y: 12 }} right={{ x: 61, y: 12 }} />
@@ -66,6 +70,9 @@ function Figure({
 
         {clothes}
 
+        {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+        <PetScarf x={22} y={42} width={22} knotCx={41} knotCy={48} small />
+
         {/* ── Kopf mit Ohren ── */}
         {[18.8, 47.2].map((cx) => (
           <circle key={cx} cx={cx} cy="31.5" r="3.2" fill={skin} {...line} />
@@ -77,7 +84,6 @@ function Figure({
         <Face mood={mood} blinking={blinking} eyeY={31.5} eyeDx={6.5} mouthY={mouthY} />
         <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={37} rx={2.8} ry={2.1} />
         {front}
-        <PetScarf x={22} y={43.5} width={22} knotCx={41} knotCy={49.5} small />
       </g>
     </PetSvg>
   );
@@ -126,7 +132,7 @@ export function Boy(props: AnimalProps) {
         <Legs color={SKIN.light[tint]} shoe={color(tint, '#e8453c')} top={66} />
         <Torso color={shirt} bottom={62} />
         <path d="M22,61 L44,61 L44,70 L34.5,70 L33,66 L31.5,70 L22,70 Z" fill={color(tint, '#4b5d78')} {...line} />
-        <path d="M22.3,52 L43.7,52 M22,56.5 L44,56.5" stroke="#fdfaf3" strokeWidth="2" opacity="0.8" />
+        <path d="M23.4,52 L42.6,52 M23,56.5 L43,56.5" stroke="#fdfaf3" strokeWidth="2" opacity="0.8" />
       </>}
       hair={<path d="M18.5,29 C16,17 24,13 30,14 L28,9 C32,10 34,11 35,13 C37,11 39,10 42,11 L40,14 C47,16 49,22 47.5,29 C45,26 44,23 43,21 C36,24 27,23 23,21 C22,24 20,26 18.5,29 Z" fill={hair} {...line} />}
     />
@@ -199,7 +205,7 @@ export function Grandfather(props: AnimalProps) {
   const shirt = color(tint, '#f1e6cc');
   return (
     <Figure
-      {...props} tone="light" top={shirt} mouthY={40.5}
+      {...props} tone="light" top={shirt} mouthY={39.7}
       clothes={<>
         <Legs color={color(tint, '#77675a')} shoe={color(tint, '#4a3426')} />
         <Torso color={shirt} />
@@ -214,8 +220,8 @@ export function Grandfather(props: AnimalProps) {
       </>}
       front={<>
         <Glasses />
-        <path transform="translate(0 -1.6)" d="M33,37 C30,35.5 26,37 25,40.5 C28,40 31,41 33,39 C35,41 38,40 41,40.5 C40,37 36,35.5 33,37 Z" fill={hair} {...line} strokeWidth="1.1" />
       </>}
+      overMouth={<path transform="translate(0 -1.6)" d="M33,37 C30,35.5 26,37 25,40.5 C28,40 31,41 33,39 C35,41 38,40 41,40.5 C40,37 36,35.5 33,37 Z" fill={hair} {...line} strokeWidth="1.1" />}
     />
   );
 }
@@ -224,10 +230,13 @@ export function Grandmother(props: AnimalProps) {
   const { tint } = props;
   const hair = color(tint, '#cfccd4');
   const cardigan = color(tint, '#2f9c98');
+  // Unter Mütze und Hut verschwindet der Dutt, sonst ragt er oben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   return (
     <Figure
       {...props} tone="tan" top={cardigan}
-      back={<circle cx="33" cy="11" r="7.5" fill={hair} {...line} />}
+      back={!hatted && <circle cx="33" cy="11" r="7.5" fill={hair} {...line} />}
       clothes={<>
         <Legs color={SKIN.tan[tint]} shoe={color(tint, '#5d4c42')} top={70} />
         <path d="M22,57 L44,57 L48,74 Q33,76.5 18,74 Z" fill={color(tint, '#8c5a7c')} {...line} />

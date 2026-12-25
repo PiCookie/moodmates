@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: helles Fell mit dunklen Rosetten, kleine runde Ohren, sehr dicker langer Schwanz.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -31,6 +33,9 @@ const LIGHT: Record<Shade, string> = {
 };
 
 export function SnowLeopard({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const spot = SPOT[tint];
   const light = LIGHT[tint];
@@ -48,7 +53,7 @@ export function SnowLeopard({ mood, tint, size = 80, blinking = false, ariaLabel
       ))}
 
       {/* ── Kleine runde Ohren ── */}
-      {[18.5, 47.5].map((cx) => (
+      {!hatted && [18.5, 47.5].map((cx) => (
         <g key={cx}>
           <circle cx={cx} cy="17" r="7" fill={fur} {...line} />
           <circle cx={cx} cy="17" r="3.4" fill={spot} />
@@ -79,6 +84,9 @@ export function SnowLeopard({ mood, tint, size = 80, blinking = false, ariaLabel
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={20} y={45} width={26} knotCx={43} knotCy={51} small />
+
       {/* ── Kopf mit Rosetten und heller Schnauze ── */}
       <path d="M33,15 C45,15 52,23 52,33 C52,42 44,49 33,49 C22,49 14,42 14,33 C14,23 21,15 33,15 Z" fill={fur} {...line} />
       {[[27, 20], [33, 18], [39, 20], [18.5, 32], [47.5, 32]].map(([cx, cy]) => (
@@ -92,7 +100,6 @@ export function SnowLeopard({ mood, tint, size = 80, blinking = false, ariaLabel
 
       <Face mood={mood} blinking={blinking} eyeY={28.5} eyeDx={8} mouthY={40} />
       <PetBlush mood={mood} leftCx={21} rightCx={45} cy={36} rx={2.8} ry={2.1} />
-      <PetScarf x={20} y={45} width={26} knotCx={43} knotCy={51} small />
     </PetSvg>
   );
 }

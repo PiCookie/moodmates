@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: ausgebreitete Flughäute mit gezacktem Rand, sehr große Ohren, zwei kleine Fangzähne.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -30,6 +32,9 @@ const LIGHT: Record<Shade, string> = {
 };
 
 export function Bat({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren, sonst ragen sie daneben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const wing = WING[tint];
   const light = LIGHT[tint];
@@ -48,8 +53,10 @@ export function Bat({ mood, tint, size = 80, blinking = false, ariaLabel }: Anim
       ))}
 
       {/* ── Sehr große Ohren ── */}
-      <path d="M19,29 C11,20 9,9 11,3 C19,5 27,12 30,19 Z M47,29 C55,20 57,9 55,3 C47,5 39,12 36,19 Z" fill={fur} {...line} />
-      <path d="M19,23 C15,18 13.5,12 13.5,9 C18,11 22,15 25,19 Z M47,23 C51,18 52.5,12 52.5,9 C48,11 44,15 41,19 Z" fill={light} />
+      {!hatted && <>
+        <path d="M19,29 C11,20 9,9 11,3 C19,5 27,12 30,19 Z M47,29 C55,20 57,9 55,3 C47,5 39,12 36,19 Z" fill={fur} {...line} />
+        <path d="M19,23 C15,18 13.5,12 13.5,9 C18,11 22,15 25,19 Z M47,23 C51,18 52.5,12 52.5,9 C48,11 44,15 41,19 Z" fill={light} />
+      </>}
 
       {/* ── Füße ── */}
       {[28, 38].map((x) => (
@@ -59,6 +66,9 @@ export function Bat({ mood, tint, size = 80, blinking = false, ariaLabel }: Anim
       {/* ── Runder Körper ── */}
       <ellipse cx="33" cy="60" rx="12.5" ry="13.5" fill={fur} {...line} />
       <ellipse cx="33" cy="63" rx="7" ry="8" fill={light} />
+
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={21} y={43.5} width={24} knotCx={42} knotCy={49.5} small />
 
       {/* ── Kopf ── */}
       <ellipse cx="33" cy="31" rx="17" ry="15.5" fill={fur} {...line} />
@@ -74,7 +84,6 @@ export function Bat({ mood, tint, size = 80, blinking = false, ariaLabel }: Anim
 
       <Face mood={mood} blinking={blinking} eyeY={30.5} eyeDx={7} mouthY={38} />
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={36.5} rx={2.8} ry={2.1} />
-      <PetScarf x={21} y={43.5} width={24} knotCx={42} knotCy={49.5} small />
     </PetSvg>
   );
 }

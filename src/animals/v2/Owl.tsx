@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: Federohren, große Augen im herzförmigen Gesicht, angelegte Flügel.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import { eyesOpen } from '../../shared';
 import {
@@ -33,6 +35,9 @@ const WING: Record<Shade, string> = {
 };
 
 export function OwlV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut wird der Umriss ohne Federohren gezeichnet, sonst ragen sie daneben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const light = LIGHT[tint];
   const wing = WING[tint];
@@ -43,7 +48,9 @@ export function OwlV2({ mood, tint, size = 80, blinking = false, ariaLabel }: An
       <PetIcicles y={75} />
 
       {/* ── Kopf und Körper mit Federohren in einem Umriss ── */}
-      <path d="M13,12 C19,13 24,16 27,19 C31,18 35,18 39,19 C42,16 47,13 53,12 C53,17 52,21 53,26 C56,33 55,41 55,47 C58,64 49,74 33,74 C17,74 8,64 11,47 C11,41 10,33 13,26 C14,21 13,17 13,12 Z" fill={fur} {...line} />
+      <path d={hatted
+        ? 'M13,26 C17,19 24,17 33,17 C42,17 49,19 53,26 C56,33 55,41 55,47 C58,64 49,74 33,74 C17,74 8,64 11,47 C11,41 10,33 13,26 Z'
+        : 'M13,12 C19,13 24,16 27,19 C31,18 35,18 39,19 C42,16 47,13 53,12 C53,17 52,21 53,26 C56,33 55,41 55,47 C58,64 49,74 33,74 C17,74 8,64 11,47 C11,41 10,33 13,26 C14,21 13,17 13,12 Z'} fill={fur} {...line} />
 
       {/* ── Herzförmiger Gesichtsschleier ── */}
       <path d="M33,29 C36,21 51,23 51,36 C51,46 42,51 33,48 C24,51 15,46 15,36 C15,23 30,21 33,29 Z" fill={light} />
@@ -70,7 +77,7 @@ export function OwlV2({ mood, tint, size = 80, blinking = false, ariaLabel }: An
 
       <Face mood={mood} blinking={blinking} eyeY={36} eyeDx={8.5} mouthY={48} mouth={false} />
       <PetBlush mood={mood} leftCx={18} rightCx={48} cy={45} rx={3.2} ry={2.3} />
-      <PetScarf x={13} y={50} width={40} knotCx={49} knotCy={57} />
+      <PetScarf x={8} y={48} width={50} knotCx={53.5} knotCy={54.5} />
     </PetSvg>
   );
 }

@@ -61,6 +61,9 @@ export function Flamingo({ mood, tint, size = 80, blinking = false, ariaLabel }:
       {/* ── Flügel hinten am Körper ── */}
       <path d="M35,60 C41,55 49,57 57,61 C51,62 50,65 45,66 C40,67 35,65 35,60 Z" fill={wing} {...line} strokeWidth="1.2" />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={29} y={39} width={20} knotCx={47} knotCy={45} small />
+
       {/* ── Kopf ── */}
       <ellipse cx="30" cy="20" rx="14" ry="13.5" fill={pink} {...line} />
 
@@ -76,7 +79,6 @@ export function Flamingo({ mood, tint, size = 80, blinking = false, ariaLabel }:
         <Face mood={mood} blinking={blinking} eyeY={18} eyeDx={6.5} mouthY={28} mouth={false} />
       </g>
       <PetBlush mood={mood} leftCx={20} rightCx={40} cy={24} rx={2.6} ry={2} />
-      <PetScarf x={29} y={39} width={20} knotCx={47} knotCy={45} small />
     </PetSvg>
   );
 }

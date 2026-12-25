@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: schwarze Augenflecken, Ohren, Arme und Beine, hält einen Bambus.
  */
 
+import { useContext, useId } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -30,10 +32,24 @@ const PAD: Record<Shade, string> = {
   yellow: '#9b857a',
 };
 
+const HEAD = 'M33,18 C46,18 53,26 53,36 C53,47 44,53 33,53 C22,53 13,47 13,36 C13,26 20,18 33,18 Z';
+
 export function PandaV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const black = BLACK[tint];
   const pad = PAD[tint];
+  const headClip = useId();
+  const bamboo = (
+    <>
+      <path d="M34,75 L56,37" {...line} strokeWidth="6.5" />
+      <path d="M34,75 L56,37" stroke="#7fae54" strokeWidth="4" strokeLinecap="round" />
+      <path d="M38.2,64.5 L41.4,66.4 M47.2,49 L50.4,50.9" {...line} strokeWidth="1" />
+      <path d="M56,37 C55,31 58,27 63,26 C63.5,31 61,36 56,37 Z M54,40.5 C49,37 48,32 49,29 C53.5,31 56,36 54,40.5 Z" fill="#9cc96b" {...line} strokeWidth="1.1" />
+    </>
+  );
 
   return (
     <PetSvg size={size} ariaLabel={ariaLabel}>
@@ -55,12 +71,19 @@ export function PandaV2({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       ))}
 
       {/* ── Ohren ── */}
-      {[17, 49].map((cx) => (
+      {!hatted && [17, 49].map((cx) => (
         <circle key={cx} cx={cx} cy="22" r="7" fill={black} {...line} />
       ))}
 
+      {/* ── Schwarze Arme, Schal, davor der Bambus; die linke Pfote des Pandas umfasst ihn ── */}
+      <path d="M17,53 C16,63 23,69 32,67 C35,65 34,60 30,61 C25,62 23,57 24,52 Z M49,53 C50.5,59 48.5,64 43,65 L40.5,59 C43,57.5 43,55 42,52 Z" fill={black} {...line} />
+      {/* Schal vor den Armen, hinter Bambus und Kopf */}
+      <PetScarf x={14} y={46.5} width={38} knotCx={49} knotCy={53.5} />
+      {bamboo}
+      <path d="M38.5,59.5 C40,56.5 45.5,56.5 47,59.5 C48.5,63 46,66 42.5,66 C39,66 37,62.5 38.5,59.5 Z" fill={black} {...line} />
+
       {/* ── Kopf mit Augenflecken ── */}
-      <path d="M33,18 C46,18 53,26 53,36 C53,47 44,53 33,53 C22,53 13,47 13,36 C13,26 20,18 33,18 Z" fill={fur} {...line} />
+      <path d={HEAD} fill={fur} {...line} />
       <ellipse cx="23.5" cy="35" rx="6.5" ry="7.5" fill={black} transform="rotate(30 23.5 35)" />
       <ellipse cx="42.5" cy="35" rx="6.5" ry="7.5" fill={black} transform="rotate(-30 42.5 35)" />
       {(eyesOpen(mood) ? !blinking : mood === 'frozen') && [24, 42].map((cx) => (
@@ -74,14 +97,11 @@ export function PandaV2({ mood, tint, size = 80, blinking = false, ariaLabel }: 
 
       <Face mood={mood} blinking={blinking} eyeY={34} eyeDx={9} mouthY={45.5} />
       <PetBlush mood={mood} leftCx={19} rightCx={47} cy={44} rx={3.5} ry={2.5} />
-      {/* ── Bambus und schwarze Arme: vor dem Kopf, damit der Halm nicht abgeschnitten wird ── */}
-      <path d="M34,75 L56,37" {...line} strokeWidth="6.5" />
-      <path d="M34,75 L56,37" stroke="#7fae54" strokeWidth="4" strokeLinecap="round" />
-      <path d="M38.2,64.5 L41.4,66.4 M47.2,49 L50.4,50.9" {...line} strokeWidth="1" />
-      <path d="M56,37 C55,31 58,27 63,26 C63.5,31 61,36 56,37 Z M54,40.5 C49,37 48,32 49,29 C53.5,31 56,36 54,40.5 Z" fill="#9cc96b" {...line} strokeWidth="1.1" />
-      <path d="M17,53 C16,63 23,69 32,67 C35,65 34,60 30,61 C25,62 23,57 24,52 Z M49,53 C50,61 45,65 37,64 C33,63 33,58 37,58 C41,59 43,56 42,52 Z" fill={black} {...line} />
 
-      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
+      {/* Der Halm liegt auch vor dem Kopf, damit er nicht abgeschnitten wird */}
+      {/* etwas größer als der Kopf, damit auch dessen Kontur überdeckt wird */}
+      <clipPath id={headClip}><path d={HEAD} transform="translate(33 35.5) scale(1.06) translate(-33 -35.5)" /></clipPath>
+      <g clipPath={`url(#${headClip})`}>{bamboo}</g>
     </PetSvg>
   );
 }

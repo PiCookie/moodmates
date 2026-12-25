@@ -75,6 +75,9 @@ export function Chicken({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       <ellipse cx="50.5" cy="58" rx="5" ry="9.5" fill={wing} {...line} transform="rotate(-12 50.5 58)" />
       <path d="M13.5,56 Q15,59 14,62 M52.5,56 Q51,59 52,62" {...line} strokeWidth="1" opacity="0.6" />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={20} y={40.5} width={26} knotCx={43} knotCy={46.5} small />
+
       {/* ── Runder Kopf ── */}
       <ellipse cx="33" cy="29.5" rx="15" ry="14" fill={feather} {...line} />
 
@@ -87,7 +90,6 @@ export function Chicken({ mood, tint, size = 80, blinking = false, ariaLabel }: 
 
       <Face mood={mood} blinking={blinking} eyeY={26.5} eyeDx={8.5} mouthY={38} mouth={false} />
       <PetBlush mood={mood} leftCx={19.5} rightCx={46.5} cy={34} rx={3.2} ry={2.3} />
-      <PetScarf x={20} y={42} width={26} knotCx={43} knotCy={48} small />
     </PetSvg>
   );
 }

@@ -14,6 +14,8 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import { OUTLINE, eyesOpen } from '../../shared';
 import {
@@ -37,6 +39,9 @@ const ELEFANT_EAR_INNER: Record<Shade, string> = {
 const IVORY = '#f8f1de';
 
 export function ElephantV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwindet der Haarbüschel, sonst ragt er oben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur      = ELEFANT_FUR[tint];
   const earInner = ELEFANT_EAR_INNER[tint];
   const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
@@ -80,8 +85,11 @@ export function ElephantV2({ mood, tint, size = 80, blinking = false, ariaLabel 
         </g>
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={17} y={47} width={32} knotCx={46} knotCy={54} />
+
       {/* ── Kopf mit Haarbüschel ── */}
-      <path d="M33,18.5 Q31,15 31.5,12.5 M33,18.5 Q34.5,15 37,14" {...line} />
+      {!hatted && <path d="M33,18.5 Q31,15 31.5,12.5 M33,18.5 Q34.5,15 37,14" {...line} />}
       <circle cx="33" cy="36" r="17.5" fill={fur} {...line} />
 
       <PetSnowflakes left={{ x: 6, y: 13 }} right={{ x: 60, y: 16 }} />
@@ -110,8 +118,6 @@ export function ElephantV2({ mood, tint, size = 80, blinking = false, ariaLabel 
       />
 
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={42} rx={3.5} ry={2.5} />
-
-      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
 
       {/* ── Rüssel: oben offen, damit er nahtlos aus dem Gesicht wächst ── */}
       <path d="M28,37 C28,50 26.5,58 30,63 C34,68 43,66 43.5,59 C43.5,56 39.5,56 39,58.5 C38.5,62 35,61.5 35,58 C35,52 38,48 38,37" fill={fur} {...line} />

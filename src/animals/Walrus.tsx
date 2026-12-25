@@ -41,7 +41,7 @@ export function Walrus({ mood, tint, size = 80, blinking = false, ariaLabel }: A
       <path d="M7,77 L10,73 M12,78 L14,74 M59,77 L56,73 M54,78 L52,74" {...line} strokeWidth="0.9" opacity="0.6" />
 
       {/* Schal unter dem Kopf, damit Kopf, Schnurrbart und Zähne darüber liegen */}
-      <PetScarf x={17} y={42.5} width={32} knotCx={47} knotCy={48.5} />
+      <PetScarf x={17} y={40.8} width={32} knotCx={47} knotCy={46.8} />
 
       {/* ── Kopf ── */}
       <ellipse cx="33" cy="29" rx="17.5" ry="16" fill={skin} {...line} />

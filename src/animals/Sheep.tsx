@@ -86,6 +86,9 @@ export function Sheep({ mood, tint, size = 80, blinking = false, ariaLabel }: An
         <circle key={`o${c.cx}`} cx={c.cx} cy={c.cy} r={c.r} fill={wool} {...line} />
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={20} y={43} width={26} knotCx={43} knotCy={49} small />
+
       {/* ── Helles Gesicht ── */}
       <path d="M33,17 C42,17 46,24 46,32 C46,41 40.5,46 33,46 C25.5,46 20,41 20,32 C20,24 24,17 33,17 Z" fill={face} {...line} />
       {HEAD_WOOL.map((c) => (
@@ -98,7 +101,6 @@ export function Sheep({ mood, tint, size = 80, blinking = false, ariaLabel }: An
 
       <Face mood={mood} blinking={blinking} eyeY={28} eyeDx={6.6} mouthY={39.6} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={34} rx={2.8} ry={2.1} />
-      <PetScarf x={20} y={45.5} width={26} knotCx={43} knotCy={51.5} small />
     </PetSvg>
   );
 }

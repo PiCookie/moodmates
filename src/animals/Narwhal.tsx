@@ -308,7 +308,7 @@ export function Narwhal({
                 )}
 
                 <g transform="translate(13, -15) rotate(90, 18, 55)">
-                    <PetScarf
+                    <PetScarf turned={90}
                         x={4}
                         y={50}
                         width={28}

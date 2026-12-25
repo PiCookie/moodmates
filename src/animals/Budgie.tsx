@@ -65,6 +65,9 @@ export function Budgie({ mood, tint, size = 80, blinking = false, ariaLabel }: A
         <path key={x} d={`M${x - 2.5},73 L${x - 2.5},78 M${x + 2.5},73 L${x + 2.5},78`} stroke={beak} strokeWidth="2.4" strokeLinecap="round" />
       ))}
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={21} y={43} width={24} knotCx={42} knotCy={49} small />
+
       {/* ── Kopf: gelbes Gesicht, gestreifter Hinterkopf ── */}
       <ellipse cx="33" cy="29" rx="17" ry="16.5" fill={face} {...line} />
       <path d="M20,19 Q24,19 26,23 M17,25 Q21,25 23,29 M46,19 Q42,19 40,23 M49,25 Q45,25 43,29 M27,14 Q29,16 29,19 M39,14 Q37,16 37,19 M33,13 L33,18" {...line} strokeWidth="1.1" />
@@ -83,7 +86,6 @@ export function Budgie({ mood, tint, size = 80, blinking = false, ariaLabel }: A
 
       <Face mood={mood} blinking={blinking} eyeY={28} eyeDx={8} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={19.5} rightCx={46.5} cy={34} rx={2.6} ry={2} />
-      <PetScarf x={21} y={43} width={24} knotCx={42} knotCy={49} small />
     </PetSvg>
   );
 }

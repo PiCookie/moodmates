@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: lange Haare, Seestern im Haar, menschlicher Oberkörper, geschuppter Fischschwanz mit Flosse.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -42,6 +44,9 @@ const TOP: Record<Shade, string> = {
 };
 
 export function Mermaid({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwindet der Seestern
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const skin = SKIN[tint];
   const hair = HAIR[tint];
   const tail = TAIL[tint];
@@ -69,19 +74,21 @@ export function Mermaid({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       <path d="M28,43 C25,48 25,53 25,57 Q33,61 41,57 C41,53 41,48 38,43 Z" fill={skin} {...line} />
       <path d="M26,49 Q33,46.5 40,49 L41,57 Q33,61 25,57 Z" fill={TOP[tint]} {...line} strokeWidth="1.2" />
 
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={22} y={43} width={22} knotCx={41} knotCy={49} small />
+
       {/* ── Gesicht ── */}
       <ellipse cx="33" cy="30" rx="14.5" ry="15" fill={skin} {...line} />
 
       {/* ── Pony und Seestern ── */}
       <path d="M18.5,31 C16,18 24,13 33,13 C43,13 50,19 47.5,31 C45,27 43,24 42,21 C38,25 29,27 23,25 C21,26 19.5,28 18.5,31 Z" fill={hair} {...line} />
-      <path d="M45,13 L46.6,17.2 L51,17.4 L47.6,20.2 L48.8,24.5 L45,22 L41.2,24.5 L42.4,20.2 L39,17.4 L43.4,17.2 Z" fill="#fbbf24" {...line} strokeWidth="1.1" />
+      {!hatted && <path d="M45,13 L46.6,17.2 L51,17.4 L47.6,20.2 L48.8,24.5 L45,22 L41.2,24.5 L42.4,20.2 L39,17.4 L43.4,17.2 Z" fill="#fbbf24" {...line} strokeWidth="1.1" />}
 
       <PetSnowflakes left={{ x: 4, y: 12 }} right={{ x: 61, y: 10 }} />
       <PetSun />
 
       <Face mood={mood} blinking={blinking} eyeY={31.5} eyeDx={6.5} mouthY={38.5} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={37} rx={2.8} ry={2.1} />
-      <PetScarf x={22} y={43} width={22} knotCx={41} knotCy={49} small />
     </PetSvg>
   );
 }

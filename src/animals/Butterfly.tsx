@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: große gemusterte Flügel, schlanker Körper, eingerollte Fühler.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -42,6 +44,9 @@ const HEAD: Record<Shade, string> = {
 };
 
 export function Butterfly({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Fühler, sonst ragen sie daneben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   return (
     <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
@@ -63,7 +68,10 @@ export function Butterfly({ mood, tint, size = 80, blinking = false, ariaLabel }
       <path d="M27.5,57 Q33,59.5 38.5,57 M28,63.5 Q33,66 38,63.5 M29.5,70 Q33,72 36.5,70" {...line} strokeWidth="1" opacity="0.6" />
 
       {/* ── Eingerollte Fühler ── */}
-      <path d="M28,17 C26,9 20,4 17,7 C15,10 18,12 20,10 M38,17 C40,9 46,4 49,7 C51,10 48,12 46,10" {...line} />
+      {!hatted && <path d="M28,17 C26,9 20,4 17,7 C15,10 18,12 20,10 M38,17 C40,9 46,4 49,7 C51,10 48,12 46,10" {...line} />}
+
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={22} y={42.5} width={22} knotCx={41} knotCy={48.5} small />
 
       {/* ── Kopf ── */}
       <ellipse cx="33" cy="30" rx="14.5" ry="14.5" fill={HEAD[tint]} {...line} />
@@ -74,7 +82,6 @@ export function Butterfly({ mood, tint, size = 80, blinking = false, ariaLabel }
 
       <Face mood={mood} blinking={blinking} eyeY={30.5} eyeDx={6.4} mouthY={37.5} />
       <PetBlush mood={mood} leftCx={23.5} rightCx={42.5} cy={36} rx={2.8} ry={2.1} />
-      <PetScarf x={22} y={42.5} width={22} knotCx={41} knotCy={48.5} small />
     </PetSvg>
   );
 }

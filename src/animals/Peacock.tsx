@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: aufgestelltes Federrad mit Augenflecken, Federkrönchen, blauer Körper, kleiner Schnabel.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -45,6 +47,9 @@ const BEAK: Record<Shade, string> = {
 const FEATHERS = [-105, -75, -45, -15, 15, 45, 75, 105];
 
 export function Peacock({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwindet das Federkrönchen
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const body = BODY[tint];
   const beak = BEAK[tint];
 
@@ -79,10 +84,15 @@ export function Peacock({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       <path d="M33,42 C43,42 47,54 46,62 C45,70 40,73 33,73 C26,73 21,70 20,62 C19,54 23,42 33,42 Z" fill={body} {...line} />
 
       {/* ── Federkrönchen ── */}
-      <path d="M33,19 L33,9 M29,20 L24,11 M37,20 L42,11" {...line} />
-      {[[33, 8], [23.5, 10], [42.5, 10]].map(([cx, cy]) => (
-        <circle key={cx} cx={cx} cy={cy} r="2.6" fill={body} {...line} strokeWidth="1.2" />
-      ))}
+      {!hatted && <>
+        <path d="M33,19 L33,9 M29,20 L24,11 M37,20 L42,11" {...line} />
+        {[[33, 8], [23.5, 10], [42.5, 10]].map(([cx, cy]) => (
+          <circle key={cx} cx={cx} cy={cy} r="2.6" fill={body} {...line} strokeWidth="1.2" />
+        ))}
+      </>}
+
+      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
+      <PetScarf x={22} y={42.5} width={22} knotCx={41} knotCy={48.5} small />
 
       {/* ── Kopf ── */}
       <ellipse cx="33" cy="31" rx="13.5" ry="13.5" fill={body} {...line} />
@@ -96,7 +106,6 @@ export function Peacock({ mood, tint, size = 80, blinking = false, ariaLabel }: 
 
       <Face mood={mood} blinking={blinking} eyeY={30} eyeDx={5.8} mouthY={39} mouth={false} />
       <PetBlush mood={mood} leftCx={25} rightCx={41} cy={35.5} rx={2.4} ry={1.9} />
-      <PetScarf x={22} y={42.5} width={22} knotCx={41} knotCy={48.5} small />
     </PetSvg>
   );
 }

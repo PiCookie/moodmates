@@ -7,7 +7,7 @@
 import type { Shade, AnimalProps } from '../../shared';
 import { eyesOpen } from '../../shared';
 import {
-  PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
+  PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetWrapScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
 
@@ -48,9 +48,6 @@ export function BlueTangV2({ mood, tint, size = 80, blinking = false, ariaLabel 
       <path d="M30,28 C43,27 52,35 52,46 C52,55 45,60 38,57 C45,53 45,45 41,41 C38,37 33,36 30,28 Z" fill={dark} />
       <path d="M7,46 C7,32 17,24 30,24 C44,24 54,34 54,46 C54,58 44,68 30,68 C17,68 7,60 7,46 Z" {...line} />
 
-      {/* ── Seitenflosse mit gelbem Rand ── */}
-      <path d="M36,49 C43,48 46,52 45,58 C39,60 35,56 36,49 Z" fill={tail} {...line} />
-
       <PetSnowflakes left={{ x: 4, y: 16 }} right={{ x: 61, y: 18 }} />
       <PetSun cx={63} cy={12} />
       {!(eyesOpen(mood) && blinking) && [15.5, 30.5].map((cx) => (
@@ -60,9 +57,13 @@ export function BlueTangV2({ mood, tint, size = 80, blinking = false, ariaLabel 
         <Face mood={mood} blinking={blinking} eyeY={40} eyeDx={7.5} mouthY={50} />
       </g>
       <PetBlush mood={mood} leftCx={11.5} rightCx={34.5} cy={49} rx={3} ry={2.2} />
-      <g transform="rotate(105 44 48)">
-        <PetScarf x={26} y={43} width={38} knotCx={52} knotCy={43} />
-      </g>
+      <PetWrapScarf
+        band="M37,26 C47,33 51,54 39,66"
+        tail="M48,46 C54,47 57,52 56.5,59"
+        fringe="M54,60.5 L52.5,64.5 M56.5,61.5 L56.5,66 M59,60.5 L60.5,64.5"
+      />
+      {/* Brustflosse zuletzt, damit sie über dem Schal liegt */}
+      <path d="M36,49 C43,48 46,52 45,58 C39,60 35,56 36,49 Z" fill={tail} {...line} />
     </PetSvg>
   );
 }
