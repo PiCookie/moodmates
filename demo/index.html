@@ -245,7 +245,8 @@
     // Jedes Anklicken legt ein neues Objekt an, so erscheint die Blase auch bei gleichem Text erneut.
     const [say, setSay] = useState(null);
     const [zoomed, setZoomed] = useState(null);
-    const [design, setDesign] = useState('v1');
+    // Die Seite zeigt zuerst die neueste Zeichnung; ein älteres npm-Paket ohne DESIGNS kennt nur v1
+    const [design, setDesign] = useState(DESIGNS?.at(-1) ?? 'v1');
     const [outfit, setOutfit] = useState({});
     const [effects, setEffects] = useState([]);
     const [weather, setWeather] = useState(undefined);

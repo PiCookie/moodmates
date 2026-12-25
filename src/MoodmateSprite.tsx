@@ -7,13 +7,14 @@ import type { PetMessages } from './messages';
 import type { Language } from './languages';
 import { PET_COMPONENTS, PET_COMPONENTS_V2 } from './registry';
 import type { Design } from './designs';
+import { LATEST_DESIGN } from './designs';
 import type { Effect, Outfit } from './outfit';
 import { ANCHORS } from './anchors';
 import { WearContext } from './wear';
 
 export interface MoodmateSpriteProps extends PetProps {
   type: PetType;
-  /** Zeichnungsversion; Standard `'v1'`. Arten mit nur einer Zeichnung (siehe designsOf) zeigen immer diese. */
+  /** Zeichnungsversion; Standard ist die neueste. Arten mit nur einer Zeichnung (siehe designsOf) zeigen immer diese. */
   design?: Design;
   /** Kleidung; Kopfbedeckung und Brille gibt es noch nicht für jede Art */
   outfit?: Outfit;
@@ -29,7 +30,7 @@ export interface MoodmateSpriteProps extends PetProps {
  * Das Tier als reines Bild in einer Stimmung: keine Timer, keine Sprechblase, kein Name.
  * Gedacht für Listen, Avatare und Auswahlen, in denen viele Tiere nebeneinander stehen.
  */
-export function MoodmateSprite({ type, design = 'v1', outfit, effects, messages, language, ...petProps }: MoodmateSpriteProps) {
+export function MoodmateSprite({ type, design = LATEST_DESIGN, outfit, effects, messages, language, ...petProps }: MoodmateSpriteProps) {
   // Einstellungen können Arten aus älteren Versionen enthalten; dann lieber die Katze als ein Absturz
   const known: PetType = type in PET_COMPONENTS ? type : 'cat';
   const v2 = design === 'v2' ? PET_COMPONENTS_V2[known as keyof typeof PET_COMPONENTS_V2] : undefined;
