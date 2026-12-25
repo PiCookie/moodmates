@@ -124,8 +124,8 @@ export function SpermWhale({
                     opacity="0.4"
                 />
 
-                {/* ── Wasserfontäne (neutral + warm) ── */}
-                {mood === 'neutral' && (
+                {/* ── Wasserfontäne ── */}
+                {mood !== 'frozen' && (
                     <>
                         {/* V-Fächer */}
                         <path

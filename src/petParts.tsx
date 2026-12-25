@@ -223,13 +223,22 @@ export function PetFrozenEyes({ mood, leftBox, rightBox }: {
   leftBox: EyeBox;
   rightBox: EyeBox;
 }) {
+  const { anchor } = useContext(WearContext);
   if (mood !== 'frozen') return null;
   return (
     <>
-      <line x1={leftBox.l}  y1={leftBox.t}  x2={leftBox.r}  y2={leftBox.b}  stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
-      <line x1={leftBox.r}  y1={leftBox.t}  x2={leftBox.l}  y2={leftBox.b}  stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
-      <line x1={rightBox.l} y1={rightBox.t} x2={rightBox.r} y2={rightBox.b} stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
-      <line x1={rightBox.r} y1={rightBox.t} x2={rightBox.l} y2={rightBox.b} stroke={OUTLINE} strokeWidth="2.5" strokeLinecap="round" />
+      {[leftBox, rightBox].map((box, i) => {
+        // Die Kästen der Zeichnungen sind teils viel größer als die Augen: das X richtet sich nach dem Auge
+        const eye = anchor?.eyes.length === 2 ? anchor.eyes[i] : undefined;
+        const [x, y] = eye ?? [(box.l + box.r) / 2, (box.t + box.b) / 2];
+        const max = anchor ? Math.max(2.5, anchor.lens * 0.75) : Infinity;
+        const w = Math.min((box.r - box.l) / 2, max);
+        const h = Math.min((box.b - box.t) / 2, max);
+        return (
+          <path key={i} d={`M${x - w},${y - h} L${x + w},${y + h} M${x + w},${y - h} L${x - w},${y + h}`}
+            stroke={OUTLINE} strokeWidth="2.2" strokeLinecap="round" />
+        );
+      })}
     </>
   );
 }

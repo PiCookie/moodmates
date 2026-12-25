@@ -37,8 +37,8 @@ export function Pteranodon({ mood, tint, warm, size = 80, blinking = false, aria
   const wing  = PTERO_WING[tint];
 
   // Flügelform hängt von Stimmung ab
-  const wingOpenLeft  = mood === 'neutral';
-  const wingOpenRight = mood === 'neutral';
+  const wingOpenLeft  = mood !== 'cold' && mood !== 'frozen';
+  const wingOpenRight = mood !== 'cold' && mood !== 'frozen';
 
   return (
     <PetSvg size={size} ariaLabel={ariaLabel}>

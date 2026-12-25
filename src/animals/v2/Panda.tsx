@@ -63,7 +63,7 @@ export function PandaV2({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       <path d="M33,18 C46,18 53,26 53,36 C53,47 44,53 33,53 C22,53 13,47 13,36 C13,26 20,18 33,18 Z" fill={fur} {...line} />
       <ellipse cx="23.5" cy="35" rx="6.5" ry="7.5" fill={black} transform="rotate(30 23.5 35)" />
       <ellipse cx="42.5" cy="35" rx="6.5" ry="7.5" fill={black} transform="rotate(-30 42.5 35)" />
-      {mood !== 'happy' && !(eyesOpen(mood) && blinking) && [24, 42].map((cx) => (
+      {(eyesOpen(mood) ? !blinking : mood === 'frozen') && [24, 42].map((cx) => (
         <ellipse key={cx} cx={cx} cy="34" rx="3.4" ry="3.9" fill="white" />
       ))}
       <ellipse cx="33" cy="42" rx="3.4" ry="2.4" fill={OUTLINE} />

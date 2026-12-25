@@ -110,8 +110,8 @@ export function Beluga({
                     opacity="0.3"
                 />
 
-                {/* ── Wasserfontäne (neutral + warm) ── */}
-                {mood === 'neutral' && (
+                {/* ── Wasserfontäne ── */}
+                {mood !== 'frozen' && (
                     <>
                         <path
                             d="M14,23 Q6,10 2,8 Q8,5 14,8 Q20,5 26,8 Q22,10 14,23 Z"

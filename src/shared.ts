@@ -17,8 +17,8 @@ export type Shade = 'own' | Tint;
 
 export const MOODS: readonly Mood[] = ['neutral', 'happy', 'sad', 'angry', 'cold', 'frozen'];
 
-/** Ob die Zeichnung ihre offenen Augen zeigt; happy lacht sie zu, frozen hat X-Augen. */
-export const eyesOpen = (mood: Mood) => mood !== 'happy' && mood !== 'frozen';
+/** Ob die Zeichnung ihre offenen Augen zeigt; happy lacht sie zu, cold kneift sie zu, frozen hat X-Augen. */
+export const eyesOpen = (mood: Mood) => mood === 'neutral' || mood === 'sad' || mood === 'angry';
 
 export interface PetProps {
   mood: Mood;

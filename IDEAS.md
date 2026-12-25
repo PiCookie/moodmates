@@ -19,7 +19,7 @@ should look different and why.
 
 - [ ] **Feelings, weather and tint as separate choices** (outfits are done, released in 0.10.0; the split into
   `mood`, `weather` and `tint` and the faces happy, sad, angry and the new cold one are built). A breaking change.
-  - `mood` only chooses the face: neutral, happy, sad, angry, cold (chattering teeth), frozen (X eyes).
+  - `mood` only chooses the face: neutral, happy, sad, angry, cold (squeezed eyes, chattering teeth where there is a mouth), frozen (X eyes).
   - `weather` (optional: frozen, cold, warm, hot) brings snowflakes, icicles, sun, sweat, shivering and the weather
     phrases, but no face, clothing or colour. Events such as first frost stay.
   - `tint` (optional: blue, yellow) colours the figure; without it the species keeps its own colours.

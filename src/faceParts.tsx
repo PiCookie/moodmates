@@ -20,12 +20,13 @@ export function FaceLayer({ mood, anchor, blinking }: { mood?: Mood; anchor?: An
         const brow = lens * 0.65;
         return (
           <g key={x}>
+            {mood === 'cold' && <path d={`M${x - d * lens * 0.6},${y - lens * 0.6} L${x + d * lens * 0.42},${y} L${x - d * lens * 0.6},${y + lens * 0.6}`}
+              {...line} stroke={darkEyes ? '#fffaf2' : OUTLINE} strokeWidth="1.8" />}
             {mood === 'happy' && (blinking
               ? <path d={`M${x - e},${y} L${x + e},${y}`} {...line} stroke={darkEyes ? '#fffaf2' : OUTLINE} strokeWidth="1.6" />
               : <path d={`M${x - e},${y + 1} Q${x},${y - e - 0.8} ${x + e},${y + 1}`} {...line} stroke={darkEyes ? '#fffaf2' : OUTLINE} strokeWidth="1.6" />)}
             {mood === 'sad' && <path d={`M${x - d * brow},${y - lens * 0.85} L${x + d * brow * 0.8},${y - lens * 1.3}`} {...line} strokeWidth="1.5" />}
             {mood === 'angry' && <path d={`M${x - d * brow},${y - lens * 1.4} L${x + d * brow},${y - lens * 0.7}`} {...line} strokeWidth="2" />}
-            {mood === 'cold' && <path d={`M${x - d * brow},${y - lens * 0.95} Q${x},${y - lens * 1.4} ${x + d * brow * 0.8},${y - lens * 1.15}`} {...line} strokeWidth="1.4" />}
             {(mood === 'happy' || mood === 'cold') && (
               <ellipse cx={x - d * lens * 0.7} cy={y + lens * 1.1} rx={lens * 0.55} ry={lens * 0.35}
                 fill={mood === 'happy' ? '#f4a0b0' : '#93c5fd'} opacity="0.65" />
@@ -55,13 +56,12 @@ function Mouth({ mood, mouth: [x, y, half] }: { mood: Mood; mouth: [number, numb
     );
   }
   if (mood === 'cold') {
-    // Klappernde Zähne, damit sich Frieren von Wut unterscheidet
-    const step = (w * 2 - 1) / 6;
-    const teeth = Array.from({ length: 7 }, (_, i) => `${x - w + 0.5 + i * step},${y + (i % 2 ? 1.1 : -0.7)}`);
+    // Aufeinandergebissene Zähne in zwei Reihen: das Klappern unterscheidet Frieren von Wut
+    const seams = [-w / 2, 0, w / 2].map((dx) => `M${x + dx},${y - 2.6} L${x + dx},${y + 2.6}`).join(' ');
     return (
       <>
-        <rect x={x - w} y={y - 2.2} width={w * 2} height="4.6" rx="1.6" {...line} fill="#fff" strokeWidth="1.2" />
-        <path d={`M${teeth.join(' L')}`} {...line} strokeWidth="0.8" />
+        <rect x={x - w} y={y - 2.6} width={w * 2} height="5.2" rx="1.4" {...line} fill="#fff" strokeWidth="1.2" />
+        <path d={`M${x - w},${y} L${x + w},${y} ${seams}`} {...line} strokeWidth="0.7" />
       </>
     );
   }

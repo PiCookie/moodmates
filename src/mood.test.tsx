@@ -81,6 +81,12 @@ describe('Moodmate: Gesicht, Wetter und Färbung sind unabhängig', () => {
     }
   });
 
+  it.each(['owl', 'cat'] as const)('%s kneift beim Frieren beide Augen zu, mit oder ohne Mund', (type) => {
+    const { container } = render(<MoodmateSprite type={type} design="v2" mood="cold" />);
+
+    expect(container.querySelectorAll('path[stroke-width="1.8"]')).toHaveLength(2);
+  });
+
   it('zeigt alte Werte wie "warm" als neutrales Gesicht', () => {
     expect(drawing({ mood: 'warm' as 'neutral' })).toBe(drawing({ mood: 'neutral' }));
   });

@@ -103,10 +103,10 @@ export function Meerkat({ mood, tint, warm, size = 80, blinking = false, ariaLab
       {/* ── Frozen X-Augen (weiß auf dunklen Ringen) ── */}
       {mood === 'frozen' && (
         <>
-          <line x1="21" y1="22" x2="29" y2="30" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-          <line x1="29" y1="22" x2="21" y2="30" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-          <line x1="35" y1="22" x2="43" y2="30" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-          <line x1="43" y1="22" x2="35" y2="30" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="22" y1="23" x2="28" y2="29" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="28" y1="23" x2="22" y2="29" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="36" y1="23" x2="42" y2="29" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="42" y1="23" x2="36" y2="29" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
         </>
       )}
 
