@@ -4,7 +4,9 @@
  * Erkennungsmerkmale: schwarz mit weißen Augenflecken und weißem Bauch, hohe Rückenflosse.
  */
 
+import { useContext } from 'react';
 import type { Shade, AnimalProps } from '../../shared';
+import { WearContext } from '../../wear';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetWrapScarf, PetBlush,
 } from '../../petParts';
@@ -26,6 +28,9 @@ export function KillerWhaleV2({ mood, tint, warm, size = 80, blinking = false, a
   const fur = FUR[tint];
   const light = LIGHT[tint];
 
+  // Unter einer Kopfbedeckung bleibt die Fontäne weg, sie ragte sonst darüber hinaus
+  const covered = useContext(WearContext).outfit?.head !== undefined;
+
   return (
     <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
@@ -35,7 +40,7 @@ export function KillerWhaleV2({ mood, tint, warm, size = 80, blinking = false, a
       <path d="M27,30 C30,17 37,10 47,8 C44,16 43,26 47,35 Z" fill={fur} {...line} />
 
       {/* ── Wasserfontäne ── */}
-      {warm && (
+      {warm && !covered && (
         <>
           <path d="M27,26 C26,20 22,17 18,20 M27,26 L27,12 M27,26 C28,20 32,17 36,20" {...line} strokeWidth="4.6" />
           <path d="M27,26 C26,20 22,17 18,20 M27,26 L27,12 M27,26 C28,20 32,17 36,20" stroke="#8fd3f4" strokeWidth="2.4" strokeLinecap="round" />

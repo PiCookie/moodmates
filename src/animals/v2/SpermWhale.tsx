@@ -4,7 +4,9 @@
  * Erkennungsmerkmale: riesiger kastenförmiger Kopf, faltige Haut, Fontäne.
  */
 
+import { useContext } from 'react';
 import type { Shade, AnimalProps } from '../../shared';
+import { WearContext } from '../../wear';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetWrapScarf, PetBlush,
 } from '../../petParts';
@@ -19,13 +21,16 @@ const FUR: Record<Shade, string> = {
 export function SpermWhaleV2({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[tint];
 
+  // Unter einer Kopfbedeckung bleibt die Fontäne weg, sie ragte sonst darüber hinaus
+  const covered = useContext(WearContext).outfit?.head !== undefined;
+
   return (
     <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
       <PetIcicles y={66} />
 
       {/* ── Fontäne ── */}
-      {warm && (
+      {warm && !covered && (
         <>
           <path d="M23,24 C22,18 18,15 14,18 M23,24 L23,11 M23,24 C24,18 28,15 32,18" {...line} strokeWidth="4.6" />
           <path d="M23,24 C22,18 18,15 14,18 M23,24 L23,11 M23,24 C24,18 28,15 32,18" stroke="#8fd3f4" strokeWidth="2.4" strokeLinecap="round" />
