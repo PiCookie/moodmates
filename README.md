@@ -170,14 +170,13 @@ All species are finished, so `COMING_SOON_PET_TYPES` is currently empty. A futur
 finished yet would be listed there: the demo and the picture above show it blurred, and `randomPetType()` does not
 pick it.
 
-## Limitations (0.x)
+## Limitations
 
 - The faces and weathers are fixed lists, and so are the event kinds (`first-frost`, `first-summer`,
   `heat-record`, `back-online`). The speech phrases are about comfort, not about the weather, but the phrases of
   the first three events still are; pass your own via `messages`.
 - `Moodmate` blinks and hops on a fixed schedule. The speech can be switched off with `talk={false}`. Use `MoodmateSprite` for a silent picture.
 - All 92 species are in one bundle (about 350 kB minified, 80 kB gzip, with both languages).
-- The API may still change before 1.0.
 
 ## Accessibility
 
