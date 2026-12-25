@@ -14,6 +14,8 @@
  *   frozen    < 0 °C  X-Augen, Eiszapfen, Schal, starkes Zittern
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import { OUTLINE, eyesOpen } from '../../shared';
 import {
@@ -41,6 +43,9 @@ const PTERANODON_ACCENT: Record<Shade, string> = {
 };
 
 export function PteranodonV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwindet der Kamm
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur    = PTERANODON_FUR[tint];
   const light  = PTERANODON_LIGHT[tint];
   const accent = PTERANODON_ACCENT[tint];
@@ -57,7 +62,7 @@ export function PteranodonV2({ mood, tint, size = 80, blinking = false, ariaLabe
       <path d="M25,46 C16,41 8,37 2,35 M41,46 C50,41 58,37 64,35" {...line} strokeWidth="3" />
 
       {/* ── Kamm ── */}
-      <path d="M34,19 C43,12 52,9 63,10 C55,16 52,23 45,31 Z" fill={accent} {...line} />
+      {!hatted && <path d="M34,19 C43,12 52,9 63,10 C55,16 52,23 45,31 Z" fill={accent} {...line} />}
 
       {/* ── Körper mit hellem Bauch ── */}
       <path d="M24,45 C19,54 20,69 27,73 L39,73 C46,69 47,54 42,45 Z" fill={fur} {...line} />
@@ -68,7 +73,7 @@ export function PteranodonV2({ mood, tint, size = 80, blinking = false, ariaLabe
       <ellipse cx="39.5" cy="74" rx="5.5" ry="3" fill={accent} {...line} />
 
       {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
-      <PetScarf x={18} y={47.5} width={30} knotCx={44} knotCy={54.5} />
+      <PetScarf x={18} y={44} width={30} knotCx={44} knotCy={51} />
 
       {/* ── Kopf ── */}
       <circle cx="33" cy="32" r="16" fill={fur} {...line} />

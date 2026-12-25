@@ -120,7 +120,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   trex: {
     v1: { mouth: [28, 46, 7], sweat: [19, 17.5], head: { x: 28, y: 14, w: 28, capY: 13.5 }, eyes: [[21, 28], [35, 28]], lens: 5.5 },
-    v2: { mouth: [33, 45, 6], sweat: [24, 18.5], head: { x: 33, y: 15, w: 24.5, capY: 14.5 }, eyes: [[23.5, 29], [42.5, 29]], lens: 5.5 },
+    v2: { mouth: [33, 45, 6], sweat: [24, 18.5], head: { x: 33, y: 15, w: 24.5, capY: 14.5, beanie: { y: 14.5, w: 34, height: 19 }, hat: { y: 16, w: 42, height: 20 } }, eyes: [[23.5, 29], [42.5, 29]], lens: 5.5 },
   },
   triceratops: {
     v1: { mouth: [30, 51, 6], head: { x: 30, y: 24, w: 21, capY: 21.5 }, eyes: [[23, 36], [37, 36]], lens: 5.5 },
@@ -132,15 +132,15 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   brachiosaurus: {
     v1: { mouth: [14, 22.3, 4], sweat: [14, 14.5], head: { x: 14, y: 0, w: 16, capY: -1.5 }, eyes: [[9, 13], [19, 13]], lens: 3.5 },
-    v2: { mouth: [33, 29, 6], sweat: [30, 11], head: { x: 33, y: 8.5, w: 19.5, capY: 4.5 }, eyes: [[26.5, 19], [39.5, 19]], lens: 5 },
+    v2: { mouth: [33, 29, 6], sweat: [30, 11], head: { x: 33, y: 8.5, w: 19.5, capY: 4.5, beanie: { y: 5, w: 28, height: 15 }, hat: { y: 5.5, w: 35, height: 15 } }, eyes: [[26.5, 19], [39.5, 19]], lens: 5 },
   },
   pteranodon: {
     v1: { mouth: [33, 46.3, 5], sweat: [30, 33], head: { x: 28, y: 28, w: 16, capY: 25.5 }, eyes: [[28, 40]], lens: 6.5 },
-    v2: { sweat: [30, 21.5], head: { x: 33, y: 16, w: 21, capY: 14.5 }, eyes: [[25, 29], [41, 29]], lens: 5.5 },
+    v2: { sweat: [30, 21.5], head: { x: 33, y: 16, w: 21, capY: 14.5, beanie: { y: 13, w: 34, height: 18 }, hat: { y: 15, w: 34, height: 16 } }, eyes: [[25, 29], [41, 29]], lens: 5.5 },
   },
   ankylosaurus: {
     v1: { mouth: [11, 66.3, 5], sweat: [11.5, 48.5], head: { x: 11.5, y: 45, w: 16, capY: 39.5 }, eyes: [[7, 54], [16, 54]], lens: 3.5 },
-    v2: { mouth: [33, 60, 6], head: { x: 33, y: 37, w: 22, capY: 34.5 }, eyes: [[24.5, 49], [41.5, 49]], lens: 5.5 },
+    v2: { mouth: [33, 60, 6], head: { x: 33, y: 37, w: 22, capY: 34.5, beanie: { y: 33, w: 35, height: 18 }, hat: { y: 35, w: 34, height: 16 } }, eyes: [[24.5, 49], [41.5, 49]], lens: 5.5 },
   },
   shark: {
     v1: { sweat: [39, 46], head: { x: 26.5, y: 47, w: 28, capY: 43 }, eyes: [[26.5, 57.5]], lens: 6.5 },
