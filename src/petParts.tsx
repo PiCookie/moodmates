@@ -177,11 +177,12 @@ export function PetScarf({ x, y, width, knotCx, knotCy, small = false }: ScarfPr
   const h     = small ? 9   : 10;
   const rx    = small ? 4.5 : 5;
   const knotR = small ? 5   : 6;
+  const edge = { stroke: OUTLINE, strokeWidth: 1.4 };
   return (
     <>
-      <rect x={x} y={y} width={width} height={h} rx={rx} fill="#ef4444" />
+      <rect x={x} y={y} width={width} height={h} rx={rx} fill="#ef4444" {...edge} />
       <rect x={x} y={y + 4} width={width} height="3" rx="1.5" fill="#dc2626" opacity="0.3" />
-      <circle cx={knotCx} cy={knotCy} r={knotR}   fill="#ef4444" />
+      <circle cx={knotCx} cy={knotCy} r={knotR}   fill="#ef4444" {...edge} />
       <circle cx={knotCx} cy={knotCy} r={knotR - 2.5} fill="#dc2626" opacity="0.35" />
     </>
   );

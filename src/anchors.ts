@@ -263,16 +263,16 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { mouth: [33, 41.5, 6], sweat: [26, 20], head: { x: 33, y: 17, w: 22, capY: 15 }, eyes: [[26, 29.5], [40, 29.5]], lens: 5.5 },
   },
   bee: {
-    v2: { mouth: [33, 39.5, 6], sweat: [25.5, 19.5], head: { x: 33, y: 15, w: 23 }, eyes: [[25.5, 30], [40.5, 30]], lens: 5.5 },
+    v2: { mouth: [33, 39.5, 6], sweat: [25.5, 19.5], head: { x: 33, y: 15, w: 23, beanie: { y: 14, w: 31, height: 19 }, hat: { y: 17.5, w: 37, height: 19 } }, eyes: [[25.5, 30], [40.5, 30]], lens: 5.5 },
   },
   ladybug: {
-    v2: { mouth: [33, 39.5, 6], head: { x: 33, y: 18, w: 17, capY: 15 }, eyes: [[26.5, 29.5], [39.5, 29.5]], lens: 5 },
+    v2: { mouth: [33, 39.5, 6], head: { x: 33, y: 18, w: 17, capY: 15, beanie: { y: 14, w: 32, height: 19 }, hat: { y: 17.5, w: 38, height: 20 } }, eyes: [[26.5, 29.5], [39.5, 29.5]], lens: 5 },
   },
   butterfly: {
-    v2: { mouth: [33, 39, 6], sweat: [26.5, 20.5], head: { x: 33, y: 15.5, w: 19 }, eyes: [[26.5, 30.5], [39.5, 30.5]], lens: 5 },
+    v2: { mouth: [33, 39, 6], sweat: [26.5, 20.5], head: { x: 33, y: 15.5, w: 19, beanie: { y: 15.5, w: 29, height: 19 }, hat: { y: 15.5, w: 36, height: 20 } }, eyes: [[26.5, 30.5], [39.5, 30.5]], lens: 5 },
   },
   snail: {
-    v2: { mouth: [21, 40.5, 6], sweat: [13.5, 21], head: { x: 21, y: 18.5, w: 21, capY: 16.5 }, eyes: [[14.5, 31], [27.5, 31]], lens: 5 },
+    v2: { mouth: [21, 40.5, 6], sweat: [13.5, 21], head: { x: 21, y: 18.5, w: 21, capY: 16.5, beanie: { y: 16, w: 30, height: 19 }, hat: { y: 18, w: 37, height: 20 } }, eyes: [[14.5, 31], [27.5, 31]], lens: 5 },
   },
   horse: {
     v2: { mouth: [33, 49, 6], head: { x: 33, y: 15, w: 21, beanie: { y: 14.5, w: 30, height: 20 }, hat: { y: 17.5, w: 38, height: 21 } }, eyes: [[25, 31], [41, 31]], lens: 5.5 },

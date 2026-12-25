@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: gestreifter Hinterleib mit Stachel, durchsichtige Flügel, Fühler.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -31,6 +33,9 @@ const WING: Record<Shade, string> = {
 };
 
 export function Bee({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Fühler, sonst ragen sie daneben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const yellow = YELLOW[tint];
   const stripe = STRIPE[tint];
 
@@ -67,8 +72,10 @@ export function Bee({ mood, tint, size = 80, blinking = false, ariaLabel }: Anim
       ))}
 
       {/* ── Fühler ── */}
-      <path d="M27,17 C26,10 22,7 18,7 M39,17 C40,10 44,7 48,7" {...line} />
-      {[18, 48].map((cx) => <circle key={cx} cx={cx} cy="7" r="2.8" fill={stripe} {...line} />)}
+      {!hatted && <>
+        <path d="M27,17 C26,10 22,7 18,7 M39,17 C40,10 44,7 48,7" {...line} />
+        {[18, 48].map((cx) => <circle key={cx} cx={cx} cy="7" r="2.8" fill={stripe} {...line} />)}
+      </>}
 
       {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
       <PetScarf x={19} y={45} width={28} knotCx={44} knotCy={51} small />
