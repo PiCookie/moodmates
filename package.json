@@ -1,6 +1,6 @@
 {
   "name": "moodmates",
-  "version": "0.11.1",
+  "version": "1.0.0",
   "type": "module",
   "description": "Animated SVG animals and people that show a mood. 92 species, speech bubbles, a mood history bar. React 19, no dependencies, English and German texts built in.",
   "keywords": [

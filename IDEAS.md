@@ -225,5 +225,6 @@ imports no packages.
 `moodmates/styles.css`, classes prefixed `mm-`, `prefers-reduced-motion` respected, two CSS variables
 (`--mm-name-color`, `--mm-legend-color`). No Tailwind needed.
 
-**Version 0.x until the API settles.**
-The API changed several times before the first release. `1.0.0` is a promise of stability, so it waits.
+**Version 1.0.0 after the review of all 92 species.**
+The API changed several times during 0.x. With `1.0.0` it is a promise of stability: a breaking change needs a new
+major version. The event kinds are still about the weather; new ones can be added in a minor version.
