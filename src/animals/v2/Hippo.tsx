@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: sehr breite Schnauze, winzige Ohren, zwei Zähnchen, sichtbare Sohlen.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -31,6 +33,9 @@ const MUZZLE: Record<Shade, string> = {
 };
 
 export function HippoV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Ohren, sonst ragen sie daneben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const light = LIGHT[tint];
   const muzzle = MUZZLE[tint];
@@ -58,7 +63,7 @@ export function HippoV2({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       <FrontLegs fur={fur} top={60} />
 
       {/* ── Kleine Ohren ── */}
-      {[19, 47].map((cx) => (
+      {!hatted && [19, 47].map((cx) => (
         <g key={cx}>
           <ellipse cx={cx} cy="19" rx="5" ry="5.5" fill={fur} {...line} />
           <ellipse cx={cx} cy="19" rx="2.4" ry="2.9" fill={PINK} />
@@ -66,7 +71,7 @@ export function HippoV2({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       ))}
 
       {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
-      <PetScarf x={17} y={55} width={32} knotCx={46} knotCy={62} />
+      <PetScarf x={13} y={52.5} width={40} knotCx={50} knotCy={59.5} />
 
       {/* ── Kopf und breite Schnauze in einem Umriss ── */}
       <path d="M33,17 C43,17 49,23 49,33 C49,35 49,36 49.5,37 C55,39 57,43 56,48 C54,55 45,57 33,57 C21,57 12,55 10,48 C9,43 11,39 16.5,37 C17,36 17,35 17,33 C17,23 23,17 33,17 Z" fill={fur} {...line} />

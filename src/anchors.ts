@@ -52,7 +52,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   lion: {
     v1: { mouth: [34, 51, 12], sweat: [22, 23.5], head: { x: 32, y: 24, w: 21, capY: 19.5 }, eyes: [[24.5, 34], [39.5, 34]], lens: 5.5 },
-    v2: { mouth: [33, 47, 6], head: { x: 33, y: 21, w: 21, capY: 18.5 }, eyes: [[25, 33], [41, 33]], lens: 5.5 },
+    v2: { mouth: [33, 47, 6], head: { x: 33, y: 21, w: 21, capY: 18.5, beanie: { y: 18.5, w: 34, height: 21 }, hat: { y: 20, w: 43, height: 22 } }, eyes: [[25, 33], [41, 33]], lens: 5.5 },
   },
   capybara: {
     v1: { mouth: [33, 42, 9], sweat: [32, 25.5], head: { x: 33, y: 14, w: 22, capY: 12.5 }, eyes: [[24, 27], [42, 27]], lens: 5.5 },
@@ -72,11 +72,11 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   hippo: {
     v1: { mouth: [33, 54, 9], sweat: [28, 23], head: { x: 32, y: 16, w: 22, capY: 14.5 }, eyes: [[24, 29], [40, 29]], lens: 5.5 },
-    v2: { mouth: [33, 50, 6], sweat: [29, 22], head: { x: 33, y: 17, w: 28, capY: 14.5 }, eyes: [[25, 29], [41, 29]], lens: 5.5 },
+    v2: { mouth: [33, 50, 6], sweat: [29, 22], head: { x: 33, y: 17, w: 28, capY: 14.5, beanie: { y: 14.5, w: 35, height: 20 }, hat: { y: 16, w: 38, height: 19 } }, eyes: [[25, 29], [41, 29]], lens: 5.5 },
   },
   meerkat: {
     v1: { mouth: [32, 36, 6], head: { x: 32, y: 14, w: 17, capY: 11.5 }, darkEyes: true, eyes: [[25, 26], [39, 26]], lens: 5.5 },
-    v2: { mouth: [33, 39.5, 6], sweat: [30, 18.5], head: { x: 33, y: 13, w: 19.5, capY: 12 }, eyes: [[25.5, 26.5], [40.5, 26.5]], lens: 5.5 },
+    v2: { mouth: [33, 39.5, 6], sweat: [30, 18.5], head: { x: 33, y: 13, w: 19.5, capY: 12, beanie: { y: 12, w: 31, height: 19 }, hat: { y: 13.5, w: 37, height: 19 } }, eyes: [[25.5, 26.5], [40.5, 26.5]], lens: 5.5 },
   },
   bear: {
     v1: { mouth: [32, 43, 5], head: { x: 32, y: 17, w: 26, capY: 16.5 }, eyes: [[26.5, 31], [37.5, 31]], lens: 4 },
@@ -254,13 +254,13 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { mouth: [33, 40, 6], head: { x: 33, y: 15, w: 19, beanie: { y: 18, w: 31, height: 23 }, hat: { y: 19.5, w: 36, height: 23 } }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
   },
   giraffe: {
-    v2: { mouth: [33, 33.4, 4.7], sweat: [29, 11], head: { x: 33, y: 9.5, w: 16, capY: 5.5 }, eyes: [[27, 20], [39, 20]], lens: 4.5 },
+    v2: { mouth: [33, 33.4, 4.7], sweat: [29, 11], head: { x: 33, y: 9.5, w: 16, capY: 5.5, beanie: { y: 6, w: 25, height: 14 }, hat: { y: 7.5, w: 32, height: 15 } }, eyes: [[27, 20], [39, 20]], lens: 4.5 },
   },
   zebra: {
-    v2: { mouth: [33, 49, 6], head: { x: 33, y: 16, w: 21 }, eyes: [[25, 32], [41, 32]], lens: 5.5 },
+    v2: { mouth: [33, 49, 6], head: { x: 33, y: 16, w: 21, beanie: { y: 17, w: 34, height: 21 }, hat: { y: 18.5, w: 42, height: 22 } }, eyes: [[25, 32], [41, 32]], lens: 5.5 },
   },
   monkey: {
-    v2: { mouth: [33, 41.5, 6], sweat: [26, 20], head: { x: 33, y: 17, w: 22, capY: 15 }, eyes: [[26, 29.5], [40, 29.5]], lens: 5.5 },
+    v2: { mouth: [33, 41.5, 6], sweat: [26, 20], head: { x: 33, y: 17, w: 22, capY: 15, beanie: { y: 15, w: 34, height: 20 }, hat: { y: 16.5, w: 41, height: 21 } }, eyes: [[26, 29.5], [40, 29.5]], lens: 5.5 },
   },
   bee: {
     v2: { mouth: [33, 39.5, 6], sweat: [25.5, 19.5], head: { x: 33, y: 15, w: 23, beanie: { y: 14, w: 31, height: 19 }, hat: { y: 17.5, w: 37, height: 19 } }, eyes: [[25.5, 30], [40.5, 30]], lens: 5.5 },
@@ -329,7 +329,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { sweat: [27, 19], head: { x: 33, y: 12.5, w: 22, beanie: { y: 15, w: 30, height: 21 }, hat: { y: 16, w: 37, height: 22 } }, eyes: [[25, 28], [41, 28]], lens: 5.5 },
   },
   crocodile: {
-    v2: { mouth: [33, 42, 19], sweat: [32, 22], head: { x: 33, y: 12, w: 27.5, capY: 8.5 }, eyes: [[24, 23], [42, 23]], lens: 5.5 },
+    v2: { sweat: [32, 22], head: { x: 33, y: 12, w: 27.5, capY: 8.5 }, eyes: [[24, 23], [42, 23]], lens: 5.5 },
   },
   flamingo: {
     v2: { sweat: [29.5, 12], head: { x: 30, y: 6.5, w: 18, capY: 3.5 }, eyes: [[23.5, 18], [36.5, 18]], lens: 5 },

@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: langer Hals, braune Flecken, zwei Hörnchen mit Knubbeln, breite helle Schnauze.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -31,6 +33,9 @@ const MUZZLE: Record<Shade, string> = {
 };
 
 export function Giraffe({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Hörnchen, sonst ragen sie dahinter heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const spot = SPOT[tint];
 
@@ -72,7 +77,7 @@ export function Giraffe({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       <g transform="translate(33 3) scale(0.78) translate(-33 -3)">
       {/* ── Ohren und Hörnchen ── */}
       <path d="M22,19 C16,13 10,13 7,15 C9,21 15,24 21,24 Z M44,19 C50,13 56,13 59,15 C57,21 51,24 45,24 Z" fill={fur} {...line} />
-      {[26.5, 39.5].map((cx) => (
+      {!hatted && [26.5, 39.5].map((cx) => (
         <g key={cx}>
           <path d={`M${cx},15 L${cx},6`} {...line} strokeWidth="4.6" />
           <path d={`M${cx},15 L${cx},6`} stroke={fur} strokeWidth="2.2" strokeLinecap="round" />

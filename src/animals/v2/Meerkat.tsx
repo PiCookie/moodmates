@@ -66,7 +66,7 @@ export function MeerkatV2({ mood, tint, size = 80, blinking = false, ariaLabel }
       ))}
 
       {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
-      <PetScarf x={21} y={42} width={24} knotCx={43} knotCy={48} small />
+      <PetScarf x={21} y={39.5} width={24} knotCx={43} knotCy={45.5} small />
 
       {/* ── Kopf mit Augenflecken und spitzer Schnauze ── */}
       <path d="M33,13 C43,13 48,20 48,28 C48,35 41,39 37,43 C35,45 31,45 29,43 C25,39 18,35 18,28 C18,20 23,13 33,13 Z" fill={fur} {...line} />
