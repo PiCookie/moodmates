@@ -85,7 +85,7 @@ function Eyes({ item, eyes, lens, temples = true }: EyesProps) {
   );
 }
 
-function Hand({ item, at, micTilt = 22, umbrellaTilt }: { item: NonNullable<Outfit['hand']>; at: [number, number]; micTilt?: number; umbrellaTilt?: number }) {
+function Hand({ item, at, micTilt = 22, umbrellaTilt, umbrellaShift = 0 }: { item: NonNullable<Outfit['hand']>; at: [number, number]; micTilt?: number; umbrellaTilt?: number; umbrellaShift?: number }) {
   const [x, y] = at;
   // Zur Seite, auf der er es hält: das Mikrofon neigt sich zum Gesicht, der Schirm davon weg
   const side = x < 33 ? -1 : 1;
@@ -104,7 +104,7 @@ function Hand({ item, at, micTilt = 22, umbrellaTilt }: { item: NonNullable<Outf
   }
   // Der Schirm steht etwas weiter außen und ragt über den Kopf, damit er das Gesicht frei lässt
   const own = umbrellaTilt !== undefined;
-  const gx = own ? x : x + 5 * side;
+  const gx = (own ? x : x + 5 * side) + umbrellaShift;
   const top = y - (central || own ? 52 : 46);
   return (
     <g transform={`rotate(${umbrellaTilt ?? (central ? 27 : 19) * side} ${gx} ${y})`}>
@@ -125,7 +125,7 @@ export function OutfitLayer({ outfit, anchor }: { outfit?: Outfit; anchor?: Anch
     <>
       {outfit.eyes && <Eyes item={outfit.eyes} eyes={anchor.eyes} lens={anchor.lens} temples={anchor.temples} />}
       {outfit.head && <Head item={outfit.head} head={anchor.head} />}
-      {outfit.hand && anchor.hand && <Hand item={outfit.hand} at={outfit.hand === 'umbrella' ? anchor.umbrella ?? anchor.hand : anchor.hand} micTilt={anchor.micTilt} umbrellaTilt={anchor.umbrellaTilt} />}
+      {outfit.hand && anchor.hand && <Hand item={outfit.hand} at={outfit.hand === 'umbrella' ? anchor.umbrella ?? anchor.hand : anchor.hand} micTilt={anchor.micTilt} umbrellaTilt={anchor.umbrellaTilt} umbrellaShift={anchor.umbrellaShift} />}
     </>
   );
 }
