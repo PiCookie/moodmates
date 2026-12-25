@@ -19,13 +19,15 @@ import { OutfitLayer } from './outfitParts';
 interface SvgProps {
   /** Was über dem Mund der Stimmungen liegen muss, etwa ein Schnurrbart */
   overFace?: ReactNode;
+  /** Was noch vor der Kleidung liegen muss, etwa ein Stoßzahn vor der Brille */
+  overWear?: ReactNode;
   size: number;
   ariaLabel: string;
   children: ReactNode;
   viewBoxWidth?: number;
 }
 
-export function PetSvg({ size, ariaLabel, children, viewBoxWidth = 66, overFace }: SvgProps) {
+export function PetSvg({ size, ariaLabel, children, viewBoxWidth = 66, overFace, overWear }: SvgProps) {
   const { outfit, effects, anchor, shivering, mood, blinking } = useContext(WearContext);
   return (
     <svg
@@ -44,6 +46,7 @@ export function PetSvg({ size, ariaLabel, children, viewBoxWidth = 66, overFace 
       {children}
       <FaceLayer mood={mood} anchor={anchor} blinking={blinking}>{overFace}</FaceLayer>
       <OutfitLayer outfit={outfit} anchor={anchor} />
+      {overWear}
       {effects?.includes('sweat') && <PetSweat anchor={anchor} />}
     </svg>
   );
@@ -193,8 +196,9 @@ export function PetScarf({ x, y, width, knotCx, knotCy, small = false, thin = fa
 /**
  * Schal für Tiere ohne Hals: ein Band, das der Körperform folgt, mit flatterndem Fransenende.
  * `band` ist die Mittellinie um den Körper, `tail` die des losen Endes, `fringe` die Fransen.
+ * Ohne `band` ist nur das lose Ende zu sehen.
  */
-export function PetWrapScarf({ band, tail, fringe }: { band: string; tail: string; fringe: string }) {
+export function PetWrapScarf({ band, tail, fringe }: { band?: string; tail: string; fringe: string }) {
   const on = useContext(WearContext).outfit?.neck === 'scarf';
   if (!on) return null;
   const round = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
@@ -202,7 +206,7 @@ export function PetWrapScarf({ band, tail, fringe }: { band: string; tail: strin
     <>
       <path d={fringe} stroke={OUTLINE} strokeWidth="3" {...round} />
       <path d={fringe} stroke="#ef4444" strokeWidth="1.2" {...round} />
-      {[tail, band].map((d) => (
+      {[tail, band].filter((d) => d !== undefined).map((d) => (
         <g key={d}>
           <path d={d} stroke={OUTLINE} strokeWidth="9.4" {...round} />
           <path d={d} stroke="#ef4444" strokeWidth="6.6" {...round} />

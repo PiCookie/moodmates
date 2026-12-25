@@ -18,7 +18,7 @@ import type { Shade, AnimalProps } from '../../shared';
 import { OUTLINE, eyesOpen } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
-  PetSnowflakes, PetScarf, PetBlush,
+  PetSnowflakes, PetWrapScarf, PetBlush,
   PetFrozenEyes, 
 } from '../../petParts';
 
@@ -77,11 +77,13 @@ export function AnkylosaurusV2({ mood, tint, size = 80, blinking = false, ariaLa
         </g>
       ))}
 
-      {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
-      <PetScarf x={17} y={63} width={32} knotCx={46} knotCy={69} small />
-
       {/* ── Hörnchen und breiter Kopf ── */}
       <path d="M19,46 L11,37 L25,40 Z M47,46 L55,37 L41,40 Z" fill={IVORY} {...line} />
+      {/* Vom Schal schaut nur das lose Ende unter dem Kinn hervor */}
+      <PetWrapScarf
+        tail="M34,62 C36,64.5 37,67.5 38,70.5"
+        fringe="M35.8,73 L35.6,76 M38.6,72.8 L39.6,75.8 M41,71.5 L43,73.8"
+      />
       <path d="M33,37 C45,37 50,43 50,52 C50,62 43,66 33,66 C23,66 16,62 16,52 C16,43 21,37 33,37 Z" fill={fur} {...line} />
       <ellipse cx="33" cy="58" rx="11" ry="6.5" fill={light} />
 

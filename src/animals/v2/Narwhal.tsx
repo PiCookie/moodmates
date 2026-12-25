@@ -34,7 +34,11 @@ export function NarwhalV2({ mood, tint, size = 80, blinking = false, ariaLabel }
   const spot = SPOT[tint];
 
   return (
-    <PetSvg size={size} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel} overWear={<>
+      {/* ── Langer gedrehter Stoßzahn, sitzt als Nase mittig im Gesicht und liegt vor der Brille ── */}
+      <path d="M22.9,48.6 L0,45 L23.1,43.4 Q24.8,46 22.9,48.6 Z" fill={IVORY} {...line} strokeWidth="1.2" />
+      <path d="M18.6,47.4 L15.9,44.1 M14.7,46.8 L12.0,44.3 M10.8,46.3 L8.1,44.5 M6.9,45.8 L4.1,44.7" {...line} strokeWidth="0.9" />
+    </>}>
       <PetShadow cx={33} />
       <PetIcicles y={66} />
 
@@ -55,9 +59,6 @@ export function NarwhalV2({ mood, tint, size = 80, blinking = false, ariaLabel }
         <Face mood={mood} blinking={blinking} eyeY={40} eyeDx={7.5} mouthY={50} />
       </g>
       <PetBlush mood={mood} leftCx={11.5} rightCx={34.5} cy={48} rx={3} ry={2.2} />
-      {/* ── Langer gedrehter Stoßzahn, sitzt als Nase mittig im Gesicht ── */}
-      <path d="M22.9,48.6 L0,45 L23.1,43.4 Q24.8,46 22.9,48.6 Z" fill={IVORY} {...line} strokeWidth="1.2" />
-      <path d="M18.6,47.4 L15.9,44.1 M14.7,46.8 L12.0,44.3 M10.8,46.3 L8.1,44.5 M6.9,45.8 L4.1,44.7" {...line} strokeWidth="0.9" />
       <PetWrapScarf
         band="M37,27.5 C48,35 52,53 40,65"
         tail="M48,45 C53,48 56,43 60,46"
