@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { designsOf, PETS_WITH_V2 } from './designs';
+import { DESIGNS, designsOf, PETS_WITH_V2 } from './designs';
 import { MoodmateSprite } from './MoodmateSprite';
 import { ALL_PET_TYPES } from './pets';
 import type { PetType } from './pets';
@@ -23,8 +23,8 @@ describe('Zeichnungsversionen', () => {
     }
   });
 
-  it('zeigt ohne design die v1-Zeichnung', () => {
-    expect(markup('cat')).toBe(markup('cat', 'v1'));
+  it('zeigt ohne design die neueste Zeichnung', () => {
+    expect(markup('cat')).toBe(markup('cat', DESIGNS.at(-1)));
   });
 
   it.each(PETS_WITH_V2)('zeichnet %s in v2 anders als in v1', (type) => {

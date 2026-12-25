@@ -5,13 +5,13 @@ For React 19, no runtime dependencies, no Tailwind needed.
 
 **[Live demo](https://picookie.github.io/moodmates/demo/)**: all 92 species by category, every mood, outfits and effects, search, speech bubbles, a switch between `v1` (the first 45 species) and `v2` (all of them) and an enlarged view on tap that you can page through with the left and right arrow keys.
 
-**`v1`** (default):
-
-![All 45 species, one animal in every mood, weather and tint and in every piece of clothing, v1 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
-
-**`v2`** (`design="v2"`):
+**`v2`** (default):
 
 ![All 92 species, one animal in every mood, weather and tint and in every piece of clothing, v2 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates-v2.svg)
+
+**`v1`** (`design="v1"`):
+
+![All 45 species, one animal in every mood, weather and tint and in every piece of clothing, v1 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
 
 **Honest scope:** there are six faces and four kinds of weather. The weather is a cold-to-hot scale that fits
 anything you can place on that axis: a temperature, room climate, CPU or server load, a comfort level. More
@@ -66,7 +66,7 @@ Blinks, hops (when neutral or happy), shivers, talks from time to time and react
 
 | Prop | Type | Default | |
 |---|---|---|---|
-| `design` | `'v1' \| 'v2'` | `'v1'` | Drawing version, also on `MoodmateSprite`. The first 45 species exist in `v1` and `v2`, the ones added later from `v2` on (see `designsOf(type)`). A species with only one drawing shows it whatever `design` says. For hedgehog, capybara, elephant, bear, polar bear and the six dinosaurs, `v1` is the drawing from before 0.6.0 and `v2` the one redrawn for 0.6.0 |
+| `design` | `'v1' \| 'v2'` | newest (`'v2'`) | Drawing version, also on `MoodmateSprite`. The first 45 species exist in `v1` and `v2`, the ones added later from `v2` on (see `designsOf(type)`). A species with only one drawing shows it whatever `design` says. For hedgehog, capybara, elephant, bear, polar bear and the six dinosaurs, `v1` is the drawing from before 0.6.0 and `v2` the one redrawn for 0.6.0 |
 | `outfit` | `{ head?, eyes?, neck? }` | none | Clothing, also on `MoodmateSprite`, one item per place: `head` `'beanie'`, `'hat'`, `'crown'` or `'bow'`; `eyes` `'sunglasses'` or `'round-glasses'`; `neck` `'scarf'`. No mood puts clothing on by itself |
 | `effects` | `('snow' \| 'icicles' \| 'sun' \| 'sweat')[]` | none | Extras around the moodmate, in addition to those of the weather; also on `MoodmateSprite` |
 | `type` | `PetType` | required | One of 92 species, see `ALL_PET_TYPES`; each belongs to one [category](#categories) |

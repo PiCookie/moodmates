@@ -146,9 +146,11 @@ species today.
   `MoodmateSprite`) and in the demo. `designsOf(type)` lists the versions of a species.
 - [x] **A species belongs to the design it was added in.** Species drawn only once in the newer style count as
   `v2`, not `v1`. Pickers, demo and overview pictures show a species from that design on. The library still draws it
-  for `design="v1"` (the default), so apps never show an empty spot.
+  for `design="v1"`, so apps never show an empty spot.
+- [x] **The newest design is the default** (0.11.0), in the library and the demo. Apps that want the old drawings
+  pass `design="v1"`.
 - [x] **The drawings from before 0.6.0 are back as "v1".** Hedgehog, capybara, elephant, bear, polar bear and the six
-  dinosaurs were overwritten when they were redrawn for 0.6.0. The old drawings come back as `v1` (the default), the
+  dinosaurs were overwritten when they were redrawn for 0.6.0. The old drawings come back as `v1` (the default then), the
   redrawn ones are their `v2`. Now every species has both versions. Note that `design="v1"` shows the old drawings
   of these eleven species again, unlike 0.6.0 and 0.7.0.
 

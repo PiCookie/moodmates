@@ -57,7 +57,7 @@ export interface MoodmateProps {
   tint?: Tint;
   size?: number;
   type: PetType;
-  /** Zeichnungsversion; Standard `'v1'`. Arten ohne zweite Version zeigen immer v1. */
+  /** Zeichnungsversion; Standard ist die neueste. Arten mit nur einer Zeichnung zeigen immer diese. */
   design?: Design;
   /** Kleidung; Kopfbedeckung und Brille gibt es noch nicht für jede Art */
   outfit?: Outfit;
