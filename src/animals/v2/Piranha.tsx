@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: runder Fisch mit rotem Bauch, Flossen und breitem Maul voller spitzer Zähnchen.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import { eyesOpen } from '../../shared';
 import {
@@ -31,6 +33,9 @@ const FIN: Record<Shade, string> = {
 };
 
 export function PiranhaV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwindet die Rückenflosse
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const belly = BELLY[tint];
   const fin = FIN[tint];
@@ -42,7 +47,7 @@ export function PiranhaV2({ mood, tint, size = 80, blinking = false, ariaLabel }
 
       {/* ── Schwanz-, Rücken- und Seitenflossen ── */}
       <path d="M27,66 C23,70 20,73 19,77 C25,77 30,75 33,72 C36,75 41,77 47,77 C46,73 43,70 39,66 Z" fill={fin} {...line} />
-      <path d="M23,21 C25,14 30,9 38,6 C37,11 40,16 45,21 Z" fill={fin} {...line} />
+      {!hatted && <path d="M23,21 C25,14 30,9 38,6 C37,11 40,16 45,21 Z" fill={fin} {...line} />}
       <path d="M13,42 C6,38 2,40 2,42 C4,46 3,50 2,54 C7,55 11,53 14,50 Z M53,42 C60,38 64,40 64,42 C62,46 63,50 64,54 C59,55 55,53 52,50 Z" fill={fin} {...line} />
 
       {/* ── Runder Körper mit rotem Bauch ── */}

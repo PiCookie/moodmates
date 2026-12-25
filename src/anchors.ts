@@ -56,7 +56,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   capybara: {
     v1: { mouth: [33, 42, 9], sweat: [32, 25.5], head: { x: 33, y: 14, w: 22, capY: 12.5 }, eyes: [[24, 27], [42, 27]], lens: 5.5 },
-    v2: { mouth: [33, 46.5, 6], sweat: [20.5, 25.5], head: { x: 33, y: 21, w: 26.5, capY: 20.5 }, eyes: [[21, 35], [45, 35]], lens: 5.5 },
+    v2: { mouth: [33, 46.5, 6], sweat: [20.5, 25.5], head: { x: 33, y: 21, w: 26.5, capY: 20.5, beanie: { y: 19, w: 33, height: 18 }, hat: { y: 20, w: 40, height: 19 } }, eyes: [[21, 35], [45, 35]], lens: 5.5 },
   },
   panda: {
     v1: { mouth: [32, 44, 6], darkEyes: true, head: { x: 32, y: 15, w: 26 }, eyes: [[25, 31], [39, 31]], lens: 5.5 },
@@ -100,11 +100,11 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   llama: {
     v1: { mouth: [32, 40, 5], head: { x: 32, y: 11, w: 16, capY: 9.5 }, eyes: [[25.5, 24], [38.5, 24]], lens: 5 },
-    v2: { mouth: [33, 34.5, 6], head: { x: 33, y: 13, w: 18, capY: 9.5 }, eyes: [[25, 24], [41, 24]], lens: 5.5 },
+    v2: { mouth: [33, 34.5, 6], head: { x: 33, y: 13, w: 18, capY: 9.5, beanie: { y: 11, w: 31, height: 18 }, hat: { y: 12.5, w: 38, height: 19 } }, eyes: [[25, 24], [41, 24]], lens: 5.5 },
   },
   sloth: {
     v1: { mouth: [33, 51, 9], sweat: [29.5, 33], head: { x: 32, y: 28, w: 18, capY: 24.5 }, darkEyes: true, eyes: [[25.5, 39], [38.5, 39]], lens: 5 },
-    v2: { mouth: [33, 50, 6], sweat: [24, 30], head: { x: 33, y: 28, w: 18, capY: 25 }, eyes: [[25.5, 39.5], [40.5, 39.5]], lens: 5.5 },
+    v2: { mouth: [33, 50, 6], sweat: [24, 30], head: { x: 33, y: 28, w: 18, capY: 25, beanie: { y: 26, w: 34, height: 19 }, hat: { y: 27.5, w: 42, height: 20 } }, eyes: [[25.5, 39.5], [40.5, 39.5]], lens: 5.5 },
   },
   hedgehog: {
     v1: { head: { x: 32, y: 40, w: 21, capY: 34.5 }, eyes: [[26, 49], [38, 49]], lens: 4.5 },
@@ -148,7 +148,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   piranha: {
     v1: { mouth: [32, 55, 10], sweat: [28.5, 22.5], head: { x: 32, y: 21, w: 27.5, capY: 18.5 }, eyes: [[22, 33], [42, 33]], lens: 5.5 },
-    v2: { mouth: [33, 51.5, 6], sweat: [22, 24], head: { x: 33, y: 16, w: 28 }, eyes: [[23, 34], [43, 34]], lens: 5.5 },
+    v2: { mouth: [33, 51.5, 6], sweat: [22, 24], head: { x: 33, y: 16, w: 28, beanie: { y: 15.5, w: 40, height: 20 }, hat: { y: 16.5, w: 48, height: 21 } }, eyes: [[23, 34], [43, 34]], lens: 5.5 },
   },
   'blue-whale': {
     v1: { head: { x: 15, y: 40, w: 20, bow: [15, 43], capY: 36 }, eyes: [[26.6, 56]], lens: 6.5 },
