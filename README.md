@@ -3,7 +3,7 @@
 Small animated SVG animals and people that show a mood. 92 species, speech bubbles, a mood history bar.
 For React 19, no runtime dependencies, no Tailwind needed.
 
-**[Live demo](https://picookie.github.io/moodmates/demo/)**: all 92 species by category, every mood, outfits and effects, search, speech bubbles, a switch between `v1` (the first 45 species) and `v2` (all of them) and an enlarged view on tap that you can page through with the left and right arrow keys.
+**[Live demo](https://picookie.github.io/moodmates/demo/)**: all 92 species by category, every mood, weather and tint, outfits and effects, search, speech bubbles, a switch between `v1` (the first 45 species) and `v2` (all of them) and an enlarged view on tap that you can page through with the left and right arrow keys.
 
 **`v2`** (default):
 
@@ -34,7 +34,7 @@ npm install moodmates
 
 Peer dependency: `react ^19`. Import `moodmates/styles.css` once in your app.
 
-## Moods
+## Mood, weather and tint
 
 Three things are chosen separately and combine freely:
 
@@ -97,10 +97,10 @@ An unknown `type` falls back to the cat.
 ### `<MoodHistoryBar>`: a colored bar with one segment per hour
 
 ```tsx
-<MoodHistoryBar moods={['cold', 'cold', 'neutral', 'warm', 'hot']} />  // weather or moods
+<MoodHistoryBar moods={['cold', 'cold', 'neutral', 'warm', 'hot']} />
 ```
 
-Props: `moods` (required), `language`, `messages`.
+Props: `moods` (required; each entry is a `Mood` or a `Weather`), `language`, `messages`.
 
 ## Languages
 
@@ -125,7 +125,7 @@ chosen `language`; fields you leave out come from that language (and from Englis
 |---|---|
 | `speech` | Phrases per mood and weather (`neutral`, `happy`, `sad`, `angry`, `cold`, `frozen`, `warm`, `hot`) |
 | `events` | Phrases per event kind |
-| `moodLabels` | Names of the moods (legend, tooltips, screen reader) |
+| `moodLabels` | Names of the moods and weathers (legend, tooltips, screen reader) |
 | `petNames` | Display name per species |
 | `categoryNames` | Display name per category |
 | `spriteLabel(petName, moodLabel)` | Screen reader label of the picture, e.g. "Cat: Warm" |
@@ -151,7 +151,7 @@ Every species belongs to exactly one category, for pickers and overviews: `human
 import { PET_CATEGORIES, petCategoryOf, petTypesIn, MESSAGES_EN } from 'moodmates/core';
 
 petCategoryOf('lion');                  // 'africa'
-petTypesIn('pets');                     // ['cat', 'dog', 'rabbit', 'hamster']
+petTypesIn('pets');                     // ['cat', 'dog', 'rabbit', 'hamster', 'mouse', 'guinea-pig', 'budgie']
 MESSAGES_EN.categoryNames['sea'];       // 'Sea'
 ```
 
