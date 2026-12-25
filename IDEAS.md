@@ -17,14 +17,7 @@ icon). **Package and project** is everything else: API, tooling, demo, docs and 
 New animals, faces and design changes that are decided. For a design change, write down the species, what
 should look different and why.
 
-- [ ] **Feelings, weather and tint as separate choices** (outfits are done, released in 0.10.0; the split into
-  `mood`, `weather` and `tint` and the faces happy, sad, angry and the new cold one are built). A breaking change.
-  - `mood` only chooses the face: neutral, happy, sad, angry, cold (squeezed eyes, chattering teeth where there is a mouth), frozen (X eyes).
-  - `weather` (optional: frozen, cold, warm, hot) brings snowflakes, icicles, sun, sweat, shivering and the weather
-    phrases, but no face, clothing or colour. Events such as first frost stay.
-  - `tint` (optional: blue, yellow) colours the figure; without it the species keeps its own colours.
-  - The history bar shows either feelings or weather. `effects` stays for single effects.
-  - Both designs, `v1` (45 species) and `v2` (all 92).
+Nothing open at the moment.
 
 ### Package and project
 
@@ -44,7 +37,7 @@ Ideas for new animals and for how existing ones could look or change.
 
 ### Package and project
 
-- [ ] Per-animal imports so apps that use one species do not ship all 92 (about 380 kB minified, 83 kB gzip
+- [ ] Per-animal imports so apps that use one species do not ship all 92 (about 350 kB minified, 80 kB gzip
   today).
 - [ ] More theming than the two CSS variables.
 - [ ] Checking the screen reader output with real assistive technology (every animal is a `role="img"`
@@ -59,7 +52,7 @@ Ideas for new animals and for how existing ones could look or change.
 - [ ] **Visible gaps in the API.** Apps notice these first. Each one is tracked in its own entry; tick this
   box when all of them are done:
   - ~~No way to switch the speech bubble off~~ and ~~no `onTap` callback~~: done, see "Done".
-  - The mood scale only goes from cold to hot: see "More moods" under Planned.
+  - ~~The mood scale only goes from cold to hot~~: done, mood, weather and tint are separate (0.11.0).
   - ~~The default phrases are about the weather~~: done for the speech phrases, see "Done". The event phrases
     (`first-frost`, `first-summer`, `heat-record`) still are; they belong to "More events" under Planned.
 
@@ -154,6 +147,12 @@ species today.
   redrawn ones are their `v2`. Now every species has both versions. Note that `design="v1"` shows the old drawings
   of these eleven species again, unlike 0.6.0 and 0.7.0.
 
+- [x] **Clothing to choose (0.10.0).** `outfit` puts a beanie, sun hat, crown or bow, sunglasses or round glasses
+  and a scarf on every species; `effects` adds snow, icicles, sun or sweat. No mood dresses the animal by itself.
+- [x] **Mood, weather and tint as separate choices (0.11.0).** `mood` is only the face (neutral, happy, sad,
+  angry, cold, frozen), `weather` (frozen, cold, warm, hot) brings the effects, shivering and weather phrases,
+  `tint` (blue, yellow) colours the figure. All species in `v1` and `v2`.
+
 ### Package and project
 
 - [x] **The demo shows an animal enlarged** when it is tapped, with its own mood buttons (0.6.0). The arrow keys (and two buttons) page through the animals in the order of the overview.
@@ -190,8 +189,8 @@ species today.
 ## Decisions made (why it looks like this)
 
 **The package knows moods, not data.**
-`Moodmate`, `MoodmateSprite` and `MoodHistoryBar` take a `mood`. Which temperature, score or event leads to
-which mood is decided by the app that uses the package. There is deliberately no `temperature` prop
+`Moodmate`, `MoodmateSprite` and `MoodHistoryBar` take moods and weathers. Which temperature, score or event
+leads to which of them is decided by the app that uses the package. There is deliberately no `temperature` prop
 (a test enforces that the word does not appear in the source). Reason: the thresholds are an opinion of the
 app, and the same animals should work for other data.
 
