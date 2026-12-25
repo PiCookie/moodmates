@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: Hörner, Flügel, geschuppter Bauch, Schwanz mit Pfeilspitze; Feueratem (warm) und Eisatem (frozen).
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -31,6 +33,9 @@ const ACCENT: Record<Shade, string> = {
 };
 
 export function DragonV2({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden Hörner und Stirnzacke
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const light = LIGHT[tint];
   const accent = ACCENT[tint];
@@ -66,11 +71,12 @@ export function DragonV2({ mood, tint, warm, size = 80, blinking = false, ariaLa
       <ellipse cx="42" cy="59" rx="3.8" ry="6" fill={fur} {...line} transform="rotate(30 42 59)" />
 
       {/* ── Hörner und Zacken ── */}
-      <path d="M21,22 C16,21 11,17 10,11 C14,14 20,14 27,18 Z M45,22 C50,21 55,17 56,11 C52,14 46,14 39,18 Z" fill={IVORY} {...line} />
-      <path d="M29.5,19 L33,12 L36.5,19 Z M15,32 L8,31 L14,39 Z M51,32 L58,31 L52,39 Z" fill={accent} {...line} />
+      {!hatted && <path d="M21,22 C16,21 11,17 10,11 C14,14 20,14 27,18 Z M45,22 C50,21 55,17 56,11 C52,14 46,14 39,18 Z" fill={IVORY} {...line} />}
+      {!hatted && <path d="M29.5,19 L33,12 L36.5,19 Z" fill={accent} {...line} />}
+      <path d="M15,32 L8,31 L14,39 Z M51,32 L58,31 L52,39 Z" fill={accent} {...line} />
 
       {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
-      <PetScarf x={17} y={50} width={32} knotCx={46} knotCy={57} />
+      <PetScarf x={17} y={47} width={32} knotCx={46} knotCy={54} />
 
       {/* ── Kopf mit breiter Schnauze ── */}
       <path d="M33,17 C45,17 52,25 52,35 C52,47 43,53 33,53 C23,53 14,47 14,35 C14,25 21,17 33,17 Z" fill={fur} {...line} />

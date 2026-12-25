@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: gedrehtes Horn, weißer Pferdekörper, Regenbogenmähne und -schweif (je Stimmung getönt), Hufe.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -38,6 +40,9 @@ const HORN: Record<Shade, string> = {
 };
 
 export function Unicorn({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden Ohren und Horn
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const coat = COAT[tint];
   const [m1, m2, m3] = MANE[tint];
 
@@ -57,8 +62,10 @@ export function Unicorn({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       <path d="M43,20 C49,23 51,28 49,33 C53,37 52,42 48,44 L43,32 Z" fill={m3} />
 
       {/* ── Ohren ── */}
-      <path d="M21,25 C17,19 17,13 19,11 C23,12 27,16 28,20 Z M45,25 C49,19 49,13 47,11 C43,12 39,16 38,20 Z" fill={coat} {...line} />
-      <path d="M21.5,21 C20,18 20,15.5 20.5,14.5 C22.5,15.5 24,17 25,19 Z M44.5,21 C46,18 46,15.5 45.5,14.5 C43.5,15.5 42,17 41,19 Z" fill={MUZZLE[tint]} />
+      {!hatted && <>
+        <path d="M21,25 C17,19 17,13 19,11 C23,12 27,16 28,20 Z M45,25 C49,19 49,13 47,11 C43,12 39,16 38,20 Z" fill={coat} {...line} />
+        <path d="M21.5,21 C20,18 20,15.5 20.5,14.5 C22.5,15.5 24,17 25,19 Z M44.5,21 C46,18 46,15.5 45.5,14.5 C43.5,15.5 42,17 41,19 Z" fill={MUZZLE[tint]} />
+      </>}
 
       {/* ── Körper ── */}
       <path d="M22,48 C15,56 13,68 19,74 L47,74 C53,68 51,56 44,48 Z" fill={coat} {...line} />
@@ -75,7 +82,7 @@ export function Unicorn({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       ))}
 
       {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
-      <PetScarf x={19} y={51} width={28} knotCx={44} knotCy={57} small />
+      <PetScarf x={19} y={47.5} width={28} knotCx={44} knotCy={53.5} small />
 
       {/* ── Kopf ── */}
       <path d="M33,17 C43,17 49,24 49,33 C49,40 45,43 44,46 C43,52 38,54 33,54 C28,54 23,52 22,46 C21,43 17,40 17,33 C17,24 23,17 33,17 Z" fill={coat} {...line} />
@@ -85,8 +92,10 @@ export function Unicorn({ mood, tint, size = 80, blinking = false, ariaLabel }: 
       ))}
 
       {/* ── Stirnlocke und gedrehtes Horn ── */}
-      <path d="M29.5,19 L33,1 L36.5,19 Z" fill={HORN[tint]} {...line} strokeWidth="1.3" />
-      <path d="M31,13 L35,11 M30.4,16.5 L35.8,14.5 M32,8.5 L34,7.2" {...line} strokeWidth="0.9" opacity="0.6" />
+      {!hatted && <>
+        <path d="M29.5,19 L33,1 L36.5,19 Z" fill={HORN[tint]} {...line} strokeWidth="1.3" />
+        <path d="M31,13 L35,11 M30.4,16.5 L35.8,14.5 M32,8.5 L34,7.2" {...line} strokeWidth="0.9" opacity="0.6" />
+      </>}
       <path d="M33,17 C40,16 45,20 45,27 C41,26 38,24 37,22 C35,25 31,26 27,25 C28,20 30,17.5 33,17 Z" fill={m1} {...line} strokeWidth="1.2" />
       <path d="M33,18.5 C38,18.5 41,20.5 42.5,23.5 C39,23 36,20.5 33,21.5 Z" fill={m3} />
 

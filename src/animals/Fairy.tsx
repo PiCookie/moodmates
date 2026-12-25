@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: durchscheinende Flügel, Haarknoten mit Blume, Blütenkleid, Zauberstab mit Stern.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -36,6 +38,9 @@ const WING: Record<Shade, string> = {
 };
 
 export function Fairy({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden Haarknoten und Blüte
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const skin = SKIN[tint];
   const hair = HAIR[tint];
   const dress = DRESS[tint];
@@ -79,14 +84,16 @@ export function Fairy({ mood, tint, size = 80, blinking = false, ariaLabel }: An
       <PetScarf x={23} y={42.5} width={20} knotCx={40} knotCy={48.5} small />
 
       {/* ── Haarknoten, Kopf mit spitzen Ohren, Pony ── */}
-      <circle cx="33" cy="12" r="7" fill={hair} {...line} />
+      {!hatted && <circle cx="33" cy="12" r="7" fill={hair} {...line} />}
       <path d="M20,28 L12,24 L19,36 Z M46,28 L54,24 L47,36 Z" fill={skin} {...line} />
       <ellipse cx="33" cy="30" rx="14" ry="14.5" fill={skin} {...line} />
       <path d="M19,31 C17,19 24,14 33,14 C42,14 49,19 47,31 C45,26 43,23 41,21 C37,25 28,26 23,24 C21,26 20,28 19,31 Z" fill={hair} {...line} />
-      {[0, 72, 144, 216, 288].map((a) => (
-        <circle key={a} cx="43" cy="12.8" r="2.3" fill="#f9a8d4" {...line} strokeWidth="0.8" transform={`rotate(${a} 43 16)`} />
-      ))}
-      <circle cx="43" cy="16" r="1.8" fill="#fbbf24" />
+      {!hatted && <>
+        {[0, 72, 144, 216, 288].map((a) => (
+          <circle key={a} cx="43" cy="12.8" r="2.3" fill="#f9a8d4" {...line} strokeWidth="0.8" transform={`rotate(${a} 43 16)`} />
+        ))}
+        <circle cx="43" cy="16" r="1.8" fill="#fbbf24" />
+      </>}
 
       <PetSnowflakes left={{ x: 4, y: 14 }} right={{ x: 61, y: 14 }} />
       <PetSun />

@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: zotteliges helles Fell, blaugraues Gesicht, kleine Hörner, große Füße, lange Arme.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../wear';
 import type { Shade, AnimalProps } from '../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -38,6 +40,9 @@ const BODY = 'M33,10 C45,10 52,19 52,30 L55,34 L51,35 C52,39 51,42 49,45 C53,50 
 const ARM = 'M18,44 C9,48 3,58 3,69 L6,68 L7,73 L10,69 L13,73 C13,65 15,58 20,52';
 
 export function Yeti({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwinden die Hörner
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const skin = SKIN[tint];
 
@@ -47,7 +52,7 @@ export function Yeti({ mood, tint, size = 80, blinking = false, ariaLabel }: Ani
       <PetIcicles y={75} />
 
       {/* ── Hörner ── */}
-      <path d="M21,18 C17,15 16,11 18,7 C19,11 23,12 27,12.5 Z M45,18 C49,15 50,11 48,7 C47,11 43,12 39,12.5 Z" fill={HORN[tint]} {...line} />
+      {!hatted && <path d="M21,18 C17,15 16,11 18,7 C19,11 23,12 27,12.5 Z M45,18 C49,15 50,11 48,7 C47,11 43,12 39,12.5 Z" fill={HORN[tint]} {...line} />}
 
       {/* ── Kopf und Körper ── */}
       <path d={BODY} fill={fur} {...line} />
@@ -78,7 +83,7 @@ export function Yeti({ mood, tint, size = 80, blinking = false, ariaLabel }: Ani
 
       <Face mood={mood} blinking={blinking} eyeY={28.5} eyeDx={7} mouthY={38.5} />
       <PetBlush mood={mood} leftCx={22.5} rightCx={43.5} cy={36} rx={2.8} ry={2.1} />
-      <PetScarf x={18} y={45.5} width={30} knotCx={46} knotCy={51.5} small />
+      <PetScarf x={14} y={43} width={38} knotCx={50} knotCy={49} small />
     </PetSvg>
   );
 }
