@@ -24,8 +24,12 @@ export function SpermWhaleV2({ mood, tint, warm, size = 80, blinking = false, ar
   // Unter einer Kopfbedeckung bleibt die Fontäne weg, sie ragte sonst darüber hinaus
   const covered = useContext(WearContext).outfit?.head !== undefined;
 
+  // Die Brustflosse greift um den Schirmstiel, deshalb liegt sie dann noch einmal darüber
+  const holding = useContext(WearContext).outfit?.hand === 'umbrella';
+  const flipper = <path d="M35,58 C36,66 41,71 48,71 C47,66 45,62 44,57" fill={fur} {...line} />;
+
   return (
-    <PetSvg size={size} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel} overWear={holding && flipper}>
       <PetShadow cx={33} />
       <PetIcicles y={66} />
 
@@ -55,7 +59,7 @@ export function SpermWhaleV2({ mood, tint, warm, size = 80, blinking = false, ar
         fringe="M54,60.5 L52.5,64.5 M56.5,61.5 L56.5,66 M59,60.5 L60.5,64.5"
       />
       {/* Brustflosse zuletzt, damit sie über dem Schal liegt */}
-      <path d="M35,58 C36,66 41,71 48,71 C47,66 45,62 44,57" fill={fur} {...line} />
+      {flipper}
     </PetSvg>
   );
 }

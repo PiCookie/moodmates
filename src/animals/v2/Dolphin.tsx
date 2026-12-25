@@ -4,7 +4,9 @@
  * Erkennungsmerkmale: Schnabel, sichelförmige Rückenflosse, heller Bauch.
  */
 
+import { useContext } from 'react';
 import type { Shade, AnimalProps } from '../../shared';
+import { WearContext } from '../../wear';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetWrapScarf, PetBlush,
 } from '../../petParts';
@@ -26,8 +28,12 @@ export function DolphinV2({ mood, tint, size = 80, blinking = false, ariaLabel }
   const fur = FUR[tint];
   const light = LIGHT[tint];
 
+  // Die Brustflosse greift um den Schirmstiel, deshalb liegt sie dann noch einmal darüber
+  const holding = useContext(WearContext).outfit?.hand === 'umbrella';
+  const flipper = <path d="M31,57 C31,66 37,72 45,73 C43,68 42,62 41,57" fill={fur} {...line} />;
+
   return (
-    <PetSvg size={size} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel} overWear={holding && flipper}>
       <PetShadow cx={33} />
       <PetIcicles y={66} />
 
@@ -54,7 +60,7 @@ export function DolphinV2({ mood, tint, size = 80, blinking = false, ariaLabel }
         fringe="M54,60.5 L52.5,64.5 M56.5,61.5 L56.5,66 M59,60.5 L60.5,64.5"
       />
       {/* Brustflosse zuletzt, damit sie über dem Schal liegt */}
-      <path d="M31,57 C31,66 37,72 45,73 C43,68 42,62 41,57" fill={fur} {...line} />
+      {flipper}
     </PetSvg>
   );
 }

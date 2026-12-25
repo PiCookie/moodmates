@@ -85,12 +85,47 @@ function Eyes({ item, eyes, lens, temples = true }: EyesProps) {
   );
 }
 
+function Hand({ item, at, micTilt = 22, umbrellaTilt }: { item: NonNullable<Outfit['hand']>; at: [number, number]; micTilt?: number; umbrellaTilt?: number }) {
+  const [x, y] = at;
+  // Zur Seite, auf der er es hält: das Mikrofon neigt sich zum Gesicht, der Schirm davon weg
+  const side = x < 33 ? -1 : 1;
+  // Zwischen den Vorderpfoten sitzender Tiere: das Mikrofon steht gerade, der Schirm reicht weiter zur Seite
+  const central = x === 33;
+  if (item === 'microphone') {
+    return (
+      <g transform={`rotate(${central ? 0 : -micTilt * side} ${x} ${y})`}>
+        <rect x={x - 1.9} y={y - 6} width="3.8" height="14" rx="1.9" fill="#4b4b55" {...line} />
+        <circle cx={x} cy={y - 14} r="5" fill="#a8a29e" {...line} />
+        <path d={`M${x - 3.6},${y - 16} h7.2 M${x - 4.2},${y - 13} h8.4`} stroke={OUTLINE} strokeWidth="0.7" />
+        <rect x={x - 4.5} y={y - 9.5} width="9" height="7" rx="1.5" fill="#f97316" {...line} />
+        <circle cx={x} cy={y - 6} r="1.6" fill="#fff7ed" />
+      </g>
+    );
+  }
+  // Der Schirm steht etwas weiter außen und ragt über den Kopf, damit er das Gesicht frei lässt
+  const own = umbrellaTilt !== undefined;
+  const gx = own ? x : x + 5 * side;
+  const top = y - (central || own ? 52 : 46);
+  return (
+    <g transform={`rotate(${umbrellaTilt ?? (central ? 27 : 19) * side} ${gx} ${y})`}>
+      <path d={`M${gx},${top} V${y + 6} q0,4 ${-3.5 * (own ? -1 : side)},3`} {...line} strokeWidth="2" fill="none" />
+      <path
+        d={`M${gx - 19},${top + 3} C${gx - 19},${top - 19} ${gx + 19},${top - 19} ${gx + 19},${top + 3} Q${gx + 12.7},${top - 1} ${gx + 6.3},${top + 3} Q${gx},${top - 1} ${gx - 6.3},${top + 3} Q${gx - 12.7},${top - 1} ${gx - 19},${top + 3} Z`}
+        fill="#14b8a6" {...line}
+      />
+      <path d={`M${gx},${top - 12} C${gx - 7},${top - 8} ${gx - 6},${top} ${gx - 6.3},${top + 3} Q${gx},${top - 1} ${gx + 6.3},${top + 3} C${gx + 6},${top} ${gx + 7},${top - 8} ${gx},${top - 12} Z`} fill="#5eead4" {...line} strokeWidth="1" />
+      <path d={`M${gx},${top - 12} v-3`} {...line} />
+    </g>
+  );
+}
+
 export function OutfitLayer({ outfit, anchor }: { outfit?: Outfit; anchor?: Anchor }) {
   if (!outfit || !anchor) return null;
   return (
     <>
       {outfit.eyes && <Eyes item={outfit.eyes} eyes={anchor.eyes} lens={anchor.lens} temples={anchor.temples} />}
       {outfit.head && <Head item={outfit.head} head={anchor.head} />}
+      {outfit.hand && anchor.hand && <Hand item={outfit.hand} at={outfit.hand === 'umbrella' ? anchor.umbrella ?? anchor.hand : anchor.hand} micTilt={anchor.micTilt} umbrellaTilt={anchor.umbrellaTilt} />}
     </>
   );
 }
