@@ -4,6 +4,8 @@
  * Erkennungsmerkmale: dunkler Frack, weißes herzförmiges Gesicht und Bauch, oranger Schnabel und Watschelfüße.
  */
 
+import { useContext } from 'react';
+import { WearContext } from '../../wear';
 import type { Shade, AnimalProps } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
@@ -21,6 +23,9 @@ const FUR: Record<Shade, string> = {
 };
 
 export function PenguinV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
+  // Unter Mütze und Hut verschwindet der Federschopf, sonst ragt er oben heraus
+  const headwear = useContext(WearContext).outfit?.head;
+  const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
 
   return (
@@ -35,7 +40,7 @@ export function PenguinV2({ mood, tint, size = 80, blinking = false, ariaLabel }
       <path d="M33,12 C46,12 52,22 52,33 C52,42 55,48 55,59 C55,70 46,75 33,75 C20,75 11,70 11,59 C11,48 14,42 14,33 C14,22 20,12 33,12 Z" fill={fur} {...line} />
 
       {/* ── Federschopf ── */}
-      <path d="M29,12.5 C28,8 30,6 32,5 C31.5,7 32,8.5 33.5,9 C34,6 37,5 39,6 C36.5,7.5 36,10 37,12.5" fill={fur} {...line} />
+      {!hatted && <path d="M29,12.5 C28,8 30,6 32,5 C31.5,7 32,8.5 33.5,9 C34,6 37,5 39,6 C36.5,7.5 36,10 37,12.5" fill={fur} {...line} />}
 
       {/* ── Weißes Gesicht und Bauch ── */}
       <path d="M33,25 C36,20 47,21 48,32 C48,41 42,46 33,46 C24,46 18,41 18,32 C19,21 30,20 33,25 Z" fill={WHITE} />
@@ -55,7 +60,7 @@ export function PenguinV2({ mood, tint, size = 80, blinking = false, ariaLabel }
 
       <Face mood={mood} blinking={blinking} eyeY={31} eyeDx={8} mouthY={42} mouth={false} />
       <PetBlush mood={mood} leftCx={22} rightCx={44} cy={39} rx={3.2} ry={2.3} />
-      <PetScarf x={14} y={46} width={38} knotCx={49} knotCy={53} />
+      <PetScarf x={8} y={46} width={50} knotCx={55} knotCy={53} />
     </PetSvg>
   );
 }
