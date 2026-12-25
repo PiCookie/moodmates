@@ -176,7 +176,7 @@ pick it.
   `heat-record`, `back-online`). The speech phrases are about comfort, not about the weather, but the phrases of
   the first three events still are; pass your own via `messages`.
 - `Moodmate` blinks and hops on a fixed schedule. The speech can be switched off with `talk={false}`. Use `MoodmateSprite` for a silent picture.
-- All 92 species are in one bundle (about 350 kB minified, 80 kB gzip, with both languages).
+- All 92 species are in one bundle (about 360 kB minified, 85 kB gzip, with both languages).
 
 ## Accessibility
 

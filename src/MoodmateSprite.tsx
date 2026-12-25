@@ -16,7 +16,7 @@ export interface MoodmateSpriteProps extends PetProps {
   type: PetType;
   /** Zeichnungsversion; Standard ist die neueste. Arten mit nur einer Zeichnung (siehe designsOf) zeigen immer diese. */
   design?: Design;
-  /** Kleidung; Kopfbedeckung und Brille gibt es noch nicht für jede Art */
+  /** Kleidung: höchstens je ein Teil für Kopf, Augen und Hals */
   outfit?: Outfit;
   /** Extras wie Schneeflocken oder Sonne, zusätzlich zu denen des Wetters */
   effects?: readonly Effect[];
