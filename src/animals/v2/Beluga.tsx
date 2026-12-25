@@ -4,7 +4,9 @@
  * Erkennungsmerkmale: weißer Wal mit rundem Stirnhöcker, ohne Rückenflosse.
  */
 
+import { useContext } from 'react';
 import type { Shade, AnimalProps } from '../../shared';
+import { WearContext } from '../../wear';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetWrapScarf, PetBlush,
 } from '../../petParts';
@@ -26,13 +28,16 @@ export function BelugaV2({ mood, tint, warm, size = 80, blinking = false, ariaLa
   const fur = FUR[tint];
   const shade = SHADE[tint];
 
+  // Unter einer Kopfbedeckung bleibt die Fontäne weg, sie ragte sonst darüber hinaus
+  const covered = useContext(WearContext).outfit?.head !== undefined;
+
   return (
     <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
       <PetIcicles y={66} />
 
       {/* ── Wasserfontäne ── */}
-      {warm && (
+      {warm && !covered && (
         <>
           <path d="M24,23 C23,17 19,14 15,17 M24,23 L24,9 M24,23 C25,17 29,14 33,17" {...line} strokeWidth="4.6" />
           <path d="M24,23 C23,17 19,14 15,17 M24,23 L24,9 M24,23 C25,17 29,14 33,17" stroke="#8fd3f4" strokeWidth="2.4" strokeLinecap="round" />

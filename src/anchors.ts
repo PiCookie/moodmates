@@ -196,7 +196,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   starfish: {
     v1: { mouth: [33, 46.3, 4], head: { x: 33, y: 18, w: 18, capY: 18 }, eyes: [[29, 42], [37, 42]], lens: 3.5 },
-    v2: { mouth: [33, 53.5, 6], sweat: [28, 33.5], head: { x: 33, y: 16, w: 28 }, eyes: [[25.5, 44], [40.5, 44]], lens: 5.5 },
+    v2: { mouth: [33, 53.5, 6], sweat: [28, 33.5], head: { x: 33, y: 16, w: 28, beanie: { y: 28, w: 30, height: 20 }, hat: { y: 30, w: 30, height: 18 } }, eyes: [[25.5, 44], [40.5, 44]], lens: 5.5 },
   },
   octopus: {
     v1: { mouth: [32, 62, 5], head: { x: 33, y: 26, w: 26 }, eyes: [[24, 51], [40, 51]], lens: 6.5 },

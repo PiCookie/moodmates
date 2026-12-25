@@ -4,7 +4,9 @@
  * Erkennungsmerkmale: mächtiger Körper, Kehlfurchen am Bauch, Wasserfontäne.
  */
 
+import { useContext } from 'react';
 import type { Shade, AnimalProps } from '../../shared';
+import { WearContext } from '../../wear';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetWrapScarf, PetBlush,
 } from '../../petParts';
@@ -26,13 +28,16 @@ export function BlueWhaleV2({ mood, tint, warm, size = 80, blinking = false, ari
   const fur = FUR[tint];
   const light = LIGHT[tint];
 
+  // Unter einer Kopfbedeckung bleibt die Fontäne weg, sie ragte sonst darüber hinaus
+  const covered = useContext(WearContext).outfit?.head !== undefined;
+
   return (
     <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />
       <PetIcicles y={66} />
 
       {/* ── Wasserfontäne ── */}
-      {warm && (
+      {warm && !covered && (
         <>
           <path d="M28,23 C27,17 23,14 19,17 M28,23 L28,10 M28,23 C29,17 33,14 37,17" {...line} strokeWidth="4.6" />
           <path d="M28,23 C27,17 23,14 19,17 M28,23 L28,10 M28,23 C29,17 33,14 37,17" stroke="#8fd3f4" strokeWidth="2.4" strokeLinecap="round" />

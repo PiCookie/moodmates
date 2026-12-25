@@ -47,7 +47,7 @@ export function PetSvg({ size, ariaLabel, children, viewBoxWidth = 66, overFace,
       <FaceLayer mood={mood} anchor={anchor} blinking={blinking}>{overFace}</FaceLayer>
       <OutfitLayer outfit={outfit} anchor={anchor} />
       {overWear}
-      {effects?.includes('sweat') && <PetSweat anchor={anchor} />}
+      {effects?.includes('sweat') && <PetSweat anchor={anchor} hatted={outfit?.head === 'beanie' || outfit?.head === 'hat'} />}
     </svg>
   );
 }
@@ -106,11 +106,14 @@ export function PetSun({ cx = 58, cy = 12 }: { cx?: number; cy?: number }) {
 // Sitzt an der Schläfe, ausgerichtet an den Augen der jeweiligen Zeichnung. Liegt über der ganzen Figur,
 // deshalb zeichnet ihn PetSvg und nicht die einzelne Zeichnung.
 
-function PetSweat({ anchor }: { anchor?: Anchor }) {
+function PetSweat({ anchor, hatted }: { anchor?: Anchor; hatted: boolean }) {
   if (!anchor) return null;
   const [[ex, ey]] = anchor.eyes;
   // Auf der Stirn, über dem linken Auge. Wo dort keine Stirn ist, legt der Anker die Stelle selbst fest.
-  const [x, y] = anchor.sweat ?? [ex - 1.5, ey - anchor.lens - 5];
+  // Unter Hut oder Mütze ist die Stirn verdeckt: dann läuft der Tropfen seitlich neben dem Gesicht herab.
+  const [x, y] = hatted
+    ? [ex - anchor.lens - 5, ey + anchor.lens + 2]
+    : anchor.sweat ?? [ex - 1.5, ey - anchor.lens - 5];
   return (
     <path
       className="mm-sweat"
