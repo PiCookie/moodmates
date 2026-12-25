@@ -75,7 +75,7 @@ export function Platypus({ mood, tint, size = 80, blinking = false, ariaLabel }:
       ))}
 
       {/* Schal unter dem Kopf, damit das Kinn darüber liegt */}
-      <PetScarf x={18} y={44.5} width={30} knotCx={45} knotCy={50.5} small />
+      <PetScarf x={18} y={41.5} width={30} knotCx={45} knotCy={47.5} small />
 
       {/* ── Runder Kopf ── */}
       <path d="M33,14 C45,14 50,22 50,31 C50,40 44,44 33,44 C22,44 16,40 16,31 C16,22 21,14 33,14 Z" fill={fur} {...line} />

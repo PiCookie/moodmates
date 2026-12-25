@@ -68,13 +68,15 @@ export function Koala({ mood, tint, size = 80, blinking = false, ariaLabel }: An
       <ellipse cx="33" cy="29" rx="18" ry="15.5" fill={fur} {...line} />
 
       {/* ── Große Nase ── */}
-      <path d="M33,26.5 C37.8,26.5 39.5,30.5 38.6,35 C37.8,38.5 35.5,39.6 33,39.6 C30.5,39.6 28.2,38.5 27.4,35 C26.5,30.5 28.2,26.5 33,26.5 Z" fill={OUTLINE} />
-      <ellipse cx="31" cy="30.5" rx="1.5" ry="2.2" fill="white" opacity="0.35" transform="rotate(-12 31 30.5)" />
+      <g transform="translate(0 -3.5)">
+        <path d="M33,26.5 C37.8,26.5 39.5,30.5 38.6,35 C37.8,38.5 35.5,39.6 33,39.6 C30.5,39.6 28.2,38.5 27.4,35 C26.5,30.5 28.2,26.5 33,26.5 Z" fill={OUTLINE} />
+        <ellipse cx="31" cy="30.5" rx="1.5" ry="2.2" fill="white" opacity="0.35" transform="rotate(-12 31 30.5)" />
+      </g>
 
       <PetSnowflakes left={{ x: 3, y: 12 }} right={{ x: 62, y: 14 }} />
       <PetSun />
 
-      <Face mood={mood} blinking={blinking} eyeY={25} eyeDx={10.5} mouthY={41.2} />
+      <Face mood={mood} blinking={blinking} eyeY={25} eyeDx={10.5} mouthY={37.6} />
       <PetBlush mood={mood} leftCx={17.5} rightCx={48.5} cy={37} rx={3.5} ry={2.5} />
     </PetSvg>
   );
