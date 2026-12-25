@@ -200,8 +200,14 @@ pnpm build && pnpm gen:overview   # regenerate docs/moodmates.svg (v1) and docs/
 1. Raise `version` in `package.json` in a pull request and merge it.
 2. On `master`: `git tag -a vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z`. The `Release` workflow then creates the
    GitHub release with generated notes (it checks that the tag matches `package.json` and lies on `master`).
-3. `npm publish` (by hand for now; check `npm whoami` first, an expired login shows up as a 404). Edit the generated
-   notes on GitHub if they need more explanation.
+3. The same workflow runs the checks again and uploads the package to npm as a
+   [staged version](https://docs.npmjs.com/staged-publishing). Approve it with your one-time password under
+   "Staged Packages" on npmjs.com; only then is it public. Edit the generated notes on GitHub if they need more
+   explanation.
+
+The upload uses [trusted publishing](https://docs.npmjs.com/trusted-publishers), so there is no npm token. In the
+package settings on npmjs.com, the trusted publisher is GitHub Actions with user `PiCookie`, repository
+`moodmates` and workflow `release.yml`, with no extra allowed action (staging is always allowed).
 
 ## License
 

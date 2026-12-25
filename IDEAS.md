@@ -44,11 +44,6 @@ Ideas for new animals and for how existing ones could look or change.
   with a label, but this has only been tested in unit tests).
 - [ ] Check the demo page on a real phone and in the real light color scheme. It was only simulated (a 390 px
   wide frame, light colors forced); that found three problems, fixed in 0.2.1.
-- [ ] **Publish to npm from a workflow.** The GitHub release is created by the `Release` workflow now, but
-  `npm publish` is still done by hand with a one-time password. A forgotten or failed publish (0.1.3 stayed
-  unpublished for a while, an expired login shows up as a confusing 404) is the remaining gap. Needs npm
-  trusted publishing (set up on npmjs.com for this repository and workflow) or a token in the repository
-  secrets; trusted publishing is the cleaner one because there is no secret to keep.
 - [ ] **Visible gaps in the API.** Apps notice these first. Each one is tracked in its own entry; tick this
   box when all of them are done:
   - ~~No way to switch the speech bubble off~~ and ~~no `onTap` callback~~: done, see "Done".
@@ -155,6 +150,9 @@ species today.
 
 ### Package and project
 
+- [x] **Publish to npm from a workflow.** A version tag uploads the package to npm as a staged version, without a
+  token (trusted publishing). It becomes public after approval with 2FA on npmjs.com, so nothing goes online
+  unattended. See "Releasing" in the README.
 - [x] **The demo shows an animal enlarged** when it is tapped, with its own mood buttons (0.6.0). The arrow keys (and two buttons) page through the animals in the order of the overview.
 - [x] **Animals start moving and talking sooner,** and the speech bubble has a border and a visible tail. Ears,
   snouts and fins are no longer cut off at the edge of the drawing, and whales and the shark show their icicles

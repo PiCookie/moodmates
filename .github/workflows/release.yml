@@ -1,8 +1,9 @@
 name: Release
 
-# Legt das GitHub-Release an, sobald ein Tag v* gepusht wird. Den Tag setzt man nach dem Merge der
-# Versions-PR auf master (git tag -a vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z).
-# npm publish läuft weiterhin von Hand (siehe IDEAS.md).
+# Legt das GitHub-Release an, sobald ein Tag v* gepusht wird, und lädt die Version zu npm hoch. Den Tag setzt man
+# nach dem Merge der Versions-PR auf master (git tag -a vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z).
+# npm bekommt die Version nur "staged": öffentlich wird sie erst nach der Freigabe mit 2FA auf npmjs.com.
+# Die Anmeldung läuft ohne Token über Trusted Publishing; auf npmjs.com ist dafür dieser Dateiname eingetragen.
 
 on:
   push:
@@ -46,3 +47,40 @@ jobs:
           flags=""
           case "${GITHUB_REF_NAME}" in *-*) flags="--prerelease" ;; esac
           gh release create "${GITHUB_REF_NAME}" --verify-tag --title "${GITHUB_REF_NAME}" --generate-notes $flags
+
+  npm:
+    # Erst wenn die Tag-Prüfungen oben bestanden sind
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      # Ohne Cache: ein Release soll nichts aus früheren Läufen übernehmen
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      # "npm stage publish" gibt es ab 11.15.0
+      - run: npm install --global npm@^11.15.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm test:dist
+      - name: Zu npm hochladen (wartet dort auf Freigabe)
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if npm view "moodmates@${version}" version 2>/dev/null | grep -q .; then
+            echo "moodmates ${version} ist schon auf npm, nichts zu tun."
+            exit 0
+          fi
+          # Vorabversionen wie 1.0.0-beta.1 sollen nicht "latest" werden
+          tag=latest
+          case "${version}" in *-*) tag=next ;; esac
+          npm stage publish --tag "${tag}"
+          echo "::notice::moodmates ${version} wartet auf npmjs.com unter 'Staged Packages' auf deine Freigabe."
