@@ -34,8 +34,10 @@ const BANANA: Record<Shade, string> = {
 
 export function Monkey({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwindet der Haarschopf, sonst ragt er oben heraus
-  const headwear = useContext(WearContext).outfit?.head;
+  const { head: headwear, hand } = useContext(WearContext).outfit ?? {};
   const hatted = headwear === 'beanie' || headwear === 'hat';
+  // Die Hände sind frei für Mikrofon oder Schirm, dann legt er die Banane weg
+  const busy = hand !== undefined;
   const fur = FUR[tint];
   const skin = SKIN[tint];
 
@@ -61,8 +63,12 @@ export function Monkey({ mood, tint, size = 80, blinking = false, ariaLabel }: A
       <ellipse cx="23.8" cy="59.5" rx="4" ry="8.5" fill={fur} {...line} transform="rotate(-22 23.8 59.5)" />
       <ellipse cx="42.2" cy="59.5" rx="4" ry="8.5" fill={fur} {...line} transform="rotate(22 42.2 59.5)" />
       <circle cx="27" cy="66" r="3.5" fill={skin} {...line} />
-      <path d="M45,52 C46,64 37,72 23,68.5 C31,66.5 37,61 39,51 Z" fill={BANANA[tint]} {...line} strokeWidth="1.3" />
-      <path d="M39,51 L41,48.5 L44,49.5 L45,52" fill="#8a5a32" {...line} strokeWidth="1" />
+      {!busy && (
+        <>
+          <path d="M45,52 C46,64 37,72 23,68.5 C31,66.5 37,61 39,51 Z" fill={BANANA[tint]} {...line} strokeWidth="1.3" />
+          <path d="M39,51 L41,48.5 L44,49.5 L45,52" fill="#8a5a32" {...line} strokeWidth="1" />
+        </>
+      )}
       <circle cx="39.5" cy="63" r="3.5" fill={skin} {...line} />
 
       {/* ── Große Ohren ── */}

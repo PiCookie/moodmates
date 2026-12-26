@@ -29,7 +29,10 @@ const PINK = '#eeaa9c';
 
 export function HamsterV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter dem Sonnenhut verschwinden die Ohren, sonst ragen sie neben ihm heraus
-  const hatted = useContext(WearContext).outfit?.head === 'hat';
+  const { head, hand } = useContext(WearContext).outfit ?? {};
+  const hatted = head === 'hat';
+  // Mit Mikrofon oder Schirm in der Hand legt er den Kern weg
+  const busy = hand !== undefined;
   const fur = FUR[tint];
   const light = LIGHT[tint];
 
@@ -65,8 +68,12 @@ export function HamsterV2({ mood, tint, size = 80, blinking = false, ariaLabel }
       <path d="M21,44 L10,43 M21,47 L11,49 M45,44 L56,43 M45,47 L55,49" {...line} strokeWidth="0.9" opacity="0.5" />
 
       {/* ── Sonnenblumenkern in den Pfötchen ── */}
-      <path d="M33,57 C37,61 37,66 33,69 C29,66 29,61 33,57 Z" fill="#6b5b4b" {...line} strokeWidth="1.2" />
-      <path d="M33,60 L33,66" stroke="#f8f1de" strokeWidth="1" strokeLinecap="round" />
+      {!busy && (
+        <>
+          <path d="M33,57 C37,61 37,66 33,69 C29,66 29,61 33,57 Z" fill="#6b5b4b" {...line} strokeWidth="1.2" />
+          <path d="M33,60 L33,66" stroke="#f8f1de" strokeWidth="1" strokeLinecap="round" />
+        </>
+      )}
       <ellipse cx="27.5" cy="63" rx="4" ry="3" fill={PINK} {...line} strokeWidth="1.2" transform="rotate(20 27.5 63)" />
       <ellipse cx="38.5" cy="63" rx="4" ry="3" fill={PINK} {...line} strokeWidth="1.2" transform="rotate(-20 38.5 63)" />
 

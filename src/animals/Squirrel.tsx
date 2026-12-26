@@ -28,8 +28,10 @@ const LIGHT: Record<Shade, string> = {
 
 export function Squirrel({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden die Ohren, sonst ragen sie daneben heraus
-  const headwear = useContext(WearContext).outfit?.head;
+  const { head: headwear, hand } = useContext(WearContext).outfit ?? {};
   const hatted = headwear === 'beanie' || headwear === 'hat';
+  // Mit Mikrofon oder Schirm in der Hand legt es die Eichel weg
+  const busy = hand !== undefined;
   const fur = FUR[tint];
   const light = LIGHT[tint];
 
@@ -62,8 +64,12 @@ export function Squirrel({ mood, tint, size = 80, blinking = false, ariaLabel }:
 
       {/* ── Eichel in den Pfoten, vor dem Schal ── */}
       <g transform="translate(0 -2.5)">
-        <path d="M28,59 C28,66 30,70 33,71 C36,70 38,66 38,59 Z" fill="#c98a45" {...line} strokeWidth="1.2" />
-        <path d="M26.5,59 C27,54 39,54 39.5,59 Z M33,55 L34,52" fill="#8a5a32" {...line} strokeWidth="1.2" />
+        {!busy && (
+          <>
+            <path d="M28,59 C28,66 30,70 33,71 C36,70 38,66 38,59 Z" fill="#c98a45" {...line} strokeWidth="1.2" />
+            <path d="M26.5,59 C27,54 39,54 39.5,59 Z M33,55 L34,52" fill="#8a5a32" {...line} strokeWidth="1.2" />
+          </>
+        )}
         {[26.5, 39.5].map((cx) => (
           <ellipse key={cx} cx={cx} cy="62" rx="3.6" ry="3" fill={fur} {...line} />
         ))}

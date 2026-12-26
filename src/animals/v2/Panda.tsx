@@ -36,13 +36,14 @@ const HEAD = 'M33,18 C46,18 53,26 53,36 C53,47 44,53 33,53 C22,53 13,47 13,36 C1
 
 export function PandaV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden die Ohren
-  const headwear = useContext(WearContext).outfit?.head;
+  const { head: headwear, hand } = useContext(WearContext).outfit ?? {};
   const hatted = headwear === 'beanie' || headwear === 'hat';
   const fur = FUR[tint];
   const black = BLACK[tint];
   const pad = PAD[tint];
   const headClip = useId();
-  const bamboo = (
+  // Mit Mikrofon oder Schirm in der Hand legt er den Bambus weg
+  const bamboo = hand === undefined && (
     <>
       <path d="M34,75 L56,37" {...line} strokeWidth="6.5" />
       <path d="M34,75 L56,37" stroke="#7fae54" strokeWidth="4" strokeLinecap="round" />
