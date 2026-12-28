@@ -158,7 +158,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   piranha: {
     v1: { mouth: [32, 55, 10], sweat: [28.5, 22.5], head: { x: 32, y: 21, w: 27.5, capY: 18.5 }, eyes: [[22, 33], [42, 33]], lens: 5.5 },
-    v2: { mouth: [33, 51.5, 6], sweat: [22, 24], hand: [46, 62], head: { x: 33, y: 16, w: 28, beanie: { y: 15.5, w: 40, height: 20 }, hat: { y: 16.5, w: 48, height: 21 } }, eyes: [[23, 34], [43, 34]], lens: 5.5 },
+    v2: { mouth: [33, 51.5, 6], sweat: [22, 24], hand: [61, 57], micTilt: 90, umbrella: [46, 62], head: { x: 33, y: 16, w: 28, beanie: { y: 15.5, w: 40, height: 20 }, hat: { y: 16.5, w: 48, height: 21 } }, eyes: [[23, 34], [43, 34]], lens: 5.5 },
   },
   'blue-whale': {
     v1: { head: { x: 15, y: 40, w: 20, bow: [15, 43], capY: 36 }, eyes: [[26.6, 56]], lens: 6.5 },
@@ -182,35 +182,35 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   dolphin: {
     v1: { mouth: [32, 35, 7], sweat: [28, 14.5], head: { x: 32, y: 15, w: 17, capY: 10.5 }, eyes: [[23, 25], [41, 25]], lens: 5.5 },
-    v2: { mouth: [12.3, 53, 8.8], sweat: [22, 33], micTilt: 40, hand: [39, 67], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 27.5, w: 28, capY: 25.5 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
+    v2: { mouth: [12.3, 53, 8.8], sweat: [22, 33], micTilt: 64, hand: [34, 66], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 27.5, w: 28, capY: 25.5 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
   },
   clownfish: {
     v1: { mouth: [16, 46.3, 3], sweat: [25.5, 30.5], head: { x: 19, y: 31, w: 23.5, capY: 25.5 }, eyes: [[19, 40]], lens: 6.5 },
-    v2: { mouth: [23, 51.5, 6], sweat: [20.5, 29.5], micTilt: 58, hand: [39, 67], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 25, w: 28 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
+    v2: { mouth: [23, 51.5, 6], sweat: [20.5, 29.5], micTilt: 74, hand: [39, 63], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 25, w: 28 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
   },
   'blue-tang': {
     v1: { mouth: [14, 46.3, 3], sweat: [22, 32], head: { x: 16, y: 27, w: 24.5, capY: 25.5 }, eyes: [[16, 40]], lens: 6.5 },
-    v2: { mouth: [23, 51.5, 6], sweat: [19, 29.5], micTilt: 58, hand: [39, 67], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 25, w: 28 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
+    v2: { mouth: [23, 51.5, 6], sweat: [19, 29.5], micTilt: 74, hand: [39, 63], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 25, w: 28 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
   },
   pufferfish: {
     v1: { mouth: [32, 58, 5], sweat: [31, 32.5], head: { x: 32, y: 31, w: 22, capY: 28.5 }, eyes: [[25, 43], [39, 43]], lens: 5.5 },
-    v2: { mouth: [33, 53.5, 6], sweat: [31, 28.5], hand: [52, 60], head: { x: 33, y: 25.5, w: 27.5, capY: 24.5, beanie: { y: 23, w: 35, height: 19 } }, eyes: [[23.5, 39], [42.5, 39]], lens: 5.5 },
+    v2: { mouth: [33, 53.5, 6], sweat: [31, 28.5], hand: [54, 61], micTilt: 62, umbrella: [52, 60], head: { x: 33, y: 25.5, w: 27.5, capY: 24.5, beanie: { y: 23, w: 35, height: 19 } }, eyes: [[23.5, 39], [42.5, 39]], lens: 5.5 },
   },
   jellyfish: {
     v1: { mouth: [32, 45, 6], head: { x: 32, y: 18, w: 23.5 }, eyes: [[25, 36], [39, 36]], lens: 5.5 },
-    v2: { mouth: [33, 40.5, 6], sweat: [22.5, 22.5], hand: [52, 60], head: { x: 33, y: 15, w: 28, beanie: { y: 15.5, w: 38, height: 20 }, hat: { y: 17, w: 46, height: 21 } }, eyes: [[24, 32], [42, 32]], lens: 5.5 },
+    v2: { mouth: [33, 40.5, 6], sweat: [22.5, 22.5], hand: [52, 61], micTilt: 36, umbrella: [52, 60], head: { x: 33, y: 15, w: 28, beanie: { y: 15.5, w: 38, height: 20 }, hat: { y: 17, w: 46, height: 21 } }, eyes: [[24, 32], [42, 32]], lens: 5.5 },
   },
   seahorse: {
     v1: { sweat: [39.5, 25.5], head: { x: 32, y: 12, w: 18, capY: 7.5 }, eyes: [[32, 22]], lens: 6.5 },
-    v2: { sweat: [26, 13.5], hand: [46, 62], head: { x: 33, y: 12, w: 23, capY: 9.5 }, eyes: [[25, 24], [41, 24]], lens: 5.5 },
+    v2: { sweat: [26, 13.5], hand: [42, 55], micTilt: 66, umbrella: [46, 62], head: { x: 33, y: 12, w: 23, capY: 9.5 }, eyes: [[25, 24], [41, 24]], lens: 5.5 },
   },
   starfish: {
     v1: { mouth: [33, 46.3, 4], head: { x: 33, y: 18, w: 18, capY: 18 }, eyes: [[29, 42], [37, 42]], lens: 3.5 },
-    v2: { mouth: [33, 53.5, 6], sweat: [28, 33.5], hand: [52, 60], head: { x: 33, y: 16, w: 28, beanie: { y: 28, w: 30, height: 20 }, hat: { y: 30, w: 30, height: 18 } }, eyes: [[25.5, 44], [40.5, 44]], lens: 5.5 },
+    v2: { mouth: [33, 53.5, 6], sweat: [28, 33.5], hand: [54, 71], micTilt: 46, umbrella: [52, 60], head: { x: 33, y: 16, w: 28, beanie: { y: 28, w: 30, height: 20 }, hat: { y: 30, w: 30, height: 18 } }, eyes: [[25.5, 44], [40.5, 44]], lens: 5.5 },
   },
   octopus: {
     v1: { mouth: [32, 62, 5], head: { x: 33, y: 26, w: 26 }, eyes: [[24, 51], [40, 51]], lens: 6.5 },
-    v2: { mouth: [33, 48.5, 6], hand: [52, 60], head: { x: 33, y: 13.5, w: 28, beanie: { y: 18, w: 38, height: 21 }, hat: { y: 20, w: 46, height: 22 } }, eyes: [[23.5, 37], [42.5, 37]], lens: 5.5 },
+    v2: { mouth: [33, 48.5, 6], hand: [53, 66], micTilt: 55, umbrella: [52, 60], head: { x: 33, y: 13.5, w: 28, beanie: { y: 18, w: 38, height: 21 }, hat: { y: 20, w: 46, height: 22 } }, eyes: [[23.5, 37], [42.5, 37]], lens: 5.5 },
   },
   kangaroo: {
     v2: { mouth: [33, 41.5, 6], sweat: [29.5, 19.5], hand: [33, 63], umbrellaShift: -5, head: { x: 33, y: 14, w: 18, capY: 11, beanie: { y: 11.5, w: 31, height: 18 }, hat: { y: 13, w: 33, height: 17 } }, eyes: [[25.5, 25.5], [40.5, 25.5]], lens: 5.5 },
