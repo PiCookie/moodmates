@@ -138,7 +138,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   stegosaurus: {
     v1: { mouth: [16, 47, 5], sweat: [17, 28.5], head: { x: 17, y: 23.5, w: 17, capY: 18.5 }, eyes: [[12, 33], [22, 33]], lens: 3.5 },
-    v2: { mouth: [17, 54, 6], sweat: [18, 32], hand: [48, 66], head: { x: 18, y: 32, w: 19.5, capY: 27.5 }, eyes: [[11.5, 42], [24.5, 42]], lens: 5 },
+    v2: { mouth: [17, 54, 6], sweat: [18, 32], hand: [36, 69], micTilt: 46, umbrella: [33.5, 66], umbrellaShift: -2, head: { x: 18, y: 32, w: 19.5, capY: 27.5 }, eyes: [[11.5, 42], [24.5, 42]], lens: 5 },
   },
   brachiosaurus: {
     v1: { mouth: [14, 22.3, 4], sweat: [14, 14.5], head: { x: 14, y: 0, w: 16, capY: -1.5 }, eyes: [[9, 13], [19, 13]], lens: 3.5 },
@@ -146,7 +146,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   pteranodon: {
     v1: { mouth: [33, 46.3, 5], sweat: [30, 33], head: { x: 28, y: 28, w: 16, capY: 25.5 }, eyes: [[28, 40]], lens: 6.5 },
-    v2: { sweat: [30, 21.5], hand: [52, 60], head: { x: 33, y: 16, w: 21, capY: 14.5, beanie: { y: 13, w: 34, height: 18 }, hat: { y: 15, w: 34, height: 16 } }, eyes: [[25, 29], [41, 29]], lens: 5.5 },
+    v2: { sweat: [30, 21.5], hand: [52, 60], micTilt: 50, head: { x: 33, y: 16, w: 21, capY: 14.5, beanie: { y: 13, w: 34, height: 18 }, hat: { y: 15, w: 34, height: 16 } }, eyes: [[25, 29], [41, 29]], lens: 5.5 },
   },
   ankylosaurus: {
     v1: { mouth: [11, 66.3, 5], sweat: [11.5, 48.5], head: { x: 11.5, y: 45, w: 16, capY: 39.5 }, eyes: [[7, 54], [16, 54]], lens: 3.5 },
