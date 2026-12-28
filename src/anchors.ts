@@ -240,10 +240,10 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { mouth: [33, 49, 6], hand: [33, 71], head: { x: 33, y: 17, w: 21, beanie: { y: 16.5, w: 35, height: 20 }, hat: { y: 17.5, w: 43, height: 20 } }, eyes: [[25, 31.5], [41, 31.5]], lens: 5.5 },
   },
   phoenix: {
-    v2: { hand: [52, 60], head: { x: 33, y: 16, w: 19.5, capY: 14.5, beanie: { y: 14.5, w: 33, height: 19 }, hat: { y: 15.5, w: 40, height: 19 } }, eyes: [[25.5, 29], [40.5, 29]], lens: 5.5 },
+    v2: { hand: [52, 60], micTilt: 50, head: { x: 33, y: 16, w: 19.5, capY: 14.5, beanie: { y: 14.5, w: 33, height: 19 }, hat: { y: 15.5, w: 40, height: 19 } }, eyes: [[25.5, 29], [40.5, 29]], lens: 5.5 },
   },
   mermaid: {
-    v2: { mouth: [33, 40, 6], hand: [46, 62], head: { x: 33, y: 15, w: 19, beanie: { y: 17, w: 34, height: 20 }, hat: { y: 18, w: 42, height: 20 } }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
+    v2: { mouth: [33, 40, 6], hand: [46, 62], umbrellaShift: -5, head: { x: 33, y: 15, w: 19, beanie: { y: 17, w: 34, height: 20 }, hat: { y: 18, w: 42, height: 20 } }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
   },
   boy: {
     v2: { mouth: [33, 44, 5.4], hand: [44, 66], head: { x: 33, y: 22, w: 17, beanie: { y: 23, w: 28, height: 22 }, hat: { y: 24.5, w: 32, height: 22 } }, eyes: [[27, 36.5], [39, 36.5]], lens: 4.5 },
@@ -345,12 +345,12 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { sweat: [29.5, 12], hand: [48, 60], umbrella: [48, 66], umbrellaShift: -5, head: { x: 30, y: 6.5, w: 18, capY: 3.5 }, eyes: [[23.5, 18], [36.5, 18]], lens: 5 },
   },
   yeti: {
-    v2: { mouth: [33, 40, 6], hand: [52, 60], head: { x: 33, y: 13, w: 22, beanie: { y: 13.5, w: 36, height: 20 }, hat: { y: 15, w: 43, height: 20 } }, eyes: [[26, 28.5], [40, 28.5]], lens: 5.5 },
+    v2: { mouth: [33, 40, 6], hand: [52, 66], head: { x: 33, y: 13, w: 22, beanie: { y: 13.5, w: 36, height: 20 }, hat: { y: 15, w: 43, height: 20 } }, eyes: [[26, 28.5], [40, 28.5]], lens: 5.5 },
   },
   griffin: {
     v2: { hand: [33, 71], head: { x: 33, y: 14.5, w: 24, beanie: { y: 13, w: 36, height: 19 }, hat: { y: 14, w: 43, height: 19 } }, eyes: [[25, 27], [41, 27]], lens: 5.6 },
   },
   fairy: {
-    v2: { mouth: [33, 39, 6], hand: [22, 66], head: { x: 33, y: 15.5, w: 18, beanie: { y: 16.5, w: 33, height: 20 }, hat: { y: 17.5, w: 41, height: 20 } }, eyes: [[26.5, 31], [39.5, 31]], lens: 5 },
+    v2: { mouth: [33, 39, 6], hand: [22, 66], umbrellaShift: 5, head: { x: 33, y: 15.5, w: 18, beanie: { y: 16.5, w: 33, height: 20 }, hat: { y: 17.5, w: 41, height: 20 } }, eyes: [[26.5, 31], [39.5, 31]], lens: 5 },
   },
 };
