@@ -5,7 +5,9 @@
  * großes rosa Maul, gespaltene Hufe, Schwanz mit Quaste.
  */
 
+import { useContext } from 'react';
 import type { Shade, AnimalProps } from '../shared';
+import { WearContext } from '../wear';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -56,6 +58,8 @@ export function Cow({ mood, tint, size = 80, blinking = false, ariaLabel }: Anim
   const muzzle = MUZZLE[tint];
   const hoof = HOOF[tint];
   const horn = HORN[tint];
+  // Unter der Kochmütze würden von den Hörnern nur Spitzen hervorschauen
+  const chefHat = useContext(WearContext).outfit?.head === 'chef-hat';
 
   return (
     <PetSvg size={size} ariaLabel={ariaLabel}>
@@ -67,8 +71,10 @@ export function Cow({ mood, tint, size = 80, blinking = false, ariaLabel }: Anim
       <ellipse cx="56" cy="72" rx="2.2" ry="3.4" fill={patch} {...line} strokeWidth="1.2" />
 
       {/* ── Hörner und seitliche Ohren (hinter dem Kopf) ── */}
-      <path d="M22,17 C17,14 16,9 19.5,8.5 C21,10.5 23,12.5 25,14 Z" fill={horn} {...line} />
-      <path d="M44,17 C49,14 50,9 46.5,8.5 C45,10.5 43,12.5 41,14 Z" fill={horn} {...line} />
+      {!chefHat && <>
+        <path d="M22,17 C17,14 16,9 19.5,8.5 C21,10.5 23,12.5 25,14 Z" fill={horn} {...line} />
+        <path d="M44,17 C49,14 50,9 46.5,8.5 C45,10.5 43,12.5 41,14 Z" fill={horn} {...line} />
+      </>}
       <ellipse cx="12.5" cy="24" rx="7" ry="3.7" fill={fur} {...line} transform="rotate(-18 12.5 24)" />
       <ellipse cx="53.5" cy="24" rx="7" ry="3.7" fill={fur} {...line} transform="rotate(18 53.5 24)" />
       <ellipse cx="13.5" cy="24" rx="3.6" ry="1.7" fill={muzzle} transform="rotate(-18 13.5 24)" />

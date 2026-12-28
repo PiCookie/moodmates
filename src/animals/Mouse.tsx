@@ -4,7 +4,9 @@
  * Erkennungsmerkmale: sehr große runde Ohren, rosa Nase, Schnurrhaare, langer dünner Schwanz.
  */
 
+import { useContext } from 'react';
 import type { Shade, AnimalProps } from '../shared';
+import { WearContext } from '../wear';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -26,6 +28,8 @@ const PINK: Record<Shade, string> = {
 export function Mouse({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   const fur = FUR[tint];
   const pink = PINK[tint];
+  // Unter der Kochmütze würden von den großen Ohren nur Reste hervorschauen
+  const chefHat = useContext(WearContext).outfit?.head === 'chef-hat';
 
   return (
     <PetSvg size={size} ariaLabel={ariaLabel}>
@@ -37,7 +41,7 @@ export function Mouse({ mood, tint, size = 80, blinking = false, ariaLabel }: An
       <path d="M44,71 C55,76 66,70 63,61 C61,55 54,57 57,52" stroke={pink} strokeWidth="2" strokeLinecap="round" fill="none" />
 
       {/* ── Sehr große Ohren ── */}
-      {[15, 51].map((cx) => (
+      {!chefHat && [15, 51].map((cx) => (
         <g key={cx}>
           <circle cx={cx} cy="20" r="11.5" fill={fur} {...line} />
           <circle cx={cx} cy="20" r="7" fill={pink} />

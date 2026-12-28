@@ -13,6 +13,7 @@ import {
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
+import { isHatted } from '../outfit';
 
 const FEATHER: Record<Shade, string> = {
   blue:   '#d3e3fa',
@@ -35,7 +36,7 @@ const BILL: Record<Shade, string> = {
 export function Duck({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwindet die Federlocke, sonst ragt sie heraus
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const feather = FEATHER[tint];
   const wing = WING[tint];
   const bill = BILL[tint];

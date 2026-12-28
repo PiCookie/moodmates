@@ -12,6 +12,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
+import { isHatted } from '../outfit';
 
 const UPPER: Record<Shade, string> = {
   blue:   '#8fb4ee',
@@ -46,7 +47,7 @@ const HEAD: Record<Shade, string> = {
 export function Butterfly({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden die Fühler, sonst ragen sie daneben heraus
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   return (
     <PetSvg size={size} ariaLabel={ariaLabel}>
       <PetShadow cx={33} />

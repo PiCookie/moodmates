@@ -56,6 +56,8 @@ export function HedgehogV2({ mood, tint, size = 80, blinking = false, ariaLabel 
   const spines = SPINES[tint];
   const cream  = CREAM[tint];
   const tan    = TAN[tint];
+  // Unter der Kochmütze würden von den Ohren nur Reste hervorschauen
+  const chefHat = useContext(WearContext).outfit?.head === 'chef-hat';
 
   return (
     <PetSvg size={size} ariaLabel={ariaLabel}>
@@ -77,10 +79,12 @@ export function HedgehogV2({ mood, tint, size = 80, blinking = false, ariaLabel 
       <ellipse cx="35.5" cy="32.5" rx="2.2" ry="4"   fill={spines} transform="rotate(-15 35.5 32.5)" />
 
       {/* ── Ohren ── */}
-      <circle cx="19" cy="33" r="4.5" fill={cream} stroke={OUTLINE} strokeWidth="1" />
-      <circle cx="45" cy="33" r="4.5" fill={cream} stroke={OUTLINE} strokeWidth="1" />
-      <circle cx="19" cy="33" r="2.2" fill={tan} />
-      <circle cx="45" cy="33" r="2.2" fill={tan} />
+      {!chefHat && <>
+        <circle cx="19" cy="33" r="4.5" fill={cream} stroke={OUTLINE} strokeWidth="1" />
+        <circle cx="45" cy="33" r="4.5" fill={cream} stroke={OUTLINE} strokeWidth="1" />
+        <circle cx="19" cy="33" r="2.2" fill={tan} />
+        <circle cx="45" cy="33" r="2.2" fill={tan} />
+      </>}
 
       <PetSnowflakes left={{ x: 6, y: 13 }} right={{ x: 58, y: 16 }} />
       <PetSun />

@@ -13,6 +13,7 @@ import {
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
+import { isHatted } from '../outfit';
 
 const YELLOW: Record<Shade, string> = {
   blue:   '#cfe0f7',
@@ -35,7 +36,7 @@ const WING: Record<Shade, string> = {
 export function Bee({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden die Fühler, sonst ragen sie daneben heraus
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const yellow = YELLOW[tint];
   const stripe = STRIPE[tint];
 

@@ -13,6 +13,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
+import { isHatted } from '../outfit';
 
 const LION: Record<Shade, string> = {
   blue:   '#a3b6e0',
@@ -43,7 +44,7 @@ const WING_PATH = 'M22,52 C14,48 8,40 2,30 C0,37 1,41 3,44 C0,44 -1,43 -3,42 C-2
 export function Griffin({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden Federohren und Schopf
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const lion = LION[tint];
   const feather = FEATHER[tint];
   const beak = BEAK[tint];

@@ -5,7 +5,9 @@
  * große nackte Nase, Arme auf dem Bauch mit kräftigen Krallen.
  */
 
+import { useContext } from 'react';
 import type { Shade, AnimalProps } from '../shared';
+import { WearContext } from '../wear';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun,
   PetSnowflakes, PetScarf, PetBlush,
@@ -35,6 +37,8 @@ export function Wombat({ mood, tint, size = 80, blinking = false, ariaLabel }: A
   const fur = FUR[tint];
   const light = LIGHT[tint];
   const dark = DARK[tint];
+  // Unter der Kochmütze würden von den Ohren nur Reste hervorschauen
+  const chefHat = useContext(WearContext).outfit?.head === 'chef-hat';
   
   return (
     <PetSvg size={size} ariaLabel={ariaLabel}>
@@ -42,7 +46,7 @@ export function Wombat({ mood, tint, size = 80, blinking = false, ariaLabel }: A
       <PetIcicles y={75} />
 
       {/* ── Kleine Ohren oben an den Kopfecken ── */}
-      {[17.5, 48.5].map((cx) => (
+      {!chefHat && [17.5, 48.5].map((cx) => (
         <g key={cx}>
           <circle cx={cx} cy="21.5" r="4.6" fill={fur} {...line} />
           <circle cx={cx} cy="22" r="2.2" fill={dark} />

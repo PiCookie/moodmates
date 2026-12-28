@@ -13,6 +13,7 @@ import {
 } from '../../petParts';
 import { OUTLINE, eyesOpen } from '../../shared';
 import { Face, line } from './shared';
+import { isHatted } from '../../outfit';
 
 const FUR: Record<Shade, string> = {
   blue:   '#dbeafe',
@@ -37,7 +38,7 @@ const HEAD = 'M33,18 C46,18 53,26 53,36 C53,47 44,53 33,53 C22,53 13,47 13,36 C1
 export function PandaV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden die Ohren
   const { head: headwear, hand } = useContext(WearContext).outfit ?? {};
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur = FUR[tint];
   const black = BLACK[tint];
   const pad = PAD[tint];

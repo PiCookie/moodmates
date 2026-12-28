@@ -23,6 +23,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
   PetFrozenEyes, 
 } from '../../petParts';
+import { isHatted } from '../../outfit';
 
 const PTERANODON_FUR: Record<Shade, string> = {
   blue:   '#bfdbfe',
@@ -45,7 +46,7 @@ const PTERANODON_ACCENT: Record<Shade, string> = {
 export function PteranodonV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwindet der Kamm
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur    = PTERANODON_FUR[tint];
   const light  = PTERANODON_LIGHT[tint];
   const accent = PTERANODON_ACCENT[tint];

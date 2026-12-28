@@ -14,6 +14,7 @@ import {
 } from '../petParts';
 import { OUTLINE, PINK } from '../shared';
 import { Face, line } from './v2/shared';
+import { isHatted } from '../outfit';
 
 const FUR: Record<Shade, string> = {
   blue:   '#c6d8f2',
@@ -30,7 +31,7 @@ const LIGHT: Record<Shade, string> = {
 export function Kangaroo({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden die Ohren
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur = FUR[tint];
   const light = LIGHT[tint];
 

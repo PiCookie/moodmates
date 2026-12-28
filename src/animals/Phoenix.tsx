@@ -13,6 +13,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
+import { isHatted } from '../outfit';
 
 const OUTER: Record<Shade, string> = {
   blue:   '#4f7fe0',
@@ -44,7 +45,7 @@ const LEFT_WING_INNER = 'M22,53 C15,51 9,45 8,35 C6,40 7,44 10,47 C8,47 7,47 5,4
 export function Phoenix({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwindet der Flammenschopf
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const outer = OUTER[tint];
   const middle = MIDDLE[tint];
   const inner = INNER[tint];

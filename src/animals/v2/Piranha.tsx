@@ -13,6 +13,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, IVORY, line } from './shared';
+import { isHatted } from '../../outfit';
 
 const FUR: Record<Shade, string> = {
   blue:   '#bfdbfe',
@@ -35,7 +36,7 @@ const FIN: Record<Shade, string> = {
 export function PiranhaV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwindet die Rückenflosse
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur = FUR[tint];
   const belly = BELLY[tint];
   const fin = FIN[tint];

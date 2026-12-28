@@ -33,6 +33,26 @@ function Head({ item, head }: { item: NonNullable<Outfit['head']>; head: Anchor[
       </>
     );
   }
+  if (item === 'chef-hat') {
+    // Sitzt wie die Mütze: derselbe untere Rand, oben die bauschige Haube. Die Haube hat eine Mindestbreite,
+    // damit sie auf schmalen Köpfen nicht spitz wird; das Band bleibt so breit wie der Kopf.
+    const fit = head.beanie ?? { y: head.capY ?? y, w, height: 17 };
+    const b = fit.y + 10 - (head.chefLift ?? 0);
+    const base = fit.w / 2 - 1;
+    const half = head.chefBand ?? base;
+    const t = b - 10;
+    const p = head.chefPuff ?? Math.max(base, 13);
+    return (
+      <>
+        <path
+          d={`M${x - half + 1},${t + 1} C${x - p - 8},${t - 1} ${x - p - 5},${t - 14} ${x - p + 5},${t - 11} C${x - p + 3},${t - 23} ${x + p - 3},${t - 23} ${x + p - 5},${t - 11} C${x + p + 5},${t - 14} ${x + p + 8},${t - 1} ${x + half - 1},${t + 1} Z`}
+          fill="#fafaf9" {...line}
+        />
+        <rect x={x - half} y={t} width={half * 2} height="10" rx="2" fill="#fafaf9" {...line} />
+        <path d={`M${x - half / 2},${t + 3} v4 M${x},${t + 3} v4 M${x + half / 2},${t + 3} v4`} stroke="#d6d3d1" strokeWidth="1.2" strokeLinecap="round" />
+      </>
+    );
+  }
   if (item === 'crown') {
     const b = y + 3;
     return (

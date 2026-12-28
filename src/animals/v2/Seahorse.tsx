@@ -12,6 +12,7 @@ import {
   PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
+import { isHatted } from '../../outfit';
 
 const FUR: Record<Shade, string> = {
   blue:   '#bfdbfe',
@@ -34,7 +35,7 @@ const FIN: Record<Shade, string> = {
 export function SeahorseV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwindet das Krönchen
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur = FUR[tint];
   const light = LIGHT[tint];
   const fin = FIN[tint];

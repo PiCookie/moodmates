@@ -23,6 +23,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
   PetFrozenEyes, 
 } from '../../petParts';
+import { isHatted } from '../../outfit';
 
 const ELEFANT_FUR: Record<Shade, string> = {
   blue:   '#bfdbfe',
@@ -41,7 +42,7 @@ const IVORY = '#f8f1de';
 export function ElephantV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwindet der Haarbüschel, sonst ragt er oben heraus
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur      = ELEFANT_FUR[tint];
   const earInner = ELEFANT_EAR_INNER[tint];
   const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;

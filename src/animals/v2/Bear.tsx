@@ -23,6 +23,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
   PetFrozenEyes, 
 } from '../../petParts';
+import { isHatted } from '../../outfit';
 
 const BAER_FUR: Record<Shade, string> = {
   blue:   '#c8d8e8',
@@ -40,7 +41,7 @@ const BAER_LIGHT: Record<Shade, string> = {
 export function BearV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden die Ohren, sonst ragen sie daneben heraus
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur   = BAER_FUR[tint];
   const light = BAER_LIGHT[tint];
   const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;

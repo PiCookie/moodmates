@@ -12,6 +12,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
+import { isHatted } from '../../outfit';
 
 const WHITE = '#fbf7ef';
 const BEAK = '#f68b2c';
@@ -25,7 +26,7 @@ const FUR: Record<Shade, string> = {
 export function PenguinV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwindet der Federschopf, sonst ragt er oben heraus
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur = FUR[tint];
 
   return (

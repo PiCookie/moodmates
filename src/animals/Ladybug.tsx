@@ -12,6 +12,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
+import { isHatted } from '../outfit';
 
 const SHELL: Record<Shade, string> = {
   blue:   '#a9c3f0',
@@ -34,7 +35,7 @@ const FACE: Record<Shade, string> = {
 export function Ladybug({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden die Fühler, sonst ragen sie daneben heraus
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const shell = SHELL[tint];
   const dark = DARK[tint];
 

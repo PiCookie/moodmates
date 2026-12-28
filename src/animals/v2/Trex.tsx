@@ -23,6 +23,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
   PetFrozenEyes, 
 } from '../../petParts';
+import { isHatted } from '../../outfit';
 
 const TREX_FUR: Record<Shade, string> = {
   blue:   '#bfdbfe',
@@ -47,7 +48,7 @@ const IVORY = '#f8f1de';
 export function TrexV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden die Kopfzacken
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur    = TREX_FUR[tint];
   const light  = TREX_LIGHT[tint];
   const accent = TREX_ACCENT[tint];
