@@ -130,7 +130,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   trex: {
     v1: { mouth: [28, 46, 7], sweat: [19, 17.5], head: { x: 28, y: 14, w: 28, capY: 13.5 }, eyes: [[21, 28], [35, 28]], lens: 5.5 },
-    v2: { mouth: [33, 45, 6], sweat: [24, 18.5], hand: [33, 71], head: { x: 33, y: 15, w: 24.5, capY: 14.5, beanie: { y: 14.5, w: 34, height: 19 }, hat: { y: 16, w: 42, height: 20 } }, eyes: [[23.5, 29], [42.5, 29]], lens: 5.5 },
+    v2: { mouth: [33, 45, 6], sweat: [24, 18.5], hand: [33, 71], head: { chefBand: 18.5, x: 33, y: 15, w: 24.5, capY: 14.5, beanie: { y: 14.5, w: 34, height: 19 }, hat: { y: 16, w: 42, height: 20 } }, eyes: [[23.5, 29], [42.5, 29]], lens: 5.5 },
   },
   triceratops: {
     v1: { mouth: [30, 51, 6], head: { x: 30, y: 24, w: 21, capY: 21.5 }, eyes: [[23, 36], [37, 36]], lens: 5.5 },
@@ -138,7 +138,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   stegosaurus: {
     v1: { mouth: [16, 47, 5], sweat: [17, 28.5], head: { x: 17, y: 23.5, w: 17, capY: 18.5 }, eyes: [[12, 33], [22, 33]], lens: 3.5 },
-    v2: { mouth: [17, 54, 6], sweat: [18, 32], hand: [36, 69], micTilt: 46, umbrella: [33.5, 66], umbrellaShift: -2, head: { x: 18, y: 32, w: 19.5, capY: 27.5 }, eyes: [[11.5, 42], [24.5, 42]], lens: 5 },
+    v2: { mouth: [17, 54, 6], sweat: [18, 32], hand: [36, 69], micTilt: 46, umbrella: [33.5, 66], umbrellaShift: -2, head: { chefBand: 12, x: 18, y: 32, w: 19.5, capY: 27.5 }, eyes: [[11.5, 42], [24.5, 42]], lens: 5 },
   },
   brachiosaurus: {
     v1: { mouth: [14, 22.3, 4], sweat: [14, 14.5], head: { x: 14, y: 0, w: 16, capY: -1.5 }, eyes: [[9, 13], [19, 13]], lens: 3.5 },
@@ -202,7 +202,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   seahorse: {
     v1: { sweat: [39.5, 25.5], head: { x: 32, y: 12, w: 18, capY: 7.5 }, eyes: [[32, 22]], lens: 6.5 },
-    v2: { sweat: [26, 13.5], hand: [42, 55], micTilt: 66, umbrella: [46, 62], head: { x: 33, y: 12, w: 23, capY: 9.5 }, eyes: [[25, 24], [41, 24]], lens: 5.5 },
+    v2: { sweat: [26, 13.5], hand: [42, 55], micTilt: 66, umbrella: [46, 62], head: { chefBand: 14, x: 33, y: 12, w: 23, capY: 9.5 }, eyes: [[25, 24], [41, 24]], lens: 5.5 },
   },
   starfish: {
     v1: { mouth: [33, 46.3, 4], head: { x: 33, y: 18, w: 18, capY: 18 }, eyes: [[29, 42], [37, 42]], lens: 3.5 },
@@ -210,7 +210,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   octopus: {
     v1: { mouth: [32, 62, 5], head: { x: 33, y: 26, w: 26 }, eyes: [[24, 51], [40, 51]], lens: 6.5 },
-    v2: { mouth: [33, 48.5, 6], hand: [53, 66], micTilt: 55, umbrella: [52, 60], head: { x: 33, y: 13.5, w: 28, beanie: { y: 18, w: 38, height: 21 }, hat: { y: 20, w: 46, height: 22 } }, eyes: [[23.5, 37], [42.5, 37]], lens: 5.5 },
+    v2: { mouth: [33, 48.5, 6], hand: [53, 66], micTilt: 55, umbrella: [52, 60], head: { chefBand: 21, x: 33, y: 13.5, w: 28, beanie: { y: 18, w: 38, height: 21 }, hat: { y: 20, w: 46, height: 22 } }, eyes: [[23.5, 37], [42.5, 37]], lens: 5.5 },
   },
   kangaroo: {
     v2: { mouth: [33, 41.5, 6], sweat: [29.5, 19.5], hand: [33, 63], umbrellaShift: -5, head: { x: 33, y: 14, w: 18, capY: 11, beanie: { y: 11.5, w: 31, height: 18 }, hat: { y: 13, w: 33, height: 17 } }, eyes: [[25.5, 25.5], [40.5, 25.5]], lens: 5.5 },
