@@ -321,7 +321,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { mouth: [33, 41, 6], hand: [33, 71], head: { x: 33, y: 17, w: 28, capY: 14.5, beanie: { y: 15, w: 34, height: 19 }, hat: { y: 16.5, w: 42, height: 20 } }, eyes: [[25, 29], [41, 29]], lens: 5.5 },
   },
   orangutan: {
-    v2: { mouth: [33, 41.5, 6], sweat: [24.5, 21], hand: [52, 60], head: { x: 33, y: 16, w: 24, beanie: { y: 16.5, w: 38, height: 22 }, hat: { y: 16.8, w: 45, height: 22 } }, eyes: [[26, 31], [40, 31]], lens: 5.5 },
+    v2: { mouth: [33, 41.5, 6], sweat: [24.5, 21], hand: [52, 66], head: { x: 33, y: 16, w: 24, beanie: { y: 16.5, w: 38, height: 22 }, hat: { y: 16.8, w: 45, height: 22 } }, eyes: [[26, 31], [40, 31]], lens: 5.5 },
   },
   peacock: {
     v2: { hand: [46, 62], head: { x: 33, y: 18, w: 18, capY: 15.5, beanie: { y: 15, w: 27, height: 19 }, hat: { y: 16, w: 32, height: 19 } }, eyes: [[27, 30], [39, 30]], lens: 4.5 },
@@ -342,7 +342,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { sweat: [32, 22], hand: [42, 71], umbrella: [33, 71], head: { x: 33, y: 12, w: 27.5, capY: 8.5 }, eyes: [[24, 23], [42, 23]], lens: 5.5 },
   },
   flamingo: {
-    v2: { sweat: [29.5, 12], hand: [48, 66], head: { x: 30, y: 6.5, w: 18, capY: 3.5 }, eyes: [[23.5, 18], [36.5, 18]], lens: 5 },
+    v2: { sweat: [29.5, 12], hand: [48, 60], umbrella: [48, 66], umbrellaShift: -5, head: { x: 30, y: 6.5, w: 18, capY: 3.5 }, eyes: [[23.5, 18], [36.5, 18]], lens: 5 },
   },
   yeti: {
     v2: { mouth: [33, 40, 6], hand: [52, 60], head: { x: 33, y: 13, w: 22, beanie: { y: 13.5, w: 36, height: 20 }, hat: { y: 15, w: 43, height: 20 } }, eyes: [[26, 28.5], [40, 28.5]], lens: 5.5 },
