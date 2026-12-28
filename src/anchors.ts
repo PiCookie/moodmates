@@ -213,16 +213,16 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { mouth: [33, 48.5, 6], hand: [52, 60], head: { x: 33, y: 13.5, w: 28, beanie: { y: 18, w: 38, height: 21 }, hat: { y: 20, w: 46, height: 22 } }, eyes: [[23.5, 37], [42.5, 37]], lens: 5.5 },
   },
   kangaroo: {
-    v2: { mouth: [33, 41.5, 6], sweat: [29.5, 19.5], hand: [33, 71], head: { x: 33, y: 14, w: 18, capY: 11, beanie: { y: 11.5, w: 31, height: 18 }, hat: { y: 13, w: 33, height: 17 } }, eyes: [[25.5, 25.5], [40.5, 25.5]], lens: 5.5 },
+    v2: { mouth: [33, 41.5, 6], sweat: [29.5, 19.5], hand: [33, 63], umbrellaShift: -5, head: { x: 33, y: 14, w: 18, capY: 11, beanie: { y: 11.5, w: 31, height: 18 }, hat: { y: 13, w: 33, height: 17 } }, eyes: [[25.5, 25.5], [40.5, 25.5]], lens: 5.5 },
   },
   koala: {
-    v2: { mouth: [33, 38.6, 6], sweat: [27.5, 18.5], hand: [33, 71], head: { x: 33, y: 13.5, w: 23.5, capY: 10.5 }, eyes: [[22.5, 25], [43.5, 25]], lens: 5.5 },
+    v2: { mouth: [33, 38.6, 6], sweat: [27.5, 18.5], hand: [33, 63], head: { x: 33, y: 13.5, w: 23.5, capY: 10.5 }, eyes: [[22.5, 25], [43.5, 25]], lens: 5.5 },
   },
   platypus: {
-    v2: { mouth: [33, 43, 6], sweat: [32, 19.5], hand: [33, 71], head: { x: 33, y: 14, w: 22, capY: 10, beanie: { y: 9, w: 30, height: 17 }, hat: { y: 10.5, w: 34, height: 17 } }, eyes: [[25, 24.5], [41, 24.5]], lens: 5.5 },
+    v2: { mouth: [33, 43, 6], sweat: [32, 19.5], hand: [33, 63], head: { x: 33, y: 14, w: 22, capY: 10, beanie: { y: 9, w: 30, height: 17 }, hat: { y: 10.5, w: 34, height: 17 } }, eyes: [[25, 24.5], [41, 24.5]], lens: 5.5 },
   },
   wombat: {
-    v2: { mouth: [33, 41.9, 6], sweat: [30, 25], hand: [33, 71], head: { x: 33, y: 15, w: 27.5, capY: 12, beanie: { y: 11, w: 40, height: 18 }, hat: { y: 13.2, w: 48, height: 19 } }, eyes: [[22, 26.5], [44, 26.5]], lens: 5.5 },
+    v2: { mouth: [33, 41.9, 6], sweat: [30, 25], hand: [33, 63], head: { x: 33, y: 15, w: 27.5, capY: 12, beanie: { y: 11, w: 40, height: 18 }, hat: { y: 13.2, w: 48, height: 19 } }, eyes: [[22, 26.5], [44, 26.5]], lens: 5.5 },
   },
   pig: {
     v2: { mouth: [33, 41.3, 6], sweat: [27.5, 18], hand: [33, 71], head: { x: 33, y: 13, w: 22, capY: 9.5 }, eyes: [[22.5, 24], [43.5, 24]], lens: 5.5 },
