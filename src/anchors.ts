@@ -13,7 +13,7 @@ export interface Anchor {
   /** Schweißtropfen, wo er über dem linken Auge nicht auf der Stirn läge */
   sweat?: [number, number];
   /** Scheitel: Mitte und Höhe, dazu die Breite, die eine Mütze überspannt */
-  head: { x: number; y: number; w: number; bow?: [number, number]; capY?: number; beanie?: HeadFit; hat?: HeadFit; chefBand?: number; chefLift?: number };
+  head: { x: number; y: number; w: number; bow?: [number, number]; capY?: number; beanie?: HeadFit; hat?: HeadFit; chefBand?: number; chefLift?: number; chefPuff?: number };
   /** Augen von links nach rechts (bei Seitenansichten nur eines) und Radius eines Brillenglases */
   eyes: [number, number][];
   lens: number;
@@ -54,7 +54,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   frog: {
     v1: { mouth: [31, 52, 15], sweat: [28, 28.5], head: { x: 32, y: 15, w: 27.5, capY: 14.5 }, eyes: [[20, 29], [44, 29]], lens: 5.5 },
-    v2: { mouth: [33, 48, 12], sweat: [30, 28], hand: [33, 71], head: { x: 33, y: 15, w: 28, capY: 14.5 }, eyes: [[22, 29], [44, 29]], lens: 5.5 },
+    v2: { mouth: [33, 48, 12], sweat: [30, 28], hand: [33, 71], head: { chefLift: 4, x: 33, y: 15, w: 28, capY: 14.5 }, eyes: [[22, 29], [44, 29]], lens: 5.5 },
   },
   turtle: {
     v1: { mouth: [33, 37, 9], sweat: [32, 22.5], head: { x: 32, y: 17, w: 17, capY: 12.5 }, eyes: [[26, 27], [38, 27]], lens: 4.5 },
@@ -118,7 +118,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   hedgehog: {
     v1: { head: { x: 32, y: 40, w: 21, capY: 34.5 }, eyes: [[26, 49], [38, 49]], lens: 4.5 },
-    v2: { mouth: [32, 55.9, 2.5], hand: [33, 76], umbrella: [33, 71], head: { x: 32, y: 31, w: 23.5 }, eyes: [[24, 46], [40, 46]], lens: 5.5 },
+    v2: { mouth: [32, 55.9, 2.5], hand: [33, 76], umbrella: [33, 71], head: { chefBand: 14.5, chefPuff: 17, x: 32, y: 31, w: 23.5 }, eyes: [[24, 46], [40, 46]], lens: 5.5 },
   },
   owl: {
     v1: { sweat: [23, 29.5], head: { x: 32, y: 25, w: 24 }, eyes: [[24, 40], [40, 40]], lens: 5.5 },
@@ -225,13 +225,13 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { mouth: [33, 41.9, 6], sweat: [30, 25], hand: [33, 63], head: { chefLift: -3, x: 33, y: 15, w: 27.5, capY: 12, beanie: { y: 11, w: 40, height: 18 }, hat: { y: 13.2, w: 48, height: 19 } }, eyes: [[22, 26.5], [44, 26.5]], lens: 5.5 },
   },
   pig: {
-    v2: { mouth: [33, 41.3, 6], sweat: [27.5, 18], hand: [33, 71], head: { x: 33, y: 13, w: 22, capY: 9.5 }, eyes: [[22.5, 24], [43.5, 24]], lens: 5.5 },
+    v2: { mouth: [33, 41.3, 6], sweat: [27.5, 18], hand: [33, 71], head: { chefBand: 14, x: 33, y: 13, w: 22, capY: 9.5 }, eyes: [[22.5, 24], [43.5, 24]], lens: 5.5 },
   },
   cow: {
-    v2: { mouth: [33, 41.1, 6], sweat: [30, 19], hand: [33, 71], head: { x: 33, y: 13.5, w: 21, capY: 10 }, eyes: [[22.5, 24.5], [43.5, 24.5]], lens: 5.5 },
+    v2: { mouth: [33, 41.1, 6], sweat: [30, 19], hand: [33, 71], head: { chefBand: 14, x: 33, y: 13.5, w: 21, capY: 10 }, eyes: [[22.5, 24.5], [43.5, 24.5]], lens: 5.5 },
   },
   chicken: {
-    v2: { sweat: [29, 16], hand: [52, 60], micTilt: 50, head: { x: 33, y: 15.5, w: 19.5, capY: 12 }, eyes: [[24.5, 26.5], [41.5, 26.5]], lens: 5.5 },
+    v2: { sweat: [29, 16], hand: [52, 60], micTilt: 50, head: { chefBand: 13, x: 33, y: 15.5, w: 19.5, capY: 12 }, eyes: [[24.5, 26.5], [41.5, 26.5]], lens: 5.5 },
   },
   sheep: {
     v2: { mouth: [33, 41.1, 6], sweat: [25.5, 18], hand: [33, 71], head: { x: 33, y: 17, w: 17, capY: 13.5, beanie: { y: 13.5, w: 27, height: 20 }, hat: { y: 16.5, w: 33, height: 20 } }, eyes: [[26.5, 28], [39.5, 28]], lens: 5 },
