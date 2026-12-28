@@ -37,7 +37,7 @@ Ideas for new animals and for how existing ones could look or change.
 
 ### Package and project
 
-- [ ] Per-animal imports so apps that use one species do not ship all 92 (about 360 kB minified, 85 kB gzip
+- [ ] Per-animal imports so apps that use one species do not ship all 92 (about 365 kB minified, 85 kB gzip
   today).
 - [ ] More theming than the two CSS variables.
 - [ ] Checking the screen reader output with real assistive technology (every animal is a `role="img"`
@@ -150,6 +150,8 @@ species today.
 - [x] **Every `v2` species reviewed one by one (1.0.0).** Beanies and sun hats are fitted per species and leave the
   glasses visible, parts that stuck out under them are hidden, and scarves sit higher with a dark outline. The
   scarf ends in a loose, fringed tail instead of a knot (also in `v1`).
+- [x] **Something to hold (1.1.0).** `outfit.hand` gives every `v2` species a microphone or an umbrella, one at a
+  time, placed per species.
 
 ### Package and project
 

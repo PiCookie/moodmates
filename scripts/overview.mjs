@@ -34,6 +34,11 @@ const OUTFITS = [
   ['round glasses', { eyes: 'round-glasses' }],
   ['scarf', { neck: 'scarf' }],
 ];
+// Was man in die Hand nehmen kann, ist erst ab v2 gezeichnet.
+const HAND_ITEMS = [
+  ['microphone', { hand: 'microphone' }],
+  ['umbrella', { hand: 'umbrella' }],
+];
 
 const INK = '#3d2b1f';
 const MUTED = '#7a6a5e';
@@ -119,7 +124,8 @@ export function renderOverview(design = 'v1') {
     ];
   });
 
-  const rows = [...SHOWCASE, ['Dress them up', OUTFITS.map(([label, outfit]) => [label, { outfit }])]];
+  const outfits = design === 'v1' ? OUTFITS : [...OUTFITS, ...HAND_ITEMS];
+  const rows = [...SHOWCASE, ['Dress them up', outfits.map(([label, outfit]) => [label, { outfit }])]];
   const rowHeight = 40 + CELL_H + SECTION_GAP;
   const showcaseTop = y + SECTION_GAP;
   const height = showcaseTop + rows.length * rowHeight - SECTION_GAP + PAD + (footnote.length ? 12 + footnote.length * 16 : 0);
