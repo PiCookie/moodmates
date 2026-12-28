@@ -13,6 +13,7 @@ import { WearContext } from './wear';
 import { FaceLayer } from './faceParts';
 import type { Anchor } from './anchors';
 import { OutfitLayer } from './outfitParts';
+import { isHatted } from './outfit';
 
 // ─── SVG Wrapper ─────────────────────────────────────────────────────────────
 
@@ -47,7 +48,7 @@ export function PetSvg({ size, ariaLabel, children, viewBoxWidth = 66, overFace,
       <FaceLayer mood={mood} anchor={anchor} blinking={blinking}>{overFace}</FaceLayer>
       <OutfitLayer outfit={outfit} anchor={anchor} />
       {overWear}
-      {effects?.includes('sweat') && <PetSweat anchor={anchor} hatted={outfit?.head === 'beanie' || outfit?.head === 'hat'} />}
+      {effects?.includes('sweat') && <PetSweat anchor={anchor} hatted={isHatted(outfit?.head)} />}
     </svg>
   );
 }

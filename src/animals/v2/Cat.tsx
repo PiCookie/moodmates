@@ -13,6 +13,7 @@ import {
 } from '../../petParts';
 import { PINK } from '../../shared';
 import { Face, FrontLegs, line } from './shared';
+import { isHatted } from '../../outfit';
 
 const FUR: Record<Shade, string> = {
   blue:   '#dbeafe',
@@ -35,7 +36,7 @@ const ACCENT: Record<Shade, string> = {
 export function CatV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden die Ohren, sonst ragen sie oben heraus
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur = FUR[tint];
   const light = LIGHT[tint];
   const accent = ACCENT[tint];

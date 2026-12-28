@@ -13,6 +13,7 @@ import {
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
+import { isHatted } from '../outfit';
 
 const FUR: Record<Shade, string> = {
   blue:   '#a3b6e0',
@@ -29,7 +30,7 @@ const LIGHT: Record<Shade, string> = {
 export function Squirrel({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden die Ohren, sonst ragen sie daneben heraus
   const { head: headwear, hand } = useContext(WearContext).outfit ?? {};
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   // Mit Mikrofon oder Schirm in der Hand legt es die Eichel weg
   const busy = hand !== undefined;
   const fur = FUR[tint];

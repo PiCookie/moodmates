@@ -23,6 +23,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
   PetFrozenEyes, 
 } from '../../petParts';
+import { isHatted } from '../../outfit';
 
 const CAPY_BODY: Record<Shade, string> = {
   blue:   '#ccd8e8',
@@ -40,7 +41,7 @@ const CAPY_DARK: Record<Shade, string> = {
 export function CapybaraV2({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden die Ohren
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const body = CAPY_BODY[tint];
   const dark = CAPY_DARK[tint];
   const line = { stroke: OUTLINE, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;

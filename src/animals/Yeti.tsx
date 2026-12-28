@@ -12,6 +12,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
+import { isHatted } from '../outfit';
 
 const FUR: Record<Shade, string> = {
   blue:   '#dbe8fb',
@@ -42,7 +43,7 @@ const ARM = 'M18,44 C9,48 3,58 3,69 L6,68 L7,73 L10,69 L13,73 C13,65 15,58 20,52
 export function Yeti({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden die Hörner
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur = FUR[tint];
   const skin = SKIN[tint];
 

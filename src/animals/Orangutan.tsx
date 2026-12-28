@@ -13,6 +13,7 @@ import {
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
+import { isHatted } from '../outfit';
 
 const FUR: Record<Shade, string> = {
   blue:   '#a3b6e0',
@@ -38,7 +39,7 @@ const ARM = 'M24,45.5 C14,48 5,58 4,71 L7,69 L8,74 L11,70 L13,74 C13,68 14,65 16
 export function Orangutan({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwindet der Haarschopf, sonst ragt er oben heraus
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur = FUR[tint];
   const skin = SKIN[tint];
 

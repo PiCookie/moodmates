@@ -13,6 +13,7 @@ import {
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
+import { isHatted } from '../outfit';
 
 const FUR: Record<Shade, string> = {
   blue:   '#a3b6e0',
@@ -35,7 +36,7 @@ const BANANA: Record<Shade, string> = {
 export function Monkey({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwindet der Haarschopf, sonst ragt er oben heraus
   const { head: headwear, hand } = useContext(WearContext).outfit ?? {};
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   // Die Hände sind frei für Mikrofon oder Schirm, dann legt er die Banane weg
   const busy = hand !== undefined;
   const fur = FUR[tint];

@@ -13,6 +13,7 @@ import {
 } from '../../petParts';
 import { OUTLINE } from '../../shared';
 import { Face, IVORY, line } from './shared';
+import { isHatted } from '../../outfit';
 
 const FUR: Record<Shade, string> = {
   blue:   '#bfdbfe',
@@ -35,7 +36,7 @@ const ACCENT: Record<Shade, string> = {
 export function DragonV2({ mood, tint, warm, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden Hörner und Stirnzacke
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur = FUR[tint];
   const light = LIGHT[tint];
   const accent = ACCENT[tint];

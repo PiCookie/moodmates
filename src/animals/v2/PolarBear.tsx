@@ -23,6 +23,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
   PetFrozenEyes, 
 } from '../../petParts';
+import { isHatted } from '../../outfit';
 
 const EISBEAR_FUR: Record<Shade, string> = {
   blue:   '#b9d6fb',
@@ -46,7 +47,7 @@ const EISBEAR_SHADE: Record<Shade, string> = {
 export function PolarBearV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden die Ohren
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur    = EISBEAR_FUR[tint];
   const muzzle = EISBEAR_MUZZLE[tint];
   const shade  = EISBEAR_SHADE[tint];

@@ -3,11 +3,16 @@ import type { Weather } from './shared';
 
 /** Was der Moodmate trägt: höchstens ein Teil je Platz. */
 export interface Outfit {
-  head?: 'beanie' | 'hat' | 'crown' | 'bow';
+  head?: 'beanie' | 'hat' | 'chef-hat' | 'crown' | 'bow';
   eyes?: 'sunglasses' | 'round-glasses';
   neck?: 'scarf';
   /** Was er bei sich hat */
   hand?: 'microphone' | 'umbrella';
+}
+
+/** Bedeckungen, die den Scheitel ganz verdecken: Ohren, Hörner und Schöpfe darunter werden nicht gezeichnet. */
+export function isHatted(head: Outfit['head']): boolean {
+  return head === 'beanie' || head === 'hat' || head === 'chef-hat';
 }
 
 /** Zuschaltbare Extras rund um den Moodmate. */

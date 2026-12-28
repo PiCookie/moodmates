@@ -12,6 +12,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
+import { isHatted } from '../outfit';
 
 const SKIN: Record<Shade, string> = {
   blue:   '#d3e0f7',
@@ -46,7 +47,7 @@ const TOP: Record<Shade, string> = {
 export function Mermaid({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwindet der Seestern
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const skin = SKIN[tint];
   const hair = HAIR[tint];
   const tail = TAIL[tint];

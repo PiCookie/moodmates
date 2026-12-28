@@ -13,7 +13,7 @@ export interface Anchor {
   /** Schweißtropfen, wo er über dem linken Auge nicht auf der Stirn läge */
   sweat?: [number, number];
   /** Scheitel: Mitte und Höhe, dazu die Breite, die eine Mütze überspannt */
-  head: { x: number; y: number; w: number; bow?: [number, number]; capY?: number; beanie?: HeadFit; hat?: HeadFit };
+  head: { x: number; y: number; w: number; bow?: [number, number]; capY?: number; beanie?: HeadFit; hat?: HeadFit; chefBand?: number };
   /** Augen von links nach rechts (bei Seitenansichten nur eines) und Radius eines Brillenglases */
   eyes: [number, number][];
   lens: number;
@@ -255,10 +255,10 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { mouth: [33, 40, 6], hand: [44, 66], head: { x: 33, y: 15, w: 19, beanie: { y: 18, w: 31, height: 23 }, hat: { y: 19.5, w: 36, height: 23 } }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
   },
   woman: {
-    v2: { mouth: [33, 40, 6], hand: [44, 66], head: { x: 33, y: 15, w: 19, beanie: { y: 18, w: 31, height: 23 }, hat: { y: 19.5, w: 36, height: 23 } }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
+    v2: { mouth: [33, 40, 6], hand: [44, 66], head: { x: 33, y: 15, w: 19, beanie: { y: 18, w: 31, height: 23 }, hat: { y: 19.5, w: 36, height: 23 }, chefBand: 17.5 }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
   },
   grandfather: {
-    v2: { mouth: [33, 40.4, 6], sweat: [26, 22], hand: [22, 66], head: { x: 33, y: 15, w: 19, beanie: { y: 18, w: 31, height: 23 }, hat: { y: 19.5, w: 36, height: 23 } }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
+    v2: { mouth: [33, 40.4, 6], sweat: [26, 22], hand: [22, 66], head: { x: 33, y: 15, w: 19, beanie: { y: 18, w: 31, height: 23 }, hat: { y: 19.5, w: 36, height: 23 }, chefBand: 17.5 }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },
   },
   grandmother: {
     v2: { mouth: [33, 40, 6], hand: [44, 66], head: { x: 33, y: 15, w: 19, beanie: { y: 18, w: 31, height: 23 }, hat: { y: 19.5, w: 36, height: 23 } }, eyes: [[26.5, 31.5], [39.5, 31.5]], lens: 5 },

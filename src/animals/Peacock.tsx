@@ -12,6 +12,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
+import { isHatted } from '../outfit';
 
 const BODY: Record<Shade, string> = {
   blue:   '#8fabe8',
@@ -49,7 +50,7 @@ const FEATHERS = [-105, -75, -45, -15, 15, 45, 75, 105];
 export function Peacock({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwindet das Federkrönchen
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const body = BODY[tint];
   const beak = BEAK[tint];
 

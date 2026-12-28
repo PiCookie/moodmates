@@ -12,6 +12,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
 } from '../petParts';
 import { Face, line } from './v2/shared';
+import { isHatted } from '../outfit';
 
 const COAT: Record<Shade, string> = {
   blue:   '#dbe8fb',
@@ -34,7 +35,7 @@ const MUZZLE: Record<Shade, string> = {
 export function Zebra({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden Mähne und Ohren, sonst ragen sie daneben heraus
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const coat = COAT[tint];
   const stripe = STRIPE[tint];
 

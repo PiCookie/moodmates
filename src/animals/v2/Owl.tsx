@@ -13,6 +13,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
+import { isHatted } from '../../outfit';
 
 const BEAK = '#f2a02b';
 
@@ -37,7 +38,7 @@ const WING: Record<Shade, string> = {
 export function OwlV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut wird der Umriss ohne Federohren gezeichnet, sonst ragen sie daneben heraus
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur = FUR[tint];
   const light = LIGHT[tint];
   const wing = WING[tint];

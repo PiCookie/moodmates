@@ -14,6 +14,7 @@ import {
 } from '../petParts';
 import { WearContext } from '../wear';
 import { Face, line } from './v2/shared';
+import { isHatted } from '../outfit';
 
 type Tone = 'light' | 'tan' | 'brown';
 
@@ -232,7 +233,7 @@ export function Grandmother(props: AnimalProps) {
   const cardigan = color(tint, '#2f9c98');
   // Unter Mütze und Hut verschwindet der Dutt, sonst ragt er oben heraus
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   return (
     <Figure
       {...props} tone="tan" top={cardigan}

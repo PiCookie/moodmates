@@ -10,7 +10,7 @@ import {
 } from '../dist/index.js';
 
 const SIZE = 64;
-const COLS = 9;
+const COLS = 10;
 const CELL_W = 140;
 const CELL_H = 136;
 const PAD = 24;
@@ -28,6 +28,7 @@ const SHOWCASE = [
 const OUTFITS = [
   ['beanie', { head: 'beanie' }],
   ['sun hat', { head: 'hat' }],
+  ['chef hat', { head: 'chef-hat' }],
   ['crown', { head: 'crown' }],
   ['bow', { head: 'bow' }],
   ['sunglasses', { eyes: 'sunglasses' }],

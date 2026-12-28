@@ -13,6 +13,7 @@ import {
   PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, FrontLegs, line } from './shared';
+import { isHatted } from '../../outfit';
 
 const FUR: Record<Shade, string> = {
   blue:   '#bfdbfe',
@@ -35,7 +36,7 @@ const DARK: Record<Shade, string> = {
 export function FoxV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden die Ohren, sonst ragen sie daneben heraus
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur = FUR[tint];
   const light = LIGHT[tint];
   const dark = DARK[tint];

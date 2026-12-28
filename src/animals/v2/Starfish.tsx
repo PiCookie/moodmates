@@ -11,6 +11,7 @@ import {
   PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetScarf, PetBlush,
 } from '../../petParts';
 import { Face, line } from './shared';
+import { isHatted } from '../../outfit';
 
 const FUR: Record<Shade, string> = {
   blue:   '#bfdbfe',
@@ -30,7 +31,7 @@ export function StarfishV2({ mood, tint, size = 80, blinking = false, ariaLabel 
 
   // Unter Hut oder Mütze verschwindet der obere Arm, sie sitzen dann direkt auf dem Körper
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const top = hatted
     ? 'M24.8,35.7 C27.5,30.5 38.5,30.5 41.2,35.7'
     : 'M24.8,35.7 C26.5,32.4 26.0,26.0 27.5,21.0 C29.5,14.0 36.5,14.0 38.5,21.0 C40.0,26.0 39.5,32.4 41.2,35.7';

@@ -13,6 +13,7 @@ import {
 } from '../../petParts';
 import { PINK } from '../../shared';
 import { Face, line } from './shared';
+import { isHatted } from '../../outfit';
 
 const FUR: Record<Shade, string> = {
   blue:   '#dbeafe',
@@ -38,7 +39,7 @@ const TUFT = 'M23.8,15.9 C21.5,11.5 25.5,8 29,10 C29.5,5.5 36.5,5.5 37,10 C40.5,
 export function LlamaV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden Ohren und Wollschopf
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const fur = FUR[tint];
   const light = LIGHT[tint];
   const hoof = HOOF[tint];

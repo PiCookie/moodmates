@@ -13,6 +13,7 @@ import {
 } from '../petParts';
 import { OUTLINE } from '../shared';
 import { Face, line } from './v2/shared';
+import { isHatted } from '../outfit';
 
 const COAT: Record<Shade, string> = {
   blue:   '#dbe8fb',
@@ -42,7 +43,7 @@ const HORN: Record<Shade, string> = {
 export function Unicorn({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
   // Unter Mütze und Hut verschwinden Ohren und Horn
   const headwear = useContext(WearContext).outfit?.head;
-  const hatted = headwear === 'beanie' || headwear === 'hat';
+  const hatted = isHatted(headwear);
   const coat = COAT[tint];
   const [m1, m2, m3] = MANE[tint];
 
