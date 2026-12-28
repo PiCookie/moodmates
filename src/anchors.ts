@@ -288,7 +288,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { mouth: [33, 49, 6], hand: [33, 71], head: { x: 33, y: 15, w: 21, beanie: { y: 14.5, w: 30, height: 20 }, hat: { y: 17.5, w: 38, height: 21 } }, eyes: [[25, 31], [41, 31]], lens: 5.5 },
   },
   goat: {
-    v2: { mouth: [33, 42.5, 6], sweat: [24, 19.5], hand: [33, 71], head: { x: 33, y: 17, w: 18.5, capY: 15.5 }, eyes: [[26, 30], [40, 30]], lens: 5.5 },
+    v2: { mouth: [33, 42.5, 6], sweat: [24, 19.5], hand: [33, 71], head: { chefLift: 3, x: 33, y: 17, w: 18.5, capY: 15.5 }, eyes: [[26, 30], [40, 30]], lens: 5.5 },
   },
   duck: {
     v2: { sweat: [29, 16.5], hand: [52, 60], micTilt: 50, head: { x: 33, y: 14, w: 21.5, capY: 12.5, beanie: { y: 11.5, w: 31, height: 19 }, hat: { y: 13, w: 38, height: 21 } }, eyes: [[25.5, 27], [40.5, 27]], lens: 5.5 },
@@ -333,7 +333,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { mouth: [33, 41.5, 6], hand: [33, 66], umbrella: [33, 71], umbrellaShift: -5, head: { x: 33, y: 18, w: 21, capY: 15 }, eyes: [[25.5, 29.5], [40.5, 29.5]], lens: 5.5 },
   },
   'guinea-pig': {
-    v2: { mouth: [33, 42, 6], sweat: [31, 19], hand: [33, 71], head: { x: 33, y: 17, w: 24.5, capY: 15 }, eyes: [[24.5, 29.5], [41.5, 29.5]], lens: 5.5 },
+    v2: { mouth: [33, 42, 6], sweat: [31, 19], hand: [33, 71], head: { chefBand: 14, x: 33, y: 17, w: 24.5, capY: 15 }, eyes: [[24.5, 29.5], [41.5, 29.5]], lens: 5.5 },
   },
   budgie: {
     v2: { sweat: [27, 19], hand: [46, 62], head: { chefLift: 3, x: 33, y: 12.5, w: 22, beanie: { y: 15, w: 30, height: 21 }, hat: { y: 16, w: 37, height: 22 } }, eyes: [[25, 28], [41, 28]], lens: 5.5 },
