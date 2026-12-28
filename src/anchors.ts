@@ -324,7 +324,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { mouth: [33, 41.5, 6], sweat: [24.5, 21], hand: [52, 66], head: { x: 33, y: 16, w: 24, beanie: { y: 16.5, w: 38, height: 22 }, hat: { y: 16.8, w: 45, height: 22 } }, eyes: [[26, 31], [40, 31]], lens: 5.5 },
   },
   peacock: {
-    v2: { hand: [46, 62], head: { x: 33, y: 18, w: 18, capY: 15.5, beanie: { y: 15, w: 27, height: 19 }, hat: { y: 16, w: 32, height: 19 } }, eyes: [[27, 30], [39, 30]], lens: 4.5 },
+    v2: { hand: [46, 62], umbrellaShift: -5, head: { x: 33, y: 18, w: 18, capY: 15.5, beanie: { y: 15, w: 27, height: 19 }, hat: { y: 16, w: 32, height: 19 } }, eyes: [[27, 30], [39, 30]], lens: 4.5 },
   },
   'snow-leopard': {
     v2: { mouth: [33, 41.5, 6], hand: [33, 71], head: { x: 33, y: 15, w: 24.5, capY: 14, beanie: { y: 15, w: 38, height: 21 }, hat: { y: 16, w: 44, height: 22 } }, eyes: [[25, 28.5], [41, 28.5]], lens: 5.5 },
