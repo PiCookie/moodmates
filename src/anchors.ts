@@ -186,11 +186,11 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   clownfish: {
     v1: { mouth: [16, 46.3, 3], sweat: [25.5, 30.5], head: { x: 19, y: 31, w: 23.5, capY: 25.5 }, eyes: [[19, 40]], lens: 6.5 },
-    v2: { mouth: [23, 51.5, 6], sweat: [20.5, 29.5], micTilt: 40, hand: [39, 67], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 25, w: 28 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
+    v2: { mouth: [23, 51.5, 6], sweat: [20.5, 29.5], micTilt: 58, hand: [39, 67], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 25, w: 28 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
   },
   'blue-tang': {
     v1: { mouth: [14, 46.3, 3], sweat: [22, 32], head: { x: 16, y: 27, w: 24.5, capY: 25.5 }, eyes: [[16, 40]], lens: 6.5 },
-    v2: { mouth: [23, 51.5, 6], sweat: [19, 29.5], micTilt: 40, hand: [39, 67], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 25, w: 28 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
+    v2: { mouth: [23, 51.5, 6], sweat: [19, 29.5], micTilt: 58, hand: [39, 67], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 25, w: 28 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
   },
   pufferfish: {
     v1: { mouth: [32, 58, 5], sweat: [31, 32.5], head: { x: 32, y: 31, w: 22, capY: 28.5 }, eyes: [[25, 43], [39, 43]], lens: 5.5 },
