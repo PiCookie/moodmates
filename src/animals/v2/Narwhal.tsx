@@ -4,7 +4,9 @@
  * Erkennungsmerkmale: langer gedrehter Stoßzahn als Nase, gefleckter Rücken.
  */
 
+import { useContext } from 'react';
 import type { Shade, AnimalProps } from '../../shared';
+import { WearContext } from '../../wear';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetWrapScarf, PetBlush,
 } from '../../petParts';
@@ -33,11 +35,16 @@ export function NarwhalV2({ mood, tint, size = 80, blinking = false, ariaLabel }
   const light = LIGHT[tint];
   const spot = SPOT[tint];
 
+  // Die Brustflosse greift um den Schirmstiel, deshalb liegt sie dann noch einmal darüber
+  const holding = useContext(WearContext).outfit?.hand === 'umbrella';
+  const flipper = <path d="M33,57 C34,65 40,71 48,71 C46,66 44,61 43,56" fill={fur} {...line} />;
+
   return (
     <PetSvg size={size} ariaLabel={ariaLabel} overWear={<>
       {/* ── Langer gedrehter Stoßzahn, sitzt als Nase mittig im Gesicht und liegt vor der Brille ── */}
       <path d="M22.9,48.6 L0,45 L23.1,43.4 Q24.8,46 22.9,48.6 Z" fill={IVORY} {...line} strokeWidth="1.2" />
       <path d="M18.6,47.4 L15.9,44.1 M14.7,46.8 L12.0,44.3 M10.8,46.3 L8.1,44.5 M6.9,45.8 L4.1,44.7" {...line} strokeWidth="0.9" />
+      {holding && flipper}
     </>}>
       <PetShadow cx={33} />
       <PetIcicles y={66} />
@@ -65,7 +72,7 @@ export function NarwhalV2({ mood, tint, size = 80, blinking = false, ariaLabel }
         fringe="M54,60.5 L52.5,64.5 M56.5,61.5 L56.5,66 M59,60.5 L60.5,64.5"
       />
       {/* Brustflosse zuletzt, damit sie über dem Schal liegt */}
-      <path d="M33,57 C34,65 40,71 48,71 C46,66 44,61 43,56" fill={fur} {...line} />
+      {flipper}
     </PetSvg>
   );
 }

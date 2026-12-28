@@ -4,11 +4,13 @@
  * Erkennungsmerkmale: oranger Körper mit weißen, dunkel umrandeten Streifen, runde Flossen.
  */
 
+import { useContext } from 'react';
 import type { Shade, AnimalProps } from '../../shared';
 import { eyesOpen } from '../../shared';
 import {
   PetSvg, PetShadow, PetIcicles, PetSun, PetSnowflakes, PetWrapScarf, PetBlush,
 } from '../../petParts';
+import { WearContext } from '../../wear';
 import { Face, line } from './shared';
 
 const FUR: Record<Shade, string> = {
@@ -27,8 +29,12 @@ export function ClownfishV2({ mood, tint, size = 80, blinking = false, ariaLabel
   const fur = FUR[tint];
   const light = LIGHT[tint];
 
+  // Die Brustflosse greift um den Schirmstiel, deshalb liegt sie dann noch einmal darüber
+  const holding = useContext(WearContext).outfit?.hand === 'umbrella';
+  const flipper = <path d="M36,49 C43,48 46,52 45,58 C39,60 35,56 36,49 Z" fill={fur} {...line} />;
+
   return (
-    <PetSvg size={size} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel} overWear={holding && flipper}>
       <PetShadow cx={33} />
       <PetIcicles y={66} />
 
@@ -55,7 +61,7 @@ export function ClownfishV2({ mood, tint, size = 80, blinking = false, ariaLabel
         fringe="M54,60.5 L52.5,64.5 M56.5,61.5 L56.5,66 M59,60.5 L60.5,64.5"
       />
       {/* Brustflosse zuletzt, damit sie über dem Schal liegt */}
-      <path d="M36,49 C43,48 46,52 45,58 C39,60 35,56 36,49 Z" fill={fur} {...line} />
+      {flipper}
     </PetSvg>
   );
 }

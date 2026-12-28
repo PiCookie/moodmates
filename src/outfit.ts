@@ -6,6 +6,8 @@ export interface Outfit {
   head?: 'beanie' | 'hat' | 'crown' | 'bow';
   eyes?: 'sunglasses' | 'round-glasses';
   neck?: 'scarf';
+  /** Was er bei sich hat */
+  hand?: 'microphone' | 'umbrella';
 }
 
 /** Zuschaltbare Extras rund um den Moodmate. */

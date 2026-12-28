@@ -36,7 +36,7 @@
     /* Zusammengehörige Knöpfe stecken in einem gemeinsamen Rahmen. */
     .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; justify-self: start; padding: 2px; min-height: var(--control);
            background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
-    .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     .field { display: flex; align-items: center; gap: 6px; height: var(--control); padding-left: 10px; min-width: 0;
              background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
     .field span { font-size: .85rem; opacity: .6; }
@@ -145,14 +145,14 @@
   const MOODS = canDress ? ['neutral', 'happy', 'sad', 'angry', 'cold', 'frozen'] : ['frozen', 'cold', 'neutral', 'warm', 'hot'];
 
   // Kleidung: je Platz eine Auswahl, dazu die Extras zum Zuschalten. Beschriftungen in beiden Sprachen.
-  const OUTFIT_SLOTS = ['head', 'eyes', 'neck'];
-  const OUTFIT_ITEMS = { head: ['beanie', 'hat', 'crown', 'bow'], eyes: ['sunglasses', 'round-glasses'], neck: ['scarf'] };
+  const OUTFIT_SLOTS = ['head', 'eyes', 'neck', 'hand'];
+  const OUTFIT_ITEMS = { head: ['beanie', 'hat', 'crown', 'bow'], eyes: ['sunglasses', 'round-glasses'], neck: ['scarf'], hand: ['microphone', 'umbrella'] };
   const EFFECTS = ['snow', 'icicles', 'sun', 'sweat'];
   const WORDS = {
-    en: { weather: 'Weather', tint: 'Tint', own: 'own colours', blue: 'blue', yellow: 'yellow', mood: 'Mood', outfit: 'Outfit', extras: 'Extras', head: 'Head', eyes: 'Eyes', neck: 'Neck', none: 'none', beanie: 'beanie', hat: 'sun hat', crown: 'crown', bow: 'bow',
-      sunglasses: 'sunglasses', 'round-glasses': 'round glasses', scarf: 'scarf', snow: 'snow', icicles: 'icicles', sun: 'sun', sweat: 'sweat' },
-    de: { weather: 'Wetter', tint: 'Färbung', own: 'eigene Farben', blue: 'blau', yellow: 'gelblich', mood: 'Stimmung', outfit: 'Kleidung', extras: 'Extras', head: 'Kopf', eyes: 'Augen', neck: 'Hals', none: 'nichts', beanie: 'Mütze', hat: 'Sonnenhut', crown: 'Krone', bow: 'Schleife',
-      sunglasses: 'Sonnenbrille', 'round-glasses': 'runde Brille', scarf: 'Schal', snow: 'Schnee', icicles: 'Eiszapfen', sun: 'Sonne', sweat: 'Schweiß' },
+    en: { weather: 'Weather', tint: 'Tint', own: 'own colours', blue: 'blue', yellow: 'yellow', mood: 'Mood', outfit: 'Outfit', extras: 'Extras', head: 'Head', eyes: 'Eyes', neck: 'Neck', hand: 'Hand', none: 'none', beanie: 'beanie', hat: 'sun hat', crown: 'crown', bow: 'bow',
+      sunglasses: 'sunglasses', 'round-glasses': 'round glasses', scarf: 'scarf', microphone: 'microphone', umbrella: 'umbrella', snow: 'snow', icicles: 'icicles', sun: 'sun', sweat: 'sweat' },
+    de: { weather: 'Wetter', tint: 'Färbung', own: 'eigene Farben', blue: 'blau', yellow: 'gelblich', mood: 'Stimmung', outfit: 'Kleidung', extras: 'Extras', head: 'Kopf', eyes: 'Augen', neck: 'Hals', hand: 'Hand', none: 'nichts', beanie: 'Mütze', hat: 'Sonnenhut', crown: 'Krone', bow: 'Schleife',
+      sunglasses: 'Sonnenbrille', 'round-glasses': 'runde Brille', scarf: 'Schal', microphone: 'Mikrofon', umbrella: 'Regenschirm', snow: 'Schnee', icicles: 'Eiszapfen', sun: 'Sonne', sweat: 'Schweiß' },
   };
 
   // Eine Zeile im Bedienfeld: Beschriftung links, Bedienelemente rechts.

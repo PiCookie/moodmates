@@ -31,8 +31,12 @@ export function BelugaV2({ mood, tint, warm, size = 80, blinking = false, ariaLa
   // Unter einer Kopfbedeckung bleibt die Fontäne weg, sie ragte sonst darüber hinaus
   const covered = useContext(WearContext).outfit?.head !== undefined;
 
+  // Die Brustflosse greift um den Schirmstiel, deshalb liegt sie dann noch einmal darüber
+  const holding = useContext(WearContext).outfit?.hand === 'umbrella';
+  const flipper = <path d="M32,57 C32,66 38,72 46,72 C45,67 43,62 42,57" fill={fur} {...line} />;
+
   return (
-    <PetSvg size={size} ariaLabel={ariaLabel}>
+    <PetSvg size={size} ariaLabel={ariaLabel} overWear={holding && flipper}>
       <PetShadow cx={33} />
       <PetIcicles y={66} />
 
@@ -61,7 +65,7 @@ export function BelugaV2({ mood, tint, warm, size = 80, blinking = false, ariaLa
         fringe="M54,60.5 L52.5,64.5 M56.5,61.5 L56.5,66 M59,60.5 L60.5,64.5"
       />
       {/* Brustflosse zuletzt, damit sie über dem Schal liegt */}
-      <path d="M32,57 C32,66 38,72 46,72 C45,67 43,62 42,57" fill={fur} {...line} />
+      {flipper}
     </PetSvg>
   );
 }
