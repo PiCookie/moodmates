@@ -37,7 +37,7 @@ function Head({ item, head }: { item: NonNullable<Outfit['head']>; head: Anchor[
     // Sitzt wie die Mütze: derselbe untere Rand, oben die bauschige Haube. Die Haube hat eine Mindestbreite,
     // damit sie auf schmalen Köpfen nicht spitz wird; das Band bleibt so breit wie der Kopf.
     const fit = head.beanie ?? { y: head.capY ?? y, w, height: 17 };
-    const b = fit.y + 10;
+    const b = fit.y + 10 - (head.chefLift ?? 0);
     const base = fit.w / 2 - 1;
     const half = head.chefBand ?? base;
     const t = b - 10;
