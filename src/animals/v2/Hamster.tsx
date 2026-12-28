@@ -28,9 +28,9 @@ const LIGHT: Record<Shade, string> = {
 const PINK = '#eeaa9c';
 
 export function HamsterV2({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  // Unter dem Sonnenhut verschwinden die Ohren, sonst ragen sie neben ihm heraus
+  // Unter Sonnenhut und Kochmütze verschwinden die Ohren, sonst ragen sie neben ihm heraus
   const { head, hand } = useContext(WearContext).outfit ?? {};
-  const hatted = head === 'hat';
+  const hatted = head === 'hat' || head === 'chef-hat';
   // Mit Mikrofon oder Schirm in der Hand legt er den Kern weg
   const busy = hand !== undefined;
   const fur = FUR[tint];

@@ -46,7 +46,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   hamster: {
     v1: { mouth: [33, 45, 5], sweat: [25.5, 20.5], head: { x: 33, y: 17, w: 28, capY: 14.5 }, eyes: [[28.5, 29], [37.5, 29]], lens: 3.5 },
-    v2: { mouth: [33, 45, 6], sweat: [21, 23], hand: [33, 71], umbrellaShift: -8, head: { x: 33, y: 18, w: 26, hat: { y: 20.3, w: 41, height: 22 } }, eyes: [[24, 33], [42, 33]], lens: 5.5 },
+    v2: { mouth: [33, 45, 6], sweat: [21, 23], hand: [33, 71], umbrellaShift: -8, head: { chefBand: 16, chefPuff: 19, x: 33, y: 18, w: 26, hat: { y: 20.3, w: 41, height: 22 } }, eyes: [[24, 33], [42, 33]], lens: 5.5 },
   },
   penguin: {
     v1: { mouth: [32, 42.5, 3], head: { x: 32, y: 17, w: 16, capY: 15.5 }, eyes: [[26, 30], [38, 30]], lens: 4.5 },
@@ -330,7 +330,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { mouth: [33, 41.5, 6], hand: [33, 71], head: { x: 33, y: 15, w: 24.5, capY: 14, beanie: { y: 15, w: 38, height: 21 }, hat: { y: 16, w: 44, height: 22 } }, eyes: [[25, 28.5], [41, 28.5]], lens: 5.5 },
   },
   mouse: {
-    v2: { mouth: [33, 41.5, 6], hand: [33, 66], umbrella: [33, 71], umbrellaShift: -5, head: { x: 33, y: 18, w: 21, capY: 15 }, eyes: [[25.5, 29.5], [40.5, 29.5]], lens: 5.5 },
+    v2: { mouth: [33, 41.5, 6], hand: [33, 66], umbrella: [33, 71], umbrellaShift: -5, head: { chefBand: 14, chefPuff: 17, x: 33, y: 18, w: 21, capY: 15 }, eyes: [[25.5, 29.5], [40.5, 29.5]], lens: 5.5 },
   },
   'guinea-pig': {
     v2: { mouth: [33, 42, 6], sweat: [31, 19], hand: [33, 71], head: { chefBand: 14, x: 33, y: 17, w: 24.5, capY: 15 }, eyes: [[24.5, 29.5], [41.5, 29.5]], lens: 5.5 },
