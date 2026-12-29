@@ -297,7 +297,7 @@ export function PetFrozenEyes({ mood, leftBox, rightBox }: {
         const h = Math.min((box.b - box.t) / 2, max);
         return (
           <path key={i} d={`M${x - w},${y - h} L${x + w},${y + h} M${x + w},${y - h} L${x - w},${y + h}`}
-            stroke={OUTLINE} strokeWidth="2.2" strokeLinecap="round" />
+            stroke={anchor?.ink ?? OUTLINE} strokeWidth="2.2" strokeLinecap="round" />
         );
       })}
     </>

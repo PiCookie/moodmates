@@ -96,6 +96,12 @@ import { Gingerbread } from './animals/Gingerbread';
 import { Elf } from './animals/Elf';
 import { Angel } from './animals/Angel';
 import { ChristmasTree } from './animals/ChristmasTree';
+import { TinRobot } from './animals/TinRobot';
+import { OrbRobot } from './animals/OrbRobot';
+import { ScreenRobot } from './animals/ScreenRobot';
+import { RoboDog } from './animals/RoboDog';
+import { TrackRobot } from './animals/TrackRobot';
+import { ScoutRobot } from './animals/ScoutRobot';
 import { CatV2 } from './animals/v2/Cat';
 import { DragonV2 } from './animals/v2/Dragon';
 import { PandaV2 } from './animals/v2/Panda';
@@ -242,6 +248,12 @@ export const PET_COMPONENTS: Record<PetType, ComponentType<AnimalProps>> = {
   elf: Elf,
   angel: Angel,
   'christmas-tree': ChristmasTree,
+  'tin-robot': TinRobot,
+  'orb-robot': OrbRobot,
+  'screen-robot': ScreenRobot,
+  'robo-dog': RoboDog,
+  'track-robot': TrackRobot,
+  'scout-robot': ScoutRobot,
 };
 
 // Zweite Zeichnung; der Typ erzwingt, dass PETS_WITH_V2 und diese Zuordnung zusammenpassen.
