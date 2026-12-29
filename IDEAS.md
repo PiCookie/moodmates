@@ -37,7 +37,7 @@ Ideas for new animals and for how existing ones could look or change.
 
 ### Package and project
 
-- [ ] Per-animal imports so apps that use one species do not ship all 92 (about 365 kB minified, 85 kB gzip
+- [ ] Per-animal imports so apps that use one species do not ship all 104 (about 390 kB minified, 92 kB gzip
   today).
 - [ ] More theming than the two CSS variables.
 - [ ] Checking the screen reader output with real assistive technology (every animal is a `role="img"`
@@ -154,11 +154,13 @@ species today.
   scarf ends in a loose, fringed tail instead of a knot (also in `v1`).
 - [x] **Something to hold (1.1.0).** `outfit.hand` gives every `v2` species a microphone or an umbrella, one at a
   time, placed per species.
-- [x] **A chef hat (1.2.0, not released yet).** `outfit.head` also takes `'chef-hat'`. Band width, puff width and
+- [x] **A chef hat (1.2.0).** `outfit.head` also takes `'chef-hat'`. Band width, puff width and
   height are set per `v2` species (`chefBand`, `chefPuff`, `chefLift` in `src/anchors.ts`); the `v1` drawings were
   not fitted one by one.
-- [x] **Knitting (1.2.0, not released yet).** `outfit.hand` also takes `'knitting'`: a ball of yarn with two crossed
+- [x] **Knitting (1.2.0).** `outfit.hand` also takes `'knitting'`: a ball of yarn with two crossed
   needles. It sits at the species' `hand` position unless `knitting` in `src/anchors.ts` says otherwise.
+- [x] **Christmas figures and robots (1.2.0).** Two new categories, `christmas` and `robots`, with six species each.
+  They are drawn once, as `v2`. Faces on a dark ground can set their line color (`ink` in `src/anchors.ts`).
 
 ### Package and project
 
