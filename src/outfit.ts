@@ -7,7 +7,7 @@ export interface Outfit {
   eyes?: 'sunglasses' | 'round-glasses';
   neck?: 'scarf';
   /** Was er bei sich hat */
-  hand?: 'microphone' | 'umbrella';
+  hand?: 'microphone' | 'umbrella' | 'knitting';
 }
 
 /** Bedeckungen, die den Scheitel ganz verdecken: Ohren, Hörner und Schöpfe darunter werden nicht gezeichnet. */
