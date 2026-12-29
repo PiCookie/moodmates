@@ -36,7 +36,7 @@ export function ChristmasTree({ mood, tint, size = 80, blinking = false, ariaLab
       {bare && <path d="M33,3 L35.6,9 L42,9.6 L37.2,13.8 L38.6,20 L33,16.8 L27.4,20 L28.8,13.8 L24,9.6 L30.4,9 Z" fill="#fbbf24" {...line} />}
       {mood === 'neutral' && [22, 44].map((cx) => <ellipse key={cx} cx={cx} cy="56" rx="3" ry="2" fill="#f472b6" opacity="0.35" />)}
 
-      <PetScarf x={17} y={62} width={32} knotCx={43} knotCy={67} small />
+      <PetScarf x={12} y={62} width={42} knotCx={47} knotCy={67} small />
 
       <PetSnowflakes left={{ x: 4, y: 14 }} right={{ x: 61, y: 14 }} />
       <PetSun />

@@ -21,8 +21,9 @@ const ROBE: Record<Shade, string> = { own: '#fff7ed', blue: '#e8f0ff', yellow: '
 const WING: Record<Shade, string> = { own: '#dbeafe', blue: '#c7d9fb', yellow: '#fdf0c4' };
 
 export function Angel({ mood, tint, size = 80, blinking = false, ariaLabel }: AnimalProps) {
-  // Unter Mütze und Hut ist für den Heiligenschein kein Platz
-  const hatted = isHatted(useContext(WearContext).outfit?.head);
+  // Unter Mütze, Hut und Krone ist für den Heiligenschein kein Platz
+  const headwear = useContext(WearContext).outfit?.head;
+  const covered = isHatted(headwear) || headwear === 'crown';
   const skin = SKIN[tint];
   const hair = HAIR[tint];
   return (
@@ -45,7 +46,7 @@ export function Angel({ mood, tint, size = 80, blinking = false, ariaLabel }: An
       <circle cx="33" cy="32" r="13.5" fill={skin} {...line} />
       <path d="M19.5,30 C19,14 47,14 46.5,30 C41,28 37,24 35,20 C31,27 26,29.5 19.5,30 Z" fill={hair} {...line} />
       {mood === 'neutral' && [23.5, 42.5].map((cx) => <ellipse key={cx} cx={cx} cy="38" rx="3" ry="2" fill="#f472b6" opacity="0.35" />)}
-      {!hatted && <>
+      {!covered && <>
         <ellipse cx="33" cy="8" rx="11" ry="3.2" stroke={OUTLINE} strokeWidth="4" />
         <ellipse cx="33" cy="8" rx="11" ry="3.2" stroke="#fbbf24" strokeWidth="2" />
       </>}
