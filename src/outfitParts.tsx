@@ -105,7 +105,7 @@ function Eyes({ item, eyes, lens, temples = true }: EyesProps) {
   );
 }
 
-function Hand({ item, at, micTilt = 22, umbrellaTilt, umbrellaShift = 0 }: { item: NonNullable<Outfit['hand']>; at: [number, number]; micTilt?: number; umbrellaTilt?: number; umbrellaShift?: number }) {
+function Hand({ item, at, micTilt = 22, umbrellaTilt, umbrellaShift = 0, scale = 1 }: { scale?: number; item: NonNullable<Outfit['hand']>; at: [number, number]; micTilt?: number; umbrellaTilt?: number; umbrellaShift?: number }) {
   const [x, y] = at;
   // Zur Seite, auf der er es hält: das Mikrofon neigt sich zum Gesicht, der Schirm davon weg
   const side = x < 33 ? -1 : 1;
@@ -120,7 +120,7 @@ function Hand({ item, at, micTilt = 22, umbrellaTilt, umbrellaShift = 0 }: { ite
       </>
     );
     return (
-      <g>
+      <g transform={scale === 1 ? undefined : `translate(${x} ${y}) scale(${scale}) translate(${-x} ${-y})`}>
         {needle(`M${x - 13},${y - 16} L${x + 5},${y + 2}`)}
         {needle(`M${x + 13},${y - 16} L${x - 5},${y + 2}`)}
         <circle cx={x - 13.3} cy={y - 16.3} r="1.9" fill="#e7b76a" {...line} strokeWidth="1.2" />
@@ -165,7 +165,7 @@ export function OutfitLayer({ outfit, anchor }: { outfit?: Outfit; anchor?: Anch
     <>
       {outfit.eyes && <Eyes item={outfit.eyes} eyes={anchor.eyes} lens={anchor.lens} temples={anchor.temples} />}
       {outfit.head && <Head item={outfit.head} head={anchor.head} />}
-      {outfit.hand && anchor.hand && <Hand item={outfit.hand} at={(outfit.hand === 'umbrella' ? anchor.umbrella : outfit.hand === 'knitting' ? anchor.knitting : undefined) ?? anchor.hand} micTilt={anchor.micTilt} umbrellaTilt={anchor.umbrellaTilt} umbrellaShift={anchor.umbrellaShift} />}
+      {outfit.hand && anchor.hand && <Hand item={outfit.hand} at={(outfit.hand === 'umbrella' ? anchor.umbrella : outfit.hand === 'knitting' ? anchor.knitting : undefined) ?? anchor.hand} micTilt={anchor.micTilt} umbrellaTilt={anchor.umbrellaTilt} umbrellaShift={anchor.umbrellaShift} scale={anchor.knittingScale} />}
     </>
   );
 }

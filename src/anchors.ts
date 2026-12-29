@@ -23,6 +23,8 @@ export interface Anchor {
   umbrella?: [number, number];
   /** Eigene Stelle fürs Strickzeug, sonst `hand` */
   knitting?: [number, number];
+  /** Kleineres Strickzeug, wo es sonst das Gesicht verdeckt */
+  knittingScale?: number;
   /** Neigung des Mikrofons zum Gesicht in Grad, wo die üblichen 22 nicht passen */
   micTilt?: number;
   /** Neigung des Schirms in Grad (negativ nach links), wo er direkt am Griffpunkt ansetzen soll */
@@ -52,7 +54,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   penguin: {
     v1: { mouth: [32, 42.5, 3], head: { x: 32, y: 17, w: 16, capY: 15.5 }, eyes: [[26, 30], [38, 30]], lens: 4.5 },
-    v2: { hand: [52, 60], micTilt: 50, head: { x: 33, y: 13, w: 25, beanie: { y: 15, w: 38, height: 20 }, hat: { y: 16.5, w: 46, height: 21 } }, eyes: [[25, 31], [41, 31]], lens: 5.5 },
+    v2: { hand: [52, 60], knitting: [52, 65], micTilt: 50, head: { x: 33, y: 13, w: 25, beanie: { y: 15, w: 38, height: 20 }, hat: { y: 16.5, w: 46, height: 21 } }, eyes: [[25, 31], [41, 31]], lens: 5.5 },
   },
   frog: {
     v1: { mouth: [31, 52, 15], sweat: [28, 28.5], head: { x: 32, y: 15, w: 27.5, capY: 14.5 }, eyes: [[20, 29], [44, 29]], lens: 5.5 },
@@ -152,7 +154,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   ankylosaurus: {
     v1: { mouth: [11, 66.3, 5], sweat: [11.5, 48.5], head: { x: 11.5, y: 45, w: 16, capY: 39.5 }, eyes: [[7, 54], [16, 54]], lens: 3.5 },
-    v2: { mouth: [33, 60, 6], hand: [33, 80], knitting: [33, 69], umbrella: [33, 71], head: { x: 33, y: 37, w: 22, capY: 34.5, beanie: { y: 33, w: 35, height: 18 }, hat: { y: 35, w: 34, height: 16 } }, eyes: [[24.5, 49], [41.5, 49]], lens: 5.5 },
+    v2: { mouth: [33, 60, 6], hand: [33, 80], knitting: [33, 71], knittingScale: 0.7, umbrella: [33, 71], head: { x: 33, y: 37, w: 22, capY: 34.5, beanie: { y: 33, w: 35, height: 18 }, hat: { y: 35, w: 34, height: 16 } }, eyes: [[24.5, 49], [41.5, 49]], lens: 5.5 },
   },
   shark: {
     v1: { sweat: [39, 46], head: { x: 26.5, y: 47, w: 28, capY: 43 }, eyes: [[26.5, 57.5]], lens: 6.5 },
@@ -168,15 +170,15 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   'sperm-whale': {
     v1: { head: { x: 35, y: 40, w: 28 }, eyes: [[35, 59]], lens: 6.5 },
-    v2: { mouth: [23, 50.5, 6], sweat: [17.5, 29], micTilt: 40, hand: [39, 67], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 24, w: 28, capY: 23.5, beanie: { y: 22.5, w: 35, height: 19 }, hat: { y: 23.5, w: 43, height: 19 } }, eyes: [[15.5, 38], [30.5, 38]], lens: 5.5 },
+    v2: { mouth: [23, 50.5, 6], sweat: [17.5, 29], micTilt: 40, hand: [39, 67], knitting: [47, 68], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 24, w: 28, capY: 23.5, beanie: { y: 22.5, w: 35, height: 19 }, hat: { y: 23.5, w: 43, height: 19 } }, eyes: [[15.5, 38], [30.5, 38]], lens: 5.5 },
   },
   'killer-whale': {
     v1: { head: { x: 25, y: 36, w: 28 }, eyes: [[25, 54.5]], lens: 6.5 },
-    v2: { mouth: [23, 51.5, 6], sweat: [22, 31], micTilt: 40, hand: [39, 67], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 26, w: 28, capY: 23.5 }, eyes: [[15.5, 38], [30.5, 38]], lens: 5.5 },
+    v2: { mouth: [23, 51.5, 6], sweat: [22, 31], micTilt: 40, hand: [39, 67], knitting: [47, 68], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 26, w: 28, capY: 23.5 }, eyes: [[15.5, 38], [30.5, 38]], lens: 5.5 },
   },
   beluga: {
     v1: { head: { x: 26.5, y: 23.5, w: 28 }, eyes: [[26.5, 52]], lens: 6.5 },
-    v2: { mouth: [23, 51.5, 6], sweat: [17, 29], micTilt: 40, hand: [39, 67], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 21.5, w: 28 }, eyes: [[15.5, 39], [30.5, 39]], lens: 5.5 },
+    v2: { mouth: [23, 51.5, 6], sweat: [17, 29], micTilt: 40, hand: [39, 67], knitting: [47, 68], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 21.5, w: 28 }, eyes: [[15.5, 39], [30.5, 39]], lens: 5.5 },
   },
   narwhal: {
     v1: { head: { x: 54.5, y: 39, w: 28 }, eyes: [[54.5, 56]], lens: 6.5 },
@@ -184,7 +186,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   dolphin: {
     v1: { mouth: [32, 35, 7], sweat: [28, 14.5], head: { x: 32, y: 15, w: 17, capY: 10.5 }, eyes: [[23, 25], [41, 25]], lens: 5.5 },
-    v2: { mouth: [12.3, 53, 8.8], sweat: [22, 33], micTilt: 64, hand: [34, 66], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 27.5, w: 28, capY: 25.5 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
+    v2: { mouth: [12.3, 53, 8.8], sweat: [22, 33], micTilt: 64, hand: [34, 66], knitting: [39, 68], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 27.5, w: 28, capY: 25.5 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
   },
   clownfish: {
     v1: { mouth: [16, 46.3, 3], sweat: [25.5, 30.5], head: { x: 19, y: 31, w: 23.5, capY: 25.5 }, eyes: [[19, 40]], lens: 6.5 },
@@ -192,11 +194,11 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   'blue-tang': {
     v1: { mouth: [14, 46.3, 3], sweat: [22, 32], head: { x: 16, y: 27, w: 24.5, capY: 25.5 }, eyes: [[16, 40]], lens: 6.5 },
-    v2: { mouth: [23, 51.5, 6], sweat: [19, 29.5], micTilt: 74, hand: [39, 63], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 25, w: 28 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
+    v2: { mouth: [23, 51.5, 6], sweat: [19, 29.5], micTilt: 74, hand: [39, 63], knitting: [47, 66], umbrellaTilt: 14, umbrella: [41, 64], head: { x: 23, y: 25, w: 28 }, eyes: [[15.5, 40], [30.5, 40]], lens: 5.5 },
   },
   pufferfish: {
     v1: { mouth: [32, 58, 5], sweat: [31, 32.5], head: { x: 32, y: 31, w: 22, capY: 28.5 }, eyes: [[25, 43], [39, 43]], lens: 5.5 },
-    v2: { mouth: [33, 53.5, 6], sweat: [31, 28.5], hand: [54, 61], micTilt: 62, umbrella: [52, 60], head: { x: 33, y: 25.5, w: 27.5, capY: 24.5, beanie: { y: 23, w: 35, height: 19 } }, eyes: [[23.5, 39], [42.5, 39]], lens: 5.5 },
+    v2: { mouth: [33, 53.5, 6], sweat: [31, 28.5], hand: [54, 61], knitting: [54, 66], micTilt: 62, umbrella: [52, 60], head: { x: 33, y: 25.5, w: 27.5, capY: 24.5, beanie: { y: 23, w: 35, height: 19 } }, eyes: [[23.5, 39], [42.5, 39]], lens: 5.5 },
   },
   jellyfish: {
     v1: { mouth: [32, 45, 6], head: { x: 32, y: 18, w: 23.5 }, eyes: [[25, 36], [39, 36]], lens: 5.5 },
