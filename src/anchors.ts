@@ -387,7 +387,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { mouth: [33, 37, 6], hand: [53, 67], knitting: [52, 68], micTilt: 48, umbrellaShift: -5, head: { x: 33, y: 17, w: 34, capY: 15, bow: [49, 18], beanie: { y: 15, w: 47, height: 20 }, hat: { y: 15, w: 48, height: 17 }, chefPuff: 24 }, eyes: [[26, 31], [40, 31]], lens: 5 },
   },
   'robo-dog': {
-    v2: { mouth: [33, 46.5, 5], hand: [48, 68], knitting: [48, 71], micTilt: 48, umbrellaShift: -5, head: { x: 33, y: 23, w: 28, capY: 20, bow: [46, 24], beanie: { y: 20, w: 39, height: 20 }, hat: { y: 20, w: 40, height: 17 }, chefPuff: 22 }, eyes: [[25.5, 34], [40.5, 34]], lens: 5 },
+    v2: { mouth: [33, 46.5, 5], hand: [33, 71], knitting: [33, 71], umbrellaShift: -1, head: { x: 33, y: 23, w: 28, capY: 20, bow: [46, 24], beanie: { y: 20, w: 39, height: 20 }, hat: { y: 20, w: 40, height: 17 }, chefPuff: 22 }, eyes: [[25.5, 34], [40.5, 34]], lens: 5 },
   },
   'track-robot': {
     v2: { mouth: [33, 42, 6], hand: [54, 69], knitting: [52, 69], micTilt: 48, umbrellaShift: -5, head: { x: 33, y: 21, w: 30, capY: 18, beanie: { y: 17, w: 40, height: 21 }, hat: { y: 17, w: 42, height: 18 }, chefPuff: 22 }, eyes: [[26, 35], [40, 35]], lens: 5 },
