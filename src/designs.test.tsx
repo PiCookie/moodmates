@@ -38,7 +38,7 @@ describe('Zeichnungsversionen', () => {
   });
 
   it('führt die später dazugekommenen Arten erst ab v2', () => {
-    for (const type of ['kangaroo', 'koala', 'platypus', 'wombat', 'pig', 'cow', 'chicken', 'sheep', 'unicorn', 'phoenix', 'mermaid', 'boy', 'girl', 'man', 'woman', 'grandfather', 'grandmother', 'giraffe', 'zebra', 'monkey', 'bee', 'ladybug', 'butterfly', 'snail', 'horse', 'goat', 'duck', 'donkey', 'squirrel', 'deer', 'raccoon', 'wolf', 'bat', 'walrus', 'reindeer', 'arctic-fox', 'orangutan', 'peacock', 'snow-leopard', 'mouse', 'guinea-pig', 'budgie', 'crocodile', 'flamingo', 'yeti', 'griffin', 'fairy'] as const) {
+    for (const type of ['kangaroo', 'koala', 'platypus', 'wombat', 'pig', 'cow', 'chicken', 'sheep', 'unicorn', 'phoenix', 'mermaid', 'boy', 'girl', 'man', 'woman', 'grandfather', 'grandmother', 'giraffe', 'zebra', 'monkey', 'bee', 'ladybug', 'butterfly', 'snail', 'horse', 'goat', 'duck', 'donkey', 'squirrel', 'deer', 'raccoon', 'wolf', 'bat', 'walrus', 'reindeer', 'arctic-fox', 'orangutan', 'peacock', 'snow-leopard', 'mouse', 'guinea-pig', 'budgie', 'crocodile', 'flamingo', 'yeti', 'griffin', 'fairy', 'santa', 'snowman', 'gingerbread', 'elf', 'angel', 'christmas-tree'] as const) {
       expect(designsOf(type)).toEqual(['v2']);
     }
   });

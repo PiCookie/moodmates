@@ -53,7 +53,7 @@ Ideas for new animals and for how existing ones could look or change.
 
 ## Done
 
-History from the weather station app, where the package grew before it got its own repo. The package has 92
+History from the weather station app, where the package grew before it got its own repo. The package has 98
 species today.
 
 ### Moodmates
