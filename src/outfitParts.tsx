@@ -77,29 +77,32 @@ interface EyesProps {
   eyes: Anchor['eyes'];
   lens: number;
   temples?: boolean;
+  /** Farbe des Gestells, hell auf dunklem Grund */
+  frame?: string;
 }
 
-function Eyes({ item, eyes, lens, temples = true }: EyesProps) {
+function Eyes({ item, eyes, lens, temples = true, frame = OUTLINE }: EyesProps) {
+  const rim = { ...line, stroke: frame };
   const dark = item === 'sunglasses';
   const [first] = eyes;
   const last = eyes[eyes.length - 1];
   return (
     <>
       {/* Bügel und Steg */}
-      {temples && <path d={`M${first[0] - lens},${first[1]} l-4,-1`} {...line} fill="none" />}
+      {temples && <path d={`M${first[0] - lens},${first[1]} l-4,-1`} {...rim} fill="none" />}
       {eyes.length > 1 && (
         <path
           d={`${temples ? `M${last[0] + lens},${last[1]} l4,-1 ` : ''}M${first[0] + lens},${first[1] - 0.5} Q${(first[0] + last[0]) / 2},${first[1] - 3} ${last[0] - lens},${last[1] - 0.5}`}
-          {...line} fill="none"
+          {...rim} fill="none"
         />
       )}
       {eyes.map(([x, y]) => (dark ? (
         <g key={x}>
-          <rect x={x - lens} y={y - lens * 0.85} width={lens * 2} height={lens * 1.7} rx={lens * 0.7} fill={OUTLINE} {...line} />
+          <rect x={x - lens} y={y - lens * 0.85} width={lens * 2} height={lens * 1.7} rx={lens * 0.7} fill={OUTLINE} {...rim} />
           <rect x={x - lens + 2} y={y - lens * 0.85 + 2} width="4" height="3" rx="1" fill="white" opacity="0.22" />
         </g>
       ) : (
-        <circle key={x} cx={x} cy={y} r={lens} fill="#cfe8ff" fillOpacity="0.25" {...line} strokeWidth="1.7" />
+        <circle key={x} cx={x} cy={y} r={lens} fill="#cfe8ff" fillOpacity="0.25" {...rim} strokeWidth="1.7" />
       )))}
     </>
   );
@@ -163,7 +166,7 @@ export function OutfitLayer({ outfit, anchor }: { outfit?: Outfit; anchor?: Anch
   if (!outfit || !anchor) return null;
   return (
     <>
-      {outfit.eyes && <Eyes item={outfit.eyes} eyes={anchor.eyes} lens={anchor.lens} temples={anchor.temples} />}
+      {outfit.eyes && <Eyes item={outfit.eyes} eyes={anchor.eyes} lens={anchor.lens} temples={anchor.temples} frame={anchor.ink} />}
       {outfit.head && <Head item={outfit.head} head={anchor.head} />}
       {outfit.hand && anchor.hand && <Hand item={outfit.hand} at={(outfit.hand === 'umbrella' ? anchor.umbrella : outfit.hand === 'knitting' ? anchor.knitting : undefined) ?? anchor.hand} micTilt={anchor.micTilt} umbrellaTilt={anchor.umbrellaTilt} umbrellaShift={anchor.umbrellaShift} scale={anchor.knittingScale} />}
     </>
