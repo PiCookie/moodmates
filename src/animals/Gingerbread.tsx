@@ -26,7 +26,7 @@ export function Gingerbread({ mood, tint, size = 80, blinking = false, ariaLabel
       <circle cx="33" cy="59" r="2.8" fill="#2f8f5b" {...line} />
       {mood === 'neutral' && [22, 44].map((cx) => <ellipse key={cx} cx={cx} cy="32" rx="3" ry="2" fill="#f472b6" opacity="0.35" />)}
 
-      <PetScarf x={21} y={39.5} width={24} knotCx={40} knotCy={44.5} small />
+      <PetScarf x={18} y={39.5} width={30} knotCx={42} knotCy={44.5} small />
 
       <PetSnowflakes left={{ x: 4, y: 14 }} right={{ x: 61, y: 14 }} />
       <PetSun />

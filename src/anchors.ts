@@ -361,10 +361,10 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { mouth: [33, 47, 6], hand: [53, 66], knitting: [33, 70], head: { x: 33, y: 21, w: 30, capY: 18, bow: [41, 22] }, eyes: [[26.5, 33], [39.5, 33]], lens: 5 },
   },
   snowman: {
-    v2: { mouth: [33, 38, 6], hand: [55, 50], knitting: [33, 66], head: { x: 33, y: 17, w: 25, capY: 13 }, eyes: [[27, 26], [39, 26]], lens: 4.6 },
+    v2: { mouth: [33, 38, 6], hand: [55, 50], knitting: [33, 66], head: { x: 33, y: 17, w: 25, capY: 13, bow: [40, 18] }, eyes: [[27, 26], [39, 26]], lens: 4.6 },
   },
   gingerbread: {
-    v2: { mouth: [33, 35, 6], hand: [56, 55], knitting: [33, 66], head: { x: 33, y: 11, w: 30, capY: 10 }, eyes: [[26, 27], [40, 27]], lens: 5.2 },
+    v2: { mouth: [33, 35, 6], hand: [56, 55], knitting: [33, 66], head: { x: 33, y: 11, w: 30, capY: 10, hat: { y: 10, w: 38, height: 15 }, chefBand: 17, chefPuff: 20 }, eyes: [[26, 27], [40, 27]], lens: 5.2 },
   },
   elf: {
     v2: { mouth: [33, 42.5, 6], hand: [53, 66], knitting: [33, 69], head: { x: 33, y: 21, w: 29, capY: 18 }, eyes: [[26.5, 35], [39.5, 35]], lens: 5 },
