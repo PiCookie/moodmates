@@ -36,7 +36,8 @@ export function Santa({ mood, tint, size = 80, blinking = false, ariaLabel }: An
       <ellipse cx="51" cy="63" rx="5" ry="9" fill={coat} {...line} transform="rotate(-20 51 63)" />
       {[12, 54].map((cx) => <circle key={cx} cx={cx} cy="70" r="3.8" fill={MITT[tint]} {...line} />)}
 
-      <PetScarf x={18} y={54} width={30} knotCx={43} knotCy={59} small />
+      {/* Grün, damit er sich vom Mantel abhebt; hinter dem Bart, deshalb breiter als dieser */}
+      <PetScarf x={16} y={47.5} width={34} knotCx={43.5} knotCy={54} small color="#2f8f5b" shade="#1f6b43" />
 
       <circle cx="33" cy="35" r="15" fill={SKIN[tint]} {...line} />
       <path d="M18.5,36 C16,50 24,57 33,57 C42,57 50,50 47.5,36 C43,43 38,41 33,42 C28,41 23,43 18.5,36 Z" fill={beard} {...line} />

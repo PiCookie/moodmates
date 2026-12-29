@@ -358,7 +358,7 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
     v2: { mouth: [33, 39, 6], hand: [22, 66], umbrellaShift: 5, head: { x: 33, y: 15.5, w: 18, beanie: { y: 16.5, w: 33, height: 20 }, hat: { y: 17.5, w: 41, height: 20 } }, eyes: [[26.5, 31], [39.5, 31]], lens: 5 },
   },
   santa: {
-    v2: { mouth: [33, 47, 6], hand: [53, 66], knitting: [33, 70], head: { x: 33, y: 21, w: 30, capY: 18 }, eyes: [[26.5, 33], [39.5, 33]], lens: 5 },
+    v2: { mouth: [33, 47, 6], hand: [53, 66], knitting: [33, 70], head: { x: 33, y: 21, w: 30, capY: 18, bow: [41, 22] }, eyes: [[26.5, 33], [39.5, 33]], lens: 5 },
   },
   snowman: {
     v2: { mouth: [33, 38, 6], hand: [55, 50], knitting: [33, 66], head: { x: 33, y: 17, w: 25, capY: 13 }, eyes: [[27, 26], [39, 26]], lens: 4.6 },
