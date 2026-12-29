@@ -10,6 +10,8 @@ export interface Anchor {
   mouth?: [number, number, number];
   /** Augen auf dunklen Flecken brauchen helle Linien */
   darkEyes?: boolean;
+  /** Linienfarbe des ganzen Gesichts, etwa auf einem Visier, sonst die Umrissfarbe */
+  ink?: string;
   /** Schweißtropfen, wo er über dem linken Auge nicht auf der Stirn läge */
   sweat?: [number, number];
   /** Scheitel: Mitte und Höhe, dazu die Breite, die eine Mütze überspannt */
@@ -374,5 +376,23 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   },
   'christmas-tree': {
     v2: { mouth: [33, 58, 6], hand: [55, 68], micTilt: 48, umbrellaShift: -5, knitting: [53, 71], head: { x: 33, y: 15, w: 18, capY: 12 }, eyes: [[26, 51], [40, 51]], lens: 5 },
+  },
+  'tin-robot': {
+    v2: { mouth: [33, 39, 6], hand: [54, 69], knitting: [52, 69], micTilt: 48, umbrellaShift: -2, head: { x: 33, y: 20, w: 30, capY: 17, bow: [46, 21], beanie: { y: 17, w: 39, height: 20 }, hat: { y: 17, w: 40, height: 17 }, chefPuff: 22 }, eyes: [[26, 32], [40, 32]], lens: 5 },
+  },
+  'orb-robot': {
+    v2: { mouth: [33, 39.5, 4], ink: '#5eead4', hand: [52, 68], knitting: [52, 68], micTilt: 48, umbrellaShift: -5, head: { x: 33, y: 18, w: 30, capY: 16, beanie: { y: 16, w: 40, height: 21 }, hat: { y: 16, w: 42, height: 18 }, chefPuff: 22 }, eyes: [[26.5, 33], [39.5, 33]], lens: 5 },
+  },
+  'screen-robot': {
+    v2: { mouth: [33, 37, 6], hand: [53, 67], knitting: [52, 68], micTilt: 48, umbrellaShift: -2, head: { x: 33, y: 17, w: 34, capY: 15, bow: [49, 18], beanie: { y: 15, w: 47, height: 20 }, hat: { y: 15, w: 48, height: 17 }, chefPuff: 24 }, eyes: [[26, 31], [40, 31]], lens: 5 },
+  },
+  'robo-dog': {
+    v2: { mouth: [33, 46.5, 5], hand: [33, 71], knitting: [33, 71], umbrellaShift: -1, head: { x: 33, y: 23, w: 28, capY: 20, bow: [46, 24], beanie: { y: 20, w: 39, height: 20 }, hat: { y: 20, w: 40, height: 17 }, chefPuff: 22 }, eyes: [[25.5, 34], [40.5, 34]], lens: 5 },
+  },
+  'track-robot': {
+    v2: { mouth: [33, 42, 6], hand: [54, 69], knitting: [52, 69], micTilt: 48, umbrella: [54, 66], umbrellaShift: -2, head: { x: 33, y: 21, w: 30, capY: 18, beanie: { y: 17, w: 40, height: 21 }, hat: { y: 17, w: 42, height: 18 }, chefPuff: 22 }, eyes: [[26, 35], [40, 35]], lens: 5 },
+  },
+  'scout-robot': {
+    v2: { hand: [51, 64], knitting: [51, 65], micTilt: 48, umbrellaShift: -5, head: { x: 33, y: 18, w: 34, capY: 15, bow: [48, 19], beanie: { y: 14, w: 47, height: 20 }, hat: { y: 14, w: 48, height: 17 }, chefPuff: 24, chefLift: 2 }, eyes: [[20, 31], [46, 31]], lens: 5.5 },
   },
 };

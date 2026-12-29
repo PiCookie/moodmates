@@ -4,7 +4,7 @@ import type { PetType } from './pets';
 // Die Gruppen, in denen Tierarten für Auswahllisten und Übersichten angezeigt werden. Die Reihenfolge hier
 // ist die Reihenfolge der Anzeige. Die Anzeigenamen stehen in `categoryNames` (messages.en.ts).
 export const PET_CATEGORIES = [
-  'humans', 'pets', 'farm', 'crawlies', 'nature', 'africa', 'asia', 'australia', 'south-america', 'polar', 'sea', 'dinosaurs', 'mythical', 'christmas',
+  'humans', 'pets', 'farm', 'crawlies', 'nature', 'africa', 'asia', 'australia', 'south-america', 'polar', 'sea', 'dinosaurs', 'mythical', 'christmas', 'robots',
 ] as const;
 
 export type PetCategory = (typeof PET_CATEGORIES)[number];
@@ -27,6 +27,7 @@ const CATEGORY_OF: Record<PetType, PetCategory> = {
   'brachiosaurus': 'dinosaurs', 'pteranodon': 'dinosaurs', 'ankylosaurus': 'dinosaurs',
   'dragon': 'mythical', 'unicorn': 'mythical', 'phoenix': 'mythical', 'mermaid': 'mythical', 'yeti': 'mythical', 'griffin': 'mythical', 'fairy': 'mythical',
   'santa': 'christmas', 'snowman': 'christmas', 'gingerbread': 'christmas', 'elf': 'christmas', 'angel': 'christmas', 'christmas-tree': 'christmas',
+  'tin-robot': 'robots', 'orb-robot': 'robots', 'screen-robot': 'robots', 'robo-dog': 'robots', 'track-robot': 'robots', 'scout-robot': 'robots',
   'bee': 'crawlies', 'ladybug': 'crawlies', 'butterfly': 'crawlies', 'snail': 'crawlies',
   'boy': 'humans', 'girl': 'humans', 'man': 'humans', 'woman': 'humans', 'grandfather': 'humans', 'grandmother': 'humans',
 };
