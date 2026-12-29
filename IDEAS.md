@@ -98,6 +98,7 @@ species today.
     pufferfish and jellyfish. The package later added more whales, fish and the octopus.
   - Dinosaurs: T-Rex, triceratops, stegosaurus, brachiosaurus, pteranodon and ankylosaurus were drawn, but
     not finished at first.
+  - Christmas, a category of its own: Santa, snowman, gingerbread man, elf, angel and Christmas tree, drawn once.
 - [x] **Feet for all animals.** Cat, dog and frog got flat foot ovals at the bottom like the penguin.
 - [x] **Species categories** for pickers and overviews: pets, Africa, Asia, South America, Antarctica (renamed to polar regions later),
   nature & worldwide, sea and dinosaurs. Every species is in exactly one (`PET_CATEGORIES`, `petCategoryOf()`,
