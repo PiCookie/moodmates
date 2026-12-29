@@ -21,6 +21,7 @@ export const ALL_PET_TYPES = [
   'mouse', 'guinea-pig', 'budgie',
   'crocodile', 'flamingo',
   'yeti', 'griffin', 'fairy',
+  'santa', 'snowman', 'gingerbread', 'elf', 'angel', 'christmas-tree',
 ] as const;
 
 export type PetType = (typeof ALL_PET_TYPES)[number];

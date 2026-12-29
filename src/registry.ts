@@ -90,6 +90,12 @@ import { Flamingo } from './animals/Flamingo';
 import { Yeti } from './animals/Yeti';
 import { Griffin } from './animals/Griffin';
 import { Fairy } from './animals/Fairy';
+import { Santa } from './animals/Santa';
+import { Snowman } from './animals/Snowman';
+import { Gingerbread } from './animals/Gingerbread';
+import { Elf } from './animals/Elf';
+import { Angel } from './animals/Angel';
+import { ChristmasTree } from './animals/ChristmasTree';
 import { CatV2 } from './animals/v2/Cat';
 import { DragonV2 } from './animals/v2/Dragon';
 import { PandaV2 } from './animals/v2/Panda';
@@ -230,6 +236,12 @@ export const PET_COMPONENTS: Record<PetType, ComponentType<AnimalProps>> = {
   yeti: Yeti,
   griffin: Griffin,
   fairy: Fairy,
+  santa: Santa,
+  snowman: Snowman,
+  gingerbread: Gingerbread,
+  elf: Elf,
+  angel: Angel,
+  'christmas-tree': ChristmasTree,
 };
 
 // Zweite Zeichnung; der Typ erzwingt, dass PETS_WITH_V2 und diese Zuordnung zusammenpassen.

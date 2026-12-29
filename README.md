@@ -1,13 +1,13 @@
 # moodmates
 
-Small animated SVG animals and people that show a mood. 92 species, speech bubbles, a mood history bar.
+Small animated SVG animals and people that show a mood. 98 species, speech bubbles, a mood history bar.
 For React 19, no runtime dependencies, no Tailwind needed.
 
-**[Live demo](https://picookie.github.io/moodmates/demo/)**: all 92 species by category, every mood, weather and tint, outfits and effects, search, speech bubbles, a switch between `v1` (the first 45 species) and `v2` (all of them) and an enlarged view on tap that you can page through with the left and right arrow keys.
+**[Live demo](https://picookie.github.io/moodmates/demo/)**: all 98 species by category, every mood, weather and tint, outfits and effects, search, speech bubbles, a switch between `v1` (the first 45 species) and `v2` (all of them) and an enlarged view on tap that you can page through with the left and right arrow keys.
 
 **`v2`** (default):
 
-![All 92 species, one animal in every mood, weather and tint and in every piece of clothing, v2 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates-v2.svg)
+![All 98 species, one animal in every mood, weather and tint and in every piece of clothing, v2 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates-v2.svg)
 
 **`v1`** (`design="v1"`):
 
@@ -67,9 +67,9 @@ Blinks, hops (when neutral or happy), shivers, talks from time to time and react
 | Prop | Type | Default | |
 |---|---|---|---|
 | `design` | `'v1' \| 'v2'` | newest (`'v2'`) | Drawing version, also on `MoodmateSprite`. The first 45 species exist in `v1` and `v2`, the ones added later from `v2` on (see `designsOf(type)`). A species with only one drawing shows it whatever `design` says. For hedgehog, capybara, elephant, bear, polar bear and the six dinosaurs, `v1` is the drawing from before 0.6.0 and `v2` the one redrawn for 0.6.0 |
-| `outfit` | `{ head?, eyes?, neck?, hand? }` | none | Clothing and things to hold, also on `MoodmateSprite`, one item per place: `head` `'beanie'`, `'hat'`, `'chef-hat'`, `'crown'` or `'bow'` (under a beanie, sun hat or chef hat, ears, horns or tufts that would stick out are not drawn); `eyes` `'sunglasses'` or `'round-glasses'`; `neck` `'scarf'`; `hand` `'microphone'`, `'umbrella'` or `'knitting'` (drawn in `v2` only). No mood puts any of it on by itself |
+| `outfit` | `{ head?, eyes?, neck?, hand? }` | none | Clothing and things to hold, also on `MoodmateSprite`, one item per place: `head` `'beanie'`, `'hat'`, `'chef-hat'`, `'crown'` or `'bow'` (under a beanie, sun hat or chef hat, ears, horns or tufts that would stick out are not drawn); `eyes` `'sunglasses'` or `'round-glasses'`; `neck` `'scarf'`; `hand` `'microphone'`, `'umbrella'` or `'knitting'` (drawn in `v2` only). No mood puts any of it on by itself. The snowman always wears its own scarf, so `neck: 'scarf'` adds nothing to it. |
 | `effects` | `('snow' \| 'icicles' \| 'sun' \| 'sweat')[]` | none | Extras around the moodmate, in addition to those of the weather; also on `MoodmateSprite` |
-| `type` | `PetType` | required | One of 92 species, see `ALL_PET_TYPES`; each belongs to one [category](#categories) |
+| `type` | `PetType` | required | One of 98 species, see `ALL_PET_TYPES`; each belongs to one [category](#categories) |
 | `mood` | `Mood` | required | The face. A mood other than `neutral` also chooses the phrases |
 | `weather` | `Weather` | none | Effects, shivering and, with a neutral face, the phrases; also on `MoodmateSprite` |
 | `tint` | `Tint` | none | `'blue'` or `'yellow'`; also on `MoodmateSprite` |
@@ -145,7 +145,7 @@ Two CSS variables: `--mm-name-color` (name tag, by default the text color of the
 ## Categories
 
 Every species belongs to exactly one category, for pickers and overviews: `humans`, `pets`, `farm`, `crawlies`, `nature`, `africa`, `asia`,
-`australia`, `south-america`, `polar`, `sea`, `dinosaurs` and `mythical` (in this order, listed in `PET_CATEGORIES`).
+`australia`, `south-america`, `polar`, `sea`, `dinosaurs`, `mythical` and `christmas` (in this order, listed in `PET_CATEGORIES`).
 
 ```ts
 import { PET_CATEGORIES, petCategoryOf, petTypesIn, MESSAGES_EN } from 'moodmates/core';
@@ -176,7 +176,7 @@ pick it.
   `heat-record`, `back-online`). The speech phrases are about comfort, not about the weather, but the phrases of
   the first three events still are; pass your own via `messages`.
 - `Moodmate` blinks and hops on a fixed schedule. The speech can be switched off with `talk={false}`. Use `MoodmateSprite` for a silent picture.
-- All 92 species are in one bundle (about 365 kB minified, 85 kB gzip, with both languages).
+- All 98 species are in one bundle (about 365 kB minified, 85 kB gzip, with both languages).
 
 ## Accessibility
 

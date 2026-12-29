@@ -357,4 +357,22 @@ export const ANCHORS: Record<PetType, { v1?: Anchor; v2?: Anchor }> = {
   fairy: {
     v2: { mouth: [33, 39, 6], hand: [22, 66], umbrellaShift: 5, head: { x: 33, y: 15.5, w: 18, beanie: { y: 16.5, w: 33, height: 20 }, hat: { y: 17.5, w: 41, height: 20 } }, eyes: [[26.5, 31], [39.5, 31]], lens: 5 },
   },
+  santa: {
+    v2: { mouth: [33, 47, 6], hand: [53, 66], micTilt: 44, knitting: [52, 69], head: { x: 33, y: 21, w: 30, capY: 18, bow: [41, 22] }, eyes: [[26.5, 33], [39.5, 33]], lens: 5 },
+  },
+  snowman: {
+    v2: { mouth: [33, 38, 6], hand: [55, 46], umbrella: [55, 50], micTilt: 90, umbrellaShift: -6, knitting: [53, 51], head: { x: 33, y: 17, w: 25, capY: 13, bow: [40, 18] }, eyes: [[27, 26], [39, 26]], lens: 4.6 },
+  },
+  gingerbread: {
+    v2: { mouth: [33, 35, 6], hand: [56, 55], micTilt: 48, umbrellaShift: -4, knitting: [55, 55], head: { x: 33, y: 11, w: 30, capY: 10, hat: { y: 10, w: 38, height: 15 }, chefBand: 17, chefPuff: 20 }, eyes: [[26, 27], [40, 27]], lens: 5.2 },
+  },
+  elf: {
+    v2: { mouth: [33, 42.5, 6], hand: [53, 66], micTilt: 44, knitting: [52, 68], head: { x: 33, y: 21, w: 29, capY: 18 }, eyes: [[26.5, 35], [39.5, 35]], lens: 5 },
+  },
+  angel: {
+    v2: { mouth: [33, 40.5, 6], hand: [33, 63], umbrella: [33, 61], umbrellaShift: -5, knitting: [33, 68], head: { x: 33, y: 16, w: 30, capY: 15 }, eyes: [[26.5, 34], [39.5, 34]], lens: 5 },
+  },
+  'christmas-tree': {
+    v2: { mouth: [33, 58, 6], hand: [55, 68], micTilt: 48, umbrellaShift: -5, knitting: [53, 71], head: { x: 33, y: 15, w: 18, capY: 12 }, eyes: [[26, 51], [40, 51]], lens: 5 },
+  },
 };

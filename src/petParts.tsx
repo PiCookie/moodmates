@@ -180,9 +180,12 @@ interface ScarfProps {
   thin?: boolean;
   /** Um wie viel Grad der ganze Schal gedreht wird; das lose Ende hängt trotzdem nach unten */
   turned?: number;
+  /** Eigene Farbe und Streifenfarbe, wo sich der rote Schal nicht von der Figur abhebt */
+  color?: string;
+  shade?: string;
 }
 
-export function PetScarf({ x, y, width, knotCx, knotCy, small = false, thin = false, turned = 0 }: ScarfProps) {
+export function PetScarf({ x, y, width, knotCx, knotCy, small = false, thin = false, turned = 0, color = '#ef4444', shade = '#dc2626' }: ScarfProps) {
   // Den Schal trägt ein Tier nur, wenn man ihn ihm anzieht; keine Stimmung tut das von sich aus.
   const on = useContext(WearContext).outfit?.neck === 'scarf';
   if (!on) return null;
@@ -203,14 +206,14 @@ export function PetScarf({ x, y, width, knotCx, knotCy, small = false, thin = fa
   const round = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
   return (
     <>
-      <rect x={x} y={y} width={width} height={h} rx={rx} fill="#ef4444" {...edge} />
-      <rect x={x} y={y + h * 0.45} width={width} height={h * 0.3} rx={h * 0.15} fill="#dc2626" opacity="0.3" />
+      <rect x={x} y={y} width={width} height={h} rx={rx} fill={color} {...edge} />
+      <rect x={x} y={y + h * 0.45} width={width} height={h * 0.3} rx={h * 0.15} fill={shade} opacity="0.3" />
       <g transform={turned ? `rotate(${-turned} ${knotCx} ${knotCy})` : undefined}>
         <path d={fringe} stroke={OUTLINE} strokeWidth="2.6" {...round} />
-        <path d={fringe} stroke="#ef4444" strokeWidth="1" {...round} />
+        <path d={fringe} stroke={color} strokeWidth="1" {...round} />
         <path d={tail} stroke={OUTLINE} strokeWidth={wide + 2.8} {...round} />
-        <path d={tail} stroke="#ef4444" strokeWidth={wide} {...round} />
-        <path d={tail} stroke="#dc2626" strokeWidth={wide * 0.3} opacity="0.45" {...round} />
+        <path d={tail} stroke={color} strokeWidth={wide} {...round} />
+        <path d={tail} stroke={shade} strokeWidth={wide * 0.3} opacity="0.45" {...round} />
       </g>
     </>
   );

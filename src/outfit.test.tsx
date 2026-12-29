@@ -13,6 +13,9 @@ const markup = (props: Partial<MoodmateSpriteProps> = {}) => {
   return html;
 };
 
+// Der Schneemann trägt seinen Schal immer und bekommt keinen zweiten
+const CAN_PUT_ON_SCARF = ALL_PET_TYPES.filter((type) => type !== 'snowman');
+
 describe('Kleidung und Extras', () => {
   afterEach(cleanup);
 
@@ -20,7 +23,7 @@ describe('Kleidung und Extras', () => {
     expect(markup({ outfit: {}, effects: [] })).toBe(markup());
   });
 
-  it.each(ALL_PET_TYPES)('zieht %s von sich aus keinen Schal an, auch wenn es kalt ist', (type) => {
+  it.each(CAN_PUT_ON_SCARF)('zieht %s von sich aus keinen Schal an, auch wenn es kalt ist', (type) => {
     for (const design of designsOf(type)) {
       for (const mood of ['cold', 'frozen'] as const) {
         const cold = { type, design, mood, weather: mood };
@@ -29,10 +32,14 @@ describe('Kleidung und Extras', () => {
     }
   });
 
+  it('lässt den Schneemann bei seinem eigenen Schal', () => {
+    expect(markup({ type: 'snowman', outfit: { neck: 'scarf' } })).toBe(markup({ type: 'snowman' }));
+  });
+
   it.each(ALL_PET_TYPES)('zieht %s in jeder Version den Schal und die Extras an', (type) => {
     for (const design of designsOf(type)) {
       const plain = markup({ type, design });
-      expect(markup({ type, design, outfit: { neck: 'scarf' } })).not.toBe(plain);
+      if (type !== 'snowman') expect(markup({ type, design, outfit: { neck: 'scarf' } })).not.toBe(plain);
       for (const effect of ['snow', 'icicles', 'sun', 'sweat'] as const) {
         expect(markup({ type, design, effects: [effect] }), effect).not.toBe(plain);
       }
