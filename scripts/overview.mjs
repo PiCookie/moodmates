@@ -39,6 +39,7 @@ const OUTFITS = [
 const HAND_ITEMS = [
   ['microphone', { hand: 'microphone' }],
   ['umbrella', { hand: 'umbrella' }],
+  ['knitting', { hand: 'knitting' }],
 ];
 
 const INK = '#3d2b1f';

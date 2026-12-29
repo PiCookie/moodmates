@@ -67,7 +67,7 @@ Blinks, hops (when neutral or happy), shivers, talks from time to time and react
 | Prop | Type | Default | |
 |---|---|---|---|
 | `design` | `'v1' \| 'v2'` | newest (`'v2'`) | Drawing version, also on `MoodmateSprite`. The first 45 species exist in `v1` and `v2`, the ones added later from `v2` on (see `designsOf(type)`). A species with only one drawing shows it whatever `design` says. For hedgehog, capybara, elephant, bear, polar bear and the six dinosaurs, `v1` is the drawing from before 0.6.0 and `v2` the one redrawn for 0.6.0 |
-| `outfit` | `{ head?, eyes?, neck?, hand? }` | none | Clothing and things to hold, also on `MoodmateSprite`, one item per place: `head` `'beanie'`, `'hat'`, `'chef-hat'`, `'crown'` or `'bow'`; `eyes` `'sunglasses'` or `'round-glasses'`; `neck` `'scarf'`; `hand` `'microphone'` or `'umbrella'` (drawn in `v2` only). No mood puts any of it on by itself |
+| `outfit` | `{ head?, eyes?, neck?, hand? }` | none | Clothing and things to hold, also on `MoodmateSprite`, one item per place: `head` `'beanie'`, `'hat'`, `'chef-hat'`, `'crown'` or `'bow'` (under a beanie, sun hat or chef hat, ears, horns or tufts that would stick out are not drawn); `eyes` `'sunglasses'` or `'round-glasses'`; `neck` `'scarf'`; `hand` `'microphone'`, `'umbrella'` or `'knitting'` (drawn in `v2` only). No mood puts any of it on by itself |
 | `effects` | `('snow' \| 'icicles' \| 'sun' \| 'sweat')[]` | none | Extras around the moodmate, in addition to those of the weather; also on `MoodmateSprite` |
 | `type` | `PetType` | required | One of 92 species, see `ALL_PET_TYPES`; each belongs to one [category](#categories) |
 | `mood` | `Mood` | required | The face. A mood other than `neutral` also chooses the phrases |

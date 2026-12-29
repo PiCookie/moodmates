@@ -152,6 +152,11 @@ species today.
   scarf ends in a loose, fringed tail instead of a knot (also in `v1`).
 - [x] **Something to hold (1.1.0).** `outfit.hand` gives every `v2` species a microphone or an umbrella, one at a
   time, placed per species.
+- [x] **A chef hat (1.2.0, not released yet).** `outfit.head` also takes `'chef-hat'`. Band width, puff width and
+  height are set per `v2` species (`chefBand`, `chefPuff`, `chefLift` in `src/anchors.ts`); the `v1` drawings were
+  not fitted one by one.
+- [x] **Knitting (1.2.0, not released yet).** `outfit.hand` also takes `'knitting'`: a ball of yarn with two crossed
+  needles. It sits at the species' `hand` position unless `knitting` in `src/anchors.ts` says otherwise.
 
 ### Package and project
 

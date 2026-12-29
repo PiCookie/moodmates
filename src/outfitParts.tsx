@@ -105,12 +105,32 @@ function Eyes({ item, eyes, lens, temples = true }: EyesProps) {
   );
 }
 
-function Hand({ item, at, micTilt = 22, umbrellaTilt, umbrellaShift = 0 }: { item: NonNullable<Outfit['hand']>; at: [number, number]; micTilt?: number; umbrellaTilt?: number; umbrellaShift?: number }) {
+function Hand({ item, at, micTilt = 22, umbrellaTilt, umbrellaShift = 0, scale = 1 }: { scale?: number; item: NonNullable<Outfit['hand']>; at: [number, number]; micTilt?: number; umbrellaTilt?: number; umbrellaShift?: number }) {
   const [x, y] = at;
   // Zur Seite, auf der er es hält: das Mikrofon neigt sich zum Gesicht, der Schirm davon weg
   const side = x < 33 ? -1 : 1;
   // Zwischen den Vorderpfoten sitzender Tiere: das Mikrofon steht gerade, der Schirm reicht weiter zur Seite
   const central = x === 33;
+  if (item === 'knitting') {
+    // Ein Wollknäuel zwischen den Pfoten, darin zwei Nadeln über Kreuz und ein loses Fadenende
+    const needle = (d: string) => (
+      <>
+        <path d={d} stroke={OUTLINE} strokeWidth="2.8" strokeLinecap="round" />
+        <path d={d} stroke="#e7b76a" strokeWidth="1.2" strokeLinecap="round" />
+      </>
+    );
+    return (
+      <g transform={scale === 1 ? undefined : `translate(${x} ${y}) scale(${scale}) translate(${-x} ${-y})`}>
+        {needle(`M${x - 13},${y - 16} L${x + 5},${y + 2}`)}
+        {needle(`M${x + 13},${y - 16} L${x - 5},${y + 2}`)}
+        <circle cx={x - 13.3} cy={y - 16.3} r="1.9" fill="#e7b76a" {...line} strokeWidth="1.2" />
+        <circle cx={x + 13.3} cy={y - 16.3} r="1.9" fill="#e7b76a" {...line} strokeWidth="1.2" />
+        <circle cx={x} cy={y - 1} r="8.5" fill="#e11d48" {...line} />
+        <path d={`M${x - 6.8},${y - 2.7} Q${x},${y - 8.6} ${x + 6},${y - 4.4} M${x - 6},${y + 2.4} Q${x + 0.9},${y - 2.7} ${x + 6.8},${y + 1.6} M${x - 1.7},${y + 5.8} Q${x + 2.6},${y + 2.4} ${x + 5.1},${y + 4.1}`} stroke="#fda4af" strokeWidth="0.9" fill="none" strokeLinecap="round" />
+        <path d={`M${x + 6},${y + 5} q5,5 -1,8 q-4,2 1,4`} stroke="#e11d48" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+      </g>
+    );
+  }
   if (item === 'microphone') {
     return (
       <g transform={`rotate(${central ? 0 : -micTilt * side} ${x} ${y})`}>
@@ -145,7 +165,7 @@ export function OutfitLayer({ outfit, anchor }: { outfit?: Outfit; anchor?: Anch
     <>
       {outfit.eyes && <Eyes item={outfit.eyes} eyes={anchor.eyes} lens={anchor.lens} temples={anchor.temples} />}
       {outfit.head && <Head item={outfit.head} head={anchor.head} />}
-      {outfit.hand && anchor.hand && <Hand item={outfit.hand} at={outfit.hand === 'umbrella' ? anchor.umbrella ?? anchor.hand : anchor.hand} micTilt={anchor.micTilt} umbrellaTilt={anchor.umbrellaTilt} umbrellaShift={anchor.umbrellaShift} />}
+      {outfit.hand && anchor.hand && <Hand item={outfit.hand} at={(outfit.hand === 'umbrella' ? anchor.umbrella : outfit.hand === 'knitting' ? anchor.knitting : undefined) ?? anchor.hand} micTilt={anchor.micTilt} umbrellaTilt={anchor.umbrellaTilt} umbrellaShift={anchor.umbrellaShift} scale={anchor.knittingScale} />}
     </>
   );
 }
