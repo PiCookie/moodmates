@@ -96,7 +96,7 @@ export function PetSun({ cx = 58, cy = 12 }: { cx?: number; cy?: number }) {
       <circle cx={cx}   cy={cy}   r="5"  fill="#fbbf24" />
       <line x1={cx}     y1={cy-8} x2={cx}     y2={cy-10}  stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" />
       <line x1={cx+6}   y1={cy-5} x2={cx+8}   y2={cy-6.6} stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" />
-      <line x1={cx+8}   y1={cy+1} x2={cx+8}   y2={cy+1}   stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" />
+      <line x1={cx+8}   y1={cy}   x2={cx+10}  y2={cy}     stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" />
       <line x1={cx+6}   y1={cy+6} x2={cx+8}   y2={cy+8}   stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" />
       <line x1={cx-6}   y1={cy-5} x2={cx-8}   y2={cy-6.6} stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" />
     </g>
