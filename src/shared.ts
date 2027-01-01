@@ -4,10 +4,10 @@
 export type Mood = 'neutral' | 'happy' | 'sad' | 'angry' | 'cold' | 'frozen';
 
 /**
- * Das Wetter um das Tier: Schnee, Eiszapfen, Sonne, Schweiß, Zittern und die passenden Sprüche. Das Paket kennt
+ * Das Wetter um das Tier: Schnee, Eiszapfen, Sonne, Schweiß, Regen, Nebel, Wind, Gewitter, Zittern und die passenden Sprüche. Das Paket kennt
  * keine Temperaturen: Welche Messwerte zu welchem Wetter führen, entscheidet die nutzende Anwendung.
  */
-export type Weather = 'frozen' | 'cold' | 'warm' | 'hot';
+export type Weather = 'frozen' | 'cold' | 'warm' | 'hot' | 'rain' | 'fog' | 'wind' | 'storm';
 
 /** Färbung des Tiers; ohne Angabe behält es seine eigenen Farben. */
 export type Tint = 'blue' | 'yellow';

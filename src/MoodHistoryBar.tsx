@@ -12,12 +12,16 @@ const MOOD_COLORS: Record<State, string> = {
   neutral: '#6ee7b7',  // Smaragdgrün
   warm:    '#fbbf24',  // Amber
   hot:     '#f87171',  // Rot
+  rain:    '#2563eb',  // Regenblau
+  fog:     '#cbd5e1',  // Nebelgrau
+  wind:    '#5eead4',  // Türkis
+  storm:   '#475569',  // Gewittergrau
   happy:   '#f9a8d4',  // Rosa
   sad:     '#60a5fa',  // Blau
   angry:   '#dc2626',  // Dunkelrot
 };
 
-const MOOD_ORDER: State[] = ['happy', 'sad', 'angry', 'frozen', 'cold', 'neutral', 'warm', 'hot'];
+const MOOD_ORDER: State[] = ['happy', 'sad', 'angry', 'frozen', 'cold', 'neutral', 'warm', 'hot', 'rain', 'fog', 'wind', 'storm'];
 
 interface Props {
   /** Stimmung oder Wetter je Stunde; die Anwendung bestimmt sie (das Paket kennt keine Temperaturen) */
@@ -35,7 +39,7 @@ export function MoodHistoryBar({ moods, messages, language }: Props) {
 
   const counts = moods.reduce<Record<State, number>>(
     (acc, m) => { acc[m]++; return acc; },
-    { happy: 0, sad: 0, angry: 0, frozen: 0, cold: 0, neutral: 0, warm: 0, hot: 0 },
+    { happy: 0, sad: 0, angry: 0, frozen: 0, cold: 0, neutral: 0, warm: 0, hot: 0, rain: 0, fog: 0, wind: 0, storm: 0 },
   );
 
   const total = moods.length;

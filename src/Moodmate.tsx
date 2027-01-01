@@ -215,7 +215,7 @@ export function Moodmate({ mood, weather, tint, type, design, outfit, effects, s
     if (say) saySentenceRef.current(say);
   }, [say]);
 
-  const shivering = weather === 'cold' || weather === 'frozen';
+  const shivering = weather === 'cold' || weather === 'frozen' || weather === 'storm';
   const canHop    = !shivering && (mood === 'neutral' || mood === 'happy');
 
   // ── Blinzeln (alle paar Sekunden) ────────────────────────────────────────
