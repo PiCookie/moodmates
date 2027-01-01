@@ -16,7 +16,7 @@ export function isHatted(head: Outfit['head']): boolean {
 }
 
 /** Zuschaltbare Extras rund um den Moodmate. */
-export type Effect = 'snow' | 'icicles' | 'sun' | 'sweat' | 'rain' | 'fog';
+export type Effect = 'snow' | 'icicles' | 'sun' | 'sweat' | 'rain' | 'fog' | 'wind' | 'storm';
 
 /** Extras, die ein Wetter von sich aus mitbringt. */
 export const WEATHER_EFFECTS: Record<Weather, readonly Effect[]> = {
@@ -26,4 +26,6 @@ export const WEATHER_EFFECTS: Record<Weather, readonly Effect[]> = {
   hot:    ['sun', 'sweat'],
   rain:   ['rain'],
   fog:    ['fog'],
+  wind:   ['wind'],
+  storm:  ['storm', 'rain'],
 };

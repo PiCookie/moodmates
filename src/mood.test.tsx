@@ -21,6 +21,8 @@ const SPEECH: PetMessages['speech'] = {
   hot: ['Too hot!'],
   rain: ['Wet!'],
   fog: ['Foggy!'],
+  wind: ['Windy!'],
+  storm: ['Boom!'],
 };
 
 // PetSweat zeichnet einen Tropfen in dieser Farbe; kein anderes Teil nutzt sie mit dieser Deckkraft
@@ -76,6 +78,22 @@ describe('Regen und Nebel', () => {
         expect(container.querySelector('svg.mm-shiver'), weather).toBeNull();
         unmount();
       }
+    }
+  });
+});
+
+describe('Wind und Gewitter', () => {
+  it.each([...ALL_PET_TYPES])('%s schwankt bei "wind" und zittert im Regen bei "storm"', (type) => {
+    for (const design of designsOf(type)) {
+      const wind = render(<Moodmate mood="neutral" weather="wind" type={type} design={design} />);
+      expect(wind.container.querySelector('svg.mm-sway .mm-wind')).not.toBeNull();
+      expect(wind.container.querySelector('svg.mm-shiver')).toBeNull();
+      wind.unmount();
+
+      const storm = render(<Moodmate mood="neutral" weather="storm" type={type} design={design} />);
+      expect(storm.container.querySelector('svg.mm-shiver .mm-storm')).not.toBeNull();
+      expect(storm.container.querySelector('.mm-rain')).not.toBeNull();
+      storm.unmount();
     }
   });
 });

@@ -138,7 +138,7 @@
   const MESSAGES_DE = lib.MESSAGES_DE ?? null;
   const { useState, useEffect, useRef } = React;
 
-  const WEATHERS = ['frozen', 'cold', 'warm', 'hot', 'rain', 'fog'];
+  const WEATHERS = ['frozen', 'cold', 'warm', 'hot', 'rain', 'fog', 'wind', 'storm'];
   const TINTS = ['blue', 'yellow'];
   const h = React.createElement;
   // Das npm-Paket (Rückfall) kennt Wetter noch nicht und zeigt alles über die Stimmung.
@@ -147,12 +147,12 @@
   // Kleidung: je Platz eine Auswahl, dazu die Extras zum Zuschalten. Beschriftungen in beiden Sprachen.
   const OUTFIT_SLOTS = ['head', 'eyes', 'neck', 'hand'];
   const OUTFIT_ITEMS = { head: ['beanie', 'hat', 'chef-hat', 'crown', 'bow'], eyes: ['sunglasses', 'round-glasses'], neck: ['scarf'], hand: ['microphone', 'umbrella', 'knitting'] };
-  const EFFECTS = ['snow', 'icicles', 'sun', 'sweat', 'rain', 'fog'];
+  const EFFECTS = ['snow', 'icicles', 'sun', 'sweat', 'rain', 'fog', 'wind', 'storm'];
   const WORDS = {
     en: { weather: 'Weather', tint: 'Tint', own: 'own colours', blue: 'blue', yellow: 'yellow', mood: 'Mood', outfit: 'Outfit', extras: 'Extras', head: 'Head', eyes: 'Eyes', neck: 'Neck', hand: 'Hand', none: 'none', beanie: 'beanie', hat: 'sun hat', 'chef-hat': 'chef hat', crown: 'crown', bow: 'bow',
-      sunglasses: 'sunglasses', 'round-glasses': 'round glasses', scarf: 'scarf', microphone: 'microphone', umbrella: 'umbrella', knitting: 'knitting', snow: 'snow', icicles: 'icicles', sun: 'sun', sweat: 'sweat', rain: 'rain', fog: 'fog' },
+      sunglasses: 'sunglasses', 'round-glasses': 'round glasses', scarf: 'scarf', microphone: 'microphone', umbrella: 'umbrella', knitting: 'knitting', snow: 'snow', icicles: 'icicles', sun: 'sun', sweat: 'sweat', rain: 'rain', fog: 'fog', wind: 'wind', storm: 'lightning' },
     de: { weather: 'Wetter', tint: 'Färbung', own: 'eigene Farben', blue: 'blau', yellow: 'gelblich', mood: 'Stimmung', outfit: 'Kleidung', extras: 'Extras', head: 'Kopf', eyes: 'Augen', neck: 'Hals', hand: 'Hand', none: 'nichts', beanie: 'Mütze', hat: 'Sonnenhut', 'chef-hat': 'Kochmütze', crown: 'Krone', bow: 'Schleife',
-      sunglasses: 'Sonnenbrille', 'round-glasses': 'runde Brille', scarf: 'Schal', microphone: 'Mikrofon', umbrella: 'Regenschirm', knitting: 'Strickzeug', snow: 'Schnee', icicles: 'Eiszapfen', sun: 'Sonne', sweat: 'Schweiß', rain: 'Regen', fog: 'Nebel' },
+      sunglasses: 'Sonnenbrille', 'round-glasses': 'runde Brille', scarf: 'Schal', microphone: 'Mikrofon', umbrella: 'Regenschirm', knitting: 'Strickzeug', snow: 'Schnee', icicles: 'Eiszapfen', sun: 'Sonne', sweat: 'Schweiß', rain: 'Regen', fog: 'Nebel', wind: 'Wind', storm: 'Blitz' },
   };
 
   // Eine Zeile im Bedienfeld: Beschriftung links, Bedienelemente rechts.

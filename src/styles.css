@@ -25,6 +25,16 @@
   transform-origin: center bottom;
 }
 
+/* Schwanken (Wind) */
+@keyframes mm-sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50%      { transform: rotate(2.5deg);  }
+}
+.mm-sway {
+  animation: mm-sway 2.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
 /* Hüpfen (neutral / warm) */
 @keyframes mm-hop {
   0%   { transform: translateY(0);     }
@@ -46,6 +56,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mm-shiver,
+  .mm-sway,
   .mm-hop,
   .mm-bubble {
     animation: none;

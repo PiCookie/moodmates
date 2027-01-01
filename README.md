@@ -13,9 +13,9 @@ For React 19, no runtime dependencies, no Tailwind needed.
 
 ![All 45 species, one animal in every mood, weather and tint and in every piece of clothing, v1 drawings](https://raw.githubusercontent.com/PiCookie/moodmates/master/docs/moodmates.svg)
 
-**Honest scope:** there are six faces and six kinds of weather. Four of them form a cold-to-hot scale that fits
-anything you can place on that axis: a temperature, room climate, CPU or server load, a comfort level. Rain and fog
-stand beside it. More
+**Honest scope:** there are six faces and eight kinds of weather. Four of them form a cold-to-hot scale that fits
+anything you can place on that axis: a temperature, room climate, CPU or server load, a comfort level. Rain, fog, wind
+and thunderstorm stand beside it. More
 events are planned, see [IDEAS.md](IDEAS.md).
 
 The package knows no data: your app decides which value leads to which mood and weather.
@@ -42,7 +42,7 @@ Three things are chosen separately and combine freely:
 | Prop | Values | |
 |---|---|---|
 | `mood` | `'neutral'`, `'happy'`, `'sad'`, `'angry'`, `'cold'`, `'frozen'` | The face; `cold` squeezes its eyes shut and chatters its teeth |
-| `weather` | `'frozen'`, `'cold'`, `'warm'`, `'hot'`, `'rain'`, `'fog'`, or nothing | Snowflakes, icicles, sun, sweat, raindrops, fog, shivering and weather phrases |
+| `weather` | `'frozen'`, `'cold'`, `'warm'`, `'hot'`, `'rain'`, `'fog'`, `'wind'`, `'storm'`, or nothing | Snowflakes, icicles, sun, sweat, raindrops, fog, leaves in the wind, a thundercloud, shivering or swaying, and weather phrases |
 | `tint` | `'blue'`, `'yellow'`, or nothing | Colours the figure; without it the species keeps its own colours |
 
 You map your data to them. For example, from a temperature:
@@ -63,13 +63,13 @@ function weatherFromTemperature(celsius: number): Weather | undefined {
 
 ### `<Moodmate>`: the living animal
 
-Blinks, hops (when neutral or happy), shivers, talks from time to time and reacts to a tap.
+Blinks, hops (when neutral or happy), shivers, sways in the wind, talks from time to time and reacts to a tap.
 
 | Prop | Type | Default | |
 |---|---|---|---|
 | `design` | `'v1' \| 'v2'` | newest (`'v2'`) | Drawing version, also on `MoodmateSprite`. The first 45 species exist in `v1` and `v2`, the ones added later from `v2` on (see `designsOf(type)`). A species with only one drawing shows it whatever `design` says. For hedgehog, capybara, elephant, bear, polar bear and the six dinosaurs, `v1` is the drawing from before 0.6.0 and `v2` the one redrawn for 0.6.0 |
 | `outfit` | `{ head?, eyes?, neck?, hand? }` | none | Clothing and things to hold, also on `MoodmateSprite`, one item per place: `head` `'beanie'`, `'hat'`, `'chef-hat'`, `'crown'` or `'bow'` (under a beanie, sun hat or chef hat, ears, horns or tufts that would stick out are not drawn); `eyes` `'sunglasses'` or `'round-glasses'`; `neck` `'scarf'`; `hand` `'microphone'`, `'umbrella'` or `'knitting'` (drawn in `v2` only). No mood puts any of it on by itself. The snowman always wears its own scarf, so `neck: 'scarf'` adds nothing to it. Santa, the elf and the snowman take off their own hats for any other headwear, robot antennae, the sprout and the tree's star disappear under it, and the angel's halo under everything but a bow. |
-| `effects` | `('snow' \| 'icicles' \| 'sun' \| 'sweat' \| 'rain' \| 'fog')[]` | none | Extras around the moodmate, in addition to those of the weather; also on `MoodmateSprite` |
+| `effects` | `('snow' \| 'icicles' \| 'sun' \| 'sweat' \| 'rain' \| 'fog' \| 'wind' \| 'storm')[]` | none | Extras around the moodmate, in addition to those of the weather; also on `MoodmateSprite` |
 | `type` | `PetType` | required | One of 104 species, see `ALL_PET_TYPES`; each belongs to one [category](#categories) |
 | `mood` | `Mood` | required | The face. A mood other than `neutral` also chooses the phrases |
 | `weather` | `Weather` | none | Effects, shivering and, with a neutral face, the phrases; also on `MoodmateSprite` |
@@ -124,7 +124,7 @@ chosen `language`; fields you leave out come from that language (and from Englis
 
 | Field | Content |
 |---|---|
-| `speech` | Phrases per mood and weather (`neutral`, `happy`, `sad`, `angry`, `cold`, `frozen`, `warm`, `hot`, `rain`, `fog`) |
+| `speech` | Phrases per mood and weather (`neutral`, `happy`, `sad`, `angry`, `cold`, `frozen`, `warm`, `hot`, `rain`, `fog`, `wind`, `storm`) |
 | `events` | Phrases per event kind |
 | `moodLabels` | Names of the moods and weathers (legend, tooltips, screen reader) |
 | `petNames` | Display name per species |
@@ -182,7 +182,7 @@ pick it.
 ## Accessibility
 
 Every animal is an SVG with `role="img"` and a label made from `petNames`, `moodLabels` and `spriteLabel`.
-The tappable `Moodmate` is a button labeled by `tapPet`. With `prefers-reduced-motion`, shivering, hopping and the bubble animation are turned off (blinking and the timing of the speech still run).
+The tappable `Moodmate` is a button labeled by `tapPet`. With `prefers-reduced-motion`, shivering, swaying, hopping and the bubble animation are turned off (blinking and the timing of the speech still run).
 This is covered by unit tests, not yet by tests with real screen readers.
 
 ## Development

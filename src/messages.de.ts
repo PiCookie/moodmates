@@ -101,6 +101,22 @@ export const MESSAGES_DE: PetMessages = {
       'Ich bleib lieber in deiner Nähe.',
       'So trüb hier…',
     ],
+    wind: [
+      'Huiii, festhalten!',
+      'Meine Frisur ist hin!',
+      'Fang das Blatt!',
+      'Heute ist aber was los!',
+      'Ich kann mich kaum halten.',
+      'Wuuusch!',
+    ],
+    storm: [
+      'Hast du den Knall gehört?!',
+      'Ich verstecke mich, nur dass du es weißt.',
+      'Der Blitz war viel zu nah!',
+      'Bleib bitte bei mir…',
+      'Das ist mir zu viel!',
+      'Huch!',
+    ],
   },
   events: {
     'first-frost': [
@@ -139,6 +155,8 @@ export const MESSAGES_DE: PetMessages = {
     hot:     'Heiß',
     rain:    'Regen',
     fog:     'Nebel',
+    wind:    'Windig',
+    storm:   'Gewitter',
   },
   categoryNames: {
     'pets': 'Haustiere',

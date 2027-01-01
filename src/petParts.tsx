@@ -29,7 +29,7 @@ interface SvgProps {
 }
 
 export function PetSvg({ size, ariaLabel, children, viewBoxWidth = 66, overFace, overWear }: SvgProps) {
-  const { outfit, effects, anchor, shivering, mood, blinking } = useContext(WearContext);
+  const { outfit, effects, anchor, shivering, swaying, mood, blinking } = useContext(WearContext);
   return (
     <svg
       width={Math.round(size * (viewBoxWidth / 66))}
@@ -37,7 +37,7 @@ export function PetSvg({ size, ariaLabel, children, viewBoxWidth = 66, overFace,
       viewBox={`0 0 ${viewBoxWidth} 88`}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={shivering ? 'mm-shiver' : undefined}
+      className={shivering ? 'mm-shiver' : swaying ? 'mm-sway' : undefined}
       // Ohren, Schnauzen und Flossen ragen bei manchen Tieren knapp über die viewBox hinaus; sie dürfen nicht
       // abgeschnitten werden. Größe und Abstände bleiben dadurch unverändert.
       style={{ overflow: 'visible' }}
@@ -51,12 +51,14 @@ export function PetSvg({ size, ariaLabel, children, viewBoxWidth = 66, overFace,
       {effects?.includes('sweat') && <PetSweat anchor={anchor} hatted={isHatted(outfit?.head)} />}
       {effects?.includes('fog') && <PetFog width={viewBoxWidth} />}
       {effects?.includes('rain') && <PetRain width={viewBoxWidth} />}
+      {effects?.includes('wind') && <PetWind width={viewBoxWidth} />}
+      {effects?.includes('storm') && <PetStorm />}
     </svg>
   );
 }
 
-// ─── Regen und Nebel ─────────────────────────────────────────────────────────
-// Beides richtet sich nach der Breite der viewBox, damit es auch breite Zeichnungen einrahmt.
+// ─── Regen, Nebel, Wind und Gewitter ─────────────────────────────────────────────────────────
+// Was rechts steht, richtet sich nach der Breite der viewBox, damit es auch breite Zeichnungen einrahmt.
 
 // Tropfen rund um die Figur: [x, y], ab der Mitte zählt x vom rechten Rand
 const RAIN_DROPS: [number, number][] = [[7, 6], [20, 2], [50, 4], [61, 14], [4, 24], [60, 34], [8, 46], [3, 66], [62, 72], [13, 12], [55, 24], [64, 52]];
@@ -79,6 +81,36 @@ function PetFog({ width }: { width: number }) {
         const wave = (to + width - 66 - from) / 5;
         return <path key={y} d={`M${from},${y} q${wave / 2},-3 ${wave},0 t${wave},0 t${wave},0 t${wave},0 t${wave},0`} opacity={opacity} />;
       })}
+    </g>
+  );
+}
+
+// Böen als Linien, dazu Blätter: [x, y, Drehung, Farbe]
+const GUSTS_LEFT = 'M0,20 h13 c5,0 5,-7 0,-6 M1,62 h9';
+const GUSTS_RIGHT = 'M50,66 h10 c5,0 5,-6 1,-5';
+const LEAVES: [number, number, number, string][] = [[4, 30, -25, '#f59e0b'], [54, 12, 35, '#84cc16'], [58, 50, -15, '#ea580c'], [2, 75, 20, '#84cc16']];
+
+function PetWind({ width }: { width: number }) {
+  const right = width - 66;
+  const gust = { stroke: '#94a3b8', strokeWidth: 1.6, strokeLinecap: 'round', fill: 'none' } as const;
+  return (
+    <g className="mm-wind">
+      <path d={GUSTS_LEFT} {...gust} />
+      <path d={GUSTS_RIGHT} transform={`translate(${right} 0)`} {...gust} />
+      {LEAVES.map(([x, y, turn, color]) => (
+        <path key={`${x}-${y}`} d="M0,0 C2,-3.5 6,-3.5 8,0 C6,3.5 2,3.5 0,0 Z" transform={`translate(${x > 33 ? x + right : x} ${y}) rotate(${turn})`}
+          fill={color} stroke={OUTLINE} strokeWidth="0.8" strokeLinejoin="round" />
+      ))}
+    </g>
+  );
+}
+
+// Dunkle Wolke mit Blitz oben links; den Regen bringt das Wetter "storm" selbst mit
+function PetStorm() {
+  return (
+    <g className="mm-storm" stroke={OUTLINE} strokeLinejoin="round">
+      <path d="M3,12 C-2,12 -2,5 4,5 C4,-1 13,-2 15,3 C19,0 26,3 23,7 C27,8 26,12 22,12 Z" transform="translate(0 1) scale(0.95)" fill="#64748b" strokeWidth="1.47" />
+      <path d="M11,12 L6,20 L10,20 L8,27 L16,17 L12,17 L15,12 Z" fill="#facc15" strokeWidth="1.2" />
     </g>
   );
 }

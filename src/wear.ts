@@ -12,6 +12,8 @@ export interface Wear {
   warm?: boolean;
   /** Kaltes Wetter: das Tier zittert */
   shivering?: boolean;
+  /** Bei Wind schwankt die Figur */
+  swaying?: boolean;
   /** Für die Gesichter, die über der Zeichnung liegen */
   mood?: Mood;
   blinking?: boolean;

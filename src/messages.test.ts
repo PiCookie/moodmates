@@ -9,7 +9,7 @@ import { LANGUAGES } from './languages';
 import { ALL_PET_TYPES } from './pets';
 import type { Mood, Weather } from './shared';
 
-const MOODS: (Mood | Weather)[] = ['happy', 'sad', 'angry', 'frozen', 'cold', 'neutral', 'warm', 'hot', 'rain', 'fog'];
+const MOODS: (Mood | Weather)[] = ['happy', 'sad', 'angry', 'frozen', 'cold', 'neutral', 'warm', 'hot', 'rain', 'fog', 'wind', 'storm'];
 const EVENT_KINDS: EventKind[] = ['first-frost', 'first-summer', 'heat-record', 'back-online'];
 
 const ENGLISH_SPEECH: PetMessages['speech'] = {
@@ -23,6 +23,8 @@ const ENGLISH_SPEECH: PetMessages['speech'] = {
   hot: ['Too hot!'],
   rain: ['Wet!'],
   fog: ['Foggy!'],
+  wind: ['Windy!'],
+  storm: ['Boom!'],
 };
 
 afterEach(() => vi.restoreAllMocks());
@@ -35,7 +37,7 @@ describe('Standardsprüche sind nicht wetterabhängig', () => {
   };
 
   describe.each([['en', MESSAGES_EN], ['de', MESSAGES_DE]] as const)('%s', (language, messages) => {
-    it.each(['frozen', 'cold', 'neutral', 'warm', 'hot', 'rain', 'fog'] as const)('%s: kein Spruch handelt vom Wetter', (mood) => {
+    it.each(['frozen', 'cold', 'neutral', 'warm', 'hot', 'rain', 'fog', 'wind', 'storm'] as const)('%s: kein Spruch handelt vom Wetter', (mood) => {
       const offending = messages.speech[mood].filter((text) => WEATHER[language].test(text));
 
       expect(offending).toEqual([]);

@@ -44,12 +44,13 @@ export function MoodmateSprite({ type, design = LATEST_DESIGN, outfit, effects, 
   const state = mood === 'neutral' && weather ? weather : mood;
   const ariaLabel = text.spriteLabel(text.petNames[known] ?? known, text.moodLabels[state]);
   const warm = weather === 'warm' || weather === 'hot';
-  const shivering = weather === 'cold' || weather === 'frozen';
+  const shivering = weather === 'cold' || weather === 'frozen' || weather === 'storm';
+  const swaying = weather === 'wind';
   const allEffects = [...(weather ? WEATHER_EFFECTS[weather] : []), ...(effects ?? [])];
   const anchors = ANCHORS[known];
   const anchor = v2 ? anchors.v2 : anchors.v1 ?? anchors.v2;
   return (
-    <WearContext.Provider value={{ outfit, effects: allEffects, anchor, warm, shivering, mood, blinking: petProps.blinking }}>
+    <WearContext.Provider value={{ outfit, effects: allEffects, anchor, warm, shivering, swaying, mood, blinking: petProps.blinking }}>
       <Pet mood={mood} warm={warm} tint={tint ?? 'own'} size={petProps.size} blinking={petProps.blinking} ariaLabel={ariaLabel} />
     </WearContext.Provider>
   );

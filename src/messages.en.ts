@@ -101,6 +101,22 @@ export const MESSAGES_EN: PetMessages = {
       'I will stay close to you.',
       'Everything looks so blurry.',
     ],
+    wind: [
+      'Whoosh, hold on tight!',
+      'My fur is all over the place!',
+      'Catch that leaf!',
+      'So much going on today!',
+      'I can barely keep my feet.',
+      'Wheee!',
+    ],
+    storm: [
+      'Did you hear that bang?!',
+      'I am hiding, just so you know.',
+      'That flash was way too close!',
+      'Please stay with me…',
+      'This is a bit much!',
+      'Eek!',
+    ],
   },
   events: {
     'first-frost': [
@@ -139,6 +155,8 @@ export const MESSAGES_EN: PetMessages = {
     hot:     'Hot',
     rain:    'Rain',
     fog:     'Fog',
+    wind:    'Windy',
+    storm:   'Thunderstorm',
   },
   categoryNames: {
     'pets': 'Pets',
