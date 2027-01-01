@@ -72,7 +72,7 @@ Blinks, hops (when neutral or happy), shivers, sways in the wind, talks from tim
 | `effects` | `('snow' \| 'icicles' \| 'sun' \| 'sweat' \| 'rain' \| 'fog' \| 'wind' \| 'storm')[]` | none | Extras around the moodmate, in addition to those of the weather; also on `MoodmateSprite` |
 | `type` | `PetType` | required | One of 104 species, see `ALL_PET_TYPES`; each belongs to one [category](#categories) |
 | `mood` | `Mood` | required | The face. A mood other than `neutral` also chooses the phrases |
-| `weather` | `Weather` | none | Effects, shivering and, with a neutral face, the phrases; also on `MoodmateSprite` |
+| `weather` | `Weather` | none | Effects, shivering or swaying and, with a neutral face, the phrases; also on `MoodmateSprite` |
 | `tint` | `Tint` | none | `'blue'` or `'yellow'`; also on `MoodmateSprite` |
 | `size` | `number` | `80` | Pixels |
 | `name` | `string` | none | Name tag below the animal |
@@ -174,10 +174,11 @@ pick it.
 ## Limitations
 
 - The faces and weathers are fixed lists, and so are the event kinds (`first-frost`, `first-summer`,
-  `heat-record`, `back-online`). The speech phrases are about comfort, not about the weather, but the phrases of
-  the first three events still are; pass your own via `messages`.
+  `heat-record`, `back-online`). The speech phrases of the faces and of `frozen` to `hot` are about comfort, not about
+  the weather; those of `rain`, `fog`, `wind` and `storm` and of the first three events are about the weather. Pass your
+  own via `messages`.
 - `Moodmate` blinks and hops on a fixed schedule. The speech can be switched off with `talk={false}`. Use `MoodmateSprite` for a silent picture.
-- All 104 species are in one bundle (about 390 kB minified, 92 kB gzip, with both languages).
+- All 104 species are in one bundle (about 396 kB minified, 94 kB gzip, with both languages).
 
 ## Accessibility
 

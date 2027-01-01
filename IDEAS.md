@@ -37,7 +37,7 @@ Ideas for new animals and for how existing ones could look or change.
 
 ### Package and project
 
-- [ ] Per-animal imports so apps that use one species do not ship all 104 (about 390 kB minified, 92 kB gzip
+- [ ] Per-animal imports so apps that use one species do not ship all 104 (about 396 kB minified, 94 kB gzip
   today).
 - [ ] More theming than the two CSS variables.
 - [ ] Checking the screen reader output with real assistive technology (every animal is a `role="img"`
@@ -161,9 +161,9 @@ species today.
   needles. It sits at the species' `hand` position unless `knitting` in `src/anchors.ts` says otherwise.
 - [x] **Christmas figures and robots (1.2.0).** Two new categories, `christmas` and `robots`, with six species each.
   They are drawn once, as `v2`. Faces on a dark ground can set their line color (`ink` in `src/anchors.ts`).
-- [x] **Rain and fog (not released yet).** `weather` also takes `'rain'` and `'fog'`, and both are effects too. They
+- [x] **Rain and fog (1.3.0).** `weather` also takes `'rain'` and `'fog'`, and both are effects too. They
   stand beside the cold-to-hot scale: no shivering, but own phrases.
-- [x] **Wind and thunderstorm (not released yet).** `weather` also takes `'wind'` (leaves and gusts, the moodmate
+- [x] **Wind and thunderstorm (1.3.0).** `weather` also takes `'wind'` (leaves and gusts, the moodmate
   sways) and `'storm'` (thundercloud, lightning and rain, it shivers). The effect `'storm'` is the cloud alone.
 
 ### Package and project
@@ -210,7 +210,7 @@ leads to which of them is decided by the app that uses the package. There is del
 (a test enforces that the word does not appear in the source). Reason: the thresholds are an opinion of the
 app, and the same animals should work for other data.
 
-**The weather is a four-step cold-to-hot scale, there are six faces.**
+**The weather is a four-step cold-to-hot scale plus rain, fog, wind and thunderstorm, there are six faces.**
 `mood` chooses the face, `weather` what happens around the animal.
 
 **English is the default language, German is built in, other languages are passed in.**
@@ -220,7 +220,7 @@ language is still a `PetMessages` object passed as `messages`, and the app owns 
 personality. The order is: your own
 `messages`, then the chosen language, then English. A language the package does not know falls back to English.
 
-**The 92 animals are internal.**
+**The 104 species are internal.**
 They are chosen with the required `type` prop. Every public animal would be a compatibility promise, so
 animals can be added, renamed or redrawn without breaking anyone. `MoodmateSprite` is the static picture
 (no timers, no bubble, no name) for lists, avatars and pickers.
