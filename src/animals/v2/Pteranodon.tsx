@@ -5,7 +5,7 @@
  * Schnabel.
  *
  * Schichten (hinten → vorne):
- *   Flügel → Kamm → Körper → Füße → Kopf → Schnabel → Gesicht → Schal
+ *   Flügel → Körper → Füße → Kopf → Kamm → Schnabel → Gesicht → Schal
  *
  * Look (the ranges below are only an example, the app decides):
  *   warm    ≥ 22 °C  Wangenrouge
@@ -62,9 +62,6 @@ export function PteranodonV2({ mood, tint, size = 80, blinking = false, ariaLabe
       <path d="M41,46 C50,41 58,37 64,35 C62,45 62,54 64,63 C59,58 55,59 53,64 C50,59 46,60 43,65 L39,58 Z" fill={light} {...line} />
       <path d="M25,46 C16,41 8,37 2,35 M41,46 C50,41 58,37 64,35" {...line} strokeWidth="3" />
 
-      {/* ── Kamm ── */}
-      {!hatted && <path d="M34,19 C43,12 52,9 63,10 C55,16 52,23 45,31 Z" fill={accent} {...line} />}
-
       {/* ── Körper mit hellem Bauch ── */}
       <path d="M24,45 C19,54 20,69 27,73 L39,73 C46,69 47,54 42,45 Z" fill={fur} {...line} />
       <ellipse cx="33" cy="63" rx="7" ry="8" fill={light} />
@@ -78,6 +75,12 @@ export function PteranodonV2({ mood, tint, size = 80, blinking = false, ariaLabe
 
       {/* ── Kopf ── */}
       <circle cx="33" cy="32" r="16" fill={fur} {...line} />
+
+      {/* ── Kamm: nach dem Kopf, damit er ohne Trennlinie aus ihm herauswächst; umrandet ist nur außen ── */}
+      {!hatted && <>
+        <path d="M37.33,16.60 C45.25,11.32 53.35,9.12 63.00,10.00 C56.34,15.00 53.14,20.68 48.22,27.07 L47.36,27.34 A15.1,15.1 0 0 0 37.08,17.46 Z" fill={accent} />
+        <path d="M37.33,16.60 C45.25,11.32 53.35,9.12 63.00,10.00 C56.34,15.00 53.14,20.68 48.22,27.07" fill="none" {...line} />
+      </>}
 
       <PetSnowflakes left={{ x: 5, y: 18 }} right={{ x: 60, y: 26 }} />
       <PetSun cx={9} cy={12} />
