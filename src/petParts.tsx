@@ -49,7 +49,37 @@ export function PetSvg({ size, ariaLabel, children, viewBoxWidth = 66, overFace,
       <OutfitLayer outfit={outfit} anchor={anchor} />
       {overWear}
       {effects?.includes('sweat') && <PetSweat anchor={anchor} hatted={isHatted(outfit?.head)} />}
+      {effects?.includes('fog') && <PetFog width={viewBoxWidth} />}
+      {effects?.includes('rain') && <PetRain width={viewBoxWidth} />}
     </svg>
+  );
+}
+
+// ─── Regen und Nebel ─────────────────────────────────────────────────────────
+// Beides richtet sich nach der Breite der viewBox, damit es auch breite Zeichnungen einrahmt.
+
+// Tropfen rund um die Figur: [x, y], ab der Mitte zählt x vom rechten Rand
+const RAIN_DROPS: [number, number][] = [[7, 6], [20, 2], [50, 4], [61, 14], [4, 24], [60, 34], [8, 46], [3, 66], [62, 72], [13, 12], [55, 24], [64, 52]];
+
+function PetRain({ width }: { width: number }) {
+  return (
+    <g className="mm-rain" stroke="#60a5fa" strokeWidth="1.6" strokeLinecap="round" opacity="0.9">
+      {RAIN_DROPS.map(([x, y]) => <path key={`${x}-${y}`} d={`M${x > 33 ? x + width - 66 : x},${y} l-1.6,4.4`} />)}
+    </g>
+  );
+}
+
+// Drei Schwaden vor den Beinen: Höhe, Anfang, Ende und Deckkraft
+const FOG_BANDS = [[58, 2, 62, 0.75], [68, 8, 66, 0.85], [78, 0, 60, 0.9]] as const;
+
+function PetFog({ width }: { width: number }) {
+  return (
+    <g className="mm-fog" stroke="#cbd5e1" strokeWidth="5" strokeLinecap="round" fill="none">
+      {FOG_BANDS.map(([y, from, to, opacity]) => {
+        const wave = (to + width - 66 - from) / 5;
+        return <path key={y} d={`M${from},${y} q${wave / 2},-3 ${wave},0 t${wave},0 t${wave},0 t${wave},0 t${wave},0`} opacity={opacity} />;
+      })}
+    </g>
   );
 }
 

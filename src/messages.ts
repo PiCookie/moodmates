@@ -31,7 +31,12 @@ export interface PetMessages {
 // (z. B. aus gespeicherten Einstellungen) fällt auf Englisch zurück.
 export function resolveMessages(overrides?: Partial<PetMessages>, language: Language = 'en'): PetMessages {
   const given = Object.entries(overrides ?? {}).filter(([, value]) => value !== undefined);
-  return { ...MESSAGES_EN, ...(MESSAGES_BY_LANGUAGE[language] ?? MESSAGES_EN), ...Object.fromEntries(given) };
+  const base = { ...MESSAGES_EN, ...(MESSAGES_BY_LANGUAGE[language] ?? MESSAGES_EN) };
+  const merged: PetMessages = { ...base, ...Object.fromEntries(given) };
+  // Eigene Texte von früher kennen neuere Wetterarten nicht: dort gelten die eingebauten
+  if (overrides?.speech) merged.speech = { ...base.speech, ...overrides.speech };
+  if (overrides?.moodLabels) merged.moodLabels = { ...base.moodLabels, ...overrides.moodLabels };
+  return merged;
 }
 
 export function pickMessage(mood: Mood | Weather, messages: PetMessages = MESSAGES_EN): string {

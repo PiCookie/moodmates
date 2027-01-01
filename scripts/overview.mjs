@@ -20,7 +20,7 @@ const CATEGORY_H = 34;
 // Eine Katze je Reihe: erst die Gesichter, dann das Wetter drumherum, dann die Färbungen.
 const SHOWCASE = [
   ['Moods (the face)', [['neutral', {}], ['happy', { mood: 'happy' }], ['sad', { mood: 'sad' }], ['angry', { mood: 'angry' }], ['cold', { mood: 'cold' }], ['frozen', { mood: 'frozen' }]]],
-  ['Weather', [['frozen', { weather: 'frozen' }], ['cold', { weather: 'cold' }], ['warm', { weather: 'warm' }], ['hot', { weather: 'hot' }]]],
+  ['Weather', [['frozen', { weather: 'frozen' }], ['cold', { weather: 'cold' }], ['warm', { weather: 'warm' }], ['hot', { weather: 'hot' }], ['rain', { weather: 'rain' }], ['fog', { weather: 'fog' }]]],
   ['Tint', [['own colours', {}], ['blue', { tint: 'blue' }], ['yellow', { tint: 'yellow' }]]],
 ];
 

@@ -9,7 +9,7 @@ import { LANGUAGES } from './languages';
 import { ALL_PET_TYPES } from './pets';
 import type { Mood, Weather } from './shared';
 
-const MOODS: (Mood | Weather)[] = ['happy', 'sad', 'angry', 'frozen', 'cold', 'neutral', 'warm', 'hot'];
+const MOODS: (Mood | Weather)[] = ['happy', 'sad', 'angry', 'frozen', 'cold', 'neutral', 'warm', 'hot', 'rain', 'fog'];
 const EVENT_KINDS: EventKind[] = ['first-frost', 'first-summer', 'heat-record', 'back-online'];
 
 const ENGLISH_SPEECH: PetMessages['speech'] = {
@@ -21,6 +21,8 @@ const ENGLISH_SPEECH: PetMessages['speech'] = {
   neutral: ['Lovely day.'],
   warm: ['Warm!'],
   hot: ['Too hot!'],
+  rain: ['Wet!'],
+  fog: ['Foggy!'],
 };
 
 afterEach(() => vi.restoreAllMocks());
@@ -33,7 +35,7 @@ describe('Standardsprüche sind nicht wetterabhängig', () => {
   };
 
   describe.each([['en', MESSAGES_EN], ['de', MESSAGES_DE]] as const)('%s', (language, messages) => {
-    it.each(['frozen', 'cold', 'neutral', 'warm', 'hot'] as const)('%s: kein Spruch handelt vom Wetter', (mood) => {
+    it.each(['frozen', 'cold', 'neutral', 'warm', 'hot', 'rain', 'fog'] as const)('%s: kein Spruch handelt vom Wetter', (mood) => {
       const offending = messages.speech[mood].filter((text) => WEATHER[language].test(text));
 
       expect(offending).toEqual([]);
@@ -44,6 +46,20 @@ describe('Standardsprüche sind nicht wetterabhängig', () => {
 describe('resolveMessages', () => {
   it('liefert ohne Angabe die englischen Standardtexte', () => {
     expect(resolveMessages()).toEqual(MESSAGES_EN);
+  });
+
+  it('ergänzt Wetterarten, die in eigenen Texten fehlen, aus der gewählten Sprache', () => {
+    const older = { speech: { ...MESSAGES_EN.speech }, moodLabels: { ...MESSAGES_EN.moodLabels, hot: 'Scorching' } };
+    for (const key of ['rain', 'fog'] as const) {
+      delete (older.speech as Partial<typeof older.speech>)[key];
+      delete (older.moodLabels as Partial<typeof older.moodLabels>)[key];
+    }
+
+    const resolved = resolveMessages(older, 'de');
+
+    expect(resolved.speech.rain).toEqual(MESSAGES_DE.speech.rain);
+    expect(resolved.moodLabels.fog).toBe('Nebel');
+    expect(resolved.moodLabels.hot).toBe('Scorching');
   });
 
   it('überschreibt nur die angegebenen Felder und behält den Rest', () => {

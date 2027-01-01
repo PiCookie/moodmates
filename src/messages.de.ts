@@ -85,6 +85,22 @@ export const MESSAGES_DE: PetMessages = {
       'Hat jemand Eis? Viel Eis??? 🧊🧊🧊',
       'Ich glaube, ich verdampfe gleich.',
     ],
+    rain: [
+      'Tropf, tropf, tropf…',
+      'Ich werde ganz nass!',
+      'Alles fühlt sich so klamm an.',
+      'Meine Ohren sind pitschnass.',
+      'Ein trockenes Plätzchen wäre schön.',
+      'Platsch, platsch!',
+    ],
+    fog: [
+      'Ich sehe kaum etwas…',
+      'Wo ist denn alles hin?',
+      'Hallo? Ist da jemand?',
+      'Alles ein bisschen verschwommen.',
+      'Ich bleib lieber in deiner Nähe.',
+      'So trüb hier…',
+    ],
   },
   events: {
     'first-frost': [
@@ -121,6 +137,8 @@ export const MESSAGES_DE: PetMessages = {
     neutral: 'Normal',
     warm:    'Warm',
     hot:     'Heiß',
+    rain:    'Regen',
+    fog:     'Nebel',
   },
   categoryNames: {
     'pets': 'Haustiere',

@@ -161,6 +161,8 @@ species today.
   needles. It sits at the species' `hand` position unless `knitting` in `src/anchors.ts` says otherwise.
 - [x] **Christmas figures and robots (1.2.0).** Two new categories, `christmas` and `robots`, with six species each.
   They are drawn once, as `v2`. Faces on a dark ground can set their line color (`ink` in `src/anchors.ts`).
+- [x] **Rain and fog (not released yet).** `weather` also takes `'rain'` and `'fog'`, and both are effects too. They
+  stand beside the cold-to-hot scale: no shivering, but own phrases.
 
 ### Package and project
 

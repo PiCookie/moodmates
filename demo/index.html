@@ -138,7 +138,7 @@
   const MESSAGES_DE = lib.MESSAGES_DE ?? null;
   const { useState, useEffect, useRef } = React;
 
-  const WEATHERS = ['frozen', 'cold', 'warm', 'hot'];
+  const WEATHERS = ['frozen', 'cold', 'warm', 'hot', 'rain', 'fog'];
   const TINTS = ['blue', 'yellow'];
   const h = React.createElement;
   // Das npm-Paket (Rückfall) kennt Wetter noch nicht und zeigt alles über die Stimmung.
@@ -147,12 +147,12 @@
   // Kleidung: je Platz eine Auswahl, dazu die Extras zum Zuschalten. Beschriftungen in beiden Sprachen.
   const OUTFIT_SLOTS = ['head', 'eyes', 'neck', 'hand'];
   const OUTFIT_ITEMS = { head: ['beanie', 'hat', 'chef-hat', 'crown', 'bow'], eyes: ['sunglasses', 'round-glasses'], neck: ['scarf'], hand: ['microphone', 'umbrella', 'knitting'] };
-  const EFFECTS = ['snow', 'icicles', 'sun', 'sweat'];
+  const EFFECTS = ['snow', 'icicles', 'sun', 'sweat', 'rain', 'fog'];
   const WORDS = {
     en: { weather: 'Weather', tint: 'Tint', own: 'own colours', blue: 'blue', yellow: 'yellow', mood: 'Mood', outfit: 'Outfit', extras: 'Extras', head: 'Head', eyes: 'Eyes', neck: 'Neck', hand: 'Hand', none: 'none', beanie: 'beanie', hat: 'sun hat', 'chef-hat': 'chef hat', crown: 'crown', bow: 'bow',
-      sunglasses: 'sunglasses', 'round-glasses': 'round glasses', scarf: 'scarf', microphone: 'microphone', umbrella: 'umbrella', knitting: 'knitting', snow: 'snow', icicles: 'icicles', sun: 'sun', sweat: 'sweat' },
+      sunglasses: 'sunglasses', 'round-glasses': 'round glasses', scarf: 'scarf', microphone: 'microphone', umbrella: 'umbrella', knitting: 'knitting', snow: 'snow', icicles: 'icicles', sun: 'sun', sweat: 'sweat', rain: 'rain', fog: 'fog' },
     de: { weather: 'Wetter', tint: 'Färbung', own: 'eigene Farben', blue: 'blau', yellow: 'gelblich', mood: 'Stimmung', outfit: 'Kleidung', extras: 'Extras', head: 'Kopf', eyes: 'Augen', neck: 'Hals', hand: 'Hand', none: 'nichts', beanie: 'Mütze', hat: 'Sonnenhut', 'chef-hat': 'Kochmütze', crown: 'Krone', bow: 'Schleife',
-      sunglasses: 'Sonnenbrille', 'round-glasses': 'runde Brille', scarf: 'Schal', microphone: 'Mikrofon', umbrella: 'Regenschirm', knitting: 'Strickzeug', snow: 'Schnee', icicles: 'Eiszapfen', sun: 'Sonne', sweat: 'Schweiß' },
+      sunglasses: 'Sonnenbrille', 'round-glasses': 'runde Brille', scarf: 'Schal', microphone: 'Mikrofon', umbrella: 'Regenschirm', knitting: 'Strickzeug', snow: 'Schnee', icicles: 'Eiszapfen', sun: 'Sonne', sweat: 'Schweiß', rain: 'Regen', fog: 'Nebel' },
   };
 
   // Eine Zeile im Bedienfeld: Beschriftung links, Bedienelemente rechts.
@@ -176,7 +176,7 @@
     const w = WORDS[language] ?? WORDS.en;
     return h(React.Fragment, null,
       h(Row, { title: w.weather, className: 'seg' },
-        [undefined, ...WEATHERS].map((x) => h(Toggle, { key: x ?? 'none', pressed: x === weather, onClick: () => setWeather(x) },
+        [undefined, ...WEATHERS.filter((x) => M.moodLabels[x])].map((x) => h(Toggle, { key: x ?? 'none', pressed: x === weather, onClick: () => setWeather(x) },
           x ? M.moodLabels[x] : w.none))),
       h(Row, { title: w.tint, className: 'seg' },
         [undefined, ...TINTS].map((x) => h(Toggle, { key: x ?? 'own', pressed: x === tint, onClick: () => setTint(x) }, w[x ?? 'own']))));

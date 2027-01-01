@@ -19,6 +19,8 @@ const SPEECH: PetMessages['speech'] = {
   neutral: ['Lovely day.'],
   warm: ['Warm!'],
   hot: ['Too hot!'],
+  rain: ['Wet!'],
+  fog: ['Foggy!'],
 };
 
 // PetSweat zeichnet einen Tropfen in dieser Farbe; kein anderes Teil nutzt sie mit dieser Deckkraft
@@ -62,6 +64,19 @@ describe('Moodmate: Wetter', () => {
 
   it('zeigt "hot" sonst wie "warm"', () => {
     expect(drawing({ mood: 'neutral', weather: 'hot' }).replace(SWEAT_PATH, '')).toBe(drawing({ mood: 'neutral', weather: 'warm' }));
+  });
+});
+
+describe('Regen und Nebel', () => {
+  it.each([...ALL_PET_TYPES])('%s steht bei "rain" im Regen und bei "fog" im Nebel, ohne zu zittern', (type) => {
+    for (const design of designsOf(type)) {
+      for (const weather of ['rain', 'fog'] as const) {
+        const { container, unmount } = render(<Moodmate mood="neutral" weather={weather} type={type} design={design} />);
+        expect(container.querySelector(`.mm-${weather}`), weather).not.toBeNull();
+        expect(container.querySelector('svg.mm-shiver'), weather).toBeNull();
+        unmount();
+      }
+    }
   });
 });
 

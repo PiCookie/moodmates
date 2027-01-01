@@ -85,6 +85,22 @@ export const MESSAGES_EN: PetMessages = {
       'Does anyone have ice? Lots of ice??? 🧊🧊🧊',
       "I think I'm about to evaporate.",
     ],
+    rain: [
+      'Drip, drip, drip…',
+      'I am getting soaked!',
+      'Everything feels a bit damp.',
+      'My ears are all wet.',
+      'A dry spot would be lovely.',
+      'Splish, splash!',
+    ],
+    fog: [
+      'I can hardly see a thing…',
+      'Where did everything go?',
+      'Hello? Is someone there?',
+      'It is all a bit hazy.',
+      'I will stay close to you.',
+      'Everything looks so blurry.',
+    ],
   },
   events: {
     'first-frost': [
@@ -121,6 +137,8 @@ export const MESSAGES_EN: PetMessages = {
     neutral: 'Normal',
     warm:    'Warm',
     hot:     'Hot',
+    rain:    'Rain',
+    fog:     'Fog',
   },
   categoryNames: {
     'pets': 'Pets',

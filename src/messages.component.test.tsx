@@ -15,6 +15,8 @@ const CUSTOM: Partial<PetMessages> = {
     neutral: ['Lovely day.'],
     warm: ['Warm!'],
     hot: ['Too hot!'],
+    rain: ['Wet!'],
+    fog: ['Foggy!'],
   },
   events: {
     'first-frost': ['First frost of the year!'],
@@ -22,7 +24,7 @@ const CUSTOM: Partial<PetMessages> = {
     'heat-record': ['Record heat!'],
     'back-online': ['Back online!'],
   },
-  moodLabels: { happy: 'Glad', sad: 'Down', angry: 'Cross', frozen: 'Icy', cold: 'Chilly', neutral: 'Fine', warm: 'Toasty', hot: 'Scorching' },
+  moodLabels: { happy: 'Glad', sad: 'Down', angry: 'Cross', frozen: 'Icy', cold: 'Chilly', neutral: 'Fine', warm: 'Toasty', hot: 'Scorching', rain: 'Soggy', fog: 'Misty' },
   moodBarAriaLabel: 'Moods of the day',
   moodBarHourTitle: (hour, moodLabel) => `${hour}h - ${moodLabel}`,
 };
